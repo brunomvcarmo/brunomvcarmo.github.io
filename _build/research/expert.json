@@ -1,173 +1,159 @@
 {
  "sources": [
   {
-   "key": "copilot_captain",
-   "url": "https://fplcopilot.com/blog/fpl-captain-guide",
-   "page_date": "2026-11-24"
+   "key": "thefalse9_captain",
+   "url": "https://thefalse9.com/2026/11/fpl-gw13-captain-picks-isak-haaland-28-november.html",
+   "page_date": "2026-11-28"
   },
   {
-   "key": "pl_chips_gw12",
-   "url": "https://www.premierleague.com/en/news/4764341/plan-to-use-an-fpl-chip-in-gw12-which-one-will-be-best",
-   "page_date": "2026-11-18"
+   "key": "ffhub_captain",
+   "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-13-article-26-27",
+   "page_date": "2026-11-30"
   },
   {
-   "key": "onefpl_freehit",
-   "url": "https://onefpl.com/blog/best-fpl-free-hit-gameweeks-2026-27",
-   "page_date": "2026-11-21"
+   "key": "sixpack_gw13",
+   "url": "https://fantasysixpack.net/2026-27-fpl-gameweek-13-tips-transfers/",
+   "page_date": "2026-11-30"
   },
   {
    "key": "ffs_teamnews",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/11/23/raya-injury-latest-latest-fpl-team-news-pre-gameweek-12",
-   "page_date": "2026-11-23"
-  },
-  {
-   "key": "rotowire_gw12",
-   "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-12-rankings-best-players-captain-picks-gw12-147867",
-   "page_date": "2026-11-23"
+   "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates",
+   "page_date": "2026-11-30"
   }
  ],
  "captain_rankings": [
   {
-   "source": "copilot_captain",
+   "source": "thefalse9_captain",
    "order": [
-    "Bruno Fernandes",
-    "Dominic Calvert-Lewin",
-    "Pascal Groß",
-    "Cole Palmer",
-    "Martin Ødegaard",
-    "Erling Haaland"
+    "Alexander Isak",
+    "Erling Haaland",
+    "Florian Wirtz",
+    "Nicolas Jackson",
+    "Morgan Gibbs-White"
    ]
   }
  ],
  "mentions": [
   {
-   "source": "copilot_captain",
-   "id": 426,
-   "name": "Bruno Fernandes",
+   "source": "thefalse9_captain",
+   "id": 379,
+   "name": "Alexander Isak",
    "stance": "captain",
-   "note": "Top captain: 6.2 xPts, Brentford at home"
+   "note": "Top captain pick: Sunderland at home"
   },
   {
-   "source": "copilot_captain",
-   "id": 346,
-   "name": "Dominic Calvert-Lewin",
-   "stance": "captain",
-   "note": "2nd: 5.6 xPts, Coventry at home"
-  },
-  {
-   "source": "copilot_captain",
-   "id": 124,
-   "name": "Pascal Groß",
-   "stance": "captain",
-   "note": "3rd: 5.5 xPts, Newcastle at home"
-  },
-  {
-   "source": "copilot_captain",
-   "id": 154,
-   "name": "Cole Palmer",
-   "stance": "start",
-   "note": "4th: 5.1 xPts, Forest away"
-  },
-  {
-   "source": "copilot_captain",
-   "id": 15,
-   "name": "Martin Ødegaard",
-   "stance": "start",
-   "note": "5th: 5.0 xPts, Man City at home"
-  },
-  {
-   "source": "copilot_captain",
+   "source": "thefalse9_captain",
    "id": 411,
    "name": "Erling Haaland",
    "stance": "start",
-   "note": "Only 6th: 4.9 xPts, Arsenal away"
+   "note": "Second; keep him, make him vice-captain"
   },
   {
-   "source": "copilot_captain",
-   "id": 480,
-   "name": "Morgan Gibbs-White",
-   "stance": "differential",
-   "note": "4.9 xPts, Chelsea at home, 8.8% owned"
-  },
-  {
-   "source": "copilot_captain",
-   "id": 334,
-   "name": "Tarik Muharemović",
-   "stance": "differential",
-   "note": "4.9 xPts, Coventry at home, 7.3% owned"
-  },
-  {
-   "source": "copilot_captain",
+   "source": "thefalse9_captain",
    "id": 366,
    "name": "Florian Wirtz",
-   "stance": "differential",
-   "note": "4.5 xPts, Everton away, 9.8% owned"
+   "stance": "buy",
+   "note": "The better transfer, the weaker armband"
   },
   {
-   "source": "pl_chips_gw12",
+   "source": "thefalse9_captain",
    "id": 166,
    "name": "Nicolas Jackson",
    "stance": "start",
-   "note": "Free Hit target, Ipswich away"
+   "note": "Vice-captain option"
   },
   {
-   "source": "pl_chips_gw12",
-   "id": 79,
-   "name": "Evanilson",
-   "stance": "start",
-   "note": "Free Hit target, Fulham away"
+   "source": "thefalse9_captain",
+   "id": 480,
+   "name": "Morgan Gibbs-White",
+   "stance": "differential",
+   "note": "The differential; Forest's first penalty taker"
   },
   {
-   "source": "pl_chips_gw12",
-   "id": 115,
-   "name": "Maxim De Cuyper",
-   "stance": "start",
-   "note": "Brighton triple-up on a Free Hit"
-  },
-  {
-   "source": "pl_chips_gw12",
-   "id": 504,
-   "name": "Luka Vušković",
-   "stance": "start",
-   "note": "Brighton triple-up on a Free Hit"
-  },
-  {
-   "source": "ffs_teamnews",
-   "id": 1,
-   "name": "David Raya",
-   "stance": "hold",
-   "note": "Shoulder, no surgery; out vs Dortmund; City doubt"
-  },
-  {
-   "source": "ffs_teamnews",
-   "id": 19,
-   "name": "Martín Zubimendi",
-   "stance": "avoid",
-   "note": "Hamstring, a few weeks"
-  },
-  {
-   "source": "rotowire_gw12",
+   "source": "ffhub_captain",
    "id": 411,
    "name": "Erling Haaland",
-   "stance": "hold",
-   "note": "No automatic captain; Arsenal away is hard, but high ownership makes fading him risky"
-  }
- ],
- "team_notes": [
-  {
-   "team": "Arsenal",
-   "note": "Raya (ombro) dúvida para o City; Zubimendi fora semanas; Saka só em meados/fim de dezembro; Saliba a ganhar ritmo."
+   "stance": "captain",
+   "note": "The safe pick: Leeds at home"
   },
   {
-   "team": "Man City",
-   "note": "Só o Semenyo falta; Nunes recuperado. Joga a Liga dos Campeões na terça (Napoli) antes de ir ao Emirates no domingo."
+   "source": "ffhub_captain",
+   "id": 154,
+   "name": "Cole Palmer",
+   "stance": "start",
+   "note": "Hold rather than sell; hard to captain"
   },
   {
-   "team": "Liverpool",
-   "note": "Gravenberch e Gakpo fora dos convocados para Bruges (quarta); Isak, Wirtz e Szoboszlai foram."
+   "source": "ffhub_captain",
+   "id": 170,
+   "name": "Emmanuel Emegha",
+   "stance": "differential",
+   "note": "Two goals off the bench at Forest"
+  },
+  {
+   "source": "sixpack_gw13",
+   "id": 411,
+   "name": "Erling Haaland",
+   "stance": "captain",
+   "note": "Triple Captain vs Leeds: maybe, leaning yes"
+  },
+  {
+   "source": "sixpack_gw13",
+   "id": 368,
+   "name": "Dominik Szoboszlai",
+   "stance": "buy",
+   "note": "Preferred Liverpool midfield pick if funds allow"
+  },
+  {
+   "source": "sixpack_gw13",
+   "id": 449,
+   "name": "Lewis Hall",
+   "stance": "buy",
+   "note": "Excellent medium-term defensive option"
+  },
+  {
+   "source": "sixpack_gw13",
+   "id": 480,
+   "name": "Morgan Gibbs-White",
+   "stance": "buy",
+   "note": "A legitimate pickup"
+  },
+  {
+   "source": "sixpack_gw13",
+   "id": 515,
+   "name": "James Maddison",
+   "stance": "differential",
+   "note": "Leaning towards picking him up if starting"
+  },
+  {
+   "source": "sixpack_gw13",
+   "id": 427,
+   "name": "Bryan Mbeumo",
+   "stance": "avoid",
+   "note": "Not until he is starting regularly"
+  },
+  {
+   "source": "sixpack_gw13",
+   "id": 154,
+   "name": "Cole Palmer",
+   "stance": "avoid",
+   "note": "Not for fresh transfers; owners can hold"
+  },
+  {
+   "source": "sixpack_gw13",
+   "id": 106,
+   "name": "Igor Thiago Nascimento Rodrigues",
+   "stance": "avoid",
+   "note": "Suspended for Arsenal"
+  },
+  {
+   "source": "sixpack_gw13",
+   "id": 68,
+   "name": "Marcus Tavernier",
+   "stance": "start",
+   "note": "Little reason to sell"
   }
  ],
- "notes": [
-  "Terça 24 nov: o Copilot e a Premier League (Scout) põem o Haaland fora do topo dos capitães por causa da ida ao Emirates; a Premier League e a OneFPL dizem que o Free Hit na J12 é uma boa opção sobretudo para plantéis com muito Arsenal/City."
- ]
+ "team_notes": [],
+ "notes": "J13 (30 nov 2026): The False 9, Fantasy Football Hub, Fantasy Six Pack e FFS (team news de segunda)."
 }

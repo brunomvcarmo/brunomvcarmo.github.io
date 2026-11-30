@@ -1,152 +1,47 @@
 {
  "_como": "Notícias da semana para Esta semana › Notícias (V61). Escritas à mão com pesquisa na web: o que os treinadores disseram, lesões, seleções, castigos, calendário. Só notícias; pontos e estados oficiais vêm da API da FPL. Campos: d (data da notícia, AAAA-MM-DD), tag (selecoes | lesao | treinador | castigo | calendario | mercado), imp (3 = pode mudar uma decisão desta jornada, 2 = importante, 1 = para saber), t (título), x (texto, simples), ids (ids da FPL dos jogadores), src (nome da fonte), url. Depois de mudar: py -X utf8 _build/pool/noticias.py (escreve a const NEWS no index.html; o gen25.py também a escreve).",
- "updated": "2026-11-24",
- "gw": 12,
+ "updated": "2026-11-30",
+ "gw": 13,
  "items": [
-  {
-   "d": "2026-11-23",
-   "tag": "lesao",
-   "imp": 3,
-   "t": "Raya: sem cirurgia, mas dúvida para o Arsenal–City",
-   "x": "Saiu aos 70 minutos em Newcastle com o ombro esquerdo. O Arteta disse que não parece muito grave e que não precisa de operação, mas falha o Dortmund (terça). Faz mais exames na terça; o jogo com o City é no domingo às 16:30. Na FPL está a 50%. Quem o tem no Free Hit não precisa de se preocupar; quem joga com o plantel normal deve ter outro guarda-redes pronto.",
-   "ids": [
-    1,
-    2
-   ],
-   "src": "Fantasy Football Scout",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/11/23/raya-injury-latest-latest-fpl-team-news-pre-gameweek-12"
-  },
-  {
-   "d": "2026-11-18",
-   "tag": "calendario",
-   "imp": 3,
-   "t": "Premier League: o Free Hit faz sentido na J12",
-   "x": "O artigo oficial do jogo diz que o Free Hit é melhor do que o Bench Boost nesta jornada: permite largar o Haaland (vai ao Emirates) e escolher avançados com jogos fáceis — Bruno Fernandes, Jackson, Evanilson e três do Brighton (Groß, De Cuyper, Vušković). Lembra que os quatro chips da 1.ª metade têm de ser usados até à J19.",
-   "ids": [
-    411,
-    426,
-    166,
-    79,
-    124,
-    115,
-    504
-   ],
-   "src": "Premier League",
-   "url": "https://www.premierleague.com/en/news/4764341/plan-to-use-an-fpl-chip-in-gw12-which-one-will-be-best"
-  },
-  {
-   "d": "2026-11-21",
-   "tag": "calendario",
-   "imp": 2,
-   "t": "OneFPL: Free Hit na J12 só se o plantel estiver mesmo preso",
-   "x": "Diz que a J12 é uma boa jornada para o Free Hit para quem tem muito Arsenal e City, mas que gastá-lo para ganhar duas trocas pequenas não compensa: nesse caso usam-se as transferências grátis e guarda-se o chip para mais tarde.",
-   "ids": [],
-   "src": "OneFPL",
-   "url": "https://onefpl.com/blog/best-fpl-free-hit-gameweeks-2026-27"
-  },
-  {
-   "d": "2026-11-24",
-   "tag": "treinador",
-   "imp": 2,
-   "t": "Haaland sem lugar garantido como capitão",
-   "x": "O Copilot põe o Haaland só em 6.º (≈4,9 pts) e o Bruno Fernandes em 1.º (≈6,2, recebe o Brentford). O RotoWire diz que não há capitão óbvio: o Emirates é difícil, mas como quase todos o têm, tirar-lhe a braçadeira é um risco.",
-   "ids": [
-    411,
-    426,
-    379
-   ],
-   "src": "FPL Copilot",
-   "url": "https://fplcopilot.com/blog/fpl-captain-guide"
-  },
-  {
-   "d": "2026-11-23",
-   "tag": "treinador",
-   "imp": 2,
-   "t": "Maresca: só o Semenyo falta; Nunes recuperado",
-   "x": "O City recebe o Napoli na terça (Liga dos Campeões) e vai ao Emirates no domingo. O Maresca disse que o único ausente é o Semenyo (joelho, mais umas semanas). Os onzes prováveis para o Napoli têm o Haaland, o Cherki e o Doku — conta com rotação no domingo.",
-   "ids": [
-    397,
-    389,
-    411,
-    399,
-    400
-   ],
-   "src": "The False 9",
-   "url": "https://thefalse9.com/2026/11/man-city-vs-napoli-predicted-lineup-team-news-24-november.html"
-  },
-  {
-   "d": "2026-11-24",
-   "tag": "lesao",
-   "imp": 2,
-   "t": "Liverpool: Gravenberch e Gakpo fora da viagem a Bruges",
-   "x": "O Liverpool levou 22 jogadores para o Club Brugge (quarta); o Gravenberch e o Gakpo ficaram em casa. O Isak, o Wirtz e o Szoboszlai foram. O Liverpool vai a Everton no domingo às 12:00, três dias e meio depois.",
-   "ids": [
-    371,
-    367,
-    379,
-    366,
-    368
-   ],
-   "src": "Sports Mole",
-   "url": "https://www.sportsmole.co.uk/football/liverpool/champions-league/news/double-dutch-liverpool-confirm-22-man-squad-for-club-brugge-fixture_609758.html"
-  },
-  {
-   "d": "2026-11-23",
-   "tag": "lesao",
-   "imp": 2,
-   "t": "Arsenal: Zubimendi fora semanas, Saka só em dezembro",
-   "x": "O Zubimendi (posterior da coxa) fica de fora umas semanas e o Saka (quadríceps) não treina — a FPL aponta o regresso para 20 de dezembro. O Saliba já treina e jogou pelos sub-21, mas o Arteta quer dar-lhe minutos aos poucos.",
-   "ids": [
-    19,
-    12,
-    6
-   ],
-   "src": "Fantasy Football Scout",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/11/23/raya-injury-latest-latest-fpl-team-news-pre-gameweek-12"
-  },
-  {
-   "d": "2026-11-23",
-   "tag": "lesao",
-   "imp": 1,
-   "t": "Cash deve voltar para o Ipswich",
-   "x": "Levou uma pancada na cabeça pela Polónia e falhou o jogo com o Sunderland (protocolo de concussão). Falha o Galatasaray, mas deve estar apto para a J12 em Ipswich. Ruggeri e Onana continuam fora por várias semanas.",
-   "ids": [
-    32,
-    596,
-    48
-   ],
-   "src": "Fantasy Football Scout",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/11/23/raya-injury-latest-latest-fpl-team-news-pre-gameweek-12"
-  },
-  {
-   "d": "2026-11-24",
-   "tag": "castigo",
-   "imp": 2,
-   "t": "Castigados na J12 e quem está à beira",
-   "x": "Falham a J12 por castigo: Thiago (Brentford), Mateta e Yeremy (Palace), Dowman (Arsenal), Yoro (Man Utd) e Costinha (Brighton). Com 4 amarelos (o 5.º dá um jogo de castigo): Groß, Maguire, Tavernier, Mac Allister, entre outros.",
-   "ids": [
-    106,
-    223,
-    211,
-    20,
-    420,
-    119,
-    124,
-    418,
-    68
-   ],
-   "src": "AllAboutFPL",
-   "url": "https://allaboutfpl.com/2026/11/fpl-gw12-ultimate-guide-tips-captaincy-differentials-more/"
-  },
-  {
-   "d": "2026-11-24",
-   "tag": "calendario",
-   "imp": 2,
-   "t": "Três jornadas em dez dias, com a Europa pelo meio",
-   "x": "Liga dos Campeões e Liga Europa de 24 a 26 nov, a J12 de sexta 27 a domingo 29 (deadline sexta às 18:30 em Lisboa) e a J13 a meio da semana: deadline terça 1 dez às 18:30. Arsenal, Villa, City, Liverpool e Man Utd jogam a Liga dos Campeões; Bournemouth, Palace e Sunderland a Liga Europa; Brighton a Conferência. Conta com rotação.",
-   "ids": [],
-   "src": "Fantasy Premier League",
-   "url": "https://fantasy.premierleague.com/fixtures"
-  }
+  {"d": "2026-11-30", "tag": "castigo", "imp": 3,
+   "t": "Maguire castigado na J13",
+   "x": "Viu o 5.º amarelo da época e falha a ida do Man Utd a Newcastle. Quem o tem no onze tem de o tirar ou pô-lo no banco.",
+   "ids": [418], "src": "Fantasy Football Scout", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"},
+  {"d": "2026-11-30", "tag": "lesao", "imp": 3,
+   "t": "Brighton: Vušković e Wieffer saíram com o tornozelo",
+   "x": "O Vušković foi substituído com uma lesão no tornozelo e o Wieffer também ficou com um problema no tornozelo; o Dunk é dúvida com um problema pequeno. O Brighton ainda não deu prazos — ver os onzes antes do deadline.",
+   "ids": [504, 130, 116], "src": "3 Added Minutes", "url": "https://www.3addedminutes.com/sport/football/manchester-city/semenyo-rice-vuskovic-fantasy-premier-league-injury-news-9382062"},
+  {"d": "2026-11-30", "tag": "calendario", "imp": 2,
+   "t": "Deadline já amanhã: terça 1 dez às 18:30",
+   "x": "A J13 joga-se a meio da semana e abre com o Coventry–Ipswich às 20:00. A J14 vem logo a seguir (deadline sábado 5 dez às 11:00). O treinador do Ipswich já avisou que a rotação fica para a J14.",
+   "ids": [], "src": "Fantasy Football Scout", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"},
+  {"d": "2026-11-28", "tag": "mercado", "imp": 2,
+   "t": "Capitão: Isak ou Haaland?",
+   "x": "O The False 9 põe a braçadeira no Isak (recebe o Sunderland) e o Haaland de vice; o Fantasy Football Hub prefere o Haaland, «a escolha segura», em casa com o Leeds. O Haaland tem só 3 dias de descanso depois de marcar ao Arsenal (2-2).",
+   "ids": [379, 411], "src": "The False 9", "url": "https://thefalse9.com/2026/11/fpl-gw13-captain-picks-isak-haaland-28-november.html"},
+  {"d": "2026-11-30", "tag": "mercado", "imp": 1,
+   "t": "Triple Captain no Haaland? «Talvez, mais para sim»",
+   "x": "A Fantasy Six Pack acha que o Haaland em casa com o Leeds é das melhores ocasiões para o Triple Captain — só se ele for titular e sem dúvidas físicas. Tu e o Marco já gastaram o Triple Captain na J3.",
+   "ids": [411], "src": "Fantasy Six Pack", "url": "https://fantasysixpack.net/2026-27-fpl-gameweek-13-tips-transfers/"},
+  {"d": "2026-11-28", "tag": "mercado", "imp": 1,
+   "t": "Wirtz é o mais comprado desde a J12",
+   "x": "Mais de 51 mil compras desde o deadline da J12. Os sites também falam do Szoboszlai, do Gibbs-White (1.º marcador de penáltis do Forest) e do Lewis Hall.",
+   "ids": [366, 368, 480, 449], "src": "The False 9", "url": "https://thefalse9.com/2026/11/fpl-gw13-captain-picks-isak-haaland-28-november.html"},
+  {"d": "2026-11-30", "tag": "lesao", "imp": 1,
+   "t": "Rice em dúvida para o jogo do Arsenal",
+   "x": "Uma das antevisões da J13 diz que o Rice é dúvida para o jogo a meio da semana. O Semenyo e o Gakpo estão perto de voltar.",
+   "ids": [13, 397, 367], "src": "3 Added Minutes", "url": "https://www.3addedminutes.com/sport/football/manchester-city/semenyo-rice-vuskovic-fantasy-premier-league-injury-news-9382062"},
+  {"d": "2026-11-30", "tag": "castigo", "imp": 1,
+   "t": "Thiago, Tarkowski e Bogle também castigados",
+   "x": "O Thiago (Brentford) continua castigado até 5 dez e o Tarkowski (Everton) até 13 dez, segundo a FPL. O Bogle (Leeds) viu o 5.º amarelo e falha a ida ao City; o Farke disse que não há lesões nem doenças.",
+   "ids": [106, 229, 330], "src": "Fantasy Football Scout", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"},
+  {"d": "2026-11-30", "tag": "lesao", "imp": 1,
+   "t": "Sunderland: Le Fée fora umas semanas, Xhaka à espera de exames",
+   "x": "O Le Fée deve ficar «umas duas semanas» de fora. O Xhaka fez uma ressonância à barriga da perna e o Le Bris disse que é preciso esperar. O Meunier tem três jogos de castigo (o Sunderland recorreu).",
+   "ids": [542, 544], "src": "Fantasy Football Scout", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"},
+  {"d": "2026-11-30", "tag": "treinador", "imp": 1,
+   "t": "Man Utd: Mazraoui com uma virose; Sesko e Rashford fora",
+   "x": "O Mazraoui saiu ao intervalo no sábado e não treinou na segunda; o treinador disse que não é nada de grave. O Sesko e o Rashford continuam lesionados.",
+   "ids": [422, 439, 429], "src": "Fantasy Football Scout", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"}
  ]
 }
