@@ -130,8 +130,11 @@ X, k = {}, 0
 while k < len(tok) and (tok[k] in SHORT or tok[k] == 'NOT') and len(X.get(str(first), [])) < 20:   # 20 linhas de equipas; o resto é a legenda
     tm = SHORT.get(tok[k]) or {'NOT': SHORT.get('NFO')}.get(tok[k]); k += 1
     for g in range(first, last + 1):
+        if tok[k].startswith('No fixture'):   # jornada em curso: a equipa já jogou (célula de um só texto)
+            k += 1; continue
         X.setdefault(str(g), []).append(dict(team=tm, opp=SHORT.get(tok[k + 1]), home=tok[k] == 'H', d=float(tok[k + 2]))); k += 3
-assert all(len(v) == 20 for v in X.values()), 'xgstat: grelha incompleta'
+X = {g: v for g, v in X.items() if int(g) >= NEXT}   # só as jornadas por jogar (a em curso pode estar a meio)
+assert X and all(len(v) == 20 for v in X.values()), 'xgstat: grelha incompleta'
 json.dump(X, open(R / 'xgstat.json', 'w', encoding='utf-8', newline='\n'), indent=0)
 t = text(get('https://www.oddalerts.com/fpl/fixture-ticker')).replace('–', '-')
 tok = [x.strip() for x in t[t.find('|Clean sheet|') + 13:].split('|') if x.strip()]

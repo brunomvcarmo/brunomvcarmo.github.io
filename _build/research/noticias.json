@@ -1,47 +1,80 @@
 {
  "_como": "Notícias da semana para Esta semana › Notícias (V61). Escritas à mão com pesquisa na web: o que os treinadores disseram, lesões, seleções, castigos, calendário. Só notícias; pontos e estados oficiais vêm da API da FPL. Campos: d (data da notícia, AAAA-MM-DD), tag (selecoes | lesao | treinador | castigo | calendario | mercado), imp (3 = pode mudar uma decisão desta jornada, 2 = importante, 1 = para saber), t (título), x (texto, simples), ids (ids da FPL dos jogadores), src (nome da fonte), url. Depois de mudar: py -X utf8 _build/pool/noticias.py (escreve a const NEWS no index.html; o gen25.py também a escreve).",
- "updated": "2026-11-30",
- "gw": 13,
+ "updated": "2026-12-05",
+ "gw": 14,
  "items": [
-  {"d": "2026-11-30", "tag": "castigo", "imp": 3,
-   "t": "Maguire castigado na J13",
-   "x": "Viu o 5.º amarelo da época e falha a ida do Man Utd a Newcastle. Quem o tem no onze tem de o tirar ou pô-lo no banco.",
-   "ids": [418], "src": "Fantasy Football Scout", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"},
-  {"d": "2026-11-30", "tag": "lesao", "imp": 3,
-   "t": "Brighton: Vušković e Wieffer saíram com o tornozelo",
-   "x": "O Vušković foi substituído com uma lesão no tornozelo e o Wieffer também ficou com um problema no tornozelo; o Dunk é dúvida com um problema pequeno. O Brighton ainda não deu prazos — ver os onzes antes do deadline.",
-   "ids": [504, 130, 116], "src": "3 Added Minutes", "url": "https://www.3addedminutes.com/sport/football/manchester-city/semenyo-rice-vuskovic-fantasy-premier-league-injury-news-9382062"},
-  {"d": "2026-11-30", "tag": "calendario", "imp": 2,
-   "t": "Deadline já amanhã: terça 1 dez às 18:30",
-   "x": "A J13 joga-se a meio da semana e abre com o Coventry–Ipswich às 20:00. A J14 vem logo a seguir (deadline sábado 5 dez às 11:00). O treinador do Ipswich já avisou que a rotação fica para a J14.",
-   "ids": [], "src": "Fantasy Football Scout", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"},
-  {"d": "2026-11-28", "tag": "mercado", "imp": 2,
-   "t": "Capitão: Isak ou Haaland?",
-   "x": "O The False 9 põe a braçadeira no Isak (recebe o Sunderland) e o Haaland de vice; o Fantasy Football Hub prefere o Haaland, «a escolha segura», em casa com o Leeds. O Haaland tem só 3 dias de descanso depois de marcar ao Arsenal (2-2).",
-   "ids": [379, 411], "src": "The False 9", "url": "https://thefalse9.com/2026/11/fpl-gw13-captain-picks-isak-haaland-28-november.html"},
-  {"d": "2026-11-30", "tag": "mercado", "imp": 1,
-   "t": "Triple Captain no Haaland? «Talvez, mais para sim»",
-   "x": "A Fantasy Six Pack acha que o Haaland em casa com o Leeds é das melhores ocasiões para o Triple Captain — só se ele for titular e sem dúvidas físicas. Tu e o Marco já gastaram o Triple Captain na J3.",
-   "ids": [411], "src": "Fantasy Six Pack", "url": "https://fantasysixpack.net/2026-27-fpl-gameweek-13-tips-transfers/"},
-  {"d": "2026-11-28", "tag": "mercado", "imp": 1,
-   "t": "Wirtz é o mais comprado desde a J12",
-   "x": "Mais de 51 mil compras desde o deadline da J12. Os sites também falam do Szoboszlai, do Gibbs-White (1.º marcador de penáltis do Forest) e do Lewis Hall.",
-   "ids": [366, 368, 480, 449], "src": "The False 9", "url": "https://thefalse9.com/2026/11/fpl-gw13-captain-picks-isak-haaland-28-november.html"},
-  {"d": "2026-11-30", "tag": "lesao", "imp": 1,
-   "t": "Rice em dúvida para o jogo do Arsenal",
-   "x": "Uma das antevisões da J13 diz que o Rice é dúvida para o jogo a meio da semana. O Semenyo e o Gakpo estão perto de voltar.",
-   "ids": [13, 397, 367], "src": "3 Added Minutes", "url": "https://www.3addedminutes.com/sport/football/manchester-city/semenyo-rice-vuskovic-fantasy-premier-league-injury-news-9382062"},
-  {"d": "2026-11-30", "tag": "castigo", "imp": 1,
-   "t": "Thiago, Tarkowski e Bogle também castigados",
-   "x": "O Thiago (Brentford) continua castigado até 5 dez e o Tarkowski (Everton) até 13 dez, segundo a FPL. O Bogle (Leeds) viu o 5.º amarelo e falha a ida ao City; o Farke disse que não há lesões nem doenças.",
-   "ids": [106, 229, 330], "src": "Fantasy Football Scout", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"},
-  {"d": "2026-11-30", "tag": "lesao", "imp": 1,
-   "t": "Sunderland: Le Fée fora umas semanas, Xhaka à espera de exames",
-   "x": "O Le Fée deve ficar «umas duas semanas» de fora. O Xhaka fez uma ressonância à barriga da perna e o Le Bris disse que é preciso esperar. O Meunier tem três jogos de castigo (o Sunderland recorreu).",
-   "ids": [542, 544], "src": "Fantasy Football Scout", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"},
-  {"d": "2026-11-30", "tag": "treinador", "imp": 1,
-   "t": "Man Utd: Mazraoui com uma virose; Sesko e Rashford fora",
-   "x": "O Mazraoui saiu ao intervalo no sábado e não treinou na segunda; o treinador disse que não é nada de grave. O Sesko e o Rashford continuam lesionados.",
-   "ids": [422, 439, 429], "src": "Fantasy Football Scout", "url": "https://www.fantasyfootballscout.co.uk/2026/11/30/fpl-gameweek-13-team-news-mondays-live-injury-updates"}
+  {
+   "d": "2026-12-05",
+   "tag": "calendario",
+   "imp": 2,
+   "t": "J14 em curso; deadline da J15 sábado 12 dez às 13:30",
+   "x": "O deadline da J14 foi hoje às 11:00. A J15 tem o deadline no sábado 12 dez às 13:30 em Lisboa. A sugestão de trocas para a J15 sai quando a J14 acabar, com os dados de toda a jornada.",
+   "ids": [],
+   "src": "FPL (calendário oficial)",
+   "url": "https://fantasy.premierleague.com/fixtures"
+  },
+  {
+   "d": "2026-12-04",
+   "tag": "lesao",
+   "imp": 2,
+   "t": "Man City sem lesionados; Saka e Zubimendi ainda fora no Arsenal",
+   "x": "As antevisões da J14 dão o City com o plantel todo disponível (Haaland, Doku). No Arsenal, o Saka e o Zubimendi continuam de fora.",
+   "ids": [
+    411,
+    400,
+    12
+   ],
+   "src": "Premier League News Now",
+   "url": "https://premierleaguenewsnow.com/2026/12/05/fpl-gameweek-14-injury-news-team-news/"
+  },
+  {
+   "d": "2026-12-04",
+   "tag": "lesao",
+   "imp": 1,
+   "t": "Liverpool: Gakpo e Gravenberch continuam de fora; Kerkez recuperado",
+   "x": "O Gakpo e o Gravenberch devem continuar fora e o Ekitike não está disponível. O Kerkez já está bem depois de uma pancada.",
+   "ids": [
+    367,
+    371,
+    358
+   ],
+   "src": "Premier League News Now",
+   "url": "https://premierleaguenewsnow.com/2026/12/05/fpl-gameweek-14-injury-news-team-news/"
+  },
+  {
+   "d": "2026-12-04",
+   "tag": "castigo",
+   "imp": 1,
+   "t": "Maguire volta do castigo; Delap castigado na J14",
+   "x": "O Maguire já cumpriu o jogo de castigo. O Delap falha a J14 por castigo e o McAtee fica cerca de quatro semanas de fora (posterior da coxa, lesionou-se no aquecimento).",
+   "ids": [
+    418
+   ],
+   "src": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2"
+  },
+  {
+   "d": "2026-12-04",
+   "tag": "treinador",
+   "imp": 1,
+   "t": "Man Utd: Sesko, Rashford, Baleba e Ugarte ainda fora",
+   "x": "Os quatro continuam lesionados e sem data de regresso anunciada.",
+   "ids": [
+    439,
+    429
+   ],
+   "src": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2"
+  },
+  {
+   "d": "2026-12-04",
+   "tag": "lesao",
+   "imp": 1,
+   "t": "Leeds: Gudmundsson 50-50, Daniel James fora; Joelinton em dúvida no Newcastle",
+   "x": "O Gudmundsson está em dúvida com dores nas costas e o Daniel James falha com uma lesão no posterior da coxa. No Newcastle, o Joelinton continua em dúvida (posterior da coxa). No Bournemouth, a pancada do Alex Scott é ligeira e o Kluivert volta do castigo.",
+   "ids": [],
+   "src": "Premier League News Now",
+   "url": "https://premierleaguenewsnow.com/2026/12/05/fpl-gameweek-14-injury-news-team-news/"
+  }
  ]
 }

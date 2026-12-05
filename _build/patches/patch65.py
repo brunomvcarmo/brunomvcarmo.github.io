@@ -124,7 +124,7 @@ rep("  function refreshAfterLog() {\n", "  function refreshAfterLog() {\n    try
 
 # tutorial e versão
 m = re.search(r"\n      \{id: 'todo', ix: 'semana/resumo'[^\n]*", s); assert m
-s = s[:m.start()] + "\n      {id: 'sughero65', ix: 'semana/resumo', since: 'V65', sel: '#sug-hero', t: 'A sugestão da semana', d: () => `O cartão roxo no topo é a sugestão da app para a J${GW_META.next}: as trocas (quem sai, quem entra e os pontos esperados de cada um), o capitão, a chip e quanto se ganha. Quando há uma alternativa razoável, aparece por baixo com os mesmos números. Também está no topo das Transferências. Toca num jogador para abrir a ficha. Depois do deadline desaparece.`}," + s[m.start():]
+s = s[:m.start()] + "\n      {id: 'sughero65', ix: 'semana/resumo', since: 'V65', opt: true, sel: '#sug-hero', t: 'A sugestão da semana', d: () => `O cartão roxo no topo é a sugestão da app para a J${GW_META.next}: as trocas (quem sai, quem entra e os pontos esperados de cada um), o capitão, a chip e quanto se ganha. Quando há uma alternativa razoável, aparece por baixo com os mesmos números. Também está no topo das Transferências. Toca num jogador para abrir a ficha. Depois do deadline desaparece.`}," + s[m.start():]
 rep("  var APP_VERSION = 'V64';", "  var APP_VERSION = 'V65';")
 H.write_text(s, encoding='utf-8', newline='\n')
 print('V65 aplicado')
