@@ -9,6 +9,14 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 URL = (Path(__file__).resolve().parents[2] / 'index.html').as_uri()
+
+async def escolhe(pg, m):
+    """V73: no telemóvel a equipa muda-se no topo (toca no nome → folha com as duas); no computador, no menu lateral."""
+    if await pg.is_visible('#topa-btn'):
+        await pg.click('#topa-btn'); await pg.wait_for_timeout(150); await pg.click(f'.tsheet [data-tsheet="{m}"]')
+    else:
+        await pg.click(f'.mswitch-btn[data-manager="{m}"]')
+
 REPO = {'experiments': {'experiments': [{'id': 'ctest1', 'mgr': 'bruno', 'name': 'Do repositório', 'gw': 1, 'budget': 100, 'ids': [], 'src': 'claude'}]}, 'advice': {}, 'history': {}}
 TOUR_OFF = "try{localStorage.setItem('fpl-tour-done','\"off\"')}catch(e){}"
 STRIP = lambda h: re.sub(r'<[^>]+>', '', h or '')
@@ -31,7 +39,7 @@ async def main():
             await pg.goto(URL); await pg.wait_for_timeout(1000)
             n = 0
             for mgr in ('bruno', 'marco'):
-                await pg.click(f'.mswitch-btn[data-manager="{mgr}"]'); await pg.wait_for_timeout(200)
+                await escolhe(pg, mgr); await pg.wait_for_timeout(200)
                 before = await pg.evaluate("JSON.stringify([SQUAD_STATE, STORE.log, STORE.plan, SUGGESTED_MOVES])")
                 await pg.evaluate("showView('mercado','lab')"); await pg.wait_for_timeout(900)
                 L = f'{w} {mgr}'
@@ -76,14 +84,14 @@ async def main():
             # separado por gestor; experiência do repositório só no Bruno e só de leitura
             sep = await pg.evaluate("""() => { const S = labStore(); return {b: S.bruno.list.map(x => x.id), m: S.marco.list.map(x => x.id)}; }""")
             if set(sep['b']) & set(sep['m']) or not sep['b'] or not sep['m']: errs.append(f'{w}: experiências não estão separadas por gestor')
-            await pg.click('.mswitch-btn[data-manager="bruno"]'); await pg.wait_for_timeout(300)
+            await escolhe(pg, 'bruno'); await pg.wait_for_timeout(300)
             await pg.evaluate("showView('mercado','lab')"); await pg.wait_for_timeout(500)
             repo = await pg.evaluate("""() => { const x = labList().find(e => e.repo); if (!x) return null; labS().sel = x.id; labDraw(); const r = labCmdOne('apaga');
                 return {txt: document.getElementById('lab-list').innerText.includes('Claude Code'), ro: document.getElementById('lab-name').disabled, del: r.ok, still: !!labList().find(e => e.repo)}; }""")
             if not repo or not repo['txt'] or not repo['ro'] or repo['del'] or not repo['still']: errs.append(f'{w}: experiência do repositório {repo}')
-            await pg.click('.mswitch-btn[data-manager="marco"]'); await pg.wait_for_timeout(300)
+            await escolhe(pg, 'marco'); await pg.wait_for_timeout(300)
             if await pg.evaluate("labList().some(e => e.repo)"): errs.append(f'{w}: a experiência do Bruno no repositório aparece ao Marco')
-            await pg.click('.mswitch-btn[data-manager="bruno"]'); await pg.wait_for_timeout(300)
+            await escolhe(pg, 'bruno'); await pg.wait_for_timeout(300)
             # contas da FPL: capitão sem jogar → vice a dobrar; GR pelo GR; suplentes pela ordem se a formação continuar válida
             sc = await pg.evaluate("""() => { const sq = squadOf('bruno').filter(Boolean), L = labLineup({ids: sq.map(p => p.id), auto: true});
                 const T = {xi: L.xi.map(p => p.id), bench: L.bench.map(p => p.id), cap: L.cap.id, vice: L.vice.id}, gk = L.xi.find(p => p.cls === 'gk').id, gk2 = L.bench.find(p => p.cls === 'gk').id, ob = L.bench.filter(p => p.cls !== 'gk').map(p => p.id);

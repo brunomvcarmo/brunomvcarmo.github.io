@@ -6,6 +6,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.async_api import async_playwright
 DB = {}
+
+async def escolhe(pg, m):
+    """V73: no telemóvel a equipa muda-se no topo (toca no nome → folha com as duas); no computador, no menu lateral."""
+    if await pg.is_visible('#topa-btn'):
+        await pg.click('#topa-btn'); await pg.wait_for_timeout(150); await pg.click(f'.tsheet [data-tsheet="{m}"]')
+    else:
+        await pg.click(f'.mswitch-btn[data-manager="{m}"]')
+
 def setp(path, v):
     ks=[k for k in path.split('/') if k]; d=DB
     for k in ks[:-1]: d=d.setdefault(k,{})
@@ -46,7 +54,7 @@ async def main():
         await B.goto(URL); await B.wait_for_timeout(2500)
         await B.goto(URL); await B.wait_for_timeout(1500)
         await B.wait_for_timeout(1500)
-        await B.click('.mswitch-btn[data-manager="marco"]'); await B.wait_for_timeout(300)
+        await escolhe(B, 'marco'); await B.wait_for_timeout(300)
         await B.evaluate("showView('competicao','duelo')"); await B.wait_for_timeout(600)
         print('B vê:', (await B.inner_text('#pg-card .card-sub'))[:160])
         print('B localStorage:', await B.evaluate("localStorage.getItem('fpl-palpites')"))

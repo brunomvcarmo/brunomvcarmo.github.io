@@ -1,0 +1,71 @@
+
+  /* ===== V73: visual novo (topo com a equipa, roxo escuro no importante, lilás no secundário) ===== */
+  :root { --font-display: "Sora", "Inter", system-ui, sans-serif; --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 14px; --shadow: 0 1px 3px rgba(65, 32, 95, .08); --topa: #41205F; --lilas: #E9E1F4; }
+  :root[data-theme="dark"] { --topa: #2A1740; --lilas: #272131; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --topa: #2A1740; --lilas: #272131; } }
+  body { font-family: var(--font-body); }
+  /* separadores: interruptor lilás com o escolhido em branco */
+  .subtabs { background: var(--lilas); border: 0; border-radius: 10px; padding: 3px; gap: 2px; }
+  .subtab { border-radius: 8px; font-weight: 600; color: var(--ink-2); }
+  .subtab[aria-selected="true"], :root[data-theme="dark"] .subtab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(65, 32, 95, .16); }
+  /* botões dentro de cada separador: pequenos, de contorno */
+  .v72-seg { background: none; border: 0; padding: 0; gap: 6px; }
+  .v72-seg .seg-btn { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 8px; color: var(--ink-2); }
+  .v72-seg .seg-btn[aria-pressed="true"], :root[data-theme="dark"] .v72-seg .seg-btn[aria-pressed="true"] { background: var(--accent-weak); color: var(--accent-strong); border-color: var(--accent); }
+  /* o secundário em lilás */
+  .view[data-view="semana"] .kpis .kpi { background: var(--accent-weak); border-color: transparent; box-shadow: none; }
+  /* Quando jogam os teus */
+  .games-card { padding-bottom: 6px; }
+  .gm { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--surface-2); }
+  .gm:first-of-type { border-top: 0; }
+  .gm-d { font-size: 12px; color: var(--muted); line-height: 1.25; }
+  .gm-d b { display: block; color: var(--ink); font-weight: 600; }
+  .gm-m { font-size: 14px; font-weight: 600; min-width: 0; }
+  .gm-m .note { display: block; font-size: 12px; font-weight: 400; }
+  .gm-k { display: flex; padding-left: 6px; }
+  .gm-k svg { width: 26px; height: 26px; margin-left: -7px; }
+  .gm-more { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--surface-2); background: none; padding: 10px 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  /* folha para escolher a equipa */
+  .topa-av, .topa-sub, #topa-btn { display: none; }
+  .tsheet { position: fixed; inset: 0; z-index: 90; }
+  .tsheet[hidden] { display: none; }
+  .tsheet-bg { position: absolute; inset: 0; background: rgba(28, 21, 40, .5); }
+  .tsheet-box { position: absolute; left: 0; right: 0; top: 0; max-width: 520px; margin: 0 auto; background: var(--surface); border-radius: 0 0 20px 20px; padding: 14px 16px 18px; box-shadow: 0 12px 30px rgba(28, 21, 40, .3); display: grid; gap: 10px; }
+  .tsheet-h { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .tsheet-it { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; cursor: pointer; }
+  .tsheet-it.on { border: 2px solid var(--accent); background: var(--accent-weak); }
+  .tsheet-it .t { flex: 1; min-width: 0; display: grid; gap: 1px; font-size: 12.5px; color: var(--ink-2); }
+  .tsheet-it .t b { font-family: var(--font-display); font-size: 15px; color: var(--ink); }
+  .tsheet-it .t .s { font-weight: 600; color: var(--accent-strong); }
+  .tsheet-it .ok { font-size: 18px; font-weight: 700; color: var(--accent); }
+  .tsheet .topa-av { display: grid; }
+  .topa-av { width: 40px; height: 40px; border-radius: 50%; place-items: center; background: #EFE8F7; color: #41205F; font: 700 15px var(--font-display); flex: none; }
+  .topa-av::before { content: "B"; }
+  .topa-av.marco, body.mgr-marco .sidebar .topa-av { background: #D5F2EF; color: #0B6B67; }
+  .topa-av.marco::before, body.mgr-marco .sidebar .topa-av::before { content: "M"; }
+  .tsheet .topa-av.bruno::before { content: "B"; }
+  @media (max-width: 960px) {
+    .app { position: relative; }
+    .main { position: static; }
+    .sidebar { background: var(--topa); border-bottom: 0; color: #fff; padding: 12px 16px 14px; padding-right: 146px; grid-template-columns: minmax(0, 1fr) !important; min-height: 64px; box-sizing: border-box; }
+    .brand, .tour-again { display: none !important; }
+    .team-card { grid-area: auto !important; position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: center; }
+    .team-card > .manager-switch { display: none !important; }
+    .team-card > div:not(.manager-switch) { display: block; min-width: 0; }
+    .topa-av { display: grid; }
+    .team-name { color: #fff; font: 700 16px var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .team-name::after { content: " ▾"; font-size: 12px; color: #C6B0E0; }
+    #hero-sub { display: none; }
+    .topa-sub { display: block; font-size: 12px; color: #D9CBEA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #topa-btn { display: block; position: absolute; inset: -6px; opacity: 0; cursor: pointer; border: 0; }
+    .sidebar .mfav .fav-chip { background: rgba(255, 255, 255, .14); color: #fff; border-color: transparent; }
+    .statusbar { position: absolute; top: 12px; right: 12px; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; z-index: 40; width: auto; }
+    .statusbar .crumbs, .statusbar .status-item { display: none !important; }
+    .statusbar .status-items { width: auto !important; gap: 6px; flex-wrap: nowrap; }
+    .statusbar .theme-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, .14) !important; border: 0 !important; }
+    .statusbar .set-btn::before, .statusbar .bell::before, .statusbar .srch-btn::before { background: #fff; }
+    .statusbar:has(.srch.open) { left: 0; right: 0; top: 0; padding: 12px !important; background: var(--topa) !important; display: flex; flex-wrap: wrap; gap: 8px; }
+    .view-head { display: none; }
+    .view { padding-top: 14px; }
+  }

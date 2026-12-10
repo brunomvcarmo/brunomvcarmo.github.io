@@ -511,3 +511,11 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Resultado (390 px): Resumo 2 400 px, Onze 2 500, Calendário 900, Acerto 1 800, Confrontos 3 300, A liga 3 300.
 - Testes: o `test.py` passou a carregar em cada botão dos separadores com botões (78 estados no modo completo); pesquisa do modo simples com «laboratório». Tutorial: passo `simples72`, sem o passo `simulada`; o passo «O que fazer» aponta para `#sug-hero, #todo` (o que estiver à vista — a visita rápida tem de ter 5 passos antes e depois do deadline).
 - Lição: não reutilizar `data-v72` (nem outro atributo de navegação) como marca interna noutros sítios — o seletor dos botões apanhou a grelha dos rivais.
+
+## V73 (10 dez 2026) — visual novo («topo A»)
+- Pedido: "não gosto da interface". Desenhado com o utilizador numa tela de Design (https://claude.ai/artifact/TbejmXLwfSzzgTQRnWf55X): v1 «meio bebé» (cantos redondos, bolhas) → v2 «muito quadrático e monótono» → v3 cartão escuro + cartões claros, camisolas de volta → topo A (equipa no topo, sem as barras de opções nem o interruptor Bruno/Marco) → cores da app original (roxo escuro no importante, lilás no secundário) → símbolos no menu de baixo. «Podes publicar» → aplicado à app.
+- `patch73.py` + `v73.js`/`v73.css`: topo do telemóvel feito com CSS sobre a `.sidebar` (fundo `--topa`) e a `.statusbar` (posição absoluta, só os botões redondos); `.team-card` ganha `#topa-av` (B/M pela classe `mgr-marco`), `#topa-sub` e `#topa-btn` (folha `#team-sheet`, Esc fecha). Pesquisa aberta (`.statusbar:has(.srch.open)`) ocupa a faixa toda. `.view-head` escondido no telemóvel.
+- Separadores `.subtabs` = interruptor lilás com o escolhido branco; botões V72 = contorno pequeno, escolhido em lilás. Mosaicos do Resumo em lilás. Fontes Inter/Sora (Google Fonts). `--radius` 14 px.
+- Resumo › «Quando jogam os teus» (`v73Games`): jogos da próxima jornada com jogadores do plantel, por hora de Lisboa (`FIX_AHEAD[g][].k`), quem joga ((C), «banco») e as camisolas (`shirtSvg`); 6 à vista + «Os N jogos».
+- Duelo: `--duel-b` #5B2C83, `--duel-m` #0E8F8A (também nos campos frente a frente).
+- Testes: helper `escolhe(pg, m)` em todos os `test*.py` (no telemóvel o `.mswitch-btn` está escondido). Tutorial: passos `visual73` e `jogos73`; o passo `gestor` aponta para `#topa-btn, #manager-switch`.

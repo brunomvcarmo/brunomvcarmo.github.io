@@ -70,6 +70,11 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 - Rivais › Duelo: os dois campos frente a frente (`duelPitches`). Esta semana › Transferências › **Antes e depois da troca** (`renderAntesDepois`, deslizador). Jogos › Calendário › **O teu plantel** (`renderCal15`, mapa de calor dos 15).
 - Dados: `const DECISOES` no bloco (gen25.py, do rivals.json: trocas, chips, capitão/vice/chip/onze/banco por jornada, pontos/hits/banco/nº de trocas). No site usa o rivals.json quando é mais fresco. Código: bloco «V71» (`_build/patches/v71.js`/`.css`, `patch71.py`). Cuidado com nomes de classes: `.app` e `.real` já existem na app.
 
+## Visual (V73)
+- Desenho aprovado na tela https://claude.ai/artifact/TbejmXLwfSzzgTQRnWf55X («topo A»). No telemóvel (≤960 px) o topo é a faixa roxa escura `--topa` com a equipa (`#topa-av`, `#hero-h1`, `#topa-sub` = posição e pontos); tocar (`#topa-btn`) abre a folha `#team-sheet` com as duas equipas (`v73Sheet`); os botões ⚙ 🔍 🔔 ficam à direita (a `.statusbar` passa a absoluta); sem `.view-head`. No computador fica a lateral com o `.manager-switch`.
+- Cores: roxo escuro (`--accent-strong`, degradê do cartão da sugestão) no que é mais importante; lilás (`--lilas`, `--accent-weak`) no secundário (separadores, mosaicos, botões V72). Duelo: roxo (Bruno) e verde-azulado `#0E8F8A` (Marco). Letra Inter (texto) e Sora (títulos/números).
+- Resumo › «Quando jogam os teus» (`#games-card`, `v73Games`, do `FIX_AHEAD[k]`). Testes: no telemóvel o gestor muda-se com `escolhe(pg, m)` (topo → folha), já em todos os `_build/scripts/test*.py`.
+
 ## Laboratório (V62) — experimentar equipas e segui-las
 Jogadores › Laboratório: o utilizador experimenta equipas sem mexer na equipa verdadeira. **Nada no Laboratório escreve no `SQUAD_STATE`, no registo nem no plano** (sexta lição) — uma experiência nunca é uma transferência feita.
 - **Onde ficam:** as experiências criadas na app ficam no browser (`localStorage` `fpl-lab`, separadas para o Bruno e o Marco; "Exportar"/"Importar" passam-nas para outro dispositivo com um código). As criadas pelo Claude Code ficam em **`lab/experiments.json`** e aparecem em todos os dispositivos (na app são só de leitura, com o botão "Copiar para as minhas experiências").

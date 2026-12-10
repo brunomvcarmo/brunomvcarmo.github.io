@@ -8,6 +8,14 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 URL = (Path(__file__).resolve().parents[2] / 'index.html').as_uri()
+
+async def escolhe(pg, m):
+    """V73: no telemóvel a equipa muda-se no topo (toca no nome → folha com as duas); no computador, no menu lateral."""
+    if await pg.is_visible('#topa-btn'):
+        await pg.click('#topa-btn'); await pg.wait_for_timeout(150); await pg.click(f'.tsheet [data-tsheet="{m}"]')
+    else:
+        await pg.click(f'.mswitch-btn[data-manager="{m}"]')
+
 STATE = '''() => {
   const box = document.getElementById('tut-box'); if (!box) return null;
   const st = TUT.list[TUT.i], el = TUT.el, b = box.getBoundingClientRect();
@@ -97,7 +105,7 @@ async def main():
                     pg.on('console', lambda m: errs.append('CONSOLE ' + m.text) if m.type in ('error', 'warning') and not ('Failed to load resource' in m.text or 'fonts.g' in m.text) else None)
                     await pg.goto(URL); await pg.wait_for_timeout(1200)
                     if await pg.is_visible('#tut-wel'): errs.append('boas-vindas apareceram com "off"')
-                    await pg.click(f'.mswitch-btn[data-manager="{mgr}"]'); await pg.wait_for_timeout(200)
+                    await escolhe(pg, mgr); await pg.wait_for_timeout(200)
                     label = f'{w} {mode} {mgr}'
                     seen = await run_full(pg, label, errs)
                     if mode == 'simples' and 'simples-fim' not in seen: errs.append(f'{label}: falta o aviso final do modo simples')
@@ -160,7 +168,7 @@ async def main():
             pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)))
             pg.on('console', lambda m: errs.append('CONSOLE ' + m.text) if m.type in ('error', 'warning') and not ('Failed to load resource' in m.text or 'fonts.g' in m.text) else None)
             await pg.goto(URL); await pg.wait_for_timeout(1200)
-            await pg.click(f'.mswitch-btn[data-manager="{mgr}"]'); await pg.wait_for_timeout(200)
+            await escolhe(pg, mgr); await pg.wait_for_timeout(200)
             seen = await run_lab(pg, f'{w} guia do laboratório {mgr}', errs)
             await pg.evaluate("tutWelcome(true)"); await pg.wait_for_timeout(300)
             if not await pg.query_selector('#tut-wel [data-w="lab"]'): errs.append('boas-vindas sem o botão do Guia do Laboratório')

@@ -2,6 +2,14 @@ import asyncio, sys, os
 from playwright.async_api import async_playwright
 from pathlib import Path as _P
 URL = (_P(__file__).resolve().parents[2] / 'index.html').as_uri()
+
+async def escolhe(pg, m):
+    """V73: no telemóvel a equipa muda-se no topo (toca no nome → folha com as duas); no computador, no menu lateral."""
+    if await pg.is_visible('#topa-btn'):
+        await pg.click('#topa-btn'); await pg.wait_for_timeout(150); await pg.click(f'.tsheet [data-tsheet="{m}"]')
+    else:
+        await pg.click(f'.mswitch-btn[data-manager="{m}"]')
+
 SHOTS = str(_P(__file__).resolve().parents[1] / 'shots')
 _P(SHOTS).mkdir(parents=True, exist_ok=True)   # num clone novo a pasta ainda não existe
 os.makedirs(SHOTS, exist_ok=True)
@@ -50,7 +58,7 @@ async def main():
             await pg.goto(URL); await pg.wait_for_timeout(800)
             n = 0
             for mgr in ['bruno','marco']:
-                await pg.click(f'.mswitch-btn[data-manager="{mgr}"]'); await pg.wait_for_timeout(150)
+                await escolhe(pg, mgr); await pg.wait_for_timeout(150)
                 # só as áreas e separadores visíveis no modo (no simples o resto está escondido)
                 views = await pg.eval_on_selector_all('.nav-item[data-view]','els=>els.filter(e=>!e.hidden && !e.classList.contains("adv")).map(e=>e.dataset.view)')   # V64: as Regras e fontes saíram do menu
                 for v in views:
@@ -82,17 +90,17 @@ async def main():
                 await pg.evaluate("showView('jogos','onzes')"); await pg.wait_for_timeout(150); await pg.click('.match-btn[data-match="4"]'); await pg.wait_for_timeout(100)
                 extra.append('onze: ' + await pg.evaluate("document.querySelector('#onze-detail h2').innerText"))
                 # atalhos: guardar o Capitão; aparece no Resumo; o Marco não o vê
-                await pg.click('.mswitch-btn[data-manager="bruno"]'); await pg.wait_for_timeout(200)
+                await escolhe(pg, 'bruno'); await pg.wait_for_timeout(200)
                 await pg.evaluate("showView('semana','capitao')"); await pg.wait_for_timeout(150)
                 await pg.click('.view[data-view="semana"] > .fav-sub'); await pg.wait_for_timeout(100)
                 await pg.evaluate("showView('semana','resumo')"); await pg.wait_for_timeout(150)
                 fav = await pg.evaluate("document.getElementById('fav-card').innerText")
                 if 'capitão' not in fav.lower(): errs.append('FAV não aparece: ' + fav[:80])   # V64: o Capitão está em «Onze e capitão»
                 if 'Usaste recentemente' not in fav: errs.append('RECENTES não aparecem')
-                await pg.click('.mswitch-btn[data-manager="marco"]'); await pg.wait_for_timeout(200)
+                await escolhe(pg, 'marco'); await pg.wait_for_timeout(200)
                 favm = await pg.evaluate("document.querySelector('#fav-card .fav-chips').innerText")
                 if 'capitão' in favm.lower(): errs.append('FAV não está separado por gestor')
-                await pg.click('.mswitch-btn[data-manager="bruno"]'); await pg.wait_for_timeout(200)
+                await escolhe(pg, 'bruno'); await pg.wait_for_timeout(200)
                 if w < 960 and not await pg.is_visible('#mfav .fav-chip'): errs.append('FAV sem etiqueta no telemóvel')
                 # ligações entre ferramentas
                 async def act(go, sel, want):

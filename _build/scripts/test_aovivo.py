@@ -11,6 +11,14 @@ BASE = f'http://localhost:{PORT}/'
 REAL = json.loads((ROOT / 'aovivo.json').read_text(encoding='utf-8'))
 
 
+
+async def escolhe(pg, m):
+    """V73: no telemóvel a equipa muda-se no topo (toca no nome → folha com as duas); no computador, no menu lateral."""
+    if await pg.is_visible('#topa-btn'):
+        await pg.click('#topa-btn'); await pg.wait_for_timeout(150); await pg.click(f'.tsheet [data-tsheet="{m}"]')
+    else:
+        await pg.click(f'.mswitch-btn[data-manager="{m}"]')
+
 def undo_autosubs(d):
     d = copy.deepcopy(d)
     for x in d['entries'].values():
@@ -67,7 +75,7 @@ async def run(pw, variant, data, widths=((1280, 900), (390, 844))):
                   marco: (() => { const t = avTeam(1973102); return [t.gross, t.net, t.subs.map(([b,o]) => b.name+' por '+o.name), t.active && t.active.name, t.playing, t.toPlay]; })(),
                   top3: avLeague().slice(0,3).map(r => [r.totalR, r.x.player, r.t.net, r.total])}; }''')
         for mgr in ('bruno', 'marco'):
-            await pg.click(f'.mswitch-btn[data-manager="{mgr}"]'); await pg.wait_for_timeout(150)
+            await escolhe(pg, mgr); await pg.wait_for_timeout(150)
             for sub in ('equipa', 'h2h', 'liga'):
                 await pg.evaluate(f"showView('aovivo','{sub}')"); await pg.wait_for_timeout(150)
                 c = await pg.evaluate(CHECK)

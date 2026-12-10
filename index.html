@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="FPL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
 <style>
   /* Layout: app shell — barra lateral com as áreas, barra de estado fixa no topo, e uma sub-vista de cada vez
      (escolhida por separadores dentro de cada área). Tema claro único, roxo FPL suavizado como acento. */
@@ -1749,8 +1749,8 @@
 .nuvem-st{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.nuvem-st .btn{padding:6px 10px;font-size:13px}
 
   /* ===== V70: Duelo Bruno vs Marco e palpites ===== */
-  .duel-card, #duelo-resumo { --duel-b: #2E6FD2; --duel-m: #E07A1F; }
-  #duelo-root { --duel-b: #2E6FD2; --duel-m: #E07A1F; }
+  .duel-card, #duelo-resumo { --duel-b: #5B2C83; --duel-m: #0E8F8A; }
+  #duelo-root { --duel-b: #5B2C83; --duel-m: #0E8F8A; }
   #duelo-resumo { margin-bottom: 16px; }
   .duel-vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 4px 0 10px; }
   .duel-side { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 6px; border-radius: 10px; background: var(--surface-2, rgba(127,127,127,.08)); border: 2px solid transparent; min-width: 0; }
@@ -1828,9 +1828,9 @@
   .dp-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .dp-side { min-width: 0; }
   .dp-h { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-align: center; margin-bottom: 4px; }
-  .dp-side.bruno .dp-h { color: #2E6FD2; } .dp-side.marco .dp-h { color: #E07A1F; }
+  .dp-side.bruno .dp-h { color: #5B2C83; } .dp-side.marco .dp-h { color: #0E8F8A; }
   .dp-pitch { background: linear-gradient(180deg, #2f8f4e, #277a42); border-radius: 10px; padding: 8px 2px; display: flex; flex-direction: column; gap: 6px; }
-  .dp-side.bruno .dp-pitch { box-shadow: inset 0 0 0 2px #2E6FD2; } .dp-side.marco .dp-pitch { box-shadow: inset 0 0 0 2px #E07A1F; }
+  .dp-side.bruno .dp-pitch { box-shadow: inset 0 0 0 2px #5B2C83; } .dp-side.marco .dp-pitch { box-shadow: inset 0 0 0 2px #0E8F8A; }
   .dp-row { display: flex; justify-content: center; gap: 2px; }
   .dp-bench { display: flex; justify-content: center; gap: 2px; margin-top: 4px; padding: 4px 2px; border-radius: 8px; background: var(--line); }
   .dp { position: relative; display: flex; flex-direction: column; align-items: center; width: 19%; max-width: 64px; min-width: 0; border: 0; background: none; padding: 0; font: inherit; cursor: pointer; color: #fff; }
@@ -1883,6 +1883,77 @@
   .ask { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; padding: 8px 12px; border-radius: 999px; cursor: pointer; box-shadow: var(--shadow); }
   .ask:hover { background: var(--accent-weak); color: var(--accent-strong); border-color: var(--accent); }
   @media (max-width: 560px) { .ask-row { display: grid; grid-template-columns: 1fr 1fr; } .ask { text-align: center; padding: 9px 8px; } }
+
+  /* ===== V73: visual novo (topo com a equipa, roxo escuro no importante, lilás no secundário) ===== */
+  :root { --font-display: "Sora", "Inter", system-ui, sans-serif; --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 14px; --shadow: 0 1px 3px rgba(65, 32, 95, .08); --topa: #41205F; --lilas: #E9E1F4; }
+  :root[data-theme="dark"] { --topa: #2A1740; --lilas: #272131; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --topa: #2A1740; --lilas: #272131; } }
+  body { font-family: var(--font-body); }
+  /* separadores: interruptor lilás com o escolhido em branco */
+  .subtabs { background: var(--lilas); border: 0; border-radius: 10px; padding: 3px; gap: 2px; }
+  .subtab { border-radius: 8px; font-weight: 600; color: var(--ink-2); }
+  .subtab[aria-selected="true"], :root[data-theme="dark"] .subtab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(65, 32, 95, .16); }
+  /* botões dentro de cada separador: pequenos, de contorno */
+  .v72-seg { background: none; border: 0; padding: 0; gap: 6px; }
+  .v72-seg .seg-btn { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 8px; color: var(--ink-2); }
+  .v72-seg .seg-btn[aria-pressed="true"], :root[data-theme="dark"] .v72-seg .seg-btn[aria-pressed="true"] { background: var(--accent-weak); color: var(--accent-strong); border-color: var(--accent); }
+  /* o secundário em lilás */
+  .view[data-view="semana"] .kpis .kpi { background: var(--accent-weak); border-color: transparent; box-shadow: none; }
+  /* Quando jogam os teus */
+  .games-card { padding-bottom: 6px; }
+  .gm { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--surface-2); }
+  .gm:first-of-type { border-top: 0; }
+  .gm-d { font-size: 12px; color: var(--muted); line-height: 1.25; }
+  .gm-d b { display: block; color: var(--ink); font-weight: 600; }
+  .gm-m { font-size: 14px; font-weight: 600; min-width: 0; }
+  .gm-m .note { display: block; font-size: 12px; font-weight: 400; }
+  .gm-k { display: flex; padding-left: 6px; }
+  .gm-k svg { width: 26px; height: 26px; margin-left: -7px; }
+  .gm-more { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--surface-2); background: none; padding: 10px 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  /* folha para escolher a equipa */
+  .topa-av, .topa-sub, #topa-btn { display: none; }
+  .tsheet { position: fixed; inset: 0; z-index: 90; }
+  .tsheet[hidden] { display: none; }
+  .tsheet-bg { position: absolute; inset: 0; background: rgba(28, 21, 40, .5); }
+  .tsheet-box { position: absolute; left: 0; right: 0; top: 0; max-width: 520px; margin: 0 auto; background: var(--surface); border-radius: 0 0 20px 20px; padding: 14px 16px 18px; box-shadow: 0 12px 30px rgba(28, 21, 40, .3); display: grid; gap: 10px; }
+  .tsheet-h { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .tsheet-it { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; cursor: pointer; }
+  .tsheet-it.on { border: 2px solid var(--accent); background: var(--accent-weak); }
+  .tsheet-it .t { flex: 1; min-width: 0; display: grid; gap: 1px; font-size: 12.5px; color: var(--ink-2); }
+  .tsheet-it .t b { font-family: var(--font-display); font-size: 15px; color: var(--ink); }
+  .tsheet-it .t .s { font-weight: 600; color: var(--accent-strong); }
+  .tsheet-it .ok { font-size: 18px; font-weight: 700; color: var(--accent); }
+  .tsheet .topa-av { display: grid; }
+  .topa-av { width: 40px; height: 40px; border-radius: 50%; place-items: center; background: #EFE8F7; color: #41205F; font: 700 15px var(--font-display); flex: none; }
+  .topa-av::before { content: "B"; }
+  .topa-av.marco, body.mgr-marco .sidebar .topa-av { background: #D5F2EF; color: #0B6B67; }
+  .topa-av.marco::before, body.mgr-marco .sidebar .topa-av::before { content: "M"; }
+  .tsheet .topa-av.bruno::before { content: "B"; }
+  @media (max-width: 960px) {
+    .app { position: relative; }
+    .main { position: static; }
+    .sidebar { background: var(--topa); border-bottom: 0; color: #fff; padding: 12px 16px 14px; padding-right: 146px; grid-template-columns: minmax(0, 1fr) !important; min-height: 64px; box-sizing: border-box; }
+    .brand, .tour-again { display: none !important; }
+    .team-card { grid-area: auto !important; position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: center; }
+    .team-card > .manager-switch { display: none !important; }
+    .team-card > div:not(.manager-switch) { display: block; min-width: 0; }
+    .topa-av { display: grid; }
+    .team-name { color: #fff; font: 700 16px var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .team-name::after { content: " ▾"; font-size: 12px; color: #C6B0E0; }
+    #hero-sub { display: none; }
+    .topa-sub { display: block; font-size: 12px; color: #D9CBEA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #topa-btn { display: block; position: absolute; inset: -6px; opacity: 0; cursor: pointer; border: 0; }
+    .sidebar .mfav .fav-chip { background: rgba(255, 255, 255, .14); color: #fff; border-color: transparent; }
+    .statusbar { position: absolute; top: 12px; right: 12px; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; z-index: 40; width: auto; }
+    .statusbar .crumbs, .statusbar .status-item { display: none !important; }
+    .statusbar .status-items { width: auto !important; gap: 6px; flex-wrap: nowrap; }
+    .statusbar .theme-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, .14) !important; border: 0 !important; }
+    .statusbar .set-btn::before, .statusbar .bell::before, .statusbar .srch-btn::before { background: #fff; }
+    .statusbar:has(.srch.open) { left: 0; right: 0; top: 0; padding: 12px !important; background: var(--topa) !important; display: flex; flex-wrap: wrap; gap: 8px; }
+    .view-head { display: none; }
+    .view { padding-top: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -1965,6 +2036,7 @@
 <div class="live-banner" id="live-banner" role="status" hidden></div>
 <div class="auto-line" id="auto-line" hidden></div>
 <div class="auto-line nw-line" id="news-line" hidden></div>
+<section class="card games-card" id="games-card" hidden></section>
 <section class="card duel-card" id="duelo-resumo" hidden></section>
 <div class="auto-line dec-line" id="dec-line" hidden></div>
       <section class="card" id="todo" style="margin-bottom:16px"></section>
@@ -11365,7 +11437,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     } catch (e) { console.error(e); }
   }
   v53Texts();
-  var APP_VERSION = 'V72';
+  var APP_VERSION = 'V73';
   var TUT = {list: [], i: 0, mode: 'full', active: false, miss: []};
   const tutN = v => +(String(v || '').replace(/\D/g, '')) || 0;
   const tutSleep = ms => new Promise(r => setTimeout(r, ms));
@@ -11379,7 +11451,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
       {id: 'procurar', ix: 'semana/resumo', since: 'V47', sel: '#srch-q, #srch-btn', t: 'Procurar', d: () => `Escreve o que procuras: uma ferramenta ("capitão", "wildcard", "dinheiro"), um jogador (ex.: "${tutSafe(() => shortName(tutXi().cap.name), 'Haaland')}") ou um gestor da liga. No computador, a tecla / abre a pesquisa.`},
       {id: 'menu', ix: 'semana/resumo', since: 'V47', sel: '.mnav, .nav', t: 'As 5 áreas', d: () => `Esta semana (o que fazer), Jogos, Rivais, Jogadores e A minha época. Dentro de cada área há uma fila de separadores.`},
       {id: 'arruma64', ix: 'semana/resumo', since: 'V64', sel: '.mnav, .nav', t: 'Menos separadores', d: () => 'A app foi arrumada: 5 áreas e 17 separadores. O que fazia quase o mesmo ficou junto — a Equipa ideal, a Equipa simulada e o Simulador estão dentro do Laboratório; Em forma, Preços, Lesões e Onde a app discorda estão na Pesquisa; o H2H e o Comparar equipas estão no Adversário. Nos separadores com várias partes, a linha «Nesta página» leva-te a cada uma, e as partes fechadas abrem-se ao tocar. As regras e fontes estão no ⚙.'},
-      {id: 'gestor', ix: 'semana/resumo', since: 'V13', sel: '#manager-switch', t: 'Bruno ou Marco', d: () => `Escolhe a equipa: Brunorussia FC ou Xarola Team. Tudo na app passa a ser sobre essa equipa (agora: ${tutTeam()}).`},
+      {id: 'gestor', ix: 'semana/resumo', since: 'V13', sel: '#topa-btn, #manager-switch', t: 'Bruno ou Marco', d: () => `Escolhe a equipa: Brunorussia FC ou Xarola Team. Tudo na app passa a ser sobre essa equipa (agora: ${tutTeam()}).`},
       {id: 'ficha', ix: 'semana/resumo', since: 'V27', sel: '#sug-hero [data-pid], #todo .player-name, #todo [data-pid], .pcard', t: 'Ficha do jogador', d: () => `Toca no nome de qualquer jogador (ex.: ${tutSafe(() => tutXi().cap.name, 'o capitão')}) para abrires a ficha: pontos, jogos, preço e o que dizem os sites.`},
       {id: 'gloss', ix: 'semana/onze', since: 'V37', sel: '.qbtn', t: 'Botões "?"', d: () => 'Os botões "?" explicam as palavras difíceis (EO, xG, pontos esperados…) sem sair do sítio.'},
       {id: 'sino', ix: 'semana/resumo', since: 'V31', sel: '#bell-btn', t: 'Sino de avisos', d: () => `O número no sino são os avisos importantes (lesões, onzes, preços). Agora: ${tutSafe(() => buildAlerts().filter(a => a.sev >= 2).length, 0)}. Tocar leva-te à lista.`},
@@ -11395,6 +11467,8 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     ]},
     {id: 'semana', t: 'Esta semana', steps: [
       {id: 'simples72', ix: 'semana/resumo', since: 'V72', sel: '#ask-row', t: 'Mais simples', d: () => 'A app ficou mais arrumada: menos separadores, e dentro de cada um uma fila de botões que mostra uma coisa de cada vez. O que é comprido (tabelas jogador a jogador, opiniões dos sites, jornadas antigas) fica fechado, a um toque. Aqui em cima, quatro perguntas levam-te direto ao sítio certo.'},
+      {id: 'visual73', ix: 'semana/resumo', since: 'V73', sel: '#topa-btn, #manager-switch', t: 'Visual novo', d: () => 'A app mudou de cara: no telemóvel, o topo é a tua equipa — toca no nome para passar para a outra (vês logo o estado de cada uma nesta jornada). Procurar, avisos e definições ficam nos botões redondos ao lado. O roxo escuro marca o mais importante e o lilás o resto.'},
+      {id: 'jogos73', ix: 'semana/resumo', since: 'V73', sel: '#games-card', t: 'Quando jogam os teus', d: () => 'Os jogos da jornada que têm jogadores teus, por ordem: dia, hora, quem joga e as camisolas. O capitão leva (C) e os do banco dizem «banco».'},
       {id: 'sughero65', ix: 'semana/resumo', since: 'V65', opt: true, sel: '#sug-hero', t: 'A sugestão da semana', d: () => `O cartão roxo no topo é a sugestão da app para a J${GW_META.next}: as trocas (quem sai, quem entra e os pontos esperados de cada um), o capitão, a chip e quanto se ganha. Quando há uma alternativa razoável, aparece por baixo com os mesmos números. Também está no topo das Transferências. Toca num jogador para abrir a ficha. Depois do deadline desaparece.`},
       {id: 'guardar66', ix: 'semana/resumo', since: 'V66', opt: true, sel: '#sug-hero .sh-ft', t: 'Usar ou guardar?', d: () => `Nem sempre compensa usar todas as transferências grátis. O botão «Usar ou guardar? Comparar» faz as contas na hora: guardar todas, usar 1 ou usar 2, cada uma com o melhor plano para as jornadas seguintes. Uma troca a mais só é recomendada se render mais de ${FT_RULE} pontos nas 5 jornadas — até lá (empate incluído), guardar dá mais margem.`},
       {id: 'todo', ix: 'semana/resumo', since: 'V37', sel: '#sug-hero, #todo', t: 'O que fazer', d: () => { const m = (SUGGESTED_MOVES[curMgr()] || {}).transfers || []; return `Começa sempre aqui: a troca${m.length ? ` (${m.map(x => `${shortName(FULL_POOL_BY_ID[x.out].name)} → ${shortName(FULL_POOL_BY_ID[x.in].name)}`).join(', ')})` : ''}, o capitão (${tutSafe(() => shortName(tutXi().cap.name), '—')}) e o onze para a J${GW_META.next}.`; }},
@@ -14090,6 +14164,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     try { renderDuelResumo(); } catch (e) { console.error(e); }
     try { lazyRender('competicao/duelo', renderDuelo); } catch (e) { console.error(e); }
     try { if (typeof V71_READY !== 'undefined' && V71_READY) v71Refresh(); } catch (e) { console.error(e); }   // V71
+    try { if (typeof V73_READY !== 'undefined' && V73_READY) v73Refresh(); } catch (e) { console.error(e); }   // V73
   }
   // gravar os palpites (sem botão: guarda à medida que se escolhe)
   document.addEventListener('click', ev => {
@@ -14353,6 +14428,76 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
   }
   var V71_READY = true;
   v71Refresh();
+  // ===================================================================
+  // V73 (10 dez 2026): visual novo — no telemóvel, o topo é a equipa (toca para mudar: folha com as duas equipas),
+  // procurar, avisos e definições; separadores em interruptor lilás; «Quando jogam os teus» no Resumo.
+  // ===================================================================
+  function v73Rank(m) {
+    const L = LEAGUE_SQUADS[CMP_ENTRY[m]]; if (!L || L.tot == null) return null;
+    return {rank: 1 + Object.values(LEAGUE_SQUADS).filter(x => (x.tot || 0) > L.tot).length, tot: L.tot};
+  }
+  function v73Line(m) {
+    const cp = (chipPlanFor(m) || {})[GW_META.next] || {}, st = SQUAD_STATE[m] || {};
+    if (cp.chip && !cp.used) return `J${GW_META.next}: ${CHIP_NAMES[cp.chip] || cp.chip} (plano)`;
+    return `J${GW_META.next}: ${st.ft ? st.ft + ' grátis' : 'sem grátis'}`;
+  }
+  function v73Top() {
+    const tc = document.querySelector('.sidebar .team-card'); if (!tc) return;
+    if (!document.getElementById('topa-av')) {
+      tc.insertAdjacentHTML('afterbegin', '<span class="topa-av" id="topa-av" aria-hidden="true"></span>');
+      const nm = document.getElementById('hero-h1'); if (nm) nm.insertAdjacentHTML('afterend', '<div class="topa-sub" id="topa-sub"></div>');
+      tc.insertAdjacentHTML('beforeend', '<button type="button" id="topa-btn" aria-haspopup="dialog">Mudar de equipa</button>');
+    }
+    const r = v73Rank(curMgr()), sub = document.getElementById('topa-sub');
+    if (sub) sub.textContent = r ? `${r.rank}.º na liga · ${r.tot} pts` : (curMgr() === 'marco' ? 'Marco' : 'Bruno');
+    const b = document.getElementById('topa-btn'); if (b) b.setAttribute('aria-label', `Mudar de equipa: agora ${curMgr() === 'marco' ? 'Xarola Team' : 'Brunorussia FC'}`);
+  }
+  function v73Sheet(open) {
+    let s = document.getElementById('team-sheet');
+    if (!s) {
+      document.body.insertAdjacentHTML('beforeend', '<div class="tsheet" id="team-sheet" hidden><div class="tsheet-bg" data-tsheet="close"></div><div class="tsheet-box" role="dialog" aria-modal="true" aria-label="Escolher equipa"></div></div>');
+      s = document.getElementById('team-sheet');
+    }
+    if (!open) { s.hidden = true; return; }
+    const cur = curMgr(), box = s.querySelector('.tsheet-box');
+    box.innerHTML = '<div class="tsheet-h">Equipas</div>' + ['bruno', 'marco'].map(m => {
+      const r = v73Rank(m);
+      return `<button type="button" class="tsheet-it${m === cur ? ' on' : ''}" data-tsheet="${m}" aria-pressed="${m === cur}"><span class="topa-av ${m}" aria-hidden="true"></span>`
+        + `<span class="t"><b>${m === 'bruno' ? 'Brunorussia FC' : 'Xarola Team'}</b><span>${m === 'bruno' ? 'Bruno' : 'Marco'}${r ? ` · ${r.rank}.º · ${r.tot} pts` : ''}</span><span class="s">${v73Line(m)}</span></span>`
+        + `${m === cur ? '<span class="ok" aria-hidden="true">✓</span>' : ''}</button>`;
+    }).join('') + '<p class="note" style="margin:0">Escolhes uma equipa e a app inteira passa para ela.</p>';
+    s.hidden = false;
+    const on = box.querySelector('.tsheet-it.on'); if (on) on.focus();
+  }
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('[data-tsheet]');
+    if (t) { const v = t.dataset.tsheet; v73Sheet(false); if (v !== 'close' && v !== curMgr()) { const b = document.querySelector(`.mswitch-btn[data-manager="${v}"]`); if (b) b.click(); } return; }
+    if (ev.target.closest('#topa-btn')) v73Sheet(true);
+  });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { const s = document.getElementById('team-sheet'); if (s && !s.hidden) v73Sheet(false); } });
+  // Resumo: quando jogam os teus (dia, hora, jogo e as camisolas)
+  function v73Games() {
+    const el = document.getElementById('games-card'); if (!el) return;
+    const m = curMgr(), g = HZ[0], sq = squadOf(m).filter(Boolean), X = pickXi(sq, 0), xi = new Set(X.xi.map(p => p.id)), games = new Map();
+    sq.forEach(p => (FIX_AHEAD[g] || []).filter(f => f.h === p.team || f.a === p.team).forEach(f => { const k = f.h + '-' + f.a; if (!games.has(k)) games.set(k, {f, ps: []}); games.get(k).ps.push(p); }));
+    const L = [...games.values()].sort((a, b) => String(a.f.k || '').localeCompare(String(b.f.k || '')));
+    if (!L.length) { el.hidden = true; return; }
+    const when = s => { if (!s) return {d: '—', t: ''}; const d = new Date(s), o = {timeZone: 'Europe/Lisbon'};
+      return {d: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][new Date(d.toLocaleString('en-US', o)).getDay()], t: d.toLocaleTimeString('pt-PT', Object.assign({hour: '2-digit', minute: '2-digit'}, o))}; };
+    const nm = p => nwEsc(shortName(p.name)) + (p === X.cap ? ' (C)' : '') + (xi.has(p.id) ? '' : ' · banco');
+    el.hidden = false;
+    el.innerHTML = `<div class="card-head"><div><h2>Quando jogam os teus</h2><div class="card-sub">J${g} · ${sq.length} jogadores em ${L.length} jogos</div></div></div>
+      ${L.map(({f, ps}, i) => { const w = when(f.k); ps.sort((a, b) => (xi.has(b.id) - xi.has(a.id)) || epAt(b, 0) - epAt(a, 0));
+        return `<div class="gm${i >= 6 ? ' v72-hid' : ''}"><span class="gm-d"><b>${w.d}</b>${w.t}</span><span class="gm-m">${nwEsc(TEAMS[f.h])} – ${nwEsc(TEAMS[f.a])}<span class="note">${ps.map(nm).join(', ')}</span></span><span class="gm-k">${ps.slice(0, 4).map(p => shirtSvg(p.team, p.cls)).join('')}</span></div>`; }).join('')}
+      ${L.length > 6 ? `<button type="button" class="gm-more" data-gm-more>Os ${L.length} jogos →</button>` : ''}`;
+  }
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-gm-more]'); if (!b) return; b.closest('#games-card').querySelectorAll('.gm.v72-hid').forEach(x => x.classList.remove('v72-hid')); b.remove(); });
+  function v73Refresh() {
+    try { v73Top(); } catch (e) { console.error(e); }
+    try { v73Games(); } catch (e) { console.error(e); }
+  }
+  var V73_READY = true;
+  v73Refresh();
   // ===== Navegação: menu lateral (áreas) + sub-abas (temas dentro de cada área) =====
   const views = [...document.querySelectorAll('.view[data-view]')];
   const viewNames = views.map(v => v.dataset.view);
