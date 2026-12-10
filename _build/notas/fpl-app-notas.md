@@ -540,3 +540,8 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 ## V76 (10 dez 2026) — frente a frente com qualquer gestor
 - Pedido: «quando meto ver confronto quero aquela imagem a comparar os plantéis e depois quero poder escolher com quem comparo». Cartão `#v76-cf` no topo de Confrontos › Adversário H2H (os dois campos do Duelo, generalizados), lista de 19 gestores por classificação (o H2H marcado), placar, % de ganhar e «Comparar tudo com …» (`data-act="rcmp"`). Tutorial `frente76`. APP_VERSION V76.
 
+## V77 (10 dez 2026) — dados que decidem
+- Pedido: «Faz 2 3 4» das propostas (probabilidade de jogar ao lado dos pontos; o banco que te protege; comprar antes de subir).
+- Os onzes prováveis (RotoWire) batem com os nomes completos da FPL sem acentos; verificado: só o Saliba (fora do onze provável do Arsenal) ficou «fora» entre os jogadores com ≥3 pts esperados. Na J15 todos os 15 do Bruno e do Marco estão no onze provável (95%), por isso o cartão diz «Todos os titulares devem jogar».
+- Tutorial: `joga77`, `banco77`, `preco77`. APP_VERSION V77.
+

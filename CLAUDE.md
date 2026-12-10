@@ -89,6 +89,11 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 ## Frente a frente (V76)
 - Rivais › Confrontos › Adversário H2H começa com o cartão `#v76-cf` (é para lá que vai o «Ver o confronto» do placar): o teu campo (`v74Lineup`, com a troca sugerida e o que mudaste no Onze; real depois do deadline) ao lado do de outro gestor (`LEAGUE_SQUADS`, capitão = mais pontos esperados antes do deadline), esbatidos os que os dois têm, placar e % de ganhar (`labSim`), ao vivo com o `aovivo.json`. «Comparar com» (`#v76-sel`) escolhe qualquer gestor; começa no adversário H2H. Código: `_build/patches/v76.js`/`.css`, `patch76.py`.
 
+## Dados que decidem (V77)
+- `v77Play(p)` = probabilidade de jogar na próxima jornada: `pPlay` (minutos + estado) com os onzes prováveis (`PROBABLE_LINEUPS_GW2`, só os jogos da J seguinte): no onze provável → 92% (exceto dúvida/indisponível, que ficam com a % oficial); fora do onze → no máximo 35% (GR 8%); sem jogo → 0. Aparece no campo (só abaixo de 85%), na folha do jogador e na tabela de pontos esperados. Não mexe nos pontos esperados.
+- Onze › «O banco que te protege» (`#v77-bench`, dentro do cartão do campo): titulares abaixo de 85%, quem entra (cada suplente uma vez, pela ordem do banco e com a formação válida), «perdes ≈» = `ppCond` dele − pontos esperados de quem entra; aviso do capitão e do banco fraco.
+- Cartão roxo: aviso 💷 com `pricePressure` (procura/saídas por 1% de posse) de quem a app sugere comprar (troca, alternativa ou equipa do chip) e vender. Folha do jogador: linha do preço. Código: `_build/patches/v77.js`/`.css`, `patch77.py` (embrulha `pitchToken`, `v74Sheet`, `renderEpTab`, `renderPitch`, `renderSugHero`).
+
 ## Laboratório (V62) — experimentar equipas e segui-las
 Jogadores › Laboratório: o utilizador experimenta equipas sem mexer na equipa verdadeira. **Nada no Laboratório escreve no `SQUAD_STATE`, no registo nem no plano** (sexta lição) — uma experiência nunca é uma transferência feita.
 - **Onde ficam:** as experiências criadas na app ficam no browser (`localStorage` `fpl-lab`, separadas para o Bruno e o Marco; "Exportar"/"Importar" passam-nas para outro dispositivo com um código). As criadas pelo Claude Code ficam em **`lab/experiments.json`** e aparecem em todos os dispositivos (na app são só de leitura, com o botão "Copiar para as minhas experiências").
