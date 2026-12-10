@@ -260,6 +260,12 @@ js.append('const TICKER_SOURCES = ' + json.dumps([s for s in ticker26.T['sources
 js.append('const SQUAD_STATE = ' + json.dumps(STATE, ensure_ascii=False, separators=(',', ':')) + ';')
 js.append('const PRED_LOG = ' + json.dumps(LOG, ensure_ascii=False, separators=(',', ':')) + ';')
 js.append('const OFFICIAL_TEAM_PTS = ' + json.dumps(OFFICIAL_TEAM_PTS) + ';')
+# V71: as decisões de cada jornada do Bruno e do Marco (trocas, capitão, onze, banco, chip, pontos e hits), do rivals.json
+_RV = json.load(open(ROOT / 'rivals.json', encoding='utf-8'))['entries']
+DECISOES = {mgr: dict(tr=[t[:3] for t in _RV[e]['transfers']], chips=_RV[e]['chips'],
+                      gws={g: [v['c'], v['v'], v.get('chip'), v['s'], v['b']] for g, v in _RV[e]['gws'].items()},
+                      hist=[[h[0], h[1], h[4], h[5], h[3]] for h in _RV[e]['history']]) for mgr, e in ENTRY.items()}
+js.append('const DECISOES = ' + json.dumps(DECISOES, separators=(',', ':')) + ';')
 open(_BD + 'redesign/data25.js', 'w', encoding='utf-8', newline='\n').write('\n'.join(js) + '\n')
 
 # ---------- report ----------

@@ -494,3 +494,11 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Palpites (`pg…`): 4 perguntas, guardam-se ao escolher; fecham no deadline (`pgDeadline`: GW_META ou live.json events); os do outro escondidos até lá (só «já fez ✓»). Correção (`pgScore`) quando a jornada acaba (`pgFinal`): vencedor pelos pontos menos hits; capitão por rivals.json `gws` → live.json picks → aovivo → LEAGUE_SQUADS; melhor jogador por aovivo `el` (pts + bónus provisório) ou `ptsGw` ou `LAB.hist`.
 - Nuvem: `'fpl-palpites': 'mgr'`. Testado com um servidor que imita a API REST (`_build/scripts/test_nuvem_palpites.py`, sem códigos: os aparelhos começam desbloqueados com `fpl-nuvem-ok`). Nunca pôr os códigos dos gestores em ficheiros do repositório.
 - Tutorial: passos `duelo70` e `palpites70` (Rivais). `APP_VERSION` V70.
+
+## V71 (10 dez 2026) — ver as diferenças (ideias 1 a 6)
+- Pedido: "faz os primeiros 6" (das ideias para ver diferenças). `patch71.py` + `v71.js`/`v71.css`; `gen25.py` escreve `DECISOES`.
+- Números de 10 dez (até à J14): trocas Bruno +173, Marco +173 (coincidência, verificado troca a troca); braçadeira Bruno −91 (acertou 3/14), Marco −100 (2/14); seguir a app desde a J7: Bruno −18 (fez melhor do que a app), Marco +2. J9 e J14 sem fotografia do conselho.
+- «Seguir a app» começou como equipa fantasma contínua (`labGhostRun`), mas depois do Wildcard real do Bruno na J7 os conselhos deixavam de se aplicar (jogadores que a fantasma não tinha) → passou a jornada a jornada a partir do plantel real (`squad` da fotografia ou `DECISOES.gws[g-1]`), com `labScore` e −4 pelas grátis reais. Conferido à mão (J11 Bruno: 38 − 4 = 34).
+- Lição: a classe `.app` (grelha da página, min-height 100vh) e `.real` já existiam — uma legenda com `class="app"` ficou com 844 px de altura. Usar nomes com prefixo.
+- Tabelas: `.table-scroll > table` tem min-width 560 px; tabelas pequenas novas levam `.dc-tab`/`.pg-tab` (min-width 0).
+- Tutorial: `campos71`, `antesdepois71`, `cal71`, `decisoes71`, `seguir71`. `APP_VERSION` V71.
