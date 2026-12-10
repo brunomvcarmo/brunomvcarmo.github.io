@@ -1,0 +1,58 @@
+/* TOKENS */
+  color-scheme: dark;
+  --bg: #0F1116; --surface: #181B22; --surface-2: #21252E; --line: #2A2F39; --line-strong: #3A404C;
+  --ink: #EDEFF4; --ink-2: #BCC1CD; --muted: #8C92A1;
+  --accent: #B59CE6; --accent-strong: #D6C6F6; --accent-weak: #221F2E; --accent-mid: #5C4C85; --accent-wash-strong: #2C2740;
+  --good: #4CC79A; --good-weak: #14302A; --warn: #E9A94A; --warn-weak: #332919; --bad: #F07884; --bad-weak: #3A1E26;
+  --fdr-1: #1E8257; --fdr-2: #1F4D39; --fdr-2-ink: #CDEFDC; --fdr-3: #2C3039; --fdr-3-ink: #DCE0E8; --fdr-4: #5E2630; --fdr-4-ink: #F7D4DA; --fdr-5: #A72637;
+  --topa: #1C0F2E; --lilas: #1A1D25;
+  --sel-bg: #35285A; --sel-line: #5A4690; --sel-ink: #F2EBFF; --row-hover: #20242D;
+  --shadow: 0 10px 26px -18px rgba(0, 0, 0, .8);
+/* RULES */
+  DARK body { background: var(--bg); }
+  /* o mais importante em roxo muito escuro: cartão da jornada, placar, melhor da jornada */
+  DARK .sug-hero, DARK .v74-placar, DARK .ept-b1 { background: linear-gradient(135deg, #3B2161 0%, #23143B 75%); border: 1px solid rgba(190, 150, 250, .16); box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .9); }
+  DARK .sug-hero .sh-acts .btn, DARK .v74-pbar.pick .btn { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .3); color: #fff; }
+  DARK .sug-hero .sh-acts .btn.primary, DARK .sug-hero .btn.v74-b.primary { background: #E7DDF7; border-color: #E7DDF7; color: #24133A; }
+  DARK .sug-hero .sh-row { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .09); }
+  /* botões: o principal em roxo cheio; escolhidos em roxo escuro */
+  DARK .btn.primary { background: #6C44A4; border-color: #6C44A4; color: #fff; box-shadow: none; }
+  DARK .btn { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
+  DARK .subtabs { background: var(--lilas); }
+  DARK .subtab[aria-selected="true"] { background: #2B2F3A; color: #fff; border-color: transparent; box-shadow: inset 0 0 0 1px #3A404C; }
+  DARK .seg-btn[aria-pressed="true"], DARK .v72-seg .seg-btn[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-line); box-shadow: none; }
+  DARK .v72-seg .seg-btn { background: transparent; border-color: var(--line-strong); }
+  DARK .nav-item[aria-current="page"] { background: var(--sel-bg); color: var(--sel-ink); border-color: transparent; box-shadow: none; }
+  /* cartões em cinzento-ardósia, sem sombras pesadas */
+  DARK .card, DARK .kpi, DARK .stat-tile { border-color: var(--line); }
+  DARK .view[data-view="semana"] .kpis .kpi { background: var(--accent-weak); }
+  DARK .stat-tile.accent { background: var(--accent-weak); border-color: var(--accent-mid); }
+  /* topo e menu de baixo */
+  DARK .topa-av { background: #D6C6F6; color: #24133A; }
+  DARK .topa-av.marco, DARK body.mgr-marco .sidebar .topa-av { background: #9EDDD6; color: #083F3C; }
+  DARK .mnav { background: color-mix(in srgb, #13151B 94%, transparent); border-top-color: #22262F; box-shadow: none; }
+  DARK .tsheet-bg { background: rgba(0, 0, 0, .62); }
+  DARK .tsheet-it.on { background: var(--sel-bg); border-color: var(--sel-line); }
+  /* campo: verde mais escuro, linhas mais suaves */
+  DARK .pitch { background: repeating-linear-gradient(180deg, #16714A 0 10%, #136843 10% 20%); }
+  DARK .pitch::before { border-color: rgba(255, 255, 255, .2); background: linear-gradient(180deg, transparent calc(50% - 1px), rgba(255, 255, 255, .2) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); }
+  DARK .pitch .box { border-color: rgba(255, 255, 255, .2); }
+  DARK .pp-name { background: #ECEDF2; }
+  DARK .bench { background: var(--surface-2); }
+  DARK .v74-pd { background: #ECEDF2; }
+  /* folhas e avisos */
+  DARK .v74-psbox { background: var(--surface); box-shadow: 0 -14px 34px rgba(0, 0, 0, .6); }
+  DARK .v74-toast { background: #272B35; border: 1px solid #3A404C; }
+  DARK .v74-ptr { background: #22262F; box-shadow: 0 8px 22px rgba(0, 0, 0, .55); }
+  DARK .v74-pbar.pick { background: var(--sel-bg); }
+  DARK .ept-tab th { background: var(--surface); }
+  DARK .ept-tab td.n { background: color-mix(in srgb, #8E6BD0 calc(var(--h, 0) * 42%), transparent); }
+  /* o que ficava claro no escuro */
+  DARK .hm.h1 { background: #5A2622; color: #F7D2CE; } DARK .hm.h2 { background: #573C17; color: #F6DFBB; } DARK .hm.h3 { background: #4D4917; color: #F1ECB8; }
+  DARK .hm.h4 { background: #234A25; color: #D2EDC7; } DARK .hm.h5 { background: #1D6229; color: #D8F5D3; }
+  DARK .chip-pill.available { border-color: #1F5A40; background: #13281F; }
+  DARK .gm { border-top-color: var(--line); }
+  /* duelo: o roxo do Bruno mais claro para se ler no escuro */
+  DARK .duel-card, DARK #duelo-resumo, DARK #duelo-root { --duel-b: #A98BE0; --duel-m: #3CC2B9; }
+  DARK .dp-side.bruno .dp-h { color: #A98BE0; } DARK .dp-side.marco .dp-h { color: #3CC2B9; }
+  DARK .dp-side.bruno .dp-pitch { box-shadow: inset 0 0 0 2px #A98BE0; } DARK .dp-side.marco .dp-pitch { box-shadow: inset 0 0 0 2px #3CC2B9; }

@@ -83,6 +83,9 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 - Telemóvel: deslizar para o lado muda de separador (`v74SwipeTab`; ignora o campo, tabelas e barras que deslizam); puxar para baixo no topo chama `loadLive`/`loadRivals`/`loadAoVivo` e diz «Atualizado há…».
 - Jogadores › Pesquisa › **Pontos esperados** (`mercado/eptab`, `renderEpTab`, `#ept-root`): todos os jogadores por jornada (J15-J19 e total), por posição, «Só os meus»; é uma tabela porque o utilizador pediu uma tabela (as outras listas continuam com o cartão de jogador).
 
+## Modo escuro (V75)
+- Paleta própria (`_build/patches/v75.css` + `patch75.py`): fundo #0F1116, cartões em ardósia (`--surface` #181B22), o mais importante (topo `--topa`, cartão da jornada, placar do H2H, melhor da jornada) em roxo muito escuro, botão principal roxo cheio, campo verde mais escuro, duelo com roxo/verde-azulado claros. O `v75.css` tem `/* TOKENS */` e `/* RULES */` (prefixo `DARK`); o `patch75.py` escreve-as para `:root[data-theme="dark"]` e para `prefers-color-scheme: dark`. Cores novas fixas (#fff, #5B2C83…) precisam de uma regra `DARK` no `v75.css` (e voltar a correr o patch a partir do `index.html` anterior, ou acrescentar à mão nos dois blocos).
+
 ## Laboratório (V62) — experimentar equipas e segui-las
 Jogadores › Laboratório: o utilizador experimenta equipas sem mexer na equipa verdadeira. **Nada no Laboratório escreve no `SQUAD_STATE`, no registo nem no plano** (sexta lição) — uma experiência nunca é uma transferência feita.
 - **Onde ficam:** as experiências criadas na app ficam no browser (`localStorage` `fpl-lab`, separadas para o Bruno e o Marco; "Exportar"/"Importar" passam-nas para outro dispositivo com um código). As criadas pelo Claude Code ficam em **`lab/experiments.json`** e aparecem em todos os dispositivos (na app são só de leitura, com o botão "Copiar para as minhas experiências").

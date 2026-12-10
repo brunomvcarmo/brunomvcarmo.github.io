@@ -2081,6 +2081,125 @@
   .ept-p > span > b + .ept-me { justify-self: start; margin: 1px 0 0; }
   .ept-fx { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 0 4px; border-radius: 4px; }
   @media (max-width: 480px) { .ept-p .dk { display: none; } .ept-tab { font-size: 12.5px; } .ept-tab td.n, .ept-tab th.n { width: 31px; padding: 6px 1px; } .ept-tab td.r { width: 18px; padding-right: 2px; } .ept-bp { gap: 6px; } }
+  /* ===== V75: modo escuro a sério (ardósia + roxo muito escuro) ===== */
+  :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0F1116; --surface: #181B22; --surface-2: #21252E; --line: #2A2F39; --line-strong: #3A404C;
+  --ink: #EDEFF4; --ink-2: #BCC1CD; --muted: #8C92A1;
+  --accent: #B59CE6; --accent-strong: #D6C6F6; --accent-weak: #221F2E; --accent-mid: #5C4C85; --accent-wash-strong: #2C2740;
+  --good: #4CC79A; --good-weak: #14302A; --warn: #E9A94A; --warn-weak: #332919; --bad: #F07884; --bad-weak: #3A1E26;
+  --fdr-1: #1E8257; --fdr-2: #1F4D39; --fdr-2-ink: #CDEFDC; --fdr-3: #2C3039; --fdr-3-ink: #DCE0E8; --fdr-4: #5E2630; --fdr-4-ink: #F7D4DA; --fdr-5: #A72637;
+  --topa: #1C0F2E; --lilas: #1A1D25;
+  --sel-bg: #35285A; --sel-line: #5A4690; --sel-ink: #F2EBFF; --row-hover: #20242D;
+  --shadow: 0 10px 26px -18px rgba(0, 0, 0, .8);
+  }
+  :root[data-theme="dark"] body { background: var(--bg); }
+  /* o mais importante em roxo muito escuro: cartão da jornada, placar, melhor da jornada */
+  :root[data-theme="dark"] .sug-hero, :root[data-theme="dark"] .v74-placar, :root[data-theme="dark"] .ept-b1 { background: linear-gradient(135deg, #3B2161 0%, #23143B 75%); border: 1px solid rgba(190, 150, 250, .16); box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .9); }
+  :root[data-theme="dark"] .sug-hero .sh-acts .btn, :root[data-theme="dark"] .v74-pbar.pick .btn { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .3); color: #fff; }
+  :root[data-theme="dark"] .sug-hero .sh-acts .btn.primary, :root[data-theme="dark"] .sug-hero .btn.v74-b.primary { background: #E7DDF7; border-color: #E7DDF7; color: #24133A; }
+  :root[data-theme="dark"] .sug-hero .sh-row { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .09); }
+  /* botões: o principal em roxo cheio; escolhidos em roxo escuro */
+  :root[data-theme="dark"] .btn.primary { background: #6C44A4; border-color: #6C44A4; color: #fff; box-shadow: none; }
+  :root[data-theme="dark"] .btn { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
+  :root[data-theme="dark"] .subtabs { background: var(--lilas); }
+  :root[data-theme="dark"] .subtab[aria-selected="true"] { background: #2B2F3A; color: #fff; border-color: transparent; box-shadow: inset 0 0 0 1px #3A404C; }
+  :root[data-theme="dark"] .seg-btn[aria-pressed="true"], :root[data-theme="dark"] .v72-seg .seg-btn[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-line); box-shadow: none; }
+  :root[data-theme="dark"] .v72-seg .seg-btn { background: transparent; border-color: var(--line-strong); }
+  :root[data-theme="dark"] .nav-item[aria-current="page"] { background: var(--sel-bg); color: var(--sel-ink); border-color: transparent; box-shadow: none; }
+  /* cartões em cinzento-ardósia, sem sombras pesadas */
+  :root[data-theme="dark"] .card, :root[data-theme="dark"] .kpi, :root[data-theme="dark"] .stat-tile { border-color: var(--line); }
+  :root[data-theme="dark"] .view[data-view="semana"] .kpis .kpi { background: var(--accent-weak); }
+  :root[data-theme="dark"] .stat-tile.accent { background: var(--accent-weak); border-color: var(--accent-mid); }
+  /* topo e menu de baixo */
+  :root[data-theme="dark"] .topa-av { background: #D6C6F6; color: #24133A; }
+  :root[data-theme="dark"] .topa-av.marco, :root[data-theme="dark"] body.mgr-marco .sidebar .topa-av { background: #9EDDD6; color: #083F3C; }
+  :root[data-theme="dark"] .mnav { background: color-mix(in srgb, #13151B 94%, transparent); border-top-color: #22262F; box-shadow: none; }
+  :root[data-theme="dark"] .tsheet-bg { background: rgba(0, 0, 0, .62); }
+  :root[data-theme="dark"] .tsheet-it.on { background: var(--sel-bg); border-color: var(--sel-line); }
+  /* campo: verde mais escuro, linhas mais suaves */
+  :root[data-theme="dark"] .pitch { background: repeating-linear-gradient(180deg, #16714A 0 10%, #136843 10% 20%); }
+  :root[data-theme="dark"] .pitch::before { border-color: rgba(255, 255, 255, .2); background: linear-gradient(180deg, transparent calc(50% - 1px), rgba(255, 255, 255, .2) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); }
+  :root[data-theme="dark"] .pitch .box { border-color: rgba(255, 255, 255, .2); }
+  :root[data-theme="dark"] .pp-name { background: #ECEDF2; }
+  :root[data-theme="dark"] .bench { background: var(--surface-2); }
+  :root[data-theme="dark"] .v74-pd { background: #ECEDF2; }
+  /* folhas e avisos */
+  :root[data-theme="dark"] .v74-psbox { background: var(--surface); box-shadow: 0 -14px 34px rgba(0, 0, 0, .6); }
+  :root[data-theme="dark"] .v74-toast { background: #272B35; border: 1px solid #3A404C; }
+  :root[data-theme="dark"] .v74-ptr { background: #22262F; box-shadow: 0 8px 22px rgba(0, 0, 0, .55); }
+  :root[data-theme="dark"] .v74-pbar.pick { background: var(--sel-bg); }
+  :root[data-theme="dark"] .ept-tab th { background: var(--surface); }
+  :root[data-theme="dark"] .ept-tab td.n { background: color-mix(in srgb, #8E6BD0 calc(var(--h, 0) * 42%), transparent); }
+  /* o que ficava claro no escuro */
+  :root[data-theme="dark"] .hm.h1 { background: #5A2622; color: #F7D2CE; } :root[data-theme="dark"] .hm.h2 { background: #573C17; color: #F6DFBB; } :root[data-theme="dark"] .hm.h3 { background: #4D4917; color: #F1ECB8; }
+  :root[data-theme="dark"] .hm.h4 { background: #234A25; color: #D2EDC7; } :root[data-theme="dark"] .hm.h5 { background: #1D6229; color: #D8F5D3; }
+  :root[data-theme="dark"] .chip-pill.available { border-color: #1F5A40; background: #13281F; }
+  :root[data-theme="dark"] .gm { border-top-color: var(--line); }
+  /* duelo: o roxo do Bruno mais claro para se ler no escuro */
+  :root[data-theme="dark"] .duel-card, :root[data-theme="dark"] #duelo-resumo, :root[data-theme="dark"] #duelo-root { --duel-b: #A98BE0; --duel-m: #3CC2B9; }
+  :root[data-theme="dark"] .dp-side.bruno .dp-h { color: #A98BE0; } :root[data-theme="dark"] .dp-side.marco .dp-h { color: #3CC2B9; }
+  :root[data-theme="dark"] .dp-side.bruno .dp-pitch { box-shadow: inset 0 0 0 2px #A98BE0; } :root[data-theme="dark"] .dp-side.marco .dp-pitch { box-shadow: inset 0 0 0 2px #3CC2B9; }
+  @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #0F1116; --surface: #181B22; --surface-2: #21252E; --line: #2A2F39; --line-strong: #3A404C;
+  --ink: #EDEFF4; --ink-2: #BCC1CD; --muted: #8C92A1;
+  --accent: #B59CE6; --accent-strong: #D6C6F6; --accent-weak: #221F2E; --accent-mid: #5C4C85; --accent-wash-strong: #2C2740;
+  --good: #4CC79A; --good-weak: #14302A; --warn: #E9A94A; --warn-weak: #332919; --bad: #F07884; --bad-weak: #3A1E26;
+  --fdr-1: #1E8257; --fdr-2: #1F4D39; --fdr-2-ink: #CDEFDC; --fdr-3: #2C3039; --fdr-3-ink: #DCE0E8; --fdr-4: #5E2630; --fdr-4-ink: #F7D4DA; --fdr-5: #A72637;
+  --topa: #1C0F2E; --lilas: #1A1D25;
+  --sel-bg: #35285A; --sel-line: #5A4690; --sel-ink: #F2EBFF; --row-hover: #20242D;
+  --shadow: 0 10px 26px -18px rgba(0, 0, 0, .8);
+  }
+  :root:not([data-theme="light"]) body { background: var(--bg); }
+  /* o mais importante em roxo muito escuro: cartão da jornada, placar, melhor da jornada */
+  :root:not([data-theme="light"]) .sug-hero, :root:not([data-theme="light"]) .v74-placar, :root:not([data-theme="light"]) .ept-b1 { background: linear-gradient(135deg, #3B2161 0%, #23143B 75%); border: 1px solid rgba(190, 150, 250, .16); box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .9); }
+  :root:not([data-theme="light"]) .sug-hero .sh-acts .btn, :root:not([data-theme="light"]) .v74-pbar.pick .btn { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .3); color: #fff; }
+  :root:not([data-theme="light"]) .sug-hero .sh-acts .btn.primary, :root:not([data-theme="light"]) .sug-hero .btn.v74-b.primary { background: #E7DDF7; border-color: #E7DDF7; color: #24133A; }
+  :root:not([data-theme="light"]) .sug-hero .sh-row { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .09); }
+  /* botões: o principal em roxo cheio; escolhidos em roxo escuro */
+  :root:not([data-theme="light"]) .btn.primary { background: #6C44A4; border-color: #6C44A4; color: #fff; box-shadow: none; }
+  :root:not([data-theme="light"]) .btn { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
+  :root:not([data-theme="light"]) .subtabs { background: var(--lilas); }
+  :root:not([data-theme="light"]) .subtab[aria-selected="true"] { background: #2B2F3A; color: #fff; border-color: transparent; box-shadow: inset 0 0 0 1px #3A404C; }
+  :root:not([data-theme="light"]) .seg-btn[aria-pressed="true"], :root:not([data-theme="light"]) .v72-seg .seg-btn[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-line); box-shadow: none; }
+  :root:not([data-theme="light"]) .v72-seg .seg-btn { background: transparent; border-color: var(--line-strong); }
+  :root:not([data-theme="light"]) .nav-item[aria-current="page"] { background: var(--sel-bg); color: var(--sel-ink); border-color: transparent; box-shadow: none; }
+  /* cartões em cinzento-ardósia, sem sombras pesadas */
+  :root:not([data-theme="light"]) .card, :root:not([data-theme="light"]) .kpi, :root:not([data-theme="light"]) .stat-tile { border-color: var(--line); }
+  :root:not([data-theme="light"]) .view[data-view="semana"] .kpis .kpi { background: var(--accent-weak); }
+  :root:not([data-theme="light"]) .stat-tile.accent { background: var(--accent-weak); border-color: var(--accent-mid); }
+  /* topo e menu de baixo */
+  :root:not([data-theme="light"]) .topa-av { background: #D6C6F6; color: #24133A; }
+  :root:not([data-theme="light"]) .topa-av.marco, :root:not([data-theme="light"]) body.mgr-marco .sidebar .topa-av { background: #9EDDD6; color: #083F3C; }
+  :root:not([data-theme="light"]) .mnav { background: color-mix(in srgb, #13151B 94%, transparent); border-top-color: #22262F; box-shadow: none; }
+  :root:not([data-theme="light"]) .tsheet-bg { background: rgba(0, 0, 0, .62); }
+  :root:not([data-theme="light"]) .tsheet-it.on { background: var(--sel-bg); border-color: var(--sel-line); }
+  /* campo: verde mais escuro, linhas mais suaves */
+  :root:not([data-theme="light"]) .pitch { background: repeating-linear-gradient(180deg, #16714A 0 10%, #136843 10% 20%); }
+  :root:not([data-theme="light"]) .pitch::before { border-color: rgba(255, 255, 255, .2); background: linear-gradient(180deg, transparent calc(50% - 1px), rgba(255, 255, 255, .2) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); }
+  :root:not([data-theme="light"]) .pitch .box { border-color: rgba(255, 255, 255, .2); }
+  :root:not([data-theme="light"]) .pp-name { background: #ECEDF2; }
+  :root:not([data-theme="light"]) .bench { background: var(--surface-2); }
+  :root:not([data-theme="light"]) .v74-pd { background: #ECEDF2; }
+  /* folhas e avisos */
+  :root:not([data-theme="light"]) .v74-psbox { background: var(--surface); box-shadow: 0 -14px 34px rgba(0, 0, 0, .6); }
+  :root:not([data-theme="light"]) .v74-toast { background: #272B35; border: 1px solid #3A404C; }
+  :root:not([data-theme="light"]) .v74-ptr { background: #22262F; box-shadow: 0 8px 22px rgba(0, 0, 0, .55); }
+  :root:not([data-theme="light"]) .v74-pbar.pick { background: var(--sel-bg); }
+  :root:not([data-theme="light"]) .ept-tab th { background: var(--surface); }
+  :root:not([data-theme="light"]) .ept-tab td.n { background: color-mix(in srgb, #8E6BD0 calc(var(--h, 0) * 42%), transparent); }
+  /* o que ficava claro no escuro */
+  :root:not([data-theme="light"]) .hm.h1 { background: #5A2622; color: #F7D2CE; } :root:not([data-theme="light"]) .hm.h2 { background: #573C17; color: #F6DFBB; } :root:not([data-theme="light"]) .hm.h3 { background: #4D4917; color: #F1ECB8; }
+  :root:not([data-theme="light"]) .hm.h4 { background: #234A25; color: #D2EDC7; } :root:not([data-theme="light"]) .hm.h5 { background: #1D6229; color: #D8F5D3; }
+  :root:not([data-theme="light"]) .chip-pill.available { border-color: #1F5A40; background: #13281F; }
+  :root:not([data-theme="light"]) .gm { border-top-color: var(--line); }
+  /* duelo: o roxo do Bruno mais claro para se ler no escuro */
+  :root:not([data-theme="light"]) .duel-card, :root:not([data-theme="light"]) #duelo-resumo, :root:not([data-theme="light"]) #duelo-root { --duel-b: #A98BE0; --duel-m: #3CC2B9; }
+  :root:not([data-theme="light"]) .dp-side.bruno .dp-h { color: #A98BE0; } :root:not([data-theme="light"]) .dp-side.marco .dp-h { color: #3CC2B9; }
+  :root:not([data-theme="light"]) .dp-side.bruno .dp-pitch { box-shadow: inset 0 0 0 2px #A98BE0; } :root:not([data-theme="light"]) .dp-side.marco .dp-pitch { box-shadow: inset 0 0 0 2px #3CC2B9; }
+  }
 </style>
 </head>
 <body>
@@ -11567,7 +11686,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     } catch (e) { console.error(e); }
   }
   v53Texts();
-  var APP_VERSION = 'V74';
+  var APP_VERSION = 'V75';
   var TUT = {list: [], i: 0, mode: 'full', active: false, miss: []};
   const tutN = v => +(String(v || '').replace(/\D/g, '')) || 0;
   const tutSleep = ms => new Promise(r => setTimeout(r, ms));
@@ -11597,6 +11716,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     ]},
     {id: 'semana', t: 'Esta semana', steps: [
       {id: 'simples72', ix: 'semana/resumo', since: 'V72', sel: '#ask-row', t: 'Mais simples', d: () => 'A app ficou mais arrumada: menos separadores, e dentro de cada um uma fila de botões que mostra uma coisa de cada vez. O que é comprido (tabelas jogador a jogador, opiniões dos sites, jornadas antigas) fica fechado, a um toque. Aqui em cima, quatro perguntas levam-te direto ao sítio certo.'},
+      {id: 'escuro75', ix: 'semana/resumo', since: 'V75', sel: '#set-btn', t: 'Modo escuro novo', d: () => 'O modo escuro foi desenhado de raiz: fundo quase preto, cartões em cinzento-ardósia e o mais importante (o topo, o cartão da jornada, o placar) em roxo muito escuro. Escolhe-o em ⚙ › Tema › Escuro — ou deixa o telemóvel decidir sozinho à noite.'},
       {id: 'hero74', ix: 'semana/resumo', since: 'V74', sel: '#sug-hero', t: 'A tua jornada, passo a passo', d: () => 'O cartão roxo mostra o que já está feito nesta jornada (troca, capitão, chip) numa barra. «Confirmar … (C)» marca o capitão como escolhido (lembra-te de o pôr também no site da FPL). Depois do deadline, o mesmo cartão mostra os teus pontos ao vivo e quantos jogadores faltam jogar.'},
       {id: 'setas74', ix: 'semana/resumo', since: 'V74', sel: '#topa-btn, #manager-switch', t: 'O que mudou desde ontem', d: () => 'As setinhas ▲▼ mostram o que mudou desde o dia anterior neste aparelho: a tua posição na liga, os preços e os pontos esperados (no campo, na folha do jogador e na tabela). Alguns números trazem contexto, como «o melhor do teu plantel».'},
       {id: 'arrastar74', ix: 'semana/onze', since: 'V74', sel: '#pitch-root', t: 'Arrastar jogadores', d: () => 'Arrasta um jogador do banco para cima de um titular para os trocar (no telemóvel, carrega uns instantes e depois arrasta; ou toca no jogador › «Mudar no onze»). A app só deixa formações válidas e mostra os pontos esperados do teu onze contra o dela. «Repor o onze da app» desfaz.'},

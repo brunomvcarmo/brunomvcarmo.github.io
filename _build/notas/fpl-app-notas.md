@@ -530,3 +530,9 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - 7: arrastar no Onze (`fpl-onze`, nuvem). 8: tabela de pontos esperados (`mercado/eptab`).
 - Tutorial: passos `hero74`, `setas74`, `arrastar74`, `placar74`, `eptab74`, `gestos74`; o passo `ficha` fala da folha curta. APP_VERSION V74.
 
+## V75 (10 dez 2026) — modo escuro a sério
+- Pedido: «Só o 3» (o modo escuro das propostas; o campo mais limpo e as frases de espera ficam como estão, o utilizador gosta).
+- O escuro antigo (Bloco 2, 15 out) era um «invertido» quase preto e roxo em tudo. Novo: ardósia fria nos cartões, roxo muito escuro só no importante, botão principal roxo cheio, separador escolhido em ardósia mais clara, botões V72 escolhidos em roxo escuro, campo #16714A, mapas de calor (Calendário › O teu plantel) e etiquetas que ficavam claras em tons escuros, duelo #A98BE0/#3CC2B9.
+- Auditoria automática (Playwright, `color_scheme='dark'`, todos os separadores com os `<details>` abertos) à procura de fundos claros: só ficaram o avatar, as etiquetas de cartão amarelo e de preço (de propósito).
+- Tutorial: passo `escuro75` (⚙ › Tema). APP_VERSION V75.
+
