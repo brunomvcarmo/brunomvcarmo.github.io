@@ -519,3 +519,14 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Resumo › «Quando jogam os teus» (`v73Games`): jogos da próxima jornada com jogadores do plantel, por hora de Lisboa (`FIX_AHEAD[g][].k`), quem joga ((C), «banco») e as camisolas (`shirtSvg`); 6 à vista + «Os N jogos».
 - Duelo: `--duel-b` #5B2C83, `--duel-m` #0E8F8A (também nos campos frente a frente).
 - Testes: helper `escolhe(pg, m)` em todos os `test*.py` (no telemóvel o `.mswitch-btn` está escondido). Tutorial: passos `visual73` e `jogos73`; o passo `gestor` aponta para `#topa-btn, #manager-switch`.
+
+## V74 (10 dez 2026) — mais interativa
+- Pedido: «Faz o 1 2 3 5 e 6» das propostas de interface + arrastar jogadores do banco para o onze + uma tabela de pontos esperados por semana.
+- 1: cartão roxo com barra de progresso (troca · capitão · chip), «Confirmar Haaland (C)» no lugar de «Ver o onze», «Já ativei o <chip>»; depois do deadline o cartão mostra os pontos ao vivo, o capitão e quantos faltam jogar. Guardado em `fpl-confirma` (nuvem). É só uma marca para o utilizador: a app lembra que tem de fazer o mesmo no site (sexta lição).
+- 2: folha curta ao tocar num jogador (próximo jogo, preço, pontos esperados com contexto, % na FPL; Trocar/Pôr no plano, Capitão, Mudar no onze, Comparar, Ver mais).
+- 3: contexto («o melhor do onze», «3.º entre os médios») e setas ▲▼ desde ontem (topo, campo, folha, tabela) com a fotografia diária `fpl-v74-snap` (só neste aparelho; no 1.º dia não há setas).
+- 5: placar do H2H no topo da Classificação e barras de distância (raiz quadrada da diferença, para as distâncias pequenas se verem).
+- 6: deslizar entre separadores e puxar para atualizar (só ≤960 px; `overscroll-behavior-y: contain` tira o «recarregar» do Chrome).
+- 7: arrastar no Onze (`fpl-onze`, nuvem). 8: tabela de pontos esperados (`mercado/eptab`).
+- Tutorial: passos `hero74`, `setas74`, `arrastar74`, `placar74`, `eptab74`, `gestos74`; o passo `ficha` fala da folha curta. APP_VERSION V74.
+
