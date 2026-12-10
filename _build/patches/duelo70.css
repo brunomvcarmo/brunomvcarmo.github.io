@@ -1,0 +1,46 @@
+
+  /* ===== V70: Duelo Bruno vs Marco e palpites ===== */
+  .duel-card, #duelo-resumo { --duel-b: #2E6FD2; --duel-m: #E07A1F; }
+  #duelo-root { --duel-b: #2E6FD2; --duel-m: #E07A1F; }
+  #duelo-resumo { margin-bottom: 16px; }
+  .duel-vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 4px 0 10px; }
+  .duel-side { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 6px; border-radius: 10px; background: var(--surface-2, rgba(127,127,127,.08)); border: 2px solid transparent; min-width: 0; }
+  .duel-side:first-child.lead { border-color: var(--duel-b); }
+  .duel-side:last-child.lead { border-color: var(--duel-m); }
+  .duel-n { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .duel-side:first-child .duel-n { color: var(--duel-b); }
+  .duel-side:last-child .duel-n { color: var(--duel-m); }
+  .duel-big { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .duel-vs.small .duel-big { font-size: 24px; }
+  .duel-x { font-weight: 700; color: var(--muted); font-size: 14px; }
+  .duel-bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--line); }
+  .duel-bar .b { background: var(--duel-b); } .duel-bar .m { background: var(--duel-m); } .duel-bar .d { background: var(--muted); opacity: .5; }
+  .duel-pw { margin: 6px 0 0; }
+  .duel-season, .duel-pg { margin: 10px 0 0; font-size: 14px; }
+  .duel-acts { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .duel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .duel-cols h3 { font-size: 14px; margin: 0 0 8px; }
+  .duel-cols > div:first-child h3 { color: var(--duel-b); } .duel-cols > div:last-child h3 { color: var(--duel-m); }
+  .duel-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+  .duel-strip .ds { display: inline-flex; flex-direction: column; align-items: center; min-width: 54px; padding: 4px 6px; border-radius: 8px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; }
+  .duel-strip .ds i { font-style: normal; font-size: 10.5px; font-weight: 600; opacity: .9; }
+  .duel-strip .ds.b { background: var(--duel-b); } .duel-strip .ds.m { background: var(--duel-m); } .duel-strip .ds.e { background: var(--muted); }
+  .duel-strip .ds.live { outline: 2px dashed var(--ink-2); outline-offset: 1px; }
+  .pg-form { display: flex; flex-direction: column; gap: 14px; }
+  .pg-q { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+  .pg-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px; }
+  .pg-seg { margin: 0; }
+  .pg-sel, .pg-num { font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); max-width: 100%; }
+  .pg-sel { flex: 1 1 260px; min-width: 0; }
+  .pg-num { width: 110px; }
+  .pg-cloud { margin: 0; }
+  .pg-tab td, .pg-tab th { vertical-align: top; }
+  .pg-pt { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 0 5px; border-radius: 6px; background: var(--line); color: var(--ink-2); }
+  .pg-pt.ok { background: var(--good); color: #fff; }
+  .pg-sum td { border-top: 2px solid var(--line); }
+  .pg-old { margin-top: 12px; } .pg-old summary { cursor: pointer; font-weight: 600; }
+  @media (max-width: 560px) {
+    .duel-cols { grid-template-columns: 1fr; }
+    .duel-big { font-size: 24px; }
+    .pg-num { width: 100%; }
+  }

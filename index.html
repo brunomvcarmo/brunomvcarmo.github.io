@@ -1747,6 +1747,52 @@
 .nuvem-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.nuvem-erro{color:#c0392b}
 .nuvem-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1d2b22;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .nuvem-st{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.nuvem-st .btn{padding:6px 10px;font-size:13px}
+
+  /* ===== V70: Duelo Bruno vs Marco e palpites ===== */
+  .duel-card, #duelo-resumo { --duel-b: #2E6FD2; --duel-m: #E07A1F; }
+  #duelo-root { --duel-b: #2E6FD2; --duel-m: #E07A1F; }
+  #duelo-resumo { margin-bottom: 16px; }
+  .duel-vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 4px 0 10px; }
+  .duel-side { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 6px; border-radius: 10px; background: var(--surface-2, rgba(127,127,127,.08)); border: 2px solid transparent; min-width: 0; }
+  .duel-side:first-child.lead { border-color: var(--duel-b); }
+  .duel-side:last-child.lead { border-color: var(--duel-m); }
+  .duel-n { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .duel-side:first-child .duel-n { color: var(--duel-b); }
+  .duel-side:last-child .duel-n { color: var(--duel-m); }
+  .duel-big { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .duel-vs.small .duel-big { font-size: 24px; }
+  .duel-x { font-weight: 700; color: var(--muted); font-size: 14px; }
+  .duel-bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--line); }
+  .duel-bar .b { background: var(--duel-b); } .duel-bar .m { background: var(--duel-m); } .duel-bar .d { background: var(--muted); opacity: .5; }
+  .duel-pw { margin: 6px 0 0; }
+  .duel-season, .duel-pg { margin: 10px 0 0; font-size: 14px; }
+  .duel-acts { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .duel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .duel-cols h3 { font-size: 14px; margin: 0 0 8px; }
+  .duel-cols > div:first-child h3 { color: var(--duel-b); } .duel-cols > div:last-child h3 { color: var(--duel-m); }
+  .duel-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+  .duel-strip .ds { display: inline-flex; flex-direction: column; align-items: center; min-width: 54px; padding: 4px 6px; border-radius: 8px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; }
+  .duel-strip .ds i { font-style: normal; font-size: 10.5px; font-weight: 600; opacity: .9; }
+  .duel-strip .ds.b { background: var(--duel-b); } .duel-strip .ds.m { background: var(--duel-m); } .duel-strip .ds.e { background: var(--muted); }
+  .duel-strip .ds.live { outline: 2px dashed var(--ink-2); outline-offset: 1px; }
+  .pg-form { display: flex; flex-direction: column; gap: 14px; }
+  .pg-q { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+  .pg-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px; }
+  .pg-seg { margin: 0; }
+  .pg-sel, .pg-num { font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); max-width: 100%; }
+  .pg-sel { flex: 1 1 260px; min-width: 0; }
+  .pg-num { width: 110px; }
+  .pg-cloud { margin: 0; }
+  .pg-tab td, .pg-tab th { vertical-align: top; }
+  .pg-pt { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 0 5px; border-radius: 6px; background: var(--line); color: var(--ink-2); }
+  .pg-pt.ok { background: var(--good); color: #fff; }
+  .pg-sum td { border-top: 2px solid var(--line); }
+  .pg-old { margin-top: 12px; } .pg-old summary { cursor: pointer; font-weight: 600; }
+  @media (max-width: 560px) {
+    .duel-cols { grid-template-columns: 1fr; }
+    .duel-big { font-size: 24px; }
+    .pg-num { width: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -1828,6 +1874,7 @@
 <div class="live-banner" id="live-banner" role="status" hidden></div>
 <div class="auto-line" id="auto-line" hidden></div>
 <div class="auto-line nw-line" id="news-line" hidden></div>
+<section class="card duel-card" id="duelo-resumo" hidden></section>
       <section class="card" id="todo" style="margin-bottom:16px"></section>
       <section class="card" id="alerts" style="margin-bottom:16px"></section>
       <section class="card dis59-card" id="dis59-resumo" style="margin-bottom:16px" hidden></section>
@@ -2111,6 +2158,7 @@
         <button class="subtab" type="button" data-sub="h2h">H2H</button>
         <button class="subtab" type="button" data-sub="comparar">Comparar equipas</button>
         <button class="subtab" type="button" data-sub="vigiar">Vigiar rivais</button>
+        <button class="subtab" type="button" data-sub="duelo">Duelo</button>
         <button class="subtab" type="button" data-sub="ganhar">Equipa para ganhar a…</button>
         <button class="subtab" type="button" data-sub="orcamentos">Orçamentos e chips</button>
       </div>
@@ -2201,6 +2249,9 @@
 <div class="stack" id="cmp-jogadores"></div>
 <div class="sec-div">Orçamento</div>
 <section class="card" id="cmp-orcamento"></section>
+      </div>
+      <div class="subview" data-sub="duelo" hidden>
+        <div class="stack" id="duelo-root"></div>
       </div>
       <div class="subview" data-sub="vigiar" hidden>
 <div class="stack" id="riv-root"></div>
@@ -3504,7 +3555,7 @@ const DISAGREE = {"gws":[15,16,17,18,19],"next":15,"gen":"2026-12-10T11:51:17Z",
     const DB = (window.__NUVEM_DB || 'https://fora-da-caixa-b1efa-default-rtdb.europe-west1.firebasedatabase.app').replace(/\/$/, '');
     const RAIZ = 'ligas/fpl', MGRS = ['bruno', 'marco'];
     const CHAVES = {'fpl-log': 'mgr', 'fpl-plan': 'mgr', 'fpl-sim': 'mgr', 'fpl-lab': 'mgr', 'fpl-ideal': 'mgr',
-      'fpl-favs-bruno': 'mgr:bruno', 'fpl-favs-marco': 'mgr:marco', 'fpl-seen': 'comum', 'fpl-calib': 'comum', 'fpl-dgw-seen': 'comum'};
+      'fpl-favs-bruno': 'mgr:bruno', 'fpl-favs-marco': 'mgr:marco', 'fpl-seen': 'comum', 'fpl-calib': 'comum', 'fpl-dgw-seen': 'comum', 'fpl-palpites': 'mgr'};
     const HASH = {"bruno": "e9239b345cbd288ba63bc0b75c524dbad39432f98d0d11d88c71dd33771a006e", "marco": "23b3412cbac642b2ca6f568b9ea110352c81f1eefed2f73675a32fdca7231bcc"};
     const ativo = !!DB && !(navigator.webdriver && !window.__NUVEM_DB);
     const L = window.localStorage, setOrig = Storage.prototype.setItem;
@@ -3628,7 +3679,7 @@ const DISAGREE = {"gws":[15,16,17,18,19],"next":15,"gen":"2026-12-10T11:51:17Z",
 
   // ===== V47 (16 out 2026): índice único das áreas e separadores — menu, pesquisa e guia =====
   const APP_AREAS = [{"v": "semana", "n": "Esta semana", "d": "O que fazer antes do deadline: o resumo, o onze e o banco, o capitão, as transferências e as chips.", "subs": ["Resumo", "Notícias", "Onze e banco", "Capitão", "Transferências", "Registar o que fiz", "Chips"]}, {"v": "jogos", "n": "Jogos", "d": "Os jogos da jornada, os onzes prováveis, os pontos ao vivo e quem jogou a meio da semana.", "subs": ["Jogos da jornada", "Onzes prováveis", "Ao vivo", "Europa e descanso"]}, {"v": "competicao", "n": "Rivais", "d": "A liga clássica e o H2H: classificação, previsões, adversários e o que os rivais devem fazer.", "subs": ["Classificação", "Previsão da classificação", "H2H", "Comparar equipas", "Vigiar rivais", "Equipa para ganhar a…", "Orçamentos e chips"]}, {"v": "mercado", "n": "Jogadores", "d": "Procurar, comparar e escolher jogadores.", "subs": ["Pesquisa", "Comparador", "Equipa ideal", "Equipa simulada", "Laboratório", "Em forma", "Preços e alternativas", "Lesões e castigos", "Onde a app discorda"]}, {"v": "epoca", "n": "A minha época", "d": "Como tem corrido a tua época: pontos, ranking, jornada a jornada, previsões e orçamento.", "subs": ["Evolução e ranking", "Por jornada", "Jogador a jogador", "Previsões vs real", "Orçamento do plantel"]}, {"v": "avancado", "n": "Avançado", "d": "Simulador, tabelas e referência. Tudo continua a funcionar como antes.", "subs": ["Simulador", "Hot takes", "Picks em falta", "Capitães da liga", "Plantel vs liga", "Tabelas das equipas", "Regras e fontes", "Calibração"]}];
-  const APP_INDEX = [{"v": "semana", "s": "resumo", "a": "Esta semana", "n": "Resumo", "syn": ["resumo", "avisos", "alertas", "o que fazer", "início", "inicio", "números", "gráficos"]}, {"v": "semana", "s": "noticias", "a": "Esta semana", "n": "Notícias", "syn": ["notícias", "noticias", "novidades", "treinador", "treinadores", "conferência de imprensa", "imprensa", "seleções", "selecções", "o que disse", "updates", "lesões da semana"]}, {"v": "semana", "s": "onze", "a": "Esta semana", "n": "Onze e banco", "syn": ["onze", "banco", "campo", "titulares", "formação", "pontos esperados", "jogador a jogador", "próximas 5", "substituições"]}, {"v": "semana", "s": "capitao", "a": "Esta semana", "n": "Capitão", "syn": ["capitão", "braçadeira", "vice", "capitão h2h", "estratégia", "diferenciais", "triple captain"]}, {"v": "semana", "s": "transferencias", "a": "Esta semana", "n": "Transferências", "syn": ["transferências", "trocas", "compras", "vendas", "planeador", "plano automático", "plano manual", "hits", "sugestão"]}, {"v": "semana", "s": "registo", "a": "Esta semana", "n": "Registar o que fiz", "syn": ["registar", "registo", "o que fiz", "confirmar troca"]}, {"v": "semana", "s": "chips", "a": "Esta semana", "n": "Chips", "syn": ["chips", "wildcard", "free hit", "bench boost", "triple captain", "plano de chips"]}, {"v": "semana", "s": "chips", "a": "Esta semana", "n": "Duplas e brancas (J20-J38)", "h": "dgw-card", "syn": ["dupla", "duplas", "branca", "brancas", "dgw", "bgw", "jornada dupla", "jornada branca", "double gameweek", "blank gameweek", "chips segunda metade", "chips 2.ª metade", "segunda metade", "jogos adiados", "adiado", "taças"]}, {"v": "jogos", "s": "jornada", "a": "Jogos", "n": "Jogos da jornada", "syn": ["jogos", "calendário", "fixtures", "odds", "casas de apostas", "dificuldade"]}, {"v": "jogos", "s": "onzes", "a": "Jogos", "n": "Onzes prováveis", "syn": ["onzes prováveis", "titulares prováveis", "lesões", "escalações", "line-ups"]}, {"v": "jogos", "s": "aovivo", "a": "Jogos", "n": "Ao vivo", "syn": ["ao vivo", "direto", "live", "pontos ao vivo", "tempo real"]}, {"v": "jogos", "s": "europa", "a": "Jogos", "n": "Europa e descanso", "syn": ["europa", "liga dos campeões", "champions", "descanso", "taça da liga", "rotação"]}, {"v": "competicao", "s": "classificacao", "a": "Rivais", "n": "Classificação", "syn": ["classificação", "liga", "tabela", "mini-liga", "liga clássica"]}, {"v": "competicao", "s": "previsao", "a": "Rivais", "n": "Previsão da classificação", "syn": ["previsão da classificação", "previsão", "quem ganha a liga", "top 3", "simulação da liga"]}, {"v": "competicao", "s": "h2h", "a": "Rivais", "n": "H2H", "syn": ["h2h", "confronto", "adversário", "head to head", "resultados"]}, {"v": "competicao", "s": "comparar", "a": "Rivais", "n": "Comparar equipas", "syn": ["comparar equipas", "lado a lado", "comparar gestores"]}, {"v": "competicao", "s": "vigiar", "a": "Rivais", "n": "Vigiar rivais", "syn": ["vigiar rivais", "rivais", "previsão dos rivais", "o que os rivais vão fazer"]}, {"v": "competicao", "s": "ganhar", "a": "Rivais", "n": "Equipa para ganhar a…", "syn": ["equipa para ganhar", "ganhar a", "probabilidade de ganhar", "bater rivais"]}, {"v": "competicao", "s": "orcamentos", "a": "Rivais", "n": "Orçamentos e chips", "syn": ["orçamentos", "budget", "dinheiro", "valor da equipa", "chips da liga"]}, {"v": "mercado", "s": "pesquisa", "a": "Jogadores", "n": "Pesquisa", "syn": ["pesquisa", "procurar jogador", "jogadores", "filtros"]}, {"v": "mercado", "s": "comparador", "a": "Jogadores", "n": "Comparador", "syn": ["comparador", "comparar jogadores"]}, {"v": "mercado", "s": "ideal", "a": "Jogadores", "n": "Equipa ideal", "syn": ["equipa ideal", "equipa perfeita", "melhor equipa", "otimizador", "dream team"]}, {"v": "mercado", "s": "simulada", "a": "Jogadores", "n": "Equipa simulada", "syn": ["equipa simulada", "simular equipa", "montar equipa"]}, {"v": "mercado", "s": "lab", "a": "Jogadores", "n": "Laboratório", "syn": ["laboratório", "laboratorio", "lab", "experiência", "experiencia", "experiências", "experiencias", "testar equipa", "testar equipas", "testar", "experimentar", "e se", "fantasma", "equipa fantasma", "comandos", "exportar", "importar", "guardar como experiência"]}, {"v": "mercado", "s": "lab", "a": "Jogadores", "n": "Equipas fantasma", "h": "lab-ghost", "syn": ["fantasmas", "equipas fantasma", "seguir equipa", "pontos reais", "acumulado"]}, {"v": "mercado", "s": "forma", "a": "Jogadores", "n": "Em forma", "syn": ["em forma", "forma", "quentes"]}, {"v": "mercado", "s": "precos", "a": "Jogadores", "n": "Preços e alternativas", "syn": ["preços", "subidas", "descidas", "alternativas", "substitutos"]}, {"v": "mercado", "s": "lesoes", "a": "Jogadores", "n": "Lesões e castigos", "syn": ["lesão", "lesões", "lesionados", "regresso", "quando volta", "data de regresso", "amarelos", "cartões", "cartão amarelo", "vermelho", "castigo", "castigos", "suspensão", "suspensos", "disponibilidade"]}, {"v": "mercado", "s": "discorda", "a": "Jogadores", "n": "Onde a app discorda", "syn": ["discorda", "discordância", "discordâncias", "consenso", "subestimado", "subestimados", "sobrestimado", "sobrestimados", "diferencial", "diferenciais", "super diferencial", "app vs sites", "app vs fpl", "quem tem razão", "vantagem"]}, {"v": "epoca", "s": "evolucao", "a": "A minha época", "n": "Evolução e ranking", "syn": ["evolução", "ranking", "ranking geral", "gráfico de pontos"]}, {"v": "epoca", "s": "jornada", "a": "A minha época", "n": "Por jornada", "syn": ["por jornada", "jornadas anteriores", "histórico"]}, {"v": "epoca", "s": "detalhe", "a": "A minha época", "n": "Jogador a jogador", "syn": ["jogador a jogador", "onze ótimo", "pontos perdidos no banco"]}, {"v": "epoca", "s": "previsoes", "a": "A minha época", "n": "Previsões vs real", "syn": ["previsões vs real", "medir o modelo", "erro do modelo", "acerto"]}, {"v": "epoca", "s": "orcamento", "a": "A minha época", "n": "Orçamento do plantel", "syn": ["orçamento do plantel", "budget", "dinheiro", "valor do plantel", "banco"]}, {"v": "avancado", "s": "simulador", "a": "Avançado", "n": "Simulador", "syn": ["simulador", "testar trocas", "simular transferências"]}, {"v": "avancado", "s": "hot", "a": "Avançado", "n": "Hot takes", "syn": ["hot takes", "diferenciadores", "podem surpreender"]}, {"v": "avancado", "s": "lacunas", "a": "Avançado", "n": "Picks em falta", "syn": ["picks em falta", "lacunas", "template"]}, {"v": "avancado", "s": "capitaes", "a": "Avançado", "n": "Capitães da liga", "syn": ["capitães da liga", "capitães"]}, {"v": "avancado", "s": "posse", "a": "Avançado", "n": "Plantel vs liga", "syn": ["plantel vs liga", "posse", "ownership", "eo"]}, {"v": "avancado", "s": "equipas", "a": "Avançado", "n": "Tabelas das equipas", "syn": ["equipas", "saldo de xg", "xg", "forma das equipas", "criadores", "sequência", "perfil do capitão"]}, {"v": "avancado", "s": "regras", "a": "Avançado", "n": "Regras e fontes", "syn": ["regras", "pontuação", "fontes", "como funciona"]}, {"v": "avancado", "s": "calibracao", "a": "Avançado", "n": "Calibração", "syn": ["calibração", "ajustar o modelo"]}];
+  const APP_INDEX = [{"v": "semana", "s": "resumo", "a": "Esta semana", "n": "Resumo", "syn": ["resumo", "avisos", "alertas", "o que fazer", "início", "inicio", "números", "gráficos"]}, {"v": "semana", "s": "noticias", "a": "Esta semana", "n": "Notícias", "syn": ["notícias", "noticias", "novidades", "treinador", "treinadores", "conferência de imprensa", "imprensa", "seleções", "selecções", "o que disse", "updates", "lesões da semana"]}, {"v": "semana", "s": "onze", "a": "Esta semana", "n": "Onze e banco", "syn": ["onze", "banco", "campo", "titulares", "formação", "pontos esperados", "jogador a jogador", "próximas 5", "substituições"]}, {"v": "semana", "s": "capitao", "a": "Esta semana", "n": "Capitão", "syn": ["capitão", "braçadeira", "vice", "capitão h2h", "estratégia", "diferenciais", "triple captain"]}, {"v": "semana", "s": "transferencias", "a": "Esta semana", "n": "Transferências", "syn": ["transferências", "trocas", "compras", "vendas", "planeador", "plano automático", "plano manual", "hits", "sugestão"]}, {"v": "semana", "s": "registo", "a": "Esta semana", "n": "Registar o que fiz", "syn": ["registar", "registo", "o que fiz", "confirmar troca"]}, {"v": "semana", "s": "chips", "a": "Esta semana", "n": "Chips", "syn": ["chips", "wildcard", "free hit", "bench boost", "triple captain", "plano de chips"]}, {"v": "semana", "s": "chips", "a": "Esta semana", "n": "Duplas e brancas (J20-J38)", "h": "dgw-card", "syn": ["dupla", "duplas", "branca", "brancas", "dgw", "bgw", "jornada dupla", "jornada branca", "double gameweek", "blank gameweek", "chips segunda metade", "chips 2.ª metade", "segunda metade", "jogos adiados", "adiado", "taças"]}, {"v": "jogos", "s": "jornada", "a": "Jogos", "n": "Jogos da jornada", "syn": ["jogos", "calendário", "fixtures", "odds", "casas de apostas", "dificuldade"]}, {"v": "jogos", "s": "onzes", "a": "Jogos", "n": "Onzes prováveis", "syn": ["onzes prováveis", "titulares prováveis", "lesões", "escalações", "line-ups"]}, {"v": "jogos", "s": "aovivo", "a": "Jogos", "n": "Ao vivo", "syn": ["ao vivo", "direto", "live", "pontos ao vivo", "tempo real"]}, {"v": "jogos", "s": "europa", "a": "Jogos", "n": "Europa e descanso", "syn": ["europa", "liga dos campeões", "champions", "descanso", "taça da liga", "rotação"]}, {"v": "competicao", "s": "classificacao", "a": "Rivais", "n": "Classificação", "syn": ["classificação", "liga", "tabela", "mini-liga", "liga clássica"]}, {"v": "competicao", "s": "previsao", "a": "Rivais", "n": "Previsão da classificação", "syn": ["previsão da classificação", "previsão", "quem ganha a liga", "top 3", "simulação da liga"]}, {"v": "competicao", "s": "h2h", "a": "Rivais", "n": "H2H", "syn": ["h2h", "confronto", "adversário", "head to head", "resultados"]}, {"v": "competicao", "s": "comparar", "a": "Rivais", "n": "Comparar equipas", "syn": ["comparar equipas", "lado a lado", "comparar gestores"]}, {"v": "competicao", "s": "duelo", "a": "Rivais", "n": "Duelo", "syn": ["duelo", "bruno vs marco", "marco vs bruno", "palpites", "palpite", "apostas", "adivinhar", "desafio", "quem ganha", "classificação dos palpites"]}, {"v": "competicao", "s": "vigiar", "a": "Rivais", "n": "Vigiar rivais", "syn": ["vigiar rivais", "rivais", "previsão dos rivais", "o que os rivais vão fazer"]}, {"v": "competicao", "s": "ganhar", "a": "Rivais", "n": "Equipa para ganhar a…", "syn": ["equipa para ganhar", "ganhar a", "probabilidade de ganhar", "bater rivais"]}, {"v": "competicao", "s": "orcamentos", "a": "Rivais", "n": "Orçamentos e chips", "syn": ["orçamentos", "budget", "dinheiro", "valor da equipa", "chips da liga"]}, {"v": "mercado", "s": "pesquisa", "a": "Jogadores", "n": "Pesquisa", "syn": ["pesquisa", "procurar jogador", "jogadores", "filtros"]}, {"v": "mercado", "s": "comparador", "a": "Jogadores", "n": "Comparador", "syn": ["comparador", "comparar jogadores"]}, {"v": "mercado", "s": "ideal", "a": "Jogadores", "n": "Equipa ideal", "syn": ["equipa ideal", "equipa perfeita", "melhor equipa", "otimizador", "dream team"]}, {"v": "mercado", "s": "simulada", "a": "Jogadores", "n": "Equipa simulada", "syn": ["equipa simulada", "simular equipa", "montar equipa"]}, {"v": "mercado", "s": "lab", "a": "Jogadores", "n": "Laboratório", "syn": ["laboratório", "laboratorio", "lab", "experiência", "experiencia", "experiências", "experiencias", "testar equipa", "testar equipas", "testar", "experimentar", "e se", "fantasma", "equipa fantasma", "comandos", "exportar", "importar", "guardar como experiência"]}, {"v": "mercado", "s": "lab", "a": "Jogadores", "n": "Equipas fantasma", "h": "lab-ghost", "syn": ["fantasmas", "equipas fantasma", "seguir equipa", "pontos reais", "acumulado"]}, {"v": "mercado", "s": "forma", "a": "Jogadores", "n": "Em forma", "syn": ["em forma", "forma", "quentes"]}, {"v": "mercado", "s": "precos", "a": "Jogadores", "n": "Preços e alternativas", "syn": ["preços", "subidas", "descidas", "alternativas", "substitutos"]}, {"v": "mercado", "s": "lesoes", "a": "Jogadores", "n": "Lesões e castigos", "syn": ["lesão", "lesões", "lesionados", "regresso", "quando volta", "data de regresso", "amarelos", "cartões", "cartão amarelo", "vermelho", "castigo", "castigos", "suspensão", "suspensos", "disponibilidade"]}, {"v": "mercado", "s": "discorda", "a": "Jogadores", "n": "Onde a app discorda", "syn": ["discorda", "discordância", "discordâncias", "consenso", "subestimado", "subestimados", "sobrestimado", "sobrestimados", "diferencial", "diferenciais", "super diferencial", "app vs sites", "app vs fpl", "quem tem razão", "vantagem"]}, {"v": "epoca", "s": "evolucao", "a": "A minha época", "n": "Evolução e ranking", "syn": ["evolução", "ranking", "ranking geral", "gráfico de pontos"]}, {"v": "epoca", "s": "jornada", "a": "A minha época", "n": "Por jornada", "syn": ["por jornada", "jornadas anteriores", "histórico"]}, {"v": "epoca", "s": "detalhe", "a": "A minha época", "n": "Jogador a jogador", "syn": ["jogador a jogador", "onze ótimo", "pontos perdidos no banco"]}, {"v": "epoca", "s": "previsoes", "a": "A minha época", "n": "Previsões vs real", "syn": ["previsões vs real", "medir o modelo", "erro do modelo", "acerto"]}, {"v": "epoca", "s": "orcamento", "a": "A minha época", "n": "Orçamento do plantel", "syn": ["orçamento do plantel", "budget", "dinheiro", "valor do plantel", "banco"]}, {"v": "avancado", "s": "simulador", "a": "Avançado", "n": "Simulador", "syn": ["simulador", "testar trocas", "simular transferências"]}, {"v": "avancado", "s": "hot", "a": "Avançado", "n": "Hot takes", "syn": ["hot takes", "diferenciadores", "podem surpreender"]}, {"v": "avancado", "s": "lacunas", "a": "Avançado", "n": "Picks em falta", "syn": ["picks em falta", "lacunas", "template"]}, {"v": "avancado", "s": "capitaes", "a": "Avançado", "n": "Capitães da liga", "syn": ["capitães da liga", "capitães"]}, {"v": "avancado", "s": "posse", "a": "Avançado", "n": "Plantel vs liga", "syn": ["plantel vs liga", "posse", "ownership", "eo"]}, {"v": "avancado", "s": "equipas", "a": "Avançado", "n": "Tabelas das equipas", "syn": ["equipas", "saldo de xg", "xg", "forma das equipas", "criadores", "sequência", "perfil do capitão"]}, {"v": "avancado", "s": "regras", "a": "Avançado", "n": "Regras e fontes", "syn": ["regras", "pontuação", "fontes", "como funciona"]}, {"v": "avancado", "s": "calibracao", "a": "Avançado", "n": "Calibração", "syn": ["calibração", "ajustar o modelo"]}];
   const VIEW_ALIAS = {"resumo": ["semana", "resumo"], "campo": ["semana", "onze"], "pontos": ["semana", "onze"], "decisoes": ["semana", "transferencias"], "decisoes-trocas": ["semana", "transferencias"], "decisoes-capitao": ["semana", "capitao"], "decisoes-estrategia": ["semana", "capitao"], "decisoes-simulador": ["avancado", "simulador"], "decisoes-chips": ["semana", "chips"], "decisoes-hot": ["avancado", "hot"], "planeador": ["semana", "transferencias"], "planeador-plano": ["semana", "transferencias"], "planeador-registo": ["semana", "registo"], "calendario": ["jogos", "jornada"], "onzes": ["jogos", "onzes"], "aovivo": ["jogos", "aovivo"], "europa": ["jogos", "europa"], "equipas": ["avancado", "equipas"], "equipas-europa": ["jogos", "europa"], "equipas-europa-eq": ["jogos", "europa"], "historico": ["epoca", "evolucao"], "historico-evolucao": ["epoca", "evolucao"], "historico-jornada": ["epoca", "jornada"], "historico-detalhe": ["epoca", "detalhe"], "historico-previsoes": ["epoca", "previsoes"], "historico-modelo": ["epoca", "previsoes"], "plantel": ["mercado", "forma"], "plantel-forma": ["mercado", "forma"], "plantel-orcamento": ["epoca", "orcamento"], "plantel-precos": ["mercado", "precos"], "plantel-alternativas": ["mercado", "precos"], "liga": ["competicao", "classificacao"], "liga-classificacao": ["competicao", "classificacao"], "liga-posse": ["avancado", "posse"], "liga-lacunas": ["avancado", "lacunas"], "liga-capitaes": ["avancado", "capitaes"], "liga-orcamentos": ["competicao", "orcamentos"], "liga-simulacao": ["mercado", "simulada"], "h2h": ["competicao", "h2h"], "comparar": ["competicao", "comparar"], "previsao": ["competicao", "previsao"], "jogadores": ["mercado", "pesquisa"], "jogadores-pesquisa": ["mercado", "pesquisa"], "jogadores-comparar": ["mercado", "comparador"], "jogadores-ideal": ["mercado", "ideal"], "ideal": ["mercado", "ideal"], "rivais": ["competicao", "vigiar"], "ganhar": ["competicao", "ganhar"], "regras": ["avancado", "regras"], "campo-campo": ["semana", "onze"], "campo-jornada": ["semana", "onze"], "campo-plano": ["semana", "onze"], "calendario-jogos": ["jogos", "jornada"], "calendario-plantel": ["jogos", "jornada"], "h2h-calendario": ["competicao", "h2h"], "h2h-adversario": ["competicao", "h2h"], "equipas-saldo": ["avancado", "equipas"], "equipas-forma": ["avancado", "equipas"], "equipas-criadores": ["avancado", "equipas"], "equipas-sequencia": ["avancado", "equipas"], "equipas-capitao": ["avancado", "equipas"], "comparar-resumo": ["competicao", "comparar"], "comparar-grafico": ["competicao", "comparar"], "comparar-pontos": ["competicao", "comparar"], "comparar-jogadores": ["competicao", "comparar"], "comparar-orcamento": ["competicao", "comparar"], "previsao-tabela": ["competicao", "previsao"], "previsao-frente": ["competicao", "previsao"], "previsao-metodo": ["competicao", "previsao"], "aovivo-equipa": ["jogos", "aovivo"], "aovivo-h2h": ["jogos", "aovivo"], "aovivo-liga": ["jogos", "aovivo"], "regras-pontuacao": ["avancado", "regras"], "regras-fontes": ["avancado", "regras"]};
 
   // ===== V64 (26 nov 2026): arrumação — 40 separadores em 17, 5 áreas (o Avançado sai do menu) =====
@@ -3647,6 +3698,7 @@ const DISAGREE = {"gws":[15,16,17,18,19],"next":15,"gen":"2026-12-10T11:51:17Z",
     competicao: [['classificacao', 'Classificação', [['competicao/classificacao', 'Classificação'],
         ['competicao/previsao', 'Previsão da classificação', 1, 'Onde deves acabar daqui a 5 jornadas, com simulações'],
         ['competicao/orcamentos', 'Orçamentos e chips', 1, 'O orçamento e as chips que cada gestor ainda tem']]],
+      ['duelo', 'Duelo', [['competicao/duelo', 'Bruno vs Marco']]],
       ['adversario', 'Adversário', [['competicao/h2h', 'H2H'],
         ['competicao/comparar', 'Comparar com qualquer gestor', 1, 'Lado a lado, jogador a jogador, com qualquer gestor da liga'],
         ['competicao/ganhar', 'Equipa para ganhar a…', 1, 'A equipa com mais hipóteses de ganhar a um rival ou de o apanhar']]],
@@ -7047,6 +7099,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     try { if (typeof SH_READY !== 'undefined' && SH_READY) renderSugHero(); } catch (e) { console.error(e); }   // V65
     try { if (typeof NW_READY !== 'undefined' && NW_READY) { lazyRender('semana/noticias', renderNews); nwLine(); } } catch (e) {}   // V61 (só depois do arranque)
     try { if (typeof LAB_READY !== 'undefined' && LAB_READY) labReset(); } catch (e) {}   // V62
+    try { if (typeof DUELO_READY !== 'undefined' && DUELO_READY) duelRefresh(); } catch (e) {}   // V70
     try { if (typeof renderShortcuts === 'function' && typeof APP_INDEX !== 'undefined') renderShortcuts(); } catch (e) {}
     try { lazyRender('competicao/ganhar', renderWin); } catch (e) { console.error(e); }
     try { if (PC_READY) renderPcLists(); } catch (e) { console.error(e); }
@@ -9770,6 +9823,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     try {
       const r = await fetch('live.json?t=' + Date.now(), {cache: 'no-store'});
       if (r.ok) applyLive(await r.json());
+      try { if (typeof DUELO_READY !== 'undefined' && DUELO_READY) duelRefresh(); } catch (e) {}   // V70
     } catch (e) { /* sem live.json: fica tudo como no ficheiro */ }
   }
   renderRivals();
@@ -9903,6 +9957,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
       const r = await fetch('rivals.json?t=' + Date.now(), {cache: 'no-store'});
       if (!r.ok) return;
       RIVF.data = await r.json();
+      try { if (typeof DUELO_READY !== 'undefined' && DUELO_READY) duelRefresh(); } catch (e) {}   // V70
       try { PREV.cache = {}; renderRivals(); if (prevVisible()) renderPrevisao(); lazyRender('semana/capitao', renderCapH2H); } catch (e) { console.error(e); }
     } catch (e) { /* sem rivals.json: capitão pela regra da app */ }
   }
@@ -10130,6 +10185,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
       const d = await r.json();
       if (!d || !d.entries || !d.fixtures || (AV.d && AV.d.generated === d.generated)) return;
       AV.d = d; renderAoVivo();
+      try { if (typeof DUELO_READY !== 'undefined' && DUELO_READY) duelRefresh(); } catch (e) {}   // V70
     } catch (e) { /* sem aovivo.json: fica a mensagem "sem dados" */ }
   }
   renderAoVivo();
@@ -11113,7 +11169,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     } catch (e) { console.error(e); }
   }
   v53Texts();
-  var APP_VERSION = 'V69';
+  var APP_VERSION = 'V70';
   var TUT = {list: [], i: 0, mode: 'full', active: false, miss: []};
   const tutN = v => +(String(v || '').replace(/\D/g, '')) || 0;
   const tutSleep = ms => new Promise(r => setTimeout(r, ms));
@@ -11167,6 +11223,8 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
       {id: 'europa', ix: 'jogos/europa', since: 'V27', sel: '#eu-gw', t: 'Europa e descanso', d: () => 'Quem jogou a meio da semana e com quanto descanso chega à jornada (risco de rotação).'},
     ]},
     {id: 'rivais', t: 'Rivais', steps: [
+      {id: 'duelo70', ix: 'competicao/duelo', since: 'V70', sel: '#duelo-root .duel-card', t: 'Duelo Bruno vs Marco', d: () => 'Tu contra o outro gestor da família, jornada a jornada: os pontos esperados e a probabilidade de cada um ganhar antes do deadline, o resultado ao vivo durante a jornada, os jogadores que decidem o duelo e quem ganhou mais vezes na época. Também está num cartão no Resumo.'},
+      {id: 'palpites70', ix: 'competicao/duelo', since: 'V70', sel: '#duelo-root', t: 'Palpites da jornada', d: () => 'Antes de cada deadline, quatro palpites: quem faz mais pontos, o capitão do outro, o melhor jogador da jornada e quantos pontos vais fazer. Guardam-se sozinhos (e na nuvem, com o código do gestor); os do outro só aparecem depois do deadline. Quando a jornada acaba a app corrige-os com os dados oficiais e soma a classificação dos palpites (máximo 11 pontos por jornada).'},
       {id: 'classif', ix: 'competicao/classificacao', since: 'V22', sel: '#liga-standings-body', t: 'Classificação', d: () => `A liga clássica. Estás em ${tutSafe(() => tutRow().rank + '.º com ' + tutRow().pts + ' pts', '—')}.`},
       {id: 'previsao', ix: 'competicao/previsao', since: 'V27', sel: '#prev-horizon', t: 'Previsão da classificação', d: () => '6 000 simulações até à J11 ou à J19, e "tu vs os da frente": a probabilidade de passares cada um.'},
       {id: 'h2h', ix: 'competicao/h2h', since: 'V22', sel: '#h2h-vis, #h2h-stats, #marco-h2h-stats', t: 'H2H', d: () => `Resultados, calendário e o adversário desta jornada: ${GW_META.h2h[curMgr()].next}.`},
@@ -12322,7 +12380,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
   // ⚙ Definições (modo simples/completo, tema, tutorial). Tudo guardado no browser.
   // ===================================================================
   var V48 = {mode: 'completo'};
-  const SIMPLE_KEEP = {semana: ['resumo', 'onze', 'transferencias', 'noticias'], competicao: ['classificacao', 'liga'], mercado: ['pesquisa']};   // V64
+  const SIMPLE_KEEP = {semana: ['resumo', 'onze', 'transferencias', 'noticias'], competicao: ['classificacao', 'duelo', 'liga'], mercado: ['pesquisa']};   // V64
   const favK = () => 'fpl-favs-' + curMgr(), recK = () => 'fpl-recent-' + curMgr();
   // V64: os atalhos guardados com separadores antigos passam para o separador novo
   const v64Toks = L => (L || []).map(v64Tok).filter((t, i, a) => a.indexOf(t) === i);
@@ -13607,6 +13665,244 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
   var LAB_READY = true;
   window.labCmd = labCmd; window.labReport = labReport;
   lazyRender('mercado/lab', renderLab);
+  // ===================================================================
+  // V70 (10 dez 2026) — Duelo Bruno vs Marco e palpites da jornada. Rivais › Duelo + um cartão no Resumo.
+  // Palpites em localStorage 'fpl-palpites' = {bruno: {"15": {win, cap, top, pts, t}}, marco: {…}} — vão para a
+  // nuvem (NUVEM.CHAVES, 'mgr'): cada gestor só grava os dele (com o código), e lê os dos dois. Os do outro só
+  // aparecem depois do deadline. Corrigidos sozinhos com os dados oficiais (live.json, rivals.json, aovivo.json,
+  // ou o bloco de dados): quem fez mais pontos (menos hits), o capitão do outro, o melhor jogador e os teus pontos.
+  // ===================================================================
+  var PG_KEY = 'fpl-palpites';
+  var PG_NM = {bruno: 'Bruno', marco: 'Marco'};
+  var PG_PTS = {win: 3, cap: 2, top: 3, topNear: 1, pts: 3, ptsNear: 1};
+  function pgOther(m) { return m === 'bruno' ? 'marco' : 'bruno'; }
+  function pgLoad() { try { const o = JSON.parse(localStorage.getItem(PG_KEY) || 'null'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  function pgOf(m, g) { const o = pgLoad(); return (o[m] || {})[g] || null; }
+  function pgSet(m, g, k, v) {
+    const o = pgLoad(); o[m] = o[m] && typeof o[m] === 'object' ? o[m] : {};
+    const x = Object.assign({}, o[m][g] || {}); if (v === null || v === '' || v === undefined) delete x[k]; else x[k] = v;
+    x.t = Date.now(); o[m][g] = x;
+    try { localStorage.setItem(PG_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  const pgDone = x => !!(x && x.win && x.cap && x.top && x.pts != null);
+  function pgDeadline(g) {
+    if (g === GW_META.next) return Date.parse(GW_META.deadline);
+    const L = window.__LIVE, ev = L && (L.events || []).find(e => e.id === g);
+    return ev && ev.deadline ? Date.parse(ev.deadline) : null;
+  }
+  // a jornada dos palpites: a 1.ª com o deadline ainda por passar (se a app já a conhece)
+  function pgTarget() { for (let g = GW_META.next; g <= Math.min(38, GW_META.next + 2); g++) { const d = pgDeadline(g); if (d && d > Date.now()) return g; } return null; }
+  function pgOpen(g) { const d = pgDeadline(g); return !!d && d > Date.now(); }
+  // a jornada do duelo: a dos palpites, ou a que está a decorrer (deadline passado, ainda sem a seguinte)
+  function pgDuelGw() { return pgTarget() || GW_META.next; }
+  function pgFinal(g) {
+    const L = window.__LIVE, ev = L && (L.events || []).find(e => e.id === g);
+    if (ev) return !!ev.finished;
+    if (AV.d && +AV.d.event === g) return !!(AV.d.finished && AV.d.checked);
+    return g < GW_META.last || (g === GW_META.last && !GW_META.lastProvisional);
+  }
+  // pontos do gestor na jornada (menos hits); live = ainda a decorrer
+  function pgMgrPts(m, g) {
+    const e = CMP_ENTRY[m];
+    if (AV.d && +AV.d.event === g && AV.d.entries[e] && !(AV.d.finished && AV.d.checked)) { const t = avTeam(e); if (t) return {v: t.net, live: true}; }
+    const L = window.__LIVE, x = L && L.entries && L.entries[e];
+    const h = x && (x.history || []).find(r => r.event === g);
+    if (h) return {v: h.points - (h.event_transfers_cost || 0), live: false};
+    if (AV.d && +AV.d.event === g && AV.d.entries[e]) { const t = avTeam(e); if (t) return {v: t.net, live: false}; }
+    const H = (m === 'bruno' ? HISTORY : MARCO_HISTORY).find(r => r.gw === g);
+    return H && H.points != null ? {v: H.points, live: false} : null;
+  }
+  function pgCap(m, g) {
+    const e = CMP_ENTRY[m];
+    try { const R = typeof RIVF !== 'undefined' && RIVF.data && RIVF.data.entries && RIVF.data.entries[e]; if (R && R.gws && R.gws[g]) return R.gws[g].c; } catch (err) {}
+    const L = window.__LIVE, x = L && L.entries && L.entries[e];
+    if (x && x.picks && x.picks.event === g) return x.picks.captain;
+    if (AV.d && +AV.d.event === g && AV.d.entries[e]) { const p = AV.d.entries[e].picks.find(q => q[3]); if (p) return p[0]; }
+    if (GW_META.squadsGw === g && LEAGUE_SQUADS[e]) { const p = FULL_POOL_BY_NAME[LEAGUE_SQUADS[e].c]; if (p) return p.id; }
+    return null;
+  }
+  function pgPlayerPts(id, g) {
+    if (AV.d && +AV.d.event === g) { const a = AV.d.el[id]; if (a) return a[0] + (a[2] || 0); }
+    const p = FULL_POOL_BY_ID[id];
+    if (p && g <= GW_META.last && p.ptsGw && p.ptsGw[g - 1] != null) return p.ptsGw[g - 1];
+    try { const h = LAB.hist[g]; if (h && h.points && h.points[id]) return h.points[id][0]; } catch (e) {}
+    return null;
+  }
+  function pgTop(g) {
+    let best = -1, ids = [];
+    const consider = (id, v) => { if (v == null) return; if (v > best) { best = v; ids = [id]; } else if (v === best) ids.push(id); };
+    if (AV.d && +AV.d.event === g) Object.keys(AV.d.el).forEach(id => consider(+id, AV.d.el[id][0] + (AV.d.el[id][2] || 0)));
+    else if (g <= GW_META.last) FULL_POOL.forEach(p => consider(p.id, p.ptsGw ? p.ptsGw[g - 1] : null));
+    else { try { const h = LAB.hist[g]; if (h && h.points) Object.keys(h.points).forEach(id => consider(+id, h.points[id][0])); } catch (e) {} }
+    return best >= 0 ? {pts: best, ids} : null;
+  }
+  // corrige os palpites de m na jornada g (só quando a jornada acabou)
+  function pgScore(m, g) {
+    const x = pgOf(m, g); if (!x || !pgFinal(g)) return null;
+    const o = pgOther(m), pm = pgMgrPts(m, g), po = pgMgrPts(o, g), cap = pgCap(o, g), top = pgTop(g);
+    const out = {tot: 0, parts: {}};
+    if (x.win && pm && po) { const w = pm.v > po.v ? m : po.v > pm.v ? o : 'empate'; out.parts.win = x.win === w ? PG_PTS.win : 0; }
+    if (x.cap && cap) out.parts.cap = +x.cap === +cap ? PG_PTS.cap : 0;
+    if (x.top && top) { const v = pgPlayerPts(+x.top, g); out.parts.top = top.ids.includes(+x.top) ? PG_PTS.top : (v != null && v >= 10 ? PG_PTS.topNear : 0); }
+    if (x.pts != null && pm) { const d = Math.abs(+x.pts - pm.v); out.parts.pts = d <= 3 ? PG_PTS.pts : d <= 8 ? PG_PTS.ptsNear : 0; }
+    out.tot = Object.values(out.parts).reduce((a, b) => a + b, 0);
+    return out;
+  }
+  function pgTable() {
+    const o = pgLoad(), gs = [...new Set([...Object.keys(o.bruno || {}), ...Object.keys(o.marco || {})].map(Number))].filter(g => g > 0).sort((a, b) => a - b);
+    const rows = gs.map(g => ({g, fin: pgFinal(g), b: pgScore('bruno', g), m: pgScore('marco', g)}));
+    const tot = {bruno: 0, marco: 0}; rows.forEach(r => { if (r.b) tot.bruno += r.b.tot; if (r.m) tot.marco += r.m.tot; });
+    return {rows, tot};
+  }
+  // o duelo da época: pontos de cada jornada (menos hits)
+  function duelSeason() {
+    const R = [];
+    for (let g = 1; g <= Math.max(GW_META.last, (AV.d && +AV.d.event) || 0); g++) {
+      const b = pgMgrPts('bruno', g), m = pgMgrPts('marco', g); if (!b || !m) continue;
+      R.push({g, b: b.v, m: m.v, live: b.live || m.live});
+    }
+    const done = R.filter(r => !r.live), w = {bruno: 0, marco: 0, empate: 0};
+    done.forEach(r => { w[r.b > r.m ? 'bruno' : r.m > r.b ? 'marco' : 'empate']++; });
+    return {R, w, totB: done.reduce((s, r) => s + r.b, 0), totM: done.reduce((s, r) => s + r.m, 0)};
+  }
+  // previsão do duelo (plantéis de agora): pontos esperados, % de ganhar, diferenças
+  var DUEL_C = {};
+  function duelPreview(g) {
+    const gi = Math.max(0, HZ.indexOf(g));
+    const A = squadOf('bruno').filter(Boolean), B = squadOf('marco').filter(Boolean);
+    const key = g + '|' + A.map(p => p.id).join(',') + '|' + B.map(p => p.id).join(',');
+    if (DUEL_C.key === key) return DUEL_C.v;
+    const XA = pickXi(A, gi), XB = pickXi(B, gi);
+    const T = X => ({xi: X.xi, bench: [...X.benchGk, ...X.benchOut], caps: [{cap: X.cap, vice: X.vice, w: 1}]});
+    let pw = null;
+    try { if (gi === 0) { const S = labSim([T(XA), T(XB)], 7070); const r = labVs(S[0], S[1]); pw = {b: r.pw, d: r.pd, m: r.pl}; } } catch (e) { console.error(e); }
+    const ia = new Set(A.map(p => p.id)), ib = new Set(B.map(p => p.id));
+    const by = (L, set) => L.filter(p => !set.has(p.id)).sort((x, y) => epAt(y, gi) - epAt(x, gi));
+    const v = {gi, XA, XB, eA: xiValueW(A, gi), eB: xiValueW(B, gi), pw, onlyA: by(A, ib), onlyB: by(B, ia), both: A.filter(p => ib.has(p.id)).length};
+    DUEL_C = {key, v}; return v;
+  }
+  const pgN = id => { const p = FULL_POOL_BY_ID[id]; return p ? nwEsc(shortName(p.name)) : '—'; };
+  const pgPct = x => Math.round(x * 100) + '%';
+  function pgCloudTxt(m) {
+    const N = typeof NUVEM !== 'undefined' && NUVEM.N;
+    if (!N || !N.ativo) return 'Guardado neste aparelho.';
+    if (N.ok.includes(m)) return '☁️ Guardado — o ' + PG_NM[pgOther(m)] + ' vê-o depois do deadline.';
+    return `Fica só neste aparelho até desbloqueares o ${PG_NM[m]} (o ${PG_NM[pgOther(m)]} não o vê). <button type="button" class="btn small" data-pg-unlock="${m}">Desbloquear ${PG_NM[m]}</button>`;
+  }
+  // ---------- o cartão do duelo (Resumo e topo do separador) ----------
+  function duelCardHtml(full) {
+    const g = pgDuelGw(), S = duelSeason(), last = S.R.filter(r => !r.live).slice(-1)[0];
+    const liveRow = S.R.find(r => r.live && r.g === g);
+    let mid;
+    if (liveRow) {
+      mid = `<div class="duel-vs"><div class="duel-side${liveRow.b > liveRow.m ? ' lead' : ''}"><span class="duel-n">Bruno</span><span class="duel-big">${liveRow.b}</span></div><div class="duel-x"><span class="av-dot">AO VIVO</span></div><div class="duel-side${liveRow.m > liveRow.b ? ' lead' : ''}"><span class="duel-n">Marco</span><span class="duel-big">${liveRow.m}</span></div></div>`;
+    } else {
+      const P = duelPreview(g);
+      mid = `<div class="duel-vs"><div class="duel-side${P.eA > P.eB ? ' lead' : ''}"><span class="duel-n">Bruno</span><span class="duel-big">≈${f1(P.eA)}</span><span class="note">cap. ${pgN(P.XA.cap.id)}</span></div><div class="duel-x">vs</div><div class="duel-side${P.eB > P.eA ? ' lead' : ''}"><span class="duel-n">Marco</span><span class="duel-big">≈${f1(P.eB)}</span><span class="note">cap. ${pgN(P.XB.cap.id)}</span></div></div>`
+        + (P.pw ? `<div class="duel-bar" role="img" aria-label="Bruno ganha ${pgPct(P.pw.b)}, Marco ganha ${pgPct(P.pw.m)}"><span class="b" style="width:${(P.pw.b * 100).toFixed(1)}%"></span><span class="d" style="width:${(P.pw.d * 100).toFixed(1)}%"></span><span class="m" style="width:${(P.pw.m * 100).toFixed(1)}%"></span></div><p class="note duel-pw">Bruno ganha ${pgPct(P.pw.b)} das vezes · Marco ${pgPct(P.pw.m)}${P.pw.d >= 0.01 ? ` · empate ${pgPct(P.pw.d)}` : ''} (3 000 simulações, plantéis de agora)</p>` : '');
+    }
+    const me = curMgr(), tg = pgTarget(), mine = tg ? pgOf(me, tg) : null, his = tg ? pgOf(pgOther(me), tg) : null;
+    const pgLine = tg ? `<p class="duel-pg">${pgDone(mine) ? `✓ Os teus palpites da J${tg} estão feitos` : `<b>Faltam os teus palpites da J${tg}</b>`} · o ${PG_NM[pgOther(me)]} ${pgDone(his) ? 'já fez os dele ✓' : 'ainda não fez os dele'}</p>` : '';
+    const T = pgTable(), lead = T.tot.bruno === T.tot.marco ? 'empatados' : (T.tot.bruno > T.tot.marco ? 'Bruno' : 'Marco') + ' à frente';
+    return `<div class="card-head"><div><h2>⚔️ Duelo Bruno vs Marco · J${g}</h2><div class="card-sub">${liveRow ? 'Pontos ao vivo (menos hits)' : 'Pontos esperados com os plantéis de agora; muda se alguém fizer trocas'}</div></div></div>
+      ${mid}
+      <p class="duel-season">${last ? `J${last.g}: <b>${last.b > last.m ? 'ganhou o Bruno' : last.m > last.b ? 'ganhou o Marco' : 'empate'}</b>, ${Math.max(last.b, last.m)}-${Math.min(last.b, last.m)}. ` : ''}Na época: Bruno <b>${S.w.bruno}</b> · Marco <b>${S.w.marco}</b>${S.w.empate ? ` · ${S.w.empate} empate${S.w.empate > 1 ? 's' : ''}` : ''} (pontos: ${S.totB}-${S.totM}).${T.rows.some(r => r.b || r.m) ? ` Palpites: Bruno ${T.tot.bruno} · Marco ${T.tot.marco} (${lead}).` : ''}</p>
+      ${pgLine}
+      ${full ? '' : `<div class="duel-acts"><button type="button" class="btn${tg && !pgDone(mine) ? ' primary' : ''}" data-goto="competicao" data-goto-sub="duelo">${tg && !pgDone(mine) ? 'Fazer os palpites' : 'Ver o duelo e os palpites'}</button></div>`}`;
+  }
+  function renderDuelResumo() {
+    const el = document.getElementById('duelo-resumo'); if (!el) return;
+    try { el.innerHTML = duelCardHtml(false); el.hidden = false; } catch (e) { console.error(e); el.hidden = true; }
+  }
+  // ---------- o formulário dos palpites ----------
+  function pgFormHtml(m, g) {
+    const o = pgOther(m), x = pgOf(m, g) || {}, gi = Math.max(0, HZ.indexOf(g));
+    const ep = p => f1(epAt(p, gi));
+    const other = squadOf(o).filter(Boolean).slice().sort((a, b) => epAt(b, gi) - epAt(a, gi));
+    const top = FULL_POOL.filter(p => p.status !== 'u' && epAt(p, gi) > 0).sort((a, b) => epAt(b, gi) - epAt(a, gi)).slice(0, 60);
+    if (x.top && !top.some(p => p.id === +x.top) && FULL_POOL_BY_ID[x.top]) top.push(FULL_POOL_BY_ID[x.top]);
+    const opt = (p, sel) => `<option value="${p.id}"${+sel === p.id ? ' selected' : ''}>${nwEsc(shortName(p.name))} (${SHORT(p.team)}) · ≈${ep(p)}</option>`;
+    const seg = ['bruno', 'empate', 'marco'].map(k => `<button type="button" class="seg-btn" data-pg="win" data-v="${k}" aria-pressed="${x.win === k}">${k === 'empate' ? 'Empate' : PG_NM[k]}</button>`).join('');
+    return `<div class="pg-form" data-pg-gw="${g}">
+      <div class="pg-q"><div class="pg-l"><b>1. Quem faz mais pontos na J${g}?</b><span class="note">${PG_PTS.win} pts · conta com os hits</span></div><div class="seg pg-seg">${seg}</div></div>
+      <div class="pg-q"><div class="pg-l"><b>2. Quem vai ser o capitão do ${PG_NM[o]}?</b><span class="note">${PG_PTS.cap} pts</span></div>
+        <select class="pg-sel" data-pg="cap"><option value="">Escolhe…</option><optgroup label="Plantel do ${PG_NM[o]} (pontos esperados)">${other.map(p => opt(p, x.cap)).join('')}</optgroup></select></div>
+      <div class="pg-q"><div class="pg-l"><b>3. Quem vai ser o melhor jogador da J${g}?</b><span class="note">${PG_PTS.top} pts se fizer mais pontos do que todos (empates contam) · ${PG_PTS.topNear} pt se fizer 10 ou mais</span></div>
+        <select class="pg-sel" data-pg="top"><option value="">Escolhe…</option>${top.map(p => opt(p, x.top)).join('')}</select></div>
+      <div class="pg-q"><div class="pg-l"><b>4. Quantos pontos vais fazer?</b><span class="note">${PG_PTS.pts} pts se acertares com 3 de diferença · ${PG_PTS.ptsNear} pt com 8</span></div>
+        <input class="pg-num" type="number" inputmode="numeric" min="0" max="250" data-pg="pts" value="${x.pts != null ? x.pts : ''}" placeholder="ex.: 55"></div>
+      <p class="note pg-cloud">${pgDone(x) ? '✓ Palpites completos. ' : 'Guarda-se sozinho à medida que escolhes. '}${pgCloudTxt(m)} Podes mudar até ao deadline (${nwEsc(GW_META.next === g ? GW_META.deadlineLabel : 'J' + g)}).</p>
+    </div>`;
+  }
+  // os palpites dos dois numa jornada fechada (ou já depois do deadline)
+  function pgGwHtml(g) {
+    const fin = pgFinal(g), xb = pgOf('bruno', g) || {}, xm = pgOf('marco', g) || {}, sb = pgScore('bruno', g), sm = pgScore('marco', g);
+    const pb = pgMgrPts('bruno', g), pm = pgMgrPts('marco', g), top = fin ? pgTop(g) : null;
+    const cell = (x, s, k, txt) => `<td>${x[k] != null && x[k] !== '' ? txt : '<span class="note">—</span>'}${s && s.parts[k] != null ? ` <span class="pg-pt${s.parts[k] ? ' ok' : ''}">${s.parts[k] ? '+' + s.parts[k] : '0'}</span>` : ''}</td>`;
+    const winTxt = v => v === 'empate' ? 'Empate' : PG_NM[v] || '—';
+    const real = {
+      win: pb && pm ? (pb.v > pm.v ? 'Bruno' : pm.v > pb.v ? 'Marco' : 'Empate') + ` (${pb.v}-${pm.v}${pb.live ? ', ao vivo' : ''})` : '—',
+      capM: (c => c ? pgN(c) : '—')(pgCap('marco', g)), capB: (c => c ? pgN(c) : '—')(pgCap('bruno', g)),
+      top: top ? top.ids.slice(0, 3).map(pgN).join(', ') + ` (${top.pts})` : '—'};
+    return `<div class="table-scroll"><table class="pg-tab"><thead><tr><th>J${g}</th><th>Bruno</th><th>Marco</th><th>${fin ? 'O que aconteceu' : 'Por agora'}</th></tr></thead><tbody>
+      <tr><td>Quem faz mais pontos</td>${cell(xb, sb, 'win', winTxt(xb.win))}${cell(xm, sm, 'win', winTxt(xm.win))}<td>${real.win}</td></tr>
+      <tr><td>Capitão do outro</td>${cell(xb, sb, 'cap', pgN(xb.cap) + ' <span class="note">(do Marco)</span>')}${cell(xm, sm, 'cap', pgN(xm.cap) + ' <span class="note">(do Bruno)</span>')}<td>Marco: ${real.capM}<br>Bruno: ${real.capB}</td></tr>
+      <tr><td>Melhor jogador</td>${cell(xb, sb, 'top', pgN(xb.top) + (fin && xb.top ? ` <span class="note">(${pgPlayerPts(+xb.top, g) ?? '?'})</span>` : ''))}${cell(xm, sm, 'top', pgN(xm.top) + (fin && xm.top ? ` <span class="note">(${pgPlayerPts(+xm.top, g) ?? '?'})</span>` : ''))}<td>${real.top}</td></tr>
+      <tr><td>Pontos do próprio</td>${cell(xb, sb, 'pts', nwEsc(xb.pts))}${cell(xm, sm, 'pts', nwEsc(xm.pts))}<td>Bruno ${pb ? pb.v : '—'} · Marco ${pm ? pm.v : '—'}</td></tr>
+      ${fin ? `<tr class="pg-sum"><td><b>Total</b></td><td><b>${sb ? sb.tot : 0}</b></td><td><b>${sm ? sm.tot : 0}</b></td><td></td></tr>` : ''}
+    </tbody></table></div>${fin ? '' : '<p class="note">A correção é feita sozinha quando a jornada acabar.</p>'}`;
+  }
+  function renderDuelo() {
+    const root = document.getElementById('duelo-root'); if (!root) return;
+    const m = curMgr(), o = pgOther(m), tg = pgTarget(), g = pgDuelGw(), P = duelPreview(g), S = duelSeason(), T = pgTable();
+    const cards = (L, set) => L.length ? playerCards(L.slice(0, 3), p => ({note: `≈${f1(epAt(p, P.gi))} pts na J${g}${set && set.has(p.id) ? ' · no onze' : ''}`})) : '<p class="note">Nenhum.</p>';
+    const xiA = new Set(P.XA.xi.map(p => p.id)), xiB = new Set(P.XB.xi.map(p => p.id));
+    let h = `<section class="card duel-card">${duelCardHtml(true)}</section>`;
+    // palpites
+    if (tg) {
+      const his = pgOf(o, tg);
+      h += `<section class="card" id="pg-card"><div class="card-head"><div><h2>Os teus palpites da J${tg} · ${PG_NM[m]}</h2><div class="card-sub">Estás a jogar como <b>${PG_NM[m]}</b> (muda no topo). O ${PG_NM[o]} ${pgDone(his) ? '<b>já fez os dele ✓</b>' : 'ainda não fez os dele'} — vês o que escolheu depois do deadline.</div></div></div>${pgFormHtml(m, tg)}</section>`;
+    }
+    const shown = [...new Set([...(tg ? [] : [g]), ...T.rows.map(r => r.g)])].filter(x => x !== tg && !pgOpen(x)).sort((a, b) => b - a);
+    if (shown.length) {
+      const cur = shown[0];
+      h += `<section class="card"><div class="card-head"><div><h2>Palpites da J${cur}</h2><div class="card-sub">${pgFinal(cur) ? 'Corrigidos com os dados oficiais da FPL.' : 'O deadline já passou: já se vê o que cada um escolheu.'}</div></div></div>${pgGwHtml(cur)}
+        ${shown.length > 1 ? `<details class="pg-old"><summary>Jornadas anteriores</summary>${shown.slice(1).map(pgGwHtml).join('')}</details>` : ''}</section>`;
+    }
+    // classificação dos palpites
+    const rowsF = T.rows.filter(r => r.fin && (r.b || r.m));
+    h += `<section class="card"><div class="card-head"><div><h2>Classificação dos palpites</h2><div class="card-sub">Por jornada: quem ganha ${PG_PTS.win} · capitão do outro ${PG_PTS.cap} · melhor jogador ${PG_PTS.top} (ou ${PG_PTS.topNear} se fizer 10+) · os teus pontos ${PG_PTS.pts} (±3) ou ${PG_PTS.ptsNear} (±8). Máximo 11 por jornada.</div></div></div>
+      ${rowsF.length ? `<div class="duel-vs small"><div class="duel-side${T.tot.bruno > T.tot.marco ? ' lead' : ''}"><span class="duel-n">Bruno</span><span class="duel-big">${T.tot.bruno}</span></div><div class="duel-x">pts</div><div class="duel-side${T.tot.marco > T.tot.bruno ? ' lead' : ''}"><span class="duel-n">Marco</span><span class="duel-big">${T.tot.marco}</span></div></div>
+        <div class="table-scroll"><table class="pg-tab"><thead><tr><th>Jornada</th><th class="num">Bruno</th><th class="num">Marco</th></tr></thead><tbody>${rowsF.slice().reverse().map(r => `<tr><td>J${r.g}</td><td class="num">${r.b ? r.b.tot : '—'}</td><td class="num">${r.m ? r.m.tot : '—'}</td></tr>`).join('')}</tbody></table></div>`
+        : `<p class="note">Ainda não há jornadas corrigidas. A primeira conta quando a J${tg || g} acabar.</p>`}</section>`;
+    // diferenças
+    h += `<section class="card"><div class="card-head"><div><h2>O que decide o duelo da J${g}</h2><div class="card-sub">${P.both} jogadores em comum (esses anulam-se). Os 3 de cada lado que só um tem, por pontos esperados:</div></div></div>
+      <div class="duel-cols"><div><h3>Só o Bruno tem</h3>${cards(P.onlyA, xiA)}</div><div><h3>Só o Marco tem</h3>${cards(P.onlyB, xiB)}</div></div></section>`;
+    // a época
+    h += `<section class="card"><div class="card-head"><div><h2>O duelo na época</h2><div class="card-sub">Pontos de cada jornada, menos hits. Bruno ${S.w.bruno} · Marco ${S.w.marco}${S.w.empate ? ` · ${S.w.empate} empate${S.w.empate > 1 ? 's' : ''}` : ''} · total ${S.totB}-${S.totM}</div></div></div>
+      <div class="duel-strip">${S.R.map(r => `<span class="ds ${r.b > r.m ? 'b' : r.m > r.b ? 'm' : 'e'}${r.live ? ' live' : ''}" title="J${r.g}: Bruno ${r.b} - ${r.m} Marco"><i>J${r.g}</i>${r.b}-${r.m}</span>`).join('')}</div>
+      <p class="note">Azul: ganhou o Bruno · laranja: ganhou o Marco · cinzento: empate.</p></section>`;
+    root.innerHTML = h;
+  }
+  function duelRefresh() {
+    try { renderDuelResumo(); } catch (e) { console.error(e); }
+    try { lazyRender('competicao/duelo', renderDuelo); } catch (e) { console.error(e); }
+  }
+  // gravar os palpites (sem botão: guarda à medida que se escolhe)
+  document.addEventListener('click', ev => {
+    const u = ev.target.closest('[data-pg-unlock]'); if (u) { try { NUVEM.desbloqueia(u.dataset.pgUnlock).then(() => duelRefresh()); } catch (e) {} return; }
+    const b = ev.target.closest('.pg-form [data-pg="win"]'); if (!b) return;
+    const g = +b.closest('.pg-form').dataset.pgGw; if (!pgOpen(g)) { duelRefresh(); return; }
+    pgSet(curMgr(), g, 'win', b.dataset.v); duelRefresh();
+  });
+  document.addEventListener('change', ev => {
+    const s = ev.target.closest('.pg-form [data-pg]'); if (!s || s.dataset.pg === 'win') return;
+    const g = +s.closest('.pg-form').dataset.pgGw; if (!pgOpen(g)) { duelRefresh(); return; }
+    let v = s.value; if (s.dataset.pg === 'pts') { v = v === '' ? null : Math.max(0, Math.min(250, Math.round(+v))); if (Number.isNaN(v)) v = null; } else v = v ? +v : null;
+    pgSet(curMgr(), g, s.dataset.pg, v); duelRefresh();
+  });
+  var DUELO_READY = true;
+  duelRefresh();
   // ===== Navegação: menu lateral (áreas) + sub-abas (temas dentro de cada área) =====
   const views = [...document.querySelectorAll('.view[data-view]')];
   const viewNames = views.map(v => v.dataset.view);

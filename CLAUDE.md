@@ -61,6 +61,10 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 - Desligada nos testes (Playwright); para testar: `window.__NUVEM_DB = 'http://127.0.0.1:<porta>'` antes de a página carregar, com um servidor que imite a API REST do Firebase. Esta sessão não chega ao Firebase verdadeiro.
 - Novas chaves a guardar em todos os aparelhos: acrescentar ao `CHAVES` (`'mgr'` = objeto `{bruno, marco}`, `'mgr:<gestor>'` = a chave toda é de um gestor, `'comum'`).
 
+## Duelo e palpites (V70)
+- Rivais › Duelo (+ cartão «⚔️ Duelo» no Resumo): Bruno vs Marco na próxima jornada (pontos esperados, % de ganhar com `labSim`, quem só um tem), ao vivo com o `aovivo.json`, e a época jornada a jornada (pontos menos hits).
+- Palpites por jornada (quem faz mais pontos 3 · capitão do outro 2 · melhor jogador 3, ou 1 se fizer 10+ · os teus pontos 3 com ±3, 1 com ±8): `localStorage` `fpl-palpites` = `{bruno: {"15": {win, cap, top, pts}}, marco: …}`, na nuvem (`CHAVES`, `'mgr'`). Fecham no deadline; os do outro só se mostram depois. Corrigidos sozinhos (`pgScore`) com `live.json`/`rivals.json`/`aovivo.json` ou o bloco de dados. Código: bloco «V70» do 2.º `<script>` (`duelRefresh`, `renderDuelo`), cópias em `_build/patches/duelo70.js`/`.css` (`patch70.py`). Teste da nuvem: `python3 _build/scripts/test_nuvem_palpites.py` (servidor de imitação, sem códigos).
+
 ## Laboratório (V62) — experimentar equipas e segui-las
 Jogadores › Laboratório: o utilizador experimenta equipas sem mexer na equipa verdadeira. **Nada no Laboratório escreve no `SQUAD_STATE`, no registo nem no plano** (sexta lição) — uma experiência nunca é uma transferência feita.
 - **Onde ficam:** as experiências criadas na app ficam no browser (`localStorage` `fpl-lab`, separadas para o Bruno e o Marco; "Exportar"/"Importar" passam-nas para outro dispositivo com um código). As criadas pelo Claude Code ficam em **`lab/experiments.json`** e aparecem em todos os dispositivos (na app são só de leitura, com o botão "Copiar para as minhas experiências").
