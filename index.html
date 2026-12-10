@@ -2200,6 +2200,12 @@
   :root:not([data-theme="light"]) .dp-side.bruno .dp-h { color: #A98BE0; } :root:not([data-theme="light"]) .dp-side.marco .dp-h { color: #3CC2B9; }
   :root:not([data-theme="light"]) .dp-side.bruno .dp-pitch { box-shadow: inset 0 0 0 2px #A98BE0; } :root:not([data-theme="light"]) .dp-side.marco .dp-pitch { box-shadow: inset 0 0 0 2px #3CC2B9; }
   }
+  /* V75b: as Definições abrem dentro do ecrã — no telemóvel por baixo do topo, com a largura do ecrã (saíam pela direita); no computador para a direita do ⚙ */
+  @media (min-width: 961px) { .set-pop { right: auto; left: 0; } }
+  @media (max-width: 960px) {
+    .statusbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .set-pop { position: fixed; top: 72px; left: 12px; right: 12px; width: auto; max-width: 480px; margin: 0 auto; max-height: calc(100dvh - 160px); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 16px 40px -12px rgba(28, 21, 40, .45); }
+  }
 </style>
 </head>
 <body>
