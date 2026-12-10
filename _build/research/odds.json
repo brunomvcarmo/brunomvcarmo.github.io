@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "collected": "2026-12-05",
+  "collected": "2026-12-10",
   "gameweek": 15,
   "notes": [
-   "Odds decimais da bet365 nas páginas de cada jogo do kickoff.co.uk, lidas a 2026-12-05.",
+   "Odds decimais da bet365 nas páginas de cada jogo do kickoff.co.uk, lidas a 2026-12-10.",
    "cs_home/cs_away sem preço direto; win_to_nil como aproximação."
   ]
  },
@@ -12,141 +12,141 @@
    "home": "Fulham",
    "away": "Brentford",
    "odds": {
-    "home": 2.55,
+    "home": 3.2,
     "draw": 3.4,
-    "away": 2.55
+    "away": 2.25
    },
    "over25": 1.73,
    "under25": 2.1,
-   "btts_yes": 1.57,
-   "btts_no": 2.25,
+   "btts_yes": 1.62,
+   "btts_no": 2.2,
    "cs_home": null,
    "cs_away": null,
-   "win_to_nil_home": 5.0,
-   "win_to_nil_away": 5.0,
+   "win_to_nil_home": 6.0,
+   "win_to_nil_away": 4.33,
    "source": "bet365 via kickoff.co.uk",
    "url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/fulham-vs-brentford/",
-   "date": "2026-12-05"
+   "date": "2026-12-10"
   },
   {
    "home": "Ipswich Town",
    "away": "Newcastle",
    "odds": {
-    "home": 3.0,
+    "home": 3.6,
     "draw": 3.6,
-    "away": 2.15
+    "away": 2.0
    },
-   "over25": 1.62,
-   "under25": 2.3,
-   "btts_yes": 1.5,
-   "btts_no": 2.5,
+   "over25": 1.67,
+   "under25": 2.2,
+   "btts_yes": 1.57,
+   "btts_no": 2.25,
    "cs_home": null,
    "cs_away": null,
-   "win_to_nil_home": 6.5,
-   "win_to_nil_away": 4.5,
+   "win_to_nil_home": 8.0,
+   "win_to_nil_away": 4.0,
    "source": "bet365 via kickoff.co.uk",
    "url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/ipswich-vs-newcastle/",
-   "date": "2026-12-05"
+   "date": "2026-12-10"
   },
   {
    "home": "Liverpool",
    "away": "Leeds",
    "odds": {
-    "home": 1.73,
-    "draw": 3.8,
-    "away": 4.5
+    "home": 1.8,
+    "draw": 3.75,
+    "away": 4.33
    },
-   "over25": 1.67,
-   "under25": 2.2,
+   "over25": 1.73,
+   "under25": 2.1,
    "btts_yes": 1.67,
    "btts_no": 2.1,
    "cs_home": null,
    "cs_away": null,
-   "win_to_nil_home": 3.25,
+   "win_to_nil_home": 3.4,
    "win_to_nil_away": 9.0,
    "source": "bet365 via kickoff.co.uk",
    "url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/liverpool-vs-leeds-united/",
-   "date": "2026-12-05"
+   "date": "2026-12-10"
   },
   {
    "home": "Man City",
    "away": "Chelsea",
    "odds": {
-    "home": 1.5,
-    "draw": 4.5,
-    "away": 5.5
+    "home": 1.6,
+    "draw": 4.33,
+    "away": 5.0
    },
    "over25": 1.44,
    "under25": 2.75,
-   "btts_yes": 1.53,
-   "btts_no": 2.38,
+   "btts_yes": 1.5,
+   "btts_no": 2.5,
    "cs_home": null,
    "cs_away": null,
-   "win_to_nil_home": 3.25,
-   "win_to_nil_away": 13.0,
+   "win_to_nil_home": 3.4,
+   "win_to_nil_away": 11.0,
    "source": "bet365 via kickoff.co.uk",
    "url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/man-city-vs-chelsea/",
-   "date": "2026-12-05"
+   "date": "2026-12-10"
   },
   {
    "home": "Arsenal",
    "away": "Bournemouth",
    "odds": {
-    "home": 1.6,
+    "home": 1.57,
     "draw": 3.9,
-    "away": 5.25
+    "away": 6.0
    },
-   "over25": 1.73,
-   "under25": 2.1,
+   "over25": 1.8,
+   "under25": 2.0,
    "btts_yes": 1.8,
    "btts_no": 1.95,
    "cs_home": null,
    "cs_away": null,
-   "win_to_nil_home": 2.75,
-   "win_to_nil_away": 10.0,
+   "win_to_nil_home": 2.62,
+   "win_to_nil_away": 11.0,
    "source": "bet365 via kickoff.co.uk",
    "url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/arsenal-vs-bournemouth/",
-   "date": "2026-12-05"
+   "date": "2026-12-10"
   },
   {
    "home": "Brighton",
    "away": "Everton",
    "odds": {
-    "home": 1.57,
-    "draw": 3.9,
-    "away": 5.0
+    "home": 1.67,
+    "draw": 3.8,
+    "away": 5.25
    },
    "over25": 1.73,
    "under25": 2.1,
-   "btts_yes": 1.75,
-   "btts_no": 2.0,
+   "btts_yes": 1.7,
+   "btts_no": 2.05,
    "cs_home": null,
    "cs_away": null,
-   "win_to_nil_home": 2.75,
+   "win_to_nil_home": 3.0,
    "win_to_nil_away": 10.0,
    "source": "bet365 via kickoff.co.uk",
    "url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/brighton-vs-everton/",
-   "date": "2026-12-05"
+   "date": "2026-12-10"
   },
   {
    "home": "Sunderland",
    "away": "Nott'm Forest",
    "odds": {
-    "home": 3.1,
-    "draw": 3.25,
-    "away": 2.3
+    "home": 3.3,
+    "draw": 3.0,
+    "away": 2.38
    },
-   "over25": 2.1,
-   "under25": 1.73,
-   "btts_yes": 1.91,
-   "btts_no": 1.91,
+   "over25": 2.38,
+   "under25": 1.57,
+   "btts_yes": 2.0,
+   "btts_no": 1.75,
    "cs_home": null,
    "cs_away": null,
    "win_to_nil_home": 5.0,
    "win_to_nil_away": 3.75,
    "source": "bet365 via kickoff.co.uk",
    "url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/sunderland-vs-nottingham-forest/",
-   "date": "2026-12-05"
+   "date": "2026-12-10"
   },
   {
    "home": "Coventry City",
@@ -154,7 +154,7 @@
    "odds": {
     "home": 3.6,
     "draw": 3.8,
-    "away": 1.85
+    "away": 1.95
    },
    "over25": 1.62,
    "under25": 2.3,
@@ -163,50 +163,50 @@
    "cs_home": null,
    "cs_away": null,
    "win_to_nil_home": 8.0,
-   "win_to_nil_away": 3.75,
+   "win_to_nil_away": 4.0,
    "source": "bet365 via kickoff.co.uk",
    "url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/coventry-vs-aston-villa/",
-   "date": "2026-12-05"
+   "date": "2026-12-10"
   },
   {
    "home": "Crystal Palace",
    "away": "Man Utd",
    "odds": {
-    "home": 3.3,
+    "home": 3.4,
     "draw": 3.9,
     "away": 2.0
    },
-   "over25": 1.57,
-   "under25": 2.38,
-   "btts_yes": 1.53,
-   "btts_no": 2.38,
+   "over25": 1.53,
+   "under25": 2.5,
+   "btts_yes": 1.5,
+   "btts_no": 2.5,
    "cs_home": null,
    "cs_away": null,
-   "win_to_nil_home": 7.0,
-   "win_to_nil_away": 4.0,
+   "win_to_nil_home": 8.0,
+   "win_to_nil_away": 4.33,
    "source": "bet365 via kickoff.co.uk",
    "url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/crystal-palace-vs-man-united/",
-   "date": "2026-12-05"
+   "date": "2026-12-10"
   },
   {
    "home": "Hull City",
    "away": "Spurs",
    "odds": {
     "home": 4.75,
-    "draw": 3.9,
-    "away": 1.65
+    "draw": 3.7,
+    "away": 1.75
    },
-   "over25": 1.73,
-   "under25": 2.1,
-   "btts_yes": 1.7,
-   "btts_no": 2.05,
+   "over25": 1.8,
+   "under25": 2.0,
+   "btts_yes": 1.75,
+   "btts_no": 2.0,
    "cs_home": null,
    "cs_away": null,
    "win_to_nil_home": 9.0,
    "win_to_nil_away": 3.0,
    "source": "bet365 via kickoff.co.uk",
    "url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/hull-vs-tottenham/",
-   "date": "2026-12-05"
+   "date": "2026-12-10"
   }
  ],
  "odds_overview_source": {

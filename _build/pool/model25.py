@@ -138,15 +138,15 @@ def external(pid, g, X):
     return sum(vals) / len(vals) if vals else None
 
 # ---- own reading for the next gameweek (availability / minutes), each with a reason shown in the app ----
-# J12 (24 nov 2026; deadline sex 27 nov 18:30, Europa a 24-26 nov): fontes = API oficial (estado, minutos J9-J11),
-# RotoWire (onzes prováveis), FF Scout (23 nov), Sports Mole. O Raya (50%) fica com o estado oficial da FPL.
+# J15 (10 dez 2026; deadline sáb 12 dez 13:30): fontes = API oficial (estado, minutos J12-J14), Sports Mole/This is
+# Anfield (Van Dijk, Iraola 9 dez), FF Scout (castigos, 8 dez). Estados de lesão ficam com a FPL (Van Dijk 75%).
 READING = {
-    'Rayan Cherki': (0.8, 'Continua a rodar no City: 35, 90 e 20 minutos nas J9-J11 (API oficial).'),
-    'William Saliba': (0.5, 'Recuperado das costas, mas ainda sem jogos oficiais: o Arteta quer dar-lhe minutos aos poucos (23 nov).'),
-    'Dominic Solanke-Mitchell': (0.8, '25, 65 e 47 minutos nas três últimas: o Spurs tem rodado o ponta de lança.'),
+    'Jérémy Doku': (0.75, '66, 81 e 24 minutos nas J12-J14 (API oficial): tem jogado cada vez menos.'),
+    'Bryan Mbeumo': (0.75, '45, 45 e 75 minutos nas J12-J14 (API oficial): tem saído cedo nos últimos jogos.'),
+    'Riccardo Calafiori': (0.7, '45, 0 e 60 minutos nas J12-J14 (API oficial): o Arsenal tem rodado a defesa.'),
     'Martin Dubravka': (0.05, '2.º guarda-redes: só joga se o titular falhar.'),
 }
-READ_KIND = {'Martin Dubravka': 'role', 'Rayan Cherki': 'role'}
+READ_KIND = {'Martin Dubravka': 'role', 'Jérémy Doku': 'role', 'Bryan Mbeumo': 'role', 'Riccardo Calafiori': 'role'}
 # ---- V27 (15 out): descanso depois de jogos a meio da semana (Europa e Taça da Liga), para todas as jornadas ----
 # Substitui o antigo EURO_THU (só Palace/Sunderland/Bournemouth na J7). Fator por jogo da PL, conforme as horas
 # desde o jogo a meio da semana anterior da equipa: Europa <72 h ×0.95, 72-96 h ×0.98; Taça da Liga metade do

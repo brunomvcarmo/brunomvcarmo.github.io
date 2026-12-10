@@ -1,80 +1,125 @@
 {
  "_como": "Notícias da semana para Esta semana › Notícias (V61). Escritas à mão com pesquisa na web: o que os treinadores disseram, lesões, seleções, castigos, calendário. Só notícias; pontos e estados oficiais vêm da API da FPL. Campos: d (data da notícia, AAAA-MM-DD), tag (selecoes | lesao | treinador | castigo | calendario | mercado), imp (3 = pode mudar uma decisão desta jornada, 2 = importante, 1 = para saber), t (título), x (texto, simples), ids (ids da FPL dos jogadores), src (nome da fonte), url. Depois de mudar: py -X utf8 _build/pool/noticias.py (escreve a const NEWS no index.html; o gen25.py também a escreve).",
- "updated": "2026-12-05",
- "gw": 14,
+ "updated": "2026-12-10",
+ "gw": 15,
  "items": [
   {
-   "d": "2026-12-05",
+   "d": "2026-12-10",
    "tag": "calendario",
-   "imp": 2,
-   "t": "J14 em curso; deadline da J15 sábado 12 dez às 13:30",
-   "x": "O deadline da J14 foi hoje às 11:00. A J15 tem o deadline no sábado 12 dez às 13:30 em Lisboa. A sugestão de trocas para a J15 sai quando a J14 acabar, com os dados de toda a jornada.",
+   "imp": 3,
+   "t": "Deadline da J15: sábado 12 dez às 13:30",
+   "x": "A J15 começa no sábado às 15:00 (Fulham-Brentford, Ipswich-Newcastle, Liverpool-Leeds) e o Man City-Chelsea é às 17:30. O Arsenal-Bournemouth é no domingo e o Hull-Tottenham fecha a jornada na segunda à noite. Depois há jornadas a 19, 26 e 29 dez e a 1 jan: é a altura de mais rotação.",
    "ids": [],
    "src": "FPL (calendário oficial)",
    "url": "https://fantasy.premierleague.com/fixtures"
   },
   {
-   "d": "2026-12-04",
+   "d": "2026-12-09",
    "tag": "lesao",
    "imp": 2,
-   "t": "Man City sem lesionados; Saka e Zubimendi ainda fora no Arsenal",
-   "x": "As antevisões da J14 dão o City com o plantel todo disponível (Haaland, Doku). No Arsenal, o Saka e o Zubimendi continuam de fora.",
+   "t": "Van Dijk em dúvida para o Liverpool-Leeds",
+   "x": "O capitão do Liverpool acabou o jogo com o Chelsea com dores e o joelho inchou; falhou a derrota no Porto (2-1). O Iraola disse estar «esperançado» para sábado, sem garantir. A FPL dá-lhe 75%.",
    "ids": [
-    411,
-    400,
-    12
+    356
    ],
-   "src": "Premier League News Now",
-   "url": "https://premierleaguenewsnow.com/2026/12/05/fpl-gameweek-14-injury-news-team-news/"
+   "src": "Rousing The Kop / Sports Mole",
+   "url": "https://www.rousingthekop.com/2026/12/09/iraola-updates-on-virgil-van-dijk-injury-after-missing-porto/"
+  },
+  {
+   "d": "2026-12-08",
+   "tag": "castigo",
+   "imp": 2,
+   "t": "Liverpool sem Mac Allister nem Barcola contra o Leeds",
+   "x": "O Barcola foi expulso (dois amarelos) em Stamford Bridge e o Mac Allister viu o 5.º amarelo: os dois falham só a J15 e voltam contra o Tottenham a 19 dez. Também castigados na J15: Dedić e Bassey; o Meunier cumpre o último dos três jogos.",
+   "ids": [
+    627,
+    372,
+    593,
+    257,
+    541
+   ],
+   "src": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/who-is-close-to-a-ban-or-suspended-in-fpl-gameweek-15-2"
   },
   {
    "d": "2026-12-04",
    "tag": "lesao",
    "imp": 1,
-   "t": "Liverpool: Gakpo e Gravenberch continuam de fora; Kerkez recuperado",
-   "x": "O Gakpo e o Gravenberch devem continuar fora e o Ekitike não está disponível. O Kerkez já está bem depois de uma pancada.",
+   "t": "Saka ainda a semanas de voltar",
+   "x": "O Arteta disse que o Saka ainda não treina com a equipa. A FPL dá regresso a 20 dez; há quem aponte para o Crystal Palace a 27 dez. O Zubimendi pode voltar já contra o Bournemouth (FPL: 13 dez).",
    "ids": [
-    367,
-    371,
-    358
+    12,
+    19
    ],
-   "src": "Premier League News Now",
-   "url": "https://premierleaguenewsnow.com/2026/12/05/fpl-gameweek-14-injury-news-team-news/"
+   "src": "The False 9",
+   "url": "https://thefalse9.com/2026/12/bukayo-saka-injury-update-spurs-burnout-warning-4-december.html"
   },
   {
-   "d": "2026-12-04",
-   "tag": "castigo",
+   "d": "2026-12-10",
+   "tag": "lesao",
    "imp": 1,
-   "t": "Maguire volta do castigo; Delap castigado na J14",
-   "x": "O Maguire já cumpriu o jogo de castigo. O Delap falha a J14 por castigo e o McAtee fica cerca de quatro semanas de fora (posterior da coxa, lesionou-se no aquecimento).",
-   "ids": [
-    418
-   ],
-   "src": "Fantasy Football Scout",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2"
-  },
-  {
-   "d": "2026-12-04",
-   "tag": "treinador",
-   "imp": 1,
-   "t": "Man Utd: Sesko, Rashford, Baleba e Ugarte ainda fora",
-   "x": "Os quatro continuam lesionados e sem data de regresso anunciada.",
+   "t": "Man Utd: Šeško fora; Mainoo e Rashford a 75%",
+   "x": "O Šeško tem uma lesão na canela sem data de regresso. O Mainoo (doença) e o Rashford (anca) estão a 75% para o Crystal Palace-Man Utd de domingo à noite. O Mbeumo jogou 45, 45 e 75 minutos nas últimas três jornadas.",
    "ids": [
     439,
-    429
+    432,
+    429,
+    427
    ],
-   "src": "Fantasy Football Scout",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2"
+   "src": "The False 9 / FPL",
+   "url": "https://thefalse9.com/2026/12/fpl-gw15-injury-news-10-december.html"
   },
   {
-   "d": "2026-12-04",
+   "d": "2026-12-10",
+   "tag": "mercado",
+   "imp": 2,
+   "t": "Haaland é o capitão da maioria dos sites",
+   "x": "O Fantasy Football Hub, o FPL Dave e o Onside dão ≈6,7 pts ao Haaland contra o Chelsea, em casa. O fplpilot põe o Barnes (no Ipswich) à frente, com ≈6,9. A app também escolhe o Haaland nos dois plantéis.",
+   "ids": [
+    411,
+    453
+   ],
+   "src": "Fantasy Football Hub",
+   "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-15-article-26-27"
+  },
+  {
+   "d": "2026-12-10",
+   "tag": "mercado",
+   "imp": 1,
+   "t": "Compras mais faladas: Vušković, Barnes e Calvert-Lewin",
+   "x": "O AllAboutFPL e o FF Fix apontam o Vušković como o defesa da semana; o Barnes leva 37 pts nas últimas seis jornadas. O FFS diz para comprar o Calvert-Lewin só se precisares de um avançado (ou esperar pela J16). O Mateta marcou dois golos ao Aston Villa.",
+   "ids": [
+    504,
+    453,
+    346,
+    223
+   ],
+   "src": "AllAboutFPL / Fantasy Football Fix / FFS",
+   "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-15-transfer-tips-players-to-buy-avoid-sell-hold/"
+  },
+  {
+   "d": "2026-12-08",
+   "tag": "treinador",
+   "imp": 1,
+   "t": "Nicolas Jackson: sem marcar e com menos minutos",
+   "x": "O Jackson jogou 82, 73 e 59 minutos nas J12-J14 e não marca há várias jornadas. O Fantasy Six Pack ainda o manteria; a app tira-o da equipa do Wildcard do Marco.",
+   "ids": [
+    166
+   ],
+   "src": "Fantasy Six Pack",
+   "url": "https://fantasysixpack.net/2026-27-fpl-gameweek-15-tips-transfers-strategy-chip-watch/"
+  },
+  {
+   "d": "2026-12-10",
    "tag": "lesao",
    "imp": 1,
-   "t": "Leeds: Gudmundsson 50-50, Daniel James fora; Joelinton em dúvida no Newcastle",
-   "x": "O Gudmundsson está em dúvida com dores nas costas e o Daniel James falha com uma lesão no posterior da coxa. No Newcastle, o Joelinton continua em dúvida (posterior da coxa). No Bournemouth, a pancada do Alex Scott é ligeira e o Kluivert volta do castigo.",
-   "ids": [],
-   "src": "Premier League News Now",
-   "url": "https://premierleaguenewsnow.com/2026/12/05/fpl-gameweek-14-injury-news-team-news/"
+   "t": "Doku: 24 minutos na J14",
+   "x": "O Doku jogou 66, 81 e 24 minutos nas J12-J14 (API oficial). Não há notícia de lesão, mas a app conta com 75% de hipóteses de ser titular.",
+   "ids": [
+    400
+   ],
+   "src": "FPL (API oficial)",
+   "url": "https://fantasy.premierleague.com/"
   }
  ]
 }

@@ -3,12 +3,12 @@
 {
 "key": "xgstat",
 "url": "https://www.xgstat.com/competitions/premier-league/fixtures/fixture-difficulty",
-"date": "2026-12-05 (página: 'Ratings updated 5 Dec 2026')"
+"date": "2026-12-05 (página: 'Ratings updated 5 Dec 2026') (grelha guardada)"
 },
 {
 "key": "oddalerts",
 "url": "https://www.oddalerts.com/fpl/fixture-ticker",
-"date": "2026-12-05 (xG projetado a favor-contra, do mercado de apostas)"
+"date": "2026-12-10 (xG projetado a favor-contra, do mercado de apostas)"
 },
 {
 "key": "fplcopilot",
@@ -69,8 +69,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.5,
-"oddalerts_xgf": 1.43,
-"oddalerts_xga": 1.48
+"oddalerts_xgf": 1.26,
+"oddalerts_xga": 1.57
 }
 },
 {
@@ -80,8 +80,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.5,
-"oddalerts_xgf": 1.48,
-"oddalerts_xga": 1.43
+"oddalerts_xgf": 1.57,
+"oddalerts_xga": 1.26
 }
 },
 {
@@ -91,8 +91,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.5,
-"oddalerts_xgf": 1.4,
-"oddalerts_xga": 1.71
+"oddalerts_xgf": 1.23,
+"oddalerts_xga": 1.78
 }
 },
 {
@@ -102,8 +102,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.5,
-"oddalerts_xgf": 1.71,
-"oddalerts_xga": 1.4
+"oddalerts_xgf": 1.78,
+"oddalerts_xga": 1.23
 }
 },
 {
@@ -113,8 +113,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.6,
-"oddalerts_xgf": 1.79,
-"oddalerts_xga": 1.09
+"oddalerts_xgf": 1.78,
+"oddalerts_xga": 1.11
 }
 },
 {
@@ -124,8 +124,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.4,
-"oddalerts_xgf": 1.09,
-"oddalerts_xga": 1.79
+"oddalerts_xgf": 1.11,
+"oddalerts_xga": 1.78
 }
 },
 {
@@ -135,8 +135,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 1.6,
-"oddalerts_xgf": 2.3,
-"oddalerts_xga": 1.16
+"oddalerts_xgf": 2.25,
+"oddalerts_xga": 1.22
 }
 },
 {
@@ -146,8 +146,8 @@
 "fpl_fdr": 5,
 "ratings": {
 "xgstat": 4.6,
-"oddalerts_xgf": 1.16,
-"oddalerts_xga": 2.3
+"oddalerts_xgf": 1.22,
+"oddalerts_xga": 2.25
 }
 },
 {
@@ -157,8 +157,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.5,
-"oddalerts_xgf": 1.94,
-"oddalerts_xga": 0.92
+"oddalerts_xgf": 1.9,
+"oddalerts_xga": 0.94
 }
 },
 {
@@ -168,8 +168,8 @@
 "fpl_fdr": 5,
 "ratings": {
 "xgstat": 4.6,
-"oddalerts_xgf": 0.92,
-"oddalerts_xga": 1.94
+"oddalerts_xgf": 0.94,
+"oddalerts_xga": 1.9
 }
 },
 {
@@ -179,8 +179,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.8,
-"oddalerts_xgf": 1.91,
-"oddalerts_xga": 1.0
+"oddalerts_xgf": 1.9,
+"oddalerts_xga": 1.02
 }
 },
 {
@@ -190,8 +190,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.2,
-"oddalerts_xgf": 1.0,
-"oddalerts_xga": 1.91
+"oddalerts_xgf": 1.02,
+"oddalerts_xga": 1.9
 }
 },
 {
@@ -201,8 +201,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.5,
-"oddalerts_xgf": 1.1,
-"oddalerts_xga": 1.35
+"oddalerts_xgf": 1.0,
+"oddalerts_xga": 1.25
 }
 },
 {
@@ -212,8 +212,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.3,
-"oddalerts_xgf": 1.35,
-"oddalerts_xga": 1.1
+"oddalerts_xgf": 1.25,
+"oddalerts_xga": 1.0
 }
 },
 {
@@ -223,8 +223,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.7,
-"oddalerts_xgf": 1.25,
-"oddalerts_xga": 1.86
+"oddalerts_xgf": 1.22,
+"oddalerts_xga": 1.83
 }
 },
 {
@@ -234,8 +234,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.3,
-"oddalerts_xgf": 1.86,
-"oddalerts_xga": 1.25
+"oddalerts_xgf": 1.83,
+"oddalerts_xga": 1.22
 }
 },
 {
@@ -245,8 +245,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.1,
-"oddalerts_xgf": 1.31,
-"oddalerts_xga": 1.78
+"oddalerts_xgf": 1.36,
+"oddalerts_xga": 1.82
 }
 },
 {
@@ -256,8 +256,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 2.9,
-"oddalerts_xgf": 1.78,
-"oddalerts_xga": 1.31
+"oddalerts_xgf": 1.82,
+"oddalerts_xga": 1.36
 }
 },
 {
@@ -267,8 +267,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.9,
-"oddalerts_xgf": 0.98,
-"oddalerts_xga": 1.87
+"oddalerts_xgf": 0.97,
+"oddalerts_xga": 1.77
 }
 },
 {
@@ -278,8 +278,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 4.0,
-"oddalerts_xgf": 1.87,
-"oddalerts_xga": 0.98
+"oddalerts_xgf": 1.77,
+"oddalerts_xga": 0.97
 }
 }
 ],
@@ -291,8 +291,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.9,
-"oddalerts_xgf": 1.47,
-"oddalerts_xga": 1.35
+"oddalerts_xgf": 1.96,
+"oddalerts_xga": 1.29
 }
 },
 {
@@ -302,8 +302,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.1,
-"oddalerts_xgf": 1.35,
-"oddalerts_xga": 1.47
+"oddalerts_xgf": 1.29,
+"oddalerts_xga": 1.96
 }
 },
 {
@@ -313,8 +313,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 1.5,
-"oddalerts_xgf": 1.85,
-"oddalerts_xga": 0.78
+"oddalerts_xgf": 2.21,
+"oddalerts_xga": 0.93
 }
 },
 {
@@ -324,8 +324,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.5,
-"oddalerts_xgf": 0.78,
-"oddalerts_xga": 1.85
+"oddalerts_xgf": 0.93,
+"oddalerts_xga": 2.21
 }
 },
 {
@@ -335,8 +335,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 2.0,
-"oddalerts_xgf": 1.5,
-"oddalerts_xga": 0.88
+"oddalerts_xgf": 1.58,
+"oddalerts_xga": 1.02
 }
 },
 {
@@ -346,8 +346,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 4.0,
-"oddalerts_xgf": 0.88,
-"oddalerts_xga": 1.5
+"oddalerts_xgf": 1.02,
+"oddalerts_xga": 1.58
 }
 },
 {
@@ -357,8 +357,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 1.2,
-"oddalerts_xgf": 2.18,
-"oddalerts_xga": 0.71
+"oddalerts_xgf": 2.92,
+"oddalerts_xga": 0.72
 }
 },
 {
@@ -368,8 +368,8 @@
 "fpl_fdr": 5,
 "ratings": {
 "xgstat": 4.8,
-"oddalerts_xgf": 0.71,
-"oddalerts_xga": 2.18
+"oddalerts_xgf": 0.72,
+"oddalerts_xga": 2.92
 }
 },
 {
@@ -379,8 +379,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.3,
-"oddalerts_xgf": 1.83,
-"oddalerts_xga": 1.18
+"oddalerts_xgf": 1.89,
+"oddalerts_xga": 1.19
 }
 },
 {
@@ -390,8 +390,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.7,
-"oddalerts_xgf": 1.18,
-"oddalerts_xga": 1.83
+"oddalerts_xgf": 1.19,
+"oddalerts_xga": 1.89
 }
 },
 {
@@ -401,8 +401,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 1.5,
-"oddalerts_xgf": 2.26,
-"oddalerts_xga": 0.8
+"oddalerts_xgf": 2.29,
+"oddalerts_xga": 0.87
 }
 },
 {
@@ -412,8 +412,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.5,
-"oddalerts_xgf": 0.8,
-"oddalerts_xga": 2.26
+"oddalerts_xgf": 0.87,
+"oddalerts_xga": 2.29
 }
 },
 {
@@ -423,8 +423,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.4,
-"oddalerts_xgf": 1.54,
-"oddalerts_xga": 1.31
+"oddalerts_xgf": 1.47,
+"oddalerts_xga": 1.06
 }
 },
 {
@@ -434,8 +434,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.5,
-"oddalerts_xgf": 1.31,
-"oddalerts_xga": 1.54
+"oddalerts_xgf": 1.06,
+"oddalerts_xga": 1.47
 }
 },
 {
@@ -445,8 +445,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 2.6,
-"oddalerts_xgf": 1.55,
-"oddalerts_xga": 1.17
+"oddalerts_xgf": 1.46,
+"oddalerts_xga": 1.12
 }
 },
 {
@@ -456,8 +456,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.3,
-"oddalerts_xgf": 1.17,
-"oddalerts_xga": 1.55
+"oddalerts_xgf": 1.12,
+"oddalerts_xga": 1.46
 }
 },
 {
@@ -467,8 +467,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.8,
-"oddalerts_xgf": 1.9,
-"oddalerts_xga": 0.71
+"oddalerts_xgf": 2.22,
+"oddalerts_xga": 0.94
 }
 },
 {
@@ -478,8 +478,8 @@
 "fpl_fdr": 5,
 "ratings": {
 "xgstat": 4.3,
-"oddalerts_xgf": 0.71,
-"oddalerts_xga": 1.9
+"oddalerts_xgf": 0.94,
+"oddalerts_xga": 2.22
 }
 },
 {
@@ -490,7 +490,7 @@
 "ratings": {
 "xgstat": 2.1,
 "oddalerts_xgf": 1.83,
-"oddalerts_xga": 1.52
+"oddalerts_xga": 1.34
 }
 },
 {
@@ -500,7 +500,7 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.0,
-"oddalerts_xgf": 1.52,
+"oddalerts_xgf": 1.34,
 "oddalerts_xga": 1.83
 }
 }
@@ -513,8 +513,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.2,
-"oddalerts_xgf": 1.43,
-"oddalerts_xga": 1.34
+"oddalerts_xgf": 1.73,
+"oddalerts_xga": 1.1
 }
 },
 {
@@ -524,8 +524,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.8,
-"oddalerts_xgf": 1.34,
-"oddalerts_xga": 1.43
+"oddalerts_xgf": 1.1,
+"oddalerts_xga": 1.73
 }
 },
 {
@@ -535,7 +535,7 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 1.6,
-"oddalerts_xgf": 1.84,
+"oddalerts_xgf": 1.57,
 "oddalerts_xga": 1.19
 }
 },
@@ -547,7 +547,7 @@
 "ratings": {
 "xgstat": 4.3,
 "oddalerts_xgf": 1.19,
-"oddalerts_xga": 1.84
+"oddalerts_xga": 1.57
 }
 },
 {
@@ -557,8 +557,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 2.6,
-"oddalerts_xgf": 1.19,
-"oddalerts_xga": 1.81
+"oddalerts_xgf": 1.44,
+"oddalerts_xga": 1.55
 }
 },
 {
@@ -568,8 +568,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.4,
-"oddalerts_xgf": 1.81,
-"oddalerts_xga": 1.19
+"oddalerts_xgf": 1.55,
+"oddalerts_xga": 1.44
 }
 },
 {
@@ -579,8 +579,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.7,
-"oddalerts_xgf": 1.19,
-"oddalerts_xga": 2.03
+"oddalerts_xgf": 1.2,
+"oddalerts_xga": 1.52
 }
 },
 {
@@ -590,8 +590,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.3,
-"oddalerts_xgf": 2.03,
-"oddalerts_xga": 1.19
+"oddalerts_xgf": 1.52,
+"oddalerts_xga": 1.2
 }
 },
 {
@@ -601,7 +601,7 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.8,
-"oddalerts_xgf": 1.36,
+"oddalerts_xgf": 1.48,
 "oddalerts_xga": 1.31
 }
 },
@@ -613,7 +613,7 @@
 "ratings": {
 "xgstat": 3.1,
 "oddalerts_xgf": 1.31,
-"oddalerts_xga": 1.36
+"oddalerts_xga": 1.48
 }
 },
 {
@@ -623,8 +623,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 2.9,
-"oddalerts_xgf": 0.96,
-"oddalerts_xga": 2.02
+"oddalerts_xgf": 0.86,
+"oddalerts_xga": 1.77
 }
 },
 {
@@ -634,8 +634,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.1,
-"oddalerts_xgf": 2.02,
-"oddalerts_xga": 0.96
+"oddalerts_xgf": 1.77,
+"oddalerts_xga": 0.86
 }
 },
 {
@@ -645,8 +645,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 3.5,
-"oddalerts_xgf": 1.18,
-"oddalerts_xga": 2.08
+"oddalerts_xgf": 1.21,
+"oddalerts_xga": 1.73
 }
 },
 {
@@ -656,8 +656,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.7,
-"oddalerts_xgf": 2.08,
-"oddalerts_xga": 1.18
+"oddalerts_xgf": 1.73,
+"oddalerts_xga": 1.21
 }
 },
 {
@@ -667,8 +667,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 2.8,
-"oddalerts_xgf": 0.91,
-"oddalerts_xga": 2.1
+"oddalerts_xgf": 1.81,
+"oddalerts_xga": 1.63
 }
 },
 {
@@ -678,8 +678,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.2,
-"oddalerts_xgf": 2.1,
-"oddalerts_xga": 0.91
+"oddalerts_xgf": 1.63,
+"oddalerts_xga": 1.81
 }
 },
 {
@@ -689,8 +689,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.3,
-"oddalerts_xgf": 1.65,
-"oddalerts_xga": 1.4
+"oddalerts_xgf": 1.72,
+"oddalerts_xga": 1.26
 }
 },
 {
@@ -700,8 +700,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 4.7,
-"oddalerts_xgf": 1.4,
-"oddalerts_xga": 1.65
+"oddalerts_xgf": 1.26,
+"oddalerts_xga": 1.72
 }
 },
 {
@@ -711,8 +711,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 3.4,
-"oddalerts_xgf": 0.77,
-"oddalerts_xga": 2.63
+"oddalerts_xgf": 0.8,
+"oddalerts_xga": 1.8
 }
 },
 {
@@ -722,8 +722,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 2.6,
-"oddalerts_xgf": 2.63,
-"oddalerts_xga": 0.77
+"oddalerts_xgf": 1.8,
+"oddalerts_xga": 0.8
 }
 }
 ],
@@ -735,8 +735,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.5,
-"oddalerts_xgf": 1.1,
-"oddalerts_xga": 1.56
+"oddalerts_xgf": 1.09,
+"oddalerts_xga": 1.23
 }
 },
 {
@@ -746,8 +746,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.4,
-"oddalerts_xgf": 1.56,
-"oddalerts_xga": 1.1
+"oddalerts_xgf": 1.23,
+"oddalerts_xga": 1.09
 }
 },
 {
@@ -757,8 +757,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 2.8,
-"oddalerts_xgf": 1.35,
-"oddalerts_xga": 1.49
+"oddalerts_xgf": 1.43,
+"oddalerts_xga": 1.38
 }
 },
 {
@@ -768,8 +768,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.1,
-"oddalerts_xgf": 1.49,
-"oddalerts_xga": 1.35
+"oddalerts_xgf": 1.38,
+"oddalerts_xga": 1.43
 }
 },
 {
@@ -780,7 +780,7 @@
 "ratings": {
 "xgstat": 3.3,
 "oddalerts_xgf": 1.18,
-"oddalerts_xga": 2.01
+"oddalerts_xga": 1.72
 }
 },
 {
@@ -790,7 +790,7 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.8,
-"oddalerts_xgf": 2.01,
+"oddalerts_xgf": 1.72,
 "oddalerts_xga": 1.18
 }
 },
@@ -801,8 +801,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.7,
-"oddalerts_xgf": 1.19,
-"oddalerts_xga": 1.84
+"oddalerts_xgf": 1.57,
+"oddalerts_xga": 1.51
 }
 },
 {
@@ -812,8 +812,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.3,
-"oddalerts_xgf": 1.84,
-"oddalerts_xga": 1.19
+"oddalerts_xgf": 1.51,
+"oddalerts_xga": 1.57
 }
 },
 {
@@ -823,8 +823,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.8,
-"oddalerts_xgf": 1.05,
-"oddalerts_xga": 2.03
+"oddalerts_xgf": 1.23,
+"oddalerts_xga": 1.54
 }
 },
 {
@@ -834,8 +834,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.2,
-"oddalerts_xgf": 2.03,
-"oddalerts_xga": 1.05
+"oddalerts_xgf": 1.54,
+"oddalerts_xga": 1.23
 }
 },
 {
@@ -845,8 +845,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 3.2,
-"oddalerts_xgf": 0.88,
-"oddalerts_xga": 2.07
+"oddalerts_xgf": 1.0,
+"oddalerts_xga": 1.71
 }
 },
 {
@@ -856,8 +856,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.8,
-"oddalerts_xgf": 2.07,
-"oddalerts_xga": 0.88
+"oddalerts_xgf": 1.71,
+"oddalerts_xga": 1.0
 }
 },
 {
@@ -867,8 +867,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 1.1,
-"oddalerts_xgf": 1.84,
-"oddalerts_xga": 1.4
+"oddalerts_xgf": 1.9,
+"oddalerts_xga": 1.24
 }
 },
 {
@@ -878,8 +878,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 4.9,
-"oddalerts_xgf": 1.4,
-"oddalerts_xga": 1.84
+"oddalerts_xgf": 1.24,
+"oddalerts_xga": 1.9
 }
 },
 {
@@ -889,8 +889,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.2,
-"oddalerts_xgf": 1.65,
-"oddalerts_xga": 1.24
+"oddalerts_xgf": 1.43,
+"oddalerts_xga": 1.26
 }
 },
 {
@@ -900,8 +900,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.7,
-"oddalerts_xgf": 1.24,
-"oddalerts_xga": 1.65
+"oddalerts_xgf": 1.26,
+"oddalerts_xga": 1.43
 }
 },
 {
@@ -911,8 +911,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 2.7,
-"oddalerts_xgf": 1.25,
-"oddalerts_xga": 1.74
+"oddalerts_xgf": 1.5,
+"oddalerts_xga": 1.69
 }
 },
 {
@@ -922,8 +922,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.3,
-"oddalerts_xgf": 1.74,
-"oddalerts_xga": 1.25
+"oddalerts_xgf": 1.69,
+"oddalerts_xga": 1.5
 }
 },
 {
@@ -933,8 +933,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 2.8,
-"oddalerts_xgf": 0.91,
-"oddalerts_xga": 2.31
+"oddalerts_xgf": 1.4,
+"oddalerts_xga": 1.6
 }
 },
 {
@@ -944,8 +944,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.2,
-"oddalerts_xgf": 2.31,
-"oddalerts_xga": 0.91
+"oddalerts_xgf": 1.6,
+"oddalerts_xga": 1.4
 }
 }
 ],
@@ -958,7 +958,7 @@
 "ratings": {
 "xgstat": 2.0,
 "oddalerts_xgf": 1.65,
-"oddalerts_xga": 1.18
+"oddalerts_xga": 1.16
 }
 },
 {
@@ -968,7 +968,7 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.9,
-"oddalerts_xgf": 1.18,
+"oddalerts_xgf": 1.16,
 "oddalerts_xga": 1.65
 }
 },
@@ -979,8 +979,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.7,
-"oddalerts_xgf": 2.5,
-"oddalerts_xga": 1.12
+"oddalerts_xgf": 2.45,
+"oddalerts_xga": 1.13
 }
 },
 {
@@ -990,8 +990,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 3.4,
-"oddalerts_xgf": 1.12,
-"oddalerts_xga": 2.5
+"oddalerts_xgf": 1.13,
+"oddalerts_xga": 2.45
 }
 },
 {
@@ -1001,8 +1001,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 1.1,
-"oddalerts_xgf": 3.18,
-"oddalerts_xga": 0.64
+"oddalerts_xgf": 3.28,
+"oddalerts_xga": 0.65
 }
 },
 {
@@ -1012,8 +1012,8 @@
 "fpl_fdr": 5,
 "ratings": {
 "xgstat": 4.9,
-"oddalerts_xgf": 0.64,
-"oddalerts_xga": 3.18
+"oddalerts_xgf": 0.65,
+"oddalerts_xga": 3.28
 }
 },
 {
@@ -1024,7 +1024,7 @@
 "ratings": {
 "xgstat": 1.8,
 "oddalerts_xgf": 2.45,
-"oddalerts_xga": 0.99
+"oddalerts_xga": 1.01
 }
 },
 {
@@ -1034,7 +1034,7 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.2,
-"oddalerts_xgf": 0.99,
+"oddalerts_xgf": 1.01,
 "oddalerts_xga": 2.45
 }
 },
@@ -1045,8 +1045,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 1.3,
-"oddalerts_xgf": 2.54,
-"oddalerts_xga": 0.8
+"oddalerts_xgf": 2.57,
+"oddalerts_xga": 0.83
 }
 },
 {
@@ -1056,8 +1056,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.7,
-"oddalerts_xgf": 0.8,
-"oddalerts_xga": 2.54
+"oddalerts_xgf": 0.83,
+"oddalerts_xga": 2.57
 }
 },
 {
@@ -1067,7 +1067,7 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 2.4,
-"oddalerts_xgf": 1.48,
+"oddalerts_xgf": 1.53,
 "oddalerts_xga": 1.2
 }
 },
@@ -1079,7 +1079,7 @@
 "ratings": {
 "xgstat": 3.5,
 "oddalerts_xgf": 1.2,
-"oddalerts_xga": 1.48
+"oddalerts_xga": 1.53
 }
 },
 {
@@ -1090,7 +1090,7 @@
 "ratings": {
 "xgstat": 2.7,
 "oddalerts_xgf": 1.65,
-"oddalerts_xga": 1.17
+"oddalerts_xga": 1.16
 }
 },
 {
@@ -1100,7 +1100,7 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.2,
-"oddalerts_xgf": 1.17,
+"oddalerts_xgf": 1.16,
 "oddalerts_xga": 1.65
 }
 },
@@ -1111,8 +1111,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.0,
-"oddalerts_xgf": 1.85,
-"oddalerts_xga": 1.13
+"oddalerts_xgf": 1.8,
+"oddalerts_xga": 1.11
 }
 },
 {
@@ -1122,8 +1122,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.0,
-"oddalerts_xgf": 1.13,
-"oddalerts_xga": 1.85
+"oddalerts_xgf": 1.11,
+"oddalerts_xga": 1.8
 }
 },
 {
@@ -1133,7 +1133,7 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.8,
-"oddalerts_xgf": 2.21,
+"oddalerts_xgf": 2.18,
 "oddalerts_xga": 0.98
 }
 },
@@ -1145,7 +1145,7 @@
 "ratings": {
 "xgstat": 4.3,
 "oddalerts_xgf": 0.98,
-"oddalerts_xga": 2.21
+"oddalerts_xga": 2.18
 }
 },
 {
@@ -1155,8 +1155,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.1,
-"oddalerts_xgf": 2.05,
-"oddalerts_xga": 0.98
+"oddalerts_xgf": 2.04,
+"oddalerts_xga": 1.01
 }
 },
 {
@@ -1166,8 +1166,8 @@
 "fpl_fdr": 5,
 "ratings": {
 "xgstat": 4.9,
-"oddalerts_xgf": 0.98,
-"oddalerts_xga": 2.05
+"oddalerts_xgf": 1.01,
+"oddalerts_xga": 2.04
 }
 }
 ],
@@ -1179,8 +1179,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.2,
-"oddalerts_xgf": 2.28,
-"oddalerts_xga": 0.95
+"oddalerts_xgf": 2.33,
+"oddalerts_xga": 0.97
 }
 },
 {
@@ -1190,8 +1190,8 @@
 "fpl_fdr": 5,
 "ratings": {
 "xgstat": 4.8,
-"oddalerts_xgf": 0.95,
-"oddalerts_xga": 2.28
+"oddalerts_xgf": 0.97,
+"oddalerts_xga": 2.33
 }
 },
 {
@@ -1201,8 +1201,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.3,
-"oddalerts_xgf": 1.77,
-"oddalerts_xga": 1.27
+"oddalerts_xgf": 1.75,
+"oddalerts_xga": 1.28
 }
 },
 {
@@ -1212,8 +1212,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 3.8,
-"oddalerts_xgf": 1.27,
-"oddalerts_xga": 1.77
+"oddalerts_xgf": 1.28,
+"oddalerts_xga": 1.75
 }
 },
 {
@@ -1223,8 +1223,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.5,
-"oddalerts_xgf": 1.62,
-"oddalerts_xga": 1.36
+"oddalerts_xgf": 1.58,
+"oddalerts_xga": 1.37
 }
 },
 {
@@ -1234,8 +1234,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 3.5,
-"oddalerts_xgf": 1.36,
-"oddalerts_xga": 1.62
+"oddalerts_xgf": 1.37,
+"oddalerts_xga": 1.58
 }
 },
 {
@@ -1246,7 +1246,7 @@
 "ratings": {
 "xgstat": 2.3,
 "oddalerts_xgf": 1.65,
-"oddalerts_xga": 1.05
+"oddalerts_xga": 1.06
 }
 },
 {
@@ -1256,7 +1256,7 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.5,
-"oddalerts_xgf": 1.05,
+"oddalerts_xgf": 1.06,
 "oddalerts_xga": 1.65
 }
 },
@@ -1267,8 +1267,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 3.1,
-"oddalerts_xgf": 1.1,
-"oddalerts_xga": 1.97
+"oddalerts_xgf": 1.14,
+"oddalerts_xga": 1.96
 }
 },
 {
@@ -1278,8 +1278,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.8,
-"oddalerts_xgf": 1.97,
-"oddalerts_xga": 1.1
+"oddalerts_xgf": 1.96,
+"oddalerts_xga": 1.14
 }
 },
 {
@@ -1311,8 +1311,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.8,
-"oddalerts_xgf": 1.22,
-"oddalerts_xga": 1.4
+"oddalerts_xgf": 1.21,
+"oddalerts_xga": 1.44
 }
 },
 {
@@ -1322,8 +1322,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 4.0,
-"oddalerts_xgf": 1.4,
-"oddalerts_xga": 1.22
+"oddalerts_xgf": 1.44,
+"oddalerts_xga": 1.21
 }
 },
 {
@@ -1333,8 +1333,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 2.3,
-"oddalerts_xgf": 1.51,
-"oddalerts_xga": 1.37
+"oddalerts_xgf": 1.53,
+"oddalerts_xga": 1.42
 }
 },
 {
@@ -1344,8 +1344,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.6,
-"oddalerts_xgf": 1.37,
-"oddalerts_xga": 1.51
+"oddalerts_xgf": 1.42,
+"oddalerts_xga": 1.53
 }
 },
 {
@@ -1355,8 +1355,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 3.2,
-"oddalerts_xgf": 1.18,
-"oddalerts_xga": 1.74
+"oddalerts_xgf": 1.22,
+"oddalerts_xga": 1.71
 }
 },
 {
@@ -1366,8 +1366,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.9,
-"oddalerts_xgf": 1.74,
-"oddalerts_xga": 1.18
+"oddalerts_xgf": 1.71,
+"oddalerts_xga": 1.22
 }
 },
 {
@@ -1377,8 +1377,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.4,
-"oddalerts_xgf": 1.71,
-"oddalerts_xga": 1.59
+"oddalerts_xgf": 1.68,
+"oddalerts_xga": 1.57
 }
 },
 {
@@ -1388,8 +1388,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 4.7,
-"oddalerts_xgf": 1.59,
-"oddalerts_xga": 1.71
+"oddalerts_xgf": 1.57,
+"oddalerts_xga": 1.68
 }
 }
 ]

@@ -62,12 +62,15 @@ for pid, row in re.findall(r"<tr class='(\d+) [^']*'>(.*?)</tr>", s, re.S):
     P.setdefault(pid, {})['fplform'] = {str(NEXT - 1 + k): v for k, v in pp.items() if k <= 5}
     P[pid]['fplform_prob_appearing'] = float(pr.group(1)) if pr else None
 assert len(P) > 300, 'FPL Form: formato mudou'
-s = get('https://www.fantasyfootballpundit.com/fpl-points-predictor/').replace('\\"', '"')
+try:   # o Pundit às vezes recusa pedidos automáticos (403): segue sem ele, com as outras três fontes
+    s = get('https://www.fantasyfootballpundit.com/fpl-points-predictor/').replace('\\"', '"')
+except RuntimeError as e:
+    print('AVISO: Pundit indisponível, segue sem ele:', e); s = ''
 n = 0
 for g, c, pp in re.findall(r'\{"gw":(\d+),"player_code":(\d+),"web_name":"[^"]*".*?"predicted_points":"([\d.]+)"', s):
     i = CODE.get(int(c))
     if i and g in G5: P.setdefault(str(i), {}).setdefault('pundit', {})[g] = round(float(pp), 1); n += 1
-assert n > 500, 'Pundit: formato mudou'
+assert n > 500 or not s, 'Pundit: formato mudou'
 s = get('https://fplcopilot.com/expected-points').replace('\\"', '"')
 for i, gws in re.findall(r'\{"id":(\d+),"name":"[^"]+","position":"\w+","team":"\w+".*?"gameweeks":(\[[^\]]*\])', s):
     P.setdefault(i, {})['fplcopilot'] = {str(x['gw']): round(x['points'], 1) for x in json.loads(gws) if str(x['gw']) in G5}
@@ -123,10 +126,15 @@ upd = re.search(r'Ratings updated\|?(\d+ \w+ \d{4})', t)
 t0 = t.find('|Team|GW')   # a grelha começa no cabeçalho "Team|GW…" e acaba na legenda seguinte
 t = t[t0:]; t1 = t.find('|Easier|') if t.find('|Easier|') > 0 else t.find('|How fixture difficulty')
 gws = [int(x) for x in re.findall(r'\|GW(\d+)(?=\|)', t[:t.find('|', t.find('|GW') + 1) + 400])]
-gws = sorted(set(gws)); first, last = gws[0], max(gws)
-tok = [x for x in t[t.find(f'|GW{last}|') + len(f'|GW{last}|'):t1].split('|') if x and x not in '▲▼']
-tok = tok[:tok.index('·')] if '·' in tok else tok
-X, k = {}, 0
+gws = sorted(set(gws))
+X, k, tok = {}, 0, []
+if not gws:   # o xgstat às vezes recusa (429): usa a grelha da semana passada (as jornadas que ainda faltam)
+    print('AVISO: xgstat indisponível; usa a grelha guardada em research/xgstat.json')
+    X = json.load(open(R / 'xgstat.json', encoding='utf-8')); upd = None
+else:
+    first, last = gws[0], max(gws)
+    tok = [x for x in t[t.find(f'|GW{last}|') + len(f'|GW{last}|'):t1].split('|') if x and x not in '▲▼']
+    tok = tok[:tok.index('·')] if '·' in tok else tok
 while k < len(tok) and (tok[k] in SHORT or tok[k] == 'NOT') and len(X.get(str(first), [])) < 20:   # 20 linhas de equipas; o resto é a legenda
     tm = SHORT.get(tok[k]) or {'NOT': SHORT.get('NFO')}.get(tok[k]); k += 1
     for g in range(first, last + 1):
@@ -162,7 +170,7 @@ for g in range(NEXT, NEXT + 6):
             rows.append(dict(team=team, opp=opp, home=home, fpl_fdr=fdr, ratings=dict(xgstat=xg, oddalerts_xgf=oa and oa['xgf'], oddalerts_xga=oa and oa['xga'])))
     fixtures[str(g)] = rows
 TK['fixtures'] = fixtures
-TK['sources'] = [dict(key='xgstat', url='https://www.xgstat.com/competitions/premier-league/fixtures/fixture-difficulty', date=f"{TODAY} (página: 'Ratings updated {upd.group(1) if upd else '?'}')"),
+TK['sources'] = [dict(key='xgstat', url='https://www.xgstat.com/competitions/premier-league/fixtures/fixture-difficulty', date=f"{TODAY} (página: 'Ratings updated {upd.group(1) if upd else '?'}')" if upd else next((x['date'] + ' (grelha guardada)' for x in TK['sources'] if x['key'] == 'xgstat'), '?')),
                  dict(key='oddalerts', url='https://www.oddalerts.com/fpl/fixture-ticker', date=f'{TODAY} (xG projetado a favor-contra, do mercado de apostas)')] + [x for x in TK['sources'] if x['key'] not in ('xgstat', 'oddalerts')]
 json.dump(TK, open(R / 'ticker.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=0)
 miss = sum(1 for g in fixtures.values() for r in g if r['ratings']['xgstat'] is None or r['ratings']['oddalerts_xgf'] is None)
