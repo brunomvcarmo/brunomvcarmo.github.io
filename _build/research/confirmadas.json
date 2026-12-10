@@ -1,0 +1,7 @@
+{
+ "_como": "Trocas que o utilizador confirmou ter feito no site da FPL antes do deadline (a API só as mostra depois). O gen25.py aplica-as ao SQUAD_STATE enquanto os picks oficiais ainda não as têm; depois do deadline deixam de ter efeito e podem ser apagadas. price = preço pago (em £M).",
+ "bruno": [
+  {"gw": 15, "out": 400, "in": 95, "price": 6.2, "nota": "Doku → Dango Ouattara, confirmado pelo Bruno a 10 dez"}
+ ],
+ "marco": []
+}

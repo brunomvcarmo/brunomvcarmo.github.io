@@ -33,6 +33,7 @@ Fala sempre em **português de Portugal** com o utilizador. Explica as coisas de
 
 ## Regras que não se podem esquecer (das notas)
 - **Nunca dar uma transferência sugerida como feita** sem o utilizador confirmar o que fez no site (sexta lição). A app tem "Esta semana › Registar o que fiz" para isso; com `live.json` os plantéis do Bruno e do Marco atualizam-se sozinhos.
+- **Troca confirmada antes do deadline** ("já troquei X por Y"): a API só a mostra depois do deadline, por isso vai para `_build/research/confirmadas.json` (`{gw, out, in, price}` com o preço atual) e o `gen25.py` aplica-a ao `SQUAD_STATE` em cada `gerar` até os picks oficiais a terem; depois `atualizar.py gerar`, textos do gestor e testes. Nunca editar o `SQUAD_STATE` à mão (o `gerar` seguinte desfazia-o).
 - Preços: no resto da app usam-se os preços atuais; só nos **orçamentos da liga** se distingue valor de mercado de orçamento real (preço de venda = compra + metade da subida, arredondada para baixo).
 - Recomendações, chips e textos com números têm de bater com os dados do bloco. Depois de mudar dados, procurar números escritos à mão no texto (≈x.x, +x.x) e atualizá-los.
 - Factos desportivos só da API oficial da FPL (ou do espelho validado contra ela); a pesquisa na web serve para opiniões, onzes prováveis e notícias, nunca para pontos.

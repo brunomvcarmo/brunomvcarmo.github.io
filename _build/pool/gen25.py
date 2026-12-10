@@ -162,6 +162,19 @@ for mgr, e in ENTRY.items():
         if g in wcfh: continue
         ft = min(5, max(0, ft - H.get(g, {}).get('event_transfers', 0)) + 1)
     st['ft'] = ft
+    # trocas confirmadas pelo utilizador antes do deadline (a API só as mostra depois): _build/research/confirmadas.json
+    _cf = ROOT / '_build/research/confirmadas.json'; CONF = json.load(open(_cf, encoding='utf-8')) if _cf.exists() else {}
+    used = 0
+    for t in CONF.get(mgr, []):
+        if t['gw'] != NEXT: continue
+        i = next((k for k, q in enumerate(st['players']) if q['id'] == t['out']), None)
+        if i is None or any(q['id'] == t['in'] for q in st['players']): continue   # já está nos picks oficiais
+        st['bank'] = round(st['bank'] + st['players'][i]['sell'] - t['price'], 1)
+        st['players'][i] = dict(id=t['in'], buy=t['price'], since=t['gw'], sell=t['price'])
+        used += 1
+        print(f"{mgr}: troca confirmada aplicada na J{t['gw']}: {t['out']} → {t['in']} (£{t['price']}M)")
+    if used:
+        st['hits'] = max(0, used - st['ft']) * 4; st['ft'] = max(0, st['ft'] - used)
     STATE[mgr] = st
 
 # ---------- registo de previsões ----------
