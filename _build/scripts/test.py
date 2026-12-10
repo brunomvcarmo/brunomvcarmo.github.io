@@ -66,6 +66,16 @@ async def main():
                         if r['empties']: errs.append(f'EMPTY {mode} {w} {mgr} {v}/{s} {r["empties"]}')
                         if mode == 'completo' and (w == 1280 or mgr == 'bruno'):
                             await pg.screenshot(path=f'{SHOTS}/{w}-{mgr}-{v}-{s or "main"}.png', full_page=(w == 1280))
+                        # V72: cada botão dos separadores com botões (uma parte de cada vez)
+                        segs = await pg.eval_on_selector_all(f'.view[data-view="{v}"] > .subview[data-sub="{s}"] [data-v72]', 'els => els.map(e => e.dataset.g)') if s else []
+                        for g in segs[1:]:
+                            await pg.click(f'.view[data-view="{v}"] > .subview[data-sub="{s}"] [data-v72][data-g="{g}"]'); await pg.wait_for_timeout(250)
+                            r = await pg.evaluate(CHECK); n += 1
+                            parts = await pg.evaluate(f'[...document.querySelectorAll(\'.view[data-view="{v}"] > .subview[data-sub="{s}"] > [data-part]\')].filter(e => !e.hidden).length')
+                            if parts < 1: errs.append(f'SEG {mode} {w} {mgr} {v}/{s}#{g}: nenhuma parte à vista')
+                            if r['overflow']: errs.append(f'OVERFLOW {mode} {w} {mgr} {v}/{s}#{g}')
+                            if r['empties']: errs.append(f'EMPTY {mode} {w} {mgr} {v}/{s}#{g} {r["empties"]}')
+                        if segs: await pg.click(f'.view[data-view="{v}"] > .subview[data-sub="{s}"] [data-v72][data-g="0"]'); await pg.wait_for_timeout(80)
             extra = []
             if mode == 'completo':
                 # onzes picker
@@ -98,7 +108,7 @@ async def main():
                 extra.append(await act("showView('competicao','vigiar')", '#riv-root [data-act="rwin"]', 'Equipa para ganhar'))
                 al = await pg.evaluate("(() => { showView('semana','resumo'); return [...document.querySelectorAll('#alerts [data-act]')].map(b => b.dataset.act); })()")
                 if 'subs' in al: extra.append(await act("showView('semana','resumo')", '#alerts [data-act="subs"]', 'Pesquisa'))
-                if await pg.query_selector('#todo [data-act="chips"]'): extra.append(await act("showView('semana','resumo')", '#todo [data-act="chips"]', 'Chips'))
+                if await pg.is_visible('#todo [data-act="chips"]'): extra.append(await act("showView('semana','resumo')", '#todo [data-act="chips"]', 'Chips'))
                 # Definições: mudar para o modo simples e voltar
                 await pg.click('#set-btn'); await pg.wait_for_timeout(100)
                 await pg.click('#set-pop .seg[data-k="mode"] .seg-btn[data-v="simples"]'); await pg.wait_for_timeout(150)
@@ -118,10 +128,10 @@ async def main():
             else:
                 # modo simples: a pesquisa encontra o que está escondido, abre e avisa
                 if w < 960: await pg.click('#srch-btn')
-                await pg.fill('#srch-q', 'simulador'); await pg.wait_for_timeout(120); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
+                await pg.fill('#srch-q', 'laboratório'); await pg.wait_for_timeout(120); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)   # V72: o Simulador passou para o Laboratório
                 c = await pg.evaluate("document.getElementById('crumbs').innerText")
                 note = await pg.evaluate("(document.getElementById('mode-note')||{}).hidden === false ? document.getElementById('mode-note').innerText : ''")
-                if 'Simulador' not in c or 'modo completo' not in note: errs.append(f'SIMPLES pesquisa: {c} / {note[:60]}')
+                if 'Laboratório' not in c or 'modo completo' not in note: errs.append(f'SIMPLES pesquisa: {c} / {note[:60]}')
                 extra.append(f'{c} · aviso: {note[:40]}')
                 await pg.evaluate("showView('semana','resumo')"); await pg.wait_for_timeout(150)
                 if await pg.evaluate("!document.getElementById('mode-note').hidden"): errs.append('SIMPLES aviso fica no Resumo')
