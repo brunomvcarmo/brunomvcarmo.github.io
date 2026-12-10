@@ -54,6 +54,12 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 8. Depois do deadline da jornada seguinte: `python3 _build/atualizar.py deadline` (plantéis, capitães e chips reais dos 20), testes e publicar.
 9. O link do claude.ai (artefacto) não é atualizado daqui: se o utilizador o usar, dizer-lhe que pode colar `_build/redesign/artefacto.html` numa conversa do projeto no claude.ai para o republicar.
 
+## ☁️ Nuvem (V69) — o que se guarda vale em todos os aparelhos
+- Registo do que fiz, plano, equipa simulada, equipa ideal, Laboratório, favoritos, avisos vistos e calibração ficam numa base de dados (Firebase, a do Fora da Caixa, caminho `ligas/fpl/`), além do `localStorage`. Bloco `var NUVEM` no início do 2.º `<script>` (`CHAVES`, `HASH`); tema, vista, modo e tutorial ficam em cada aparelho.
+- Cada gestor desbloqueia-se uma vez por aparelho com um código de 4 algarismos (só o SHA-256 de `fpl:<gestor>:<código>` no código; os códigos não vão para o repositório). Sem código, o que muda nesse gestor fica só no aparelho (faixa ☁️ no topo). ⚙ Definições: desbloquear/bloquear, "Atualizar agora".
+- Desligada nos testes (Playwright); para testar: `window.__NUVEM_DB = 'http://127.0.0.1:<porta>'` antes de a página carregar, com um servidor que imite a API REST do Firebase. Esta sessão não chega ao Firebase verdadeiro.
+- Novas chaves a guardar em todos os aparelhos: acrescentar ao `CHAVES` (`'mgr'` = objeto `{bruno, marco}`, `'mgr:<gestor>'` = a chave toda é de um gestor, `'comum'`).
+
 ## Laboratório (V62) — experimentar equipas e segui-las
 Jogadores › Laboratório: o utilizador experimenta equipas sem mexer na equipa verdadeira. **Nada no Laboratório escreve no `SQUAD_STATE`, no registo nem no plano** (sexta lição) — uma experiência nunca é uma transferência feita.
 - **Onde ficam:** as experiências criadas na app ficam no browser (`localStorage` `fpl-lab`, separadas para o Bruno e o Marco; "Exportar"/"Importar" passam-nas para outro dispositivo com um código). As criadas pelo Claude Code ficam em **`lab/experiments.json`** e aparecem em todos os dispositivos (na app são só de leitura, com o botão "Copiar para as minhas experiências").
