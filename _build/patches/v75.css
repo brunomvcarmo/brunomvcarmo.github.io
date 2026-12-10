@@ -54,5 +54,6 @@
   DARK .gm { border-top-color: var(--line); }
   /* duelo: o roxo do Bruno mais claro para se ler no escuro */
   DARK .duel-card, DARK #duelo-resumo, DARK #duelo-root { --duel-b: #A98BE0; --duel-m: #3CC2B9; }
+  DARK #v76-cf { --duel-b: #A98BE0; --duel-m: #3CC2B9; }
   DARK .dp-side.bruno .dp-h { color: #A98BE0; } DARK .dp-side.marco .dp-h { color: #3CC2B9; }
   DARK .dp-side.bruno .dp-pitch { box-shadow: inset 0 0 0 2px #A98BE0; } DARK .dp-side.marco .dp-pitch { box-shadow: inset 0 0 0 2px #3CC2B9; }

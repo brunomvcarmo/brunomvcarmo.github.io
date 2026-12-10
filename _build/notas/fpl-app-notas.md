@@ -535,4 +535,8 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - O escuro antigo (Bloco 2, 15 out) era um «invertido» quase preto e roxo em tudo. Novo: ardósia fria nos cartões, roxo muito escuro só no importante, botão principal roxo cheio, separador escolhido em ardósia mais clara, botões V72 escolhidos em roxo escuro, campo #16714A, mapas de calor (Calendário › O teu plantel) e etiquetas que ficavam claras em tons escuros, duelo #A98BE0/#3CC2B9.
 - Auditoria automática (Playwright, `color_scheme='dark'`, todos os separadores com os `<details>` abertos) à procura de fundos claros: só ficaram o avatar, as etiquetas de cartão amarelo e de preço (de propósito).
 - Tutorial: passo `escuro75` (⚙ › Tema). APP_VERSION V75.
+- V75b: as ⚙ Definições saíam pela direita no telemóvel — a `.statusbar` tinha `backdrop-filter` (que prende os `position: fixed`); no telemóvel tirou-se e o painel abre por baixo do topo com a largura do ecrã; no computador abre para a direita do ⚙.
+
+## V76 (10 dez 2026) — frente a frente com qualquer gestor
+- Pedido: «quando meto ver confronto quero aquela imagem a comparar os plantéis e depois quero poder escolher com quem comparo». Cartão `#v76-cf` no topo de Confrontos › Adversário H2H (os dois campos do Duelo, generalizados), lista de 19 gestores por classificação (o H2H marcado), placar, % de ganhar e «Comparar tudo com …» (`data-act="rcmp"`). Tutorial `frente76`. APP_VERSION V76.
 

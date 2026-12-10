@@ -1,0 +1,13 @@
+  /* ===== V76: frente a frente com qualquer gestor ===== */
+  .v76-pick { display: grid; gap: 4px; margin: 4px 0 12px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .v76-pick select { font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; width: 100%; min-width: 0; }
+  .v76-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .v76-score .s { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .v76-score .s.op { justify-content: flex-end; }
+  .v76-score .s b { font-family: var(--font-display); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .v76-score .s .n { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v76-score .s:not(.op) .n { color: var(--duel-b, #5B2C83); } .v76-score .s.op .n { color: var(--duel-m, #0E8F8A); }
+  .v76-score .x { color: var(--muted); font-size: 22px; }
+  #v76-cf { --duel-b: #5B2C83; --duel-m: #0E8F8A; }
+  .v76-same { margin: 8px 0 10px; }
+  .v76-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
