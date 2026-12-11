@@ -2276,6 +2276,41 @@
   .v78-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .v78-tags span { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); }
   .v78-n { margin: 0; font-size: 11.5px; }
+  /* ===== V79: mais lógica (sem repetições, menos linhas) e o computador aproveitado ===== */
+  /* a ☆ ao lado dos separadores (só a estrela) */
+  .view > .subtabs { display: inline-flex; vertical-align: middle; max-width: calc(100% - 52px); }
+  .view > .fav-sub { position: relative; width: 40px; height: 40px; margin: 0 0 18px 8px; padding: 0; justify-content: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); font-size: 18px; color: var(--accent); vertical-align: middle; }
+  .view > .fav-sub span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .view > .fav-sub.on { color: var(--warn); }
+  /* «Com a troca / Atual» dentro do cartão do campo */
+  .seg.v79-pm { margin: 0 0 10px; display: inline-flex; }
+  .seg.v79-pm .seg-btn { padding: 5px 11px; font-size: 12.5px; }
+  .v74-pbar { font-size: 12.5px; padding: 6px 10px; }
+  /* Resumo: faixa de atalhos em vez de 4 mosaicos */
+  .kpis.v79-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .v79-it { display: grid; gap: 1px; justify-items: center; align-content: start; text-align: center; padding: 10px 4px; border: 0; border-left: 1px solid var(--line); background: none; font: inherit; color: var(--ink); cursor: pointer; min-width: 0; }
+  .v79-it:first-child { border-left: 0; }
+  .v79-it:hover { background: var(--surface-2); }
+  .v79-it b { font: 700 20px var(--font-display); color: var(--accent-strong); line-height: 1.15; }
+  .v79-it span { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .v79-it small { font-size: 11px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v79-it .up { color: var(--good); font-weight: 700; } .v79-it .down { color: var(--bad); font-weight: 700; }
+  /* Classificação: uma linha */
+  .v79-line { margin: 0 0 12px; font-size: 14px; color: var(--ink-2); }
+  .v79-line b { color: var(--ink); font-family: var(--font-display); }
+  /* computador: largura máxima e as folhas como painel à direita */
+  @media (min-width: 961px) {
+    .main > .view, .main > .statusbar, .main > .page-foot { max-width: 1120px; margin-left: auto; margin-right: auto; }
+  }
+  @media (min-width: 1100px) {
+    .tsheet.v74-ps { pointer-events: none; }
+    .tsheet.v74-ps .tsheet-bg { display: none; }
+    .tsheet.v74-ps .v74-psbox { pointer-events: auto; position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: 420px; max-width: 420px; height: 100vh; max-height: none; margin: 0; transform: none;
+      border-radius: 0; overflow-y: auto; align-content: start; border-left: 1px solid var(--line); box-shadow: -14px 0 32px -20px rgba(28, 21, 40, .4); padding-top: 18px; animation: v79side .18s ease-out; }
+    .tsheet.v74-ps .v74-grab { display: none; }
+    body.v79-side .main { padding-right: 452px; }
+  }
+  @keyframes v79side { from { transform: translateX(24px); opacity: .6; } to { transform: none; opacity: 1; } }
 </style>
 </head>
 <body>
@@ -2302,7 +2337,7 @@
     <nav class="nav" aria-label="Áreas">
       <div class="nav-group nav-favs" id="nav-favs"></div>
       <div class="nav-group">
-        <button class="nav-item" data-view="semana" type="button">Esta semana <span class="nav-meta">J<span class="gw-n">7</span></span></button>
+        <button class="nav-item" data-view="semana" type="button">Esta jornada <span class="nav-meta">J<span class="gw-n">7</span></span></button>
         <button class="nav-item" data-view="jogos" type="button">Jogos <span class="nav-meta" id="av-nav-meta"></span></button>
         <button class="nav-item" data-view="competicao" type="button">Rivais</button>
         <button class="nav-item" data-view="mercado" type="button">Jogadores</button>
@@ -2336,13 +2371,13 @@
     <!-- ========== RESUMO ========== -->
         <div class="callout info mode-note" id="mode-note" hidden></div>
     <!-- ========== ESTA SEMANA (V47) ========== -->
-    <section class="view" data-view="semana" data-title="Esta semana">
+    <section class="view" data-view="semana" data-title="Esta jornada">
       <div class="view-head">
         <div class="eyebrow">Jornada <span class="gw-n">7</span></div>
-        <h1>Esta semana</h1>
+        <h1>Esta jornada</h1>
         <p>O que fazer antes do deadline: o resumo, o onze e o banco, o capitão, as transferências e as chips.</p>
       </div>
-      <div class="subtabs" role="tablist" aria-label="Esta semana">
+      <div class="subtabs" role="tablist" aria-label="Esta jornada">
         <button class="subtab" type="button" data-sub="resumo">Resumo</button>
         <button class="subtab" type="button" data-sub="noticias">Notícias</button>
         <button class="subtab" type="button" data-sub="onze">Onze e banco</button>
@@ -4178,8 +4213,8 @@ const DISAGREE = {"gws":[15,16,17,18,19],"next":15,"gen":"2026-12-10T13:02:59Z",
   })();
 
   // ===== V47 (16 out 2026): índice único das áreas e separadores — menu, pesquisa e guia =====
-  const APP_AREAS = [{"v": "semana", "n": "Esta semana", "d": "O que fazer antes do deadline: o resumo, o onze e o banco, o capitão, as transferências e as chips.", "subs": ["Resumo", "Notícias", "Onze e banco", "Capitão", "Transferências", "Registar o que fiz", "Chips"]}, {"v": "jogos", "n": "Jogos", "d": "Os jogos da jornada, os onzes prováveis, os pontos ao vivo e quem jogou a meio da semana.", "subs": ["Jogos da jornada", "Onzes prováveis", "Ao vivo", "Europa e descanso"]}, {"v": "competicao", "n": "Rivais", "d": "A liga clássica e o H2H: classificação, previsões, adversários e o que os rivais devem fazer.", "subs": ["Classificação", "Previsão da classificação", "H2H", "Comparar equipas", "Vigiar rivais", "Equipa para ganhar a…", "Orçamentos e chips"]}, {"v": "mercado", "n": "Jogadores", "d": "Procurar, comparar e escolher jogadores.", "subs": ["Pesquisa", "Comparador", "Equipa ideal", "Equipa simulada", "Laboratório", "Em forma", "Preços e alternativas", "Lesões e castigos", "Onde a app discorda"]}, {"v": "epoca", "n": "A minha época", "d": "Como tem corrido a tua época: pontos, ranking, jornada a jornada, previsões e orçamento.", "subs": ["Evolução e ranking", "Por jornada", "Jogador a jogador", "Previsões vs real", "Orçamento do plantel"]}, {"v": "avancado", "n": "Avançado", "d": "Simulador, tabelas e referência. Tudo continua a funcionar como antes.", "subs": ["Simulador", "Hot takes", "Picks em falta", "Capitães da liga", "Plantel vs liga", "Tabelas das equipas", "Regras e fontes", "Calibração"]}];
-  const APP_INDEX = [{"v": "semana", "s": "resumo", "a": "Esta semana", "n": "Resumo", "syn": ["resumo", "avisos", "alertas", "o que fazer", "início", "inicio", "números", "gráficos"]}, {"v": "semana", "s": "noticias", "a": "Esta semana", "n": "Notícias", "syn": ["notícias", "noticias", "novidades", "treinador", "treinadores", "conferência de imprensa", "imprensa", "seleções", "selecções", "o que disse", "updates", "lesões da semana"]}, {"v": "semana", "s": "onze", "a": "Esta semana", "n": "Onze e banco", "syn": ["onze", "banco", "campo", "titulares", "formação", "pontos esperados", "jogador a jogador", "próximas 5", "substituições"]}, {"v": "semana", "s": "capitao", "a": "Esta semana", "n": "Capitão", "syn": ["capitão", "braçadeira", "vice", "capitão h2h", "estratégia", "diferenciais", "triple captain"]}, {"v": "semana", "s": "transferencias", "a": "Esta semana", "n": "Transferências", "syn": ["transferências", "trocas", "compras", "vendas", "planeador", "plano automático", "plano manual", "hits", "sugestão"]}, {"v": "semana", "s": "registo", "a": "Esta semana", "n": "Registar o que fiz", "syn": ["registar", "registo", "o que fiz", "confirmar troca"]}, {"v": "semana", "s": "chips", "a": "Esta semana", "n": "Chips", "syn": ["chips", "wildcard", "free hit", "bench boost", "triple captain", "plano de chips"]}, {"v": "semana", "s": "chips", "a": "Esta semana", "n": "Duplas e brancas (J20-J38)", "h": "dgw-card", "syn": ["dupla", "duplas", "branca", "brancas", "dgw", "bgw", "jornada dupla", "jornada branca", "double gameweek", "blank gameweek", "chips segunda metade", "chips 2.ª metade", "segunda metade", "jogos adiados", "adiado", "taças"]}, {"v": "jogos", "s": "jornada", "a": "Jogos", "n": "Jogos da jornada", "syn": ["jogos", "calendário", "fixtures", "odds", "casas de apostas", "dificuldade"]}, {"v": "jogos", "s": "onzes", "a": "Jogos", "n": "Onzes prováveis", "syn": ["onzes prováveis", "titulares prováveis", "lesões", "escalações", "line-ups"]}, {"v": "jogos", "s": "aovivo", "a": "Jogos", "n": "Ao vivo", "syn": ["ao vivo", "direto", "live", "pontos ao vivo", "tempo real"]}, {"v": "jogos", "s": "europa", "a": "Jogos", "n": "Europa e descanso", "syn": ["europa", "liga dos campeões", "champions", "descanso", "taça da liga", "rotação"]}, {"v": "competicao", "s": "classificacao", "a": "Rivais", "n": "Classificação", "syn": ["equipa dos rivais", "equipa do rival", "previsão dos rivais", "o que vai fazer", "classificação", "liga", "tabela", "mini-liga", "liga clássica"]}, {"v": "competicao", "s": "previsao", "a": "Rivais", "n": "Previsão da classificação", "syn": ["previsão da classificação", "previsão", "quem ganha a liga", "top 3", "simulação da liga"]}, {"v": "competicao", "s": "h2h", "a": "Rivais", "n": "H2H", "syn": ["h2h", "confronto", "adversário", "head to head", "resultados"]}, {"v": "competicao", "s": "comparar", "a": "Rivais", "n": "Comparar equipas", "syn": ["comparar equipas", "lado a lado", "comparar gestores"]}, {"v": "epoca", "s": "decisoes", "a": "A minha época", "n": "Decisões", "syn": ["decisões", "decisoes", "as minhas decisões", "e se não tivesse feito a troca", "trocas que fiz", "valeu a pena", "capitão perdido", "melhor capitão", "seguir a app", "e se seguisse a app", "conselho da app"]}, {"v": "semana", "s": "antesdepois", "a": "Esta semana", "n": "Antes e depois da troca", "syn": ["antes e depois", "antes depois", "deslizador", "ver a troca", "comparar troca", "como fica a equipa"]}, {"v": "jogos", "s": "plantelcal", "a": "Jogos", "n": "Calendário do plantel", "syn": ["calendário do plantel", "mapa de calor", "calendário dos meus jogadores", "jogos dos meus jogadores", "fixtures do plantel"]}, {"v": "competicao", "s": "duelo", "a": "Rivais", "n": "Duelo", "syn": ["duelo", "bruno vs marco", "marco vs bruno", "palpites", "palpite", "apostas", "adivinhar", "desafio", "quem ganha", "classificação dos palpites"]}, {"v": "competicao", "s": "vigiar", "a": "Rivais", "n": "Vigiar rivais", "syn": ["vigiar rivais", "rivais", "previsão dos rivais", "o que os rivais vão fazer"]}, {"v": "competicao", "s": "ganhar", "a": "Rivais", "n": "Equipa para ganhar a…", "syn": ["equipa para ganhar", "ganhar a", "probabilidade de ganhar", "bater rivais"]}, {"v": "competicao", "s": "orcamentos", "a": "Rivais", "n": "Orçamentos e chips", "syn": ["orçamentos", "budget", "dinheiro", "valor da equipa", "chips da liga"]}, {"v": "mercado", "s": "pesquisa", "a": "Jogadores", "n": "Pesquisa", "syn": ["pesquisa", "procurar jogador", "jogadores", "filtros"]}, {"v": "mercado", "s": "eptab", "a": "Jogadores", "n": "Pontos esperados por jornada", "syn": ["pontos esperados", "tabela de pontos", "melhores da semana", "melhores da jornada", "quem tem mais pontos", "ranking", "xp", "previsão de pontos"]}, {"v": "mercado", "s": "comparador", "a": "Jogadores", "n": "Comparador", "syn": ["comparador", "comparar jogadores"]}, {"v": "mercado", "s": "ideal", "a": "Jogadores", "n": "Equipa ideal", "syn": ["equipa ideal", "equipa perfeita", "melhor equipa", "otimizador", "dream team"]}, {"v": "mercado", "s": "simulada", "a": "Jogadores", "n": "Equipa simulada", "syn": ["equipa simulada", "simular equipa", "montar equipa"]}, {"v": "mercado", "s": "lab", "a": "Jogadores", "n": "Laboratório", "syn": ["simulador", "simulador de trocas", "equipa simulada", "simular trocas", "laboratório", "laboratorio", "lab", "experiência", "experiencia", "experiências", "experiencias", "testar equipa", "testar equipas", "testar", "experimentar", "e se", "fantasma", "equipa fantasma", "comandos", "exportar", "importar", "guardar como experiência"]}, {"v": "mercado", "s": "lab", "a": "Jogadores", "n": "Equipas fantasma", "h": "lab-ghost", "syn": ["fantasmas", "equipas fantasma", "seguir equipa", "pontos reais", "acumulado"]}, {"v": "mercado", "s": "forma", "a": "Jogadores", "n": "Em forma", "syn": ["em forma", "forma", "quentes"]}, {"v": "mercado", "s": "precos", "a": "Jogadores", "n": "Preços e alternativas", "syn": ["preços", "subidas", "descidas", "alternativas", "substitutos"]}, {"v": "mercado", "s": "lesoes", "a": "Jogadores", "n": "Lesões e castigos", "syn": ["lesão", "lesões", "lesionados", "regresso", "quando volta", "data de regresso", "amarelos", "cartões", "cartão amarelo", "vermelho", "castigo", "castigos", "suspensão", "suspensos", "disponibilidade"]}, {"v": "mercado", "s": "discorda", "a": "Jogadores", "n": "Onde a app discorda", "syn": ["discorda", "discordância", "discordâncias", "consenso", "subestimado", "subestimados", "sobrestimado", "sobrestimados", "diferencial", "diferenciais", "super diferencial", "app vs sites", "app vs fpl", "quem tem razão", "vantagem"]}, {"v": "epoca", "s": "evolucao", "a": "A minha época", "n": "Evolução e ranking", "syn": ["evolução", "ranking", "ranking geral", "gráfico de pontos"]}, {"v": "epoca", "s": "jornada", "a": "A minha época", "n": "Por jornada", "syn": ["por jornada", "jornadas anteriores", "histórico"]}, {"v": "epoca", "s": "detalhe", "a": "A minha época", "n": "Jogador a jogador", "syn": ["jogador a jogador", "onze ótimo", "pontos perdidos no banco"]}, {"v": "epoca", "s": "previsoes", "a": "A minha época", "n": "Previsões vs real", "syn": ["previsões vs real", "medir o modelo", "erro do modelo", "acerto"]}, {"v": "epoca", "s": "orcamento", "a": "A minha época", "n": "Orçamento do plantel", "syn": ["orçamento do plantel", "budget", "dinheiro", "valor do plantel", "banco"]}, {"v": "avancado", "s": "simulador", "a": "Avançado", "n": "Simulador", "syn": ["simulador", "testar trocas", "simular transferências"]}, {"v": "avancado", "s": "hot", "a": "Avançado", "n": "Hot takes", "syn": ["hot takes", "diferenciadores", "podem surpreender"]}, {"v": "avancado", "s": "lacunas", "a": "Avançado", "n": "Picks em falta", "syn": ["picks em falta", "lacunas", "template"]}, {"v": "avancado", "s": "capitaes", "a": "Avançado", "n": "Capitães da liga", "syn": ["capitães da liga", "capitães"]}, {"v": "avancado", "s": "posse", "a": "Avançado", "n": "Plantel vs liga", "syn": ["plantel vs liga", "posse", "ownership", "eo"]}, {"v": "avancado", "s": "equipas", "a": "Avançado", "n": "Tabelas das equipas", "syn": ["equipas", "saldo de xg", "xg", "forma das equipas", "criadores", "sequência", "perfil do capitão"]}, {"v": "avancado", "s": "regras", "a": "Avançado", "n": "Regras e fontes", "syn": ["regras", "pontuação", "fontes", "como funciona"]}, {"v": "avancado", "s": "calibracao", "a": "Avançado", "n": "Calibração", "syn": ["calibração", "ajustar o modelo"]}];
+  const APP_AREAS = [{"v": "semana", "n": "Esta jornada", "d": "O que fazer antes do deadline: o resumo, o onze e o banco, o capitão, as transferências e as chips.", "subs": ["Resumo", "Notícias", "Onze e banco", "Capitão", "Transferências", "Registar o que fiz", "Chips"], "syn": []}, {"v": "jogos", "n": "Jogos", "d": "Os jogos da jornada, os onzes prováveis, os pontos ao vivo e quem jogou a meio da semana.", "subs": ["Jogos da jornada", "Onzes prováveis", "Ao vivo", "Europa e descanso"]}, {"v": "competicao", "n": "Rivais", "d": "A liga clássica e o H2H: classificação, previsões, adversários e o que os rivais devem fazer.", "subs": ["Classificação", "Previsão da classificação", "H2H", "Comparar equipas", "Vigiar rivais", "Equipa para ganhar a…", "Orçamentos e chips"]}, {"v": "mercado", "n": "Jogadores", "d": "Procurar, comparar e escolher jogadores.", "subs": ["Pesquisa", "Comparador", "Equipa ideal", "Equipa simulada", "Laboratório", "Em forma", "Preços e alternativas", "Lesões e castigos", "Onde a app discorda"]}, {"v": "epoca", "n": "A minha época", "d": "Como tem corrido a tua época: pontos, ranking, jornada a jornada, previsões e orçamento.", "subs": ["Evolução e ranking", "Por jornada", "Jogador a jogador", "Previsões vs real", "Orçamento do plantel"]}, {"v": "avancado", "n": "Avançado", "d": "Simulador, tabelas e referência. Tudo continua a funcionar como antes.", "subs": ["Simulador", "Hot takes", "Picks em falta", "Capitães da liga", "Plantel vs liga", "Tabelas das equipas", "Regras e fontes", "Calibração"]}];
+  const APP_INDEX = [{"v": "semana", "s": "resumo", "a": "Esta jornada", "n": "Resumo", "syn": ["resumo", "avisos", "alertas", "o que fazer", "início", "inicio", "números", "gráficos"]}, {"v": "semana", "s": "noticias", "a": "Esta jornada", "n": "Notícias", "syn": ["notícias", "noticias", "novidades", "treinador", "treinadores", "conferência de imprensa", "imprensa", "seleções", "selecções", "o que disse", "updates", "lesões da semana"]}, {"v": "semana", "s": "onze", "a": "Esta jornada", "n": "Onze e banco", "syn": ["onze", "banco", "campo", "titulares", "formação", "pontos esperados", "jogador a jogador", "próximas 5", "substituições"]}, {"v": "semana", "s": "capitao", "a": "Esta jornada", "n": "Capitão", "syn": ["capitão", "braçadeira", "vice", "capitão h2h", "estratégia", "diferenciais", "triple captain"]}, {"v": "semana", "s": "transferencias", "a": "Esta jornada", "n": "Transferências", "syn": ["transferências", "trocas", "compras", "vendas", "planeador", "plano automático", "plano manual", "hits", "sugestão"]}, {"v": "semana", "s": "registo", "a": "Esta jornada", "n": "Registar o que fiz", "syn": ["registar", "registo", "o que fiz", "confirmar troca"]}, {"v": "semana", "s": "chips", "a": "Esta jornada", "n": "Chips", "syn": ["chips", "wildcard", "free hit", "bench boost", "triple captain", "plano de chips"]}, {"v": "semana", "s": "chips", "a": "Esta jornada", "n": "Duplas e brancas (J20-J38)", "h": "dgw-card", "syn": ["dupla", "duplas", "branca", "brancas", "dgw", "bgw", "jornada dupla", "jornada branca", "double gameweek", "blank gameweek", "chips segunda metade", "chips 2.ª metade", "segunda metade", "jogos adiados", "adiado", "taças"]}, {"v": "jogos", "s": "jornada", "a": "Jogos", "n": "Jogos da jornada", "syn": ["jogos", "calendário", "fixtures", "odds", "casas de apostas", "dificuldade", "esta jornada"]}, {"v": "jogos", "s": "onzes", "a": "Jogos", "n": "Onzes prováveis", "syn": ["onzes prováveis", "titulares prováveis", "lesões", "escalações", "line-ups"]}, {"v": "jogos", "s": "aovivo", "a": "Jogos", "n": "Ao vivo", "syn": ["ao vivo", "direto", "live", "pontos ao vivo", "tempo real"]}, {"v": "jogos", "s": "europa", "a": "Jogos", "n": "Europa e descanso", "syn": ["europa", "liga dos campeões", "champions", "descanso", "taça da liga", "rotação"]}, {"v": "competicao", "s": "classificacao", "a": "Rivais", "n": "Classificação", "syn": ["equipa dos rivais", "equipa do rival", "previsão dos rivais", "o que vai fazer", "classificação", "liga", "tabela", "mini-liga", "liga clássica"]}, {"v": "competicao", "s": "previsao", "a": "Rivais", "n": "Previsão da classificação", "syn": ["previsão da classificação", "previsão", "quem ganha a liga", "top 3", "simulação da liga"]}, {"v": "competicao", "s": "h2h", "a": "Rivais", "n": "H2H", "syn": ["h2h", "confronto", "adversário", "head to head", "resultados"]}, {"v": "competicao", "s": "comparar", "a": "Rivais", "n": "Comparar equipas", "syn": ["comparar equipas", "lado a lado", "comparar gestores"]}, {"v": "epoca", "s": "decisoes", "a": "A minha época", "n": "Decisões", "syn": ["decisões", "decisoes", "as minhas decisões", "e se não tivesse feito a troca", "trocas que fiz", "valeu a pena", "capitão perdido", "melhor capitão", "seguir a app", "e se seguisse a app", "conselho da app"]}, {"v": "semana", "s": "antesdepois", "a": "Esta jornada", "n": "Antes e depois da troca", "syn": ["antes e depois", "antes depois", "deslizador", "ver a troca", "comparar troca", "como fica a equipa"]}, {"v": "jogos", "s": "plantelcal", "a": "Jogos", "n": "Calendário do plantel", "syn": ["calendário do plantel", "mapa de calor", "calendário dos meus jogadores", "jogos dos meus jogadores", "fixtures do plantel"]}, {"v": "competicao", "s": "duelo", "a": "Rivais", "n": "Duelo", "syn": ["duelo", "bruno vs marco", "marco vs bruno", "palpites", "palpite", "apostas", "adivinhar", "desafio", "quem ganha", "classificação dos palpites"]}, {"v": "competicao", "s": "vigiar", "a": "Rivais", "n": "Vigiar rivais", "syn": ["vigiar rivais", "rivais", "previsão dos rivais", "o que os rivais vão fazer"]}, {"v": "competicao", "s": "ganhar", "a": "Rivais", "n": "Equipa para ganhar a…", "syn": ["equipa para ganhar", "ganhar a", "probabilidade de ganhar", "bater rivais"]}, {"v": "competicao", "s": "orcamentos", "a": "Rivais", "n": "Orçamentos e chips", "syn": ["orçamentos", "budget", "dinheiro", "valor da equipa", "chips da liga"]}, {"v": "mercado", "s": "pesquisa", "a": "Jogadores", "n": "Pesquisa", "syn": ["pesquisa", "procurar jogador", "jogadores", "filtros"]}, {"v": "mercado", "s": "eptab", "a": "Jogadores", "n": "Pontos esperados por jornada", "syn": ["pontos esperados", "tabela de pontos", "melhores da semana", "melhores da jornada", "quem tem mais pontos", "ranking", "xp", "previsão de pontos"]}, {"v": "mercado", "s": "comparador", "a": "Jogadores", "n": "Comparador", "syn": ["comparador", "comparar jogadores"]}, {"v": "mercado", "s": "ideal", "a": "Jogadores", "n": "Equipa ideal", "syn": ["equipa ideal", "equipa perfeita", "melhor equipa", "otimizador", "dream team"]}, {"v": "mercado", "s": "simulada", "a": "Jogadores", "n": "Equipa simulada", "syn": ["equipa simulada", "simular equipa", "montar equipa"]}, {"v": "mercado", "s": "lab", "a": "Jogadores", "n": "Laboratório", "syn": ["simulador", "simulador de trocas", "equipa simulada", "simular trocas", "laboratório", "laboratorio", "lab", "experiência", "experiencia", "experiências", "experiencias", "testar equipa", "testar equipas", "testar", "experimentar", "e se", "fantasma", "equipa fantasma", "comandos", "exportar", "importar", "guardar como experiência"]}, {"v": "mercado", "s": "lab", "a": "Jogadores", "n": "Equipas fantasma", "h": "lab-ghost", "syn": ["fantasmas", "equipas fantasma", "seguir equipa", "pontos reais", "acumulado"]}, {"v": "mercado", "s": "forma", "a": "Jogadores", "n": "Em forma", "syn": ["em forma", "forma", "quentes"]}, {"v": "mercado", "s": "precos", "a": "Jogadores", "n": "Preços e alternativas", "syn": ["preços", "subidas", "descidas", "alternativas", "substitutos"]}, {"v": "mercado", "s": "lesoes", "a": "Jogadores", "n": "Lesões e castigos", "syn": ["lesão", "lesões", "lesionados", "regresso", "quando volta", "data de regresso", "amarelos", "cartões", "cartão amarelo", "vermelho", "castigo", "castigos", "suspensão", "suspensos", "disponibilidade"]}, {"v": "mercado", "s": "discorda", "a": "Jogadores", "n": "Onde a app discorda", "syn": ["discorda", "discordância", "discordâncias", "consenso", "subestimado", "subestimados", "sobrestimado", "sobrestimados", "diferencial", "diferenciais", "super diferencial", "app vs sites", "app vs fpl", "quem tem razão", "vantagem"]}, {"v": "epoca", "s": "evolucao", "a": "A minha época", "n": "Evolução e ranking", "syn": ["evolução", "ranking", "ranking geral", "gráfico de pontos"]}, {"v": "epoca", "s": "jornada", "a": "A minha época", "n": "Por jornada", "syn": ["por jornada", "jornadas anteriores", "histórico"]}, {"v": "epoca", "s": "detalhe", "a": "A minha época", "n": "Jogador a jogador", "syn": ["jogador a jogador", "onze ótimo", "pontos perdidos no banco"]}, {"v": "epoca", "s": "previsoes", "a": "A minha época", "n": "Previsões vs real", "syn": ["previsões vs real", "medir o modelo", "erro do modelo", "acerto"]}, {"v": "epoca", "s": "orcamento", "a": "A minha época", "n": "Orçamento do plantel", "syn": ["orçamento do plantel", "budget", "dinheiro", "valor do plantel", "banco"]}, {"v": "avancado", "s": "simulador", "a": "Avançado", "n": "Simulador", "syn": ["simulador", "testar trocas", "simular transferências"]}, {"v": "avancado", "s": "hot", "a": "Avançado", "n": "Hot takes", "syn": ["hot takes", "diferenciadores", "podem surpreender"]}, {"v": "avancado", "s": "lacunas", "a": "Avançado", "n": "Picks em falta", "syn": ["picks em falta", "lacunas", "template"]}, {"v": "avancado", "s": "capitaes", "a": "Avançado", "n": "Capitães da liga", "syn": ["capitães da liga", "capitães"]}, {"v": "avancado", "s": "posse", "a": "Avançado", "n": "Plantel vs liga", "syn": ["plantel vs liga", "posse", "ownership", "eo"]}, {"v": "avancado", "s": "equipas", "a": "Avançado", "n": "Tabelas das equipas", "syn": ["equipas", "saldo de xg", "xg", "forma das equipas", "criadores", "sequência", "perfil do capitão"]}, {"v": "avancado", "s": "regras", "a": "Avançado", "n": "Regras e fontes", "syn": ["regras", "pontuação", "fontes", "como funciona"]}, {"v": "avancado", "s": "calibracao", "a": "Avançado", "n": "Calibração", "syn": ["calibração", "ajustar o modelo"]}];
   const VIEW_ALIAS = {"resumo": ["semana", "resumo"], "campo": ["semana", "onze"], "pontos": ["semana", "onze"], "decisoes": ["semana", "transferencias"], "decisoes-trocas": ["semana", "transferencias"], "decisoes-capitao": ["semana", "capitao"], "decisoes-estrategia": ["semana", "capitao"], "decisoes-simulador": ["avancado", "simulador"], "decisoes-chips": ["semana", "chips"], "decisoes-hot": ["avancado", "hot"], "planeador": ["semana", "transferencias"], "planeador-plano": ["semana", "transferencias"], "planeador-registo": ["semana", "registo"], "calendario": ["jogos", "jornada"], "onzes": ["jogos", "onzes"], "aovivo": ["jogos", "aovivo"], "europa": ["jogos", "europa"], "equipas": ["avancado", "equipas"], "equipas-europa": ["jogos", "europa"], "equipas-europa-eq": ["jogos", "europa"], "historico": ["epoca", "evolucao"], "historico-evolucao": ["epoca", "evolucao"], "historico-jornada": ["epoca", "jornada"], "historico-detalhe": ["epoca", "detalhe"], "historico-previsoes": ["epoca", "previsoes"], "historico-modelo": ["epoca", "previsoes"], "plantel": ["mercado", "forma"], "plantel-forma": ["mercado", "forma"], "plantel-orcamento": ["epoca", "orcamento"], "plantel-precos": ["mercado", "precos"], "plantel-alternativas": ["mercado", "precos"], "liga": ["competicao", "classificacao"], "liga-classificacao": ["competicao", "classificacao"], "liga-posse": ["avancado", "posse"], "liga-lacunas": ["avancado", "lacunas"], "liga-capitaes": ["avancado", "capitaes"], "liga-orcamentos": ["competicao", "orcamentos"], "liga-simulacao": ["mercado", "simulada"], "h2h": ["competicao", "h2h"], "comparar": ["competicao", "comparar"], "previsao": ["competicao", "previsao"], "jogadores": ["mercado", "pesquisa"], "jogadores-pesquisa": ["mercado", "pesquisa"], "jogadores-comparar": ["mercado", "comparador"], "jogadores-ideal": ["mercado", "ideal"], "ideal": ["mercado", "ideal"], "rivais": ["competicao", "vigiar"], "ganhar": ["competicao", "ganhar"], "regras": ["avancado", "regras"], "campo-campo": ["semana", "onze"], "campo-jornada": ["semana", "onze"], "campo-plano": ["semana", "onze"], "calendario-jogos": ["jogos", "jornada"], "calendario-plantel": ["jogos", "jornada"], "h2h-calendario": ["competicao", "h2h"], "h2h-adversario": ["competicao", "h2h"], "equipas-saldo": ["avancado", "equipas"], "equipas-forma": ["avancado", "equipas"], "equipas-criadores": ["avancado", "equipas"], "equipas-sequencia": ["avancado", "equipas"], "equipas-capitao": ["avancado", "equipas"], "comparar-resumo": ["competicao", "comparar"], "comparar-grafico": ["competicao", "comparar"], "comparar-pontos": ["competicao", "comparar"], "comparar-jogadores": ["competicao", "comparar"], "comparar-orcamento": ["competicao", "comparar"], "previsao-tabela": ["competicao", "previsao"], "previsao-frente": ["competicao", "previsao"], "previsao-metodo": ["competicao", "previsao"], "aovivo-equipa": ["jogos", "aovivo"], "aovivo-h2h": ["jogos", "aovivo"], "aovivo-liga": ["jogos", "aovivo"], "regras-pontuacao": ["avancado", "regras"], "regras-fontes": ["avancado", "regras"]};
 
   // ===== V64 (26 nov 2026): arrumação — 40 separadores em 17, 5 áreas (o Avançado sai do menu) =====
@@ -4189,11 +4224,11 @@ const DISAGREE = {"gws":[15,16,17,18,19],"next":15,"gen":"2026-12-10T13:02:59Z",
   var V64_TABS = {
     semana: [['resumo', 'Resumo', [['semana/resumo', 'Resumo']]],
       ['onze', 'Onze e capitão', [['semana/onze', 'Onze e banco'], ['semana/capitao', 'Capitão']], [['Onze e banco', ['semana/onze']], ['Capitão', ['semana/capitao']]]],
-      ['transferencias', 'Transferências', [['semana/transferencias', 'A troca desta semana'], ['semana/antesdepois', 'Antes e depois da troca'], ['semana/registo', 'Registar o que fiz']],
-        [['A troca desta semana', ['semana/transferencias', 'semana/antesdepois']], ['Registar o que fiz', ['semana/registo']]]],
+      ['transferencias', 'Transferências', [['semana/transferencias', 'A troca desta jornada'], ['semana/antesdepois', 'Antes e depois da troca'], ['semana/registo', 'Registar o que fiz']],
+        [['A troca desta jornada', ['semana/transferencias', 'semana/antesdepois']], ['Registar o que fiz', ['semana/registo']]]],
       ['chips', 'Chips', [['semana/chips', 'Chips']]],
       ['noticias', 'Notícias', [['semana/noticias', 'Notícias']]]],
-    jogos: [['jornada', 'Esta jornada', [['jogos/jornada', 'Jogos da jornada'], ['jogos/onzes', 'Onzes prováveis']], [['Jogos', ['jogos/jornada']], ['Onzes prováveis', ['jogos/onzes']]]],
+    jogos: [['jornada', 'Jogos da jornada', [['jogos/jornada', 'Jogos da jornada'], ['jogos/onzes', 'Onzes prováveis']], [['Jogos', ['jogos/jornada']], ['Onzes prováveis', ['jogos/onzes']]]],
       ['aovivo', 'Ao vivo', [['jogos/aovivo', 'Ao vivo']]],
       ['calendario', 'Calendário', [['jogos/plantelcal', 'O teu plantel'], ['avancado/equipas', 'Calendário e equipas'], ['jogos/europa', 'Europa e descanso']],
         [['O teu plantel', ['jogos/plantelcal']], ['Equipas', ['avancado/equipas']], ['Europa e descanso', ['jogos/europa']]]]],
@@ -4273,7 +4308,7 @@ const DISAGREE = {"gws":[15,16,17,18,19],"next":15,"gen":"2026-12-10T13:02:59Z",
     const ob = new MutationObserver(run); ob.observe(el, {childList: true}); run();
   }
   function v72Fold() {
-    // Esta semana › Onze e capitão
+    // Esta jornada › Onze e capitão
     v72Wrap(v72Next(document.getElementById('bench-card')), 'v72-onze-pts', 'Pontos esperados jogador a jogador', 'Esta jornada e as próximas 5, com o porquê de cada número');
     v72Wrap(v72Next(document.querySelector('[data-part="semana/capitao"] > .subview > .stack')), 'v72-estrat', 'Estratégia e diferenciais', 'Arriscar ou jogar pelo seguro, e os diferenciais a considerar');
     // Transferências: o essencial em cima; as opiniões e o planeador fechados
@@ -4394,7 +4429,7 @@ const DISAGREE = {"gws":[15,16,17,18,19],"next":15,"gen":"2026-12-10T13:02:59Z",
       const main = APP_INDEX.find(x => plain(x) && x.v + '/' + x.s === parts[0][0]) || {syn: []};
       const syn = [...new Set([...(main.syn || []), n.toLowerCase(), String(main.n || '').toLowerCase()].filter(Boolean))];
       out.push(Object.assign({}, main, {v, s, a: aName(v), n, syn}));
-      parts.slice(1).forEach(([k]) => { const e = APP_INDEX.find(x => plain(x) && x.v + '/' + x.s === k); if (e) out.push(Object.assign({}, e, {a: aName(v) + ' › ' + n})); });
+      parts.slice(1).forEach(([k, pn]) => { const e = APP_INDEX.find(x => plain(x) && x.v + '/' + x.s === k); if (e) out.push(Object.assign({}, e, {a: aName(v) + ' › ' + n, n: pn || e.n, syn: [...new Set([...(e.syn || []), String(e.n || '').toLowerCase()])]})); });
     }));
     APP_INDEX.filter(x => !plain(x)).forEach(x => { const R = x.v ? V64_REMAP[x.v + '/' + x.s] : null; out.push(R ? Object.assign({}, x, {a: aName(R.v) + ' › ' + tabN[R.v + '/' + R.s]}) : x); });
     APP_INDEX.splice(0, APP_INDEX.length, ...out);
@@ -9636,7 +9671,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
       }
     });
   }
-  // Esta semana › Transferências: aguentar ou vender os lesionados e castigados do plantel
+  // Esta jornada › Transferências: aguentar ou vender os lesionados e castigados do plantel
   function av58PlanNote() {
     const sv = document.querySelector('[data-part="semana/transferencias"] > .subview'); if (!sv || !AV58.ok) return;
     const mgr = curMgr(), L = squadOf(mgr).filter(Boolean).map(p => [p, av58Verdict(p, mgr)]).filter(x => x[1]);
@@ -11105,7 +11140,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     // V47: 5 botões (as 5 áreas); os separadores da área aparecem dentro dela. O Avançado fica no rodapé.
     const nav = document.querySelector('.nav'); if (!nav) return;
     const items = [...nav.querySelectorAll('.nav-item[data-view]:not(.adv)')];
-    const SHORT_LBL = {semana: 'Esta semana', jogos: 'Jogos', competicao: 'Rivais', mercado: 'Jogadores', epoca: 'Época'};
+    const SHORT_LBL = {semana: 'Esta jornada', jogos: 'Jogos', competicao: 'Rivais', mercado: 'Jogadores', epoca: 'Época'};
     const bar = document.createElement('div');
     bar.className = 'mnav'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Áreas');
     items.forEach(it => {
@@ -11691,7 +11726,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
   }
   try { autoUpdateLine(); } catch (e) { console.error(e); }
 
-  // V57: transferência oficial já feita para a jornada seguinte (live.json) — nota em Esta semana › Transferências e Registar
+  // V57: transferência oficial já feita para a jornada seguinte (live.json) — nota em Esta jornada › Transferências e Registar
   function v57PendNote() {
     const p = (BASE_STATE[curMgr()] || {}).pend;
     ['transferencias', 'registo'].forEach(sub => {
@@ -11763,7 +11798,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     } catch (e) { console.error(e); }
   }
   v53Texts();
-  var APP_VERSION = 'V78';
+  var APP_VERSION = 'V79';
   var TUT = {list: [], i: 0, mode: 'full', active: false, miss: []};
   const tutN = v => +(String(v || '').replace(/\D/g, '')) || 0;
   const tutSleep = ms => new Promise(r => setTimeout(r, ms));
@@ -11775,7 +11810,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
   const TUT_CH = [
     {id: 'comecar', t: 'Começar', steps: [
       {id: 'procurar', ix: 'semana/resumo', since: 'V47', sel: '#srch-q, #srch-btn', t: 'Procurar', d: () => `Escreve o que procuras: uma ferramenta ("capitão", "wildcard", "dinheiro"), um jogador (ex.: "${tutSafe(() => shortName(tutXi().cap.name), 'Haaland')}") ou um gestor da liga. No computador, a tecla / abre a pesquisa.`},
-      {id: 'menu', ix: 'semana/resumo', since: 'V47', sel: '.mnav, .nav', t: 'As 5 áreas', d: () => `Esta semana (o que fazer), Jogos, Rivais, Jogadores e A minha época. Dentro de cada área há uma fila de separadores.`},
+      {id: 'menu', ix: 'semana/resumo', since: 'V47', sel: '.mnav, .nav', t: 'As 5 áreas', d: () => `Esta jornada (o que fazer), Jogos, Rivais, Jogadores e A minha época. Dentro de cada área há uma fila de separadores.`},
       {id: 'arruma64', ix: 'semana/resumo', since: 'V64', sel: '.mnav, .nav', t: 'Menos separadores', d: () => 'A app foi arrumada: 5 áreas e 17 separadores. O que fazia quase o mesmo ficou junto — a Equipa ideal, a Equipa simulada e o Simulador estão dentro do Laboratório; Em forma, Preços, Lesões e Onde a app discorda estão na Pesquisa; o H2H e o Comparar equipas estão no Adversário. Nos separadores com várias partes, a linha «Nesta página» leva-te a cada uma, e as partes fechadas abrem-se ao tocar. As regras e fontes estão no ⚙.'},
       {id: 'gestor', ix: 'semana/resumo', since: 'V13', sel: '#topa-btn, #manager-switch', t: 'Bruno ou Marco', d: () => `Escolhe a equipa: Brunorussia FC ou Xarola Team. Tudo na app passa a ser sobre essa equipa (agora: ${tutTeam()}).`},
       {id: 'ficha', ix: 'semana/resumo', since: 'V27', sel: '#sug-hero [data-pid], #todo .player-name, #todo [data-pid], .pcard', t: 'Ficha do jogador', d: () => `Toca em qualquer jogador (ex.: ${tutSafe(() => tutXi().cap.name, 'o capitão')}): abre uma folha curta com o próximo jogo, o preço e os pontos esperados, e os botões Trocar, Capitão e Comparar. «Ver mais» abre a ficha completa: pontos, jogos e o que dizem os sites.`},
@@ -11791,8 +11826,10 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
       {id: 'nuvem69', ix: 'semana/resumo', since: 'V69', sel: '#set-btn', t: 'Guardado em todos os aparelhos', d: () => 'O que registas, planeias e experimentas (registo, plano, Laboratório, equipas simulada e ideal, favoritos) fica guardado na nuvem ☁️: mudas no telemóvel e o computador vê a mudança. Na 1.ª vez em cada aparelho, desbloqueia o teu gestor com o código de 4 algarismos (em ⚙ Definições ou na faixa ☁️ que aparece no topo).'},
       {id: 'atalhos', ix: 'semana/resumo', since: 'V48', sel: '#fav-card', t: 'Atalhos e recentes', d: () => 'Toca na ☆ ao lado de um título para o guardares aqui. "Usaste recentemente" mostra os 3 últimos sítios. Separado para o Bruno e o Marco.'},
     ]},
-    {id: 'semana', t: 'Esta semana', steps: [
+    {id: 'semana', t: 'Esta jornada', steps: [
       {id: 'simples72', ix: 'semana/resumo', since: 'V72', sel: '#ask-row', t: 'Mais simples', d: () => 'A app ficou mais arrumada: menos separadores, e dentro de cada um uma fila de botões que mostra uma coisa de cada vez. O que é comprido (tabelas jogador a jogador, opiniões dos sites, jornadas antigas) fica fechado, a um toque. Aqui em cima, quatro perguntas levam-te direto ao sítio certo.'},
+      {id: 'arruma79', ix: 'semana/resumo', since: 'V79', sel: '#overview-kpis-bruno, #overview-kpis-marco, #sug-hero', t: 'Cada coisa no seu sítio', d: () => 'A área «Esta semana» passou a chamar-se «Esta jornada», e os nomes são os mesmos no menu, nos títulos e na pesquisa. Os números da época estão numa faixa: toca num (pontos, posição, última jornada, H2H) e vais à página dele. Nas Transferências o cartão roxo mostra só a troca; o capitão e a chip ficam aqui. A ☆ para guardar um separador está ao lado dos separadores.'},
+      {id: 'painel79', ix: 'competicao/classificacao', since: 'V79', sel: '#liga-standings-body', t: 'No computador, painel ao lado', d: () => 'No computador, a ficha curta de um jogador e a equipa de um gestor abrem num painel à direita, ao lado da página: podes tocar noutro jogador ou gestor sem o fechar. O conteúdo tem uma largura máxima para não se esticar nos ecrãs grandes.'},
       {id: 'gestor78', ix: 'competicao/classificacao', since: 'V78', sel: '#liga-standings-body', t: 'A equipa de cada gestor', d: () => 'Toca num gestor da classificação («Ver equipa ›»): vês a equipa que usou na última jornada, com os pontos de cada jogador, o capitão, a chip e as trocas — e, no outro separador, o que a app prevê que faça na próxima: a equipa provável, as trocas e o capitão mais prováveis (com %), as chips que lhe faltam e como costuma jogar. São previsões, não certezas.'},
       {id: 'joga77', ix: 'semana/onze', since: 'V77', sel: '#pitch-root', t: 'Probabilidade de jogar', d: () => 'Ao lado dos pontos esperados vês agora a probabilidade de cada jogador jogar: no campo aparece só quando é menos de 85% (amarelo ou vermelho), e na folha do jogador e na tabela de pontos esperados também. Junta o estado oficial da FPL, os minutos das últimas jornadas e os onzes prováveis.'},
       {id: 'banco77', ix: 'semana/onze', since: 'V77', sel: '#v77-bench, #pitch-root', t: 'O banco que te protege', d: () => 'Por baixo do campo: os titulares que podem falhar, quem entra no lugar deles pela ordem do banco (com as regras da FPL) e quantos pontos perdes. Avisa também se o capitão estiver em dúvida ou se alguém do banco pode não jogar.'},
@@ -12210,7 +12247,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
       rows.push(`<div class="sh-row"><span class="sh-k">${mv.length === 1 ? 'Troca' : 'Trocas'}</span><span class="sh-v">${mv.length ? shMoves(mv) : '<b>Nenhuma troca</b>'}</span></div>`);
     }
     rows.push(`<div class="sh-row"><span class="sh-k">Capitão</span><span class="sh-v">${shP(cap)}<span class="sh-fh">vice <b>${shortName(vice.name)}</b> · ${pctR(pAtLeast(cap, 0, 10))} de fazer 10+</span></span></div>`);
-    if (!fh) rows.push(`<div class="sh-row"><span class="sh-k">Chip</span><span class="sh-v sh-fh"><b>${cp.chip && !cp.used ? CHIP_NAMES[cp.chip] + ' nesta jornada' : 'Nenhum esta semana'}</b>${nextChip ? ` · a seguir: ${nextChip}` : ''}</span></div>`);
+    if (!fh) rows.push(`<div class="sh-row"><span class="sh-k">Chip</span><span class="sh-v sh-fh"><b>${cp.chip && !cp.used ? CHIP_NAMES[cp.chip] + ' nesta jornada' : 'Nenhum nesta jornada'}</b>${nextChip ? ` · a seguir: ${nextChip}` : ''}</span></div>`);
     const tot = fh ? `<div class="sh-tot"><span class="sh-big">≈${sgn(xiValueW(fh, 0) - xiValueW(sq, 0))}</span><span class="note">pts na J${GW_META.next} com o ${isWc ? 'Wildcard' : 'Free Hit'}, face a não mexer${isWc ? (() => { let d = 0; HZ.forEach((g, i) => { d += xiValueW(fh, i) - xiValueW(sq, i); }); return ` · ≈${sgn(d)} nas próximas ${HZ.length}`; })() : ''}</span></div>`
       : mv.length ? `<div class="sh-tot"><span class="sh-big">≈${sgn(G.g1)}</span><span class="note">pts na J${GW_META.next} · ≈${sgn(G.g5)} nas próximas ${HZ.length} · ${hits ? `custa −${hits}` : `usa ${mv.length} de ${st.ft} grátis, sem custo`}${save ? ` · guarda ${save}: ficas com ${ftNext} grátis para a J${GW_META.next + 1}` : ''}</span></div>`
       : !fh && !done ? `<div class="sh-tot"><span class="note">${st.ft ? `Guarda ${st.ft === 1 ? 'a grátis' : 'as ' + st.ft + ' grátis'}: ficas com ${ftNext} para a J${GW_META.next + 1}.` : `Já usaste as grátis desta jornada: mais trocas custam −4. Ficas com ${ftNext} para a J${GW_META.next + 1}.`}</span></div>` : '';
@@ -12220,7 +12257,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
       alt = `<div class="sh-alt">${M.alt.why ? nwEsc(M.alt.why) + ': ' : 'Alternativa: '}<b>${M.alt.transfers.map(m => `${shortName(FULL_POOL_BY_ID[m.out].name)} → ${shortName(FULL_POOL_BY_ID[m.in].name)}`).join(' e ')}</b> — ≈${sgn(A.g1)} na J${GW_META.next} e ≈${sgn(A.g5)} nas próximas ${HZ.length}${mv.length ? ` (a sugestão dá ≈${sgn(G.g1)} e ≈${sgn(G.g5)})` : ''}; capitão ${shortName(A.xi.cap.name)}.</div>`;
     }
     const html = `<div class="sh-eye">A sugestão da app para a J${GW_META.next} · deadline ${GW_META.deadlineLabel}</div>
-      <h2>${done ? 'Trocas sugeridas feitas ✓' : fh ? (isWc ? 'Usa o Wildcard' : 'Usa o Free Hit') : mv.length ? `Faz ${mv.length === 1 ? 'esta troca' : 'estas ' + mv.length + ' trocas'}${save ? ` e guarda ${save === 1 ? '1 transferência' : save + ' transferências'}` : ''}` : st.ft ? 'Guarda as transferências' : 'Sem mais trocas esta semana'}${mgr === 'marco' ? ' — Xarola Team' : ''}</h2>
+      <h2>${done ? 'Trocas sugeridas feitas ✓' : fh ? (isWc ? 'Usa o Wildcard' : 'Usa o Free Hit') : mv.length ? `Faz ${mv.length === 1 ? 'esta troca' : 'estas ' + mv.length + ' trocas'}${save ? ` e guarda ${save === 1 ? '1 transferência' : save + ' transferências'}` : ''}` : st.ft ? 'Guarda as transferências' : 'Sem mais trocas nesta jornada'}${mgr === 'marco' ? ' — Xarola Team' : ''}</h2>
       <div class="sh-rows">${rows.join('')}</div>${tot}
       <div class="sh-acts">${mv.length ? '<button type="button" class="btn primary" data-goto="semana" data-goto-sub="registo">Já fiz — registar</button>' : ''}<button type="button" class="btn" data-goto="semana" data-goto-sub="transferencias">Porquê</button><button type="button" class="btn" data-goto="semana" data-goto-sub="onze">Ver o onze</button></div>${alt}${!fh && !done && (st.ft || 0) > 0 ? `<div class="sh-ft">${ftCompareHtml(mgr) || '<button type="button" class="btn" data-shft>Usar ou guardar? Comparar</button>'}</div>` : ''}`;
     els.forEach(e => { e.innerHTML = html; e.hidden = false; e.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showView(b.dataset.goto, b.dataset.gotoSub))); });
@@ -13097,7 +13134,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     const seg = (k, items, cur) => `<div class="seg" role="group" data-k="${k}">${items.map(([v, t]) => `<button type="button" class="seg-btn" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join('')}</div>`;
     pop.innerHTML = `<h3>Definições</h3>
       <div class="set-row"><div class="riv-lbl">Modo</div>${seg('mode', [['completo', 'Completo'], ['simples', 'Simples']], V48.mode)}
-        <p class="note">${V48.mode === 'simples' ? 'Só o essencial: Esta semana, Classificação, Vigiar rivais e a pesquisa de jogadores.' : 'A app inteira.'} A pesquisa encontra sempre tudo.</p></div>
+        <p class="note">${V48.mode === 'simples' ? 'Só o essencial: Esta jornada, Classificação, Vigiar rivais e a pesquisa de jogadores.' : 'A app inteira.'} A pesquisa encontra sempre tudo.</p></div>
       <div class="set-row"><div class="riv-lbl">Tema</div>${seg('theme', [['light', 'Claro'], ['dark', 'Escuro']], isDarkNow() ? 'dark' : 'light')}</div>
       <div class="set-row"><div class="riv-lbl">☁️ Guardar em todos os aparelhos</div>${nuvemSet()}</div>
       <div class="set-row"><button type="button" class="btn ghost" id="set-tour">Ver o tutorial</button> <button type="button" class="btn ghost" id="set-rules">Regras e fontes</button></div>
@@ -14507,6 +14544,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     try { if (typeof V76_READY !== 'undefined' && V76_READY) v76Refresh(); } catch (e) { console.error(e); }   // V76
     try { if (typeof V77_READY !== 'undefined' && V77_READY) v77Refresh(); } catch (e) { console.error(e); }   // V77
     try { if (typeof V78_READY !== 'undefined' && V78_READY) v78Refresh(); } catch (e) { console.error(e); }   // V78
+    try { if (typeof V79_READY !== 'undefined' && V79_READY) v79Refresh(); } catch (e) { console.error(e); }   // V79
   }
   // gravar os palpites (sem botão: guarda à medida que se escolhe)
   document.addEventListener('click', ev => {
@@ -15058,7 +15096,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     const pk = V74.pick && FULL_POOL_BY_ID[V74.pick];
     root.insertAdjacentHTML('afterbegin', `<div class="v74-pbar${pk ? ' pick' : ''}">${pk
       ? `<span>Toca no jogador que troca com o <b>${v74Nm(pk)}</b>.</span><button type="button" class="btn small" data-v74cancel>Cancelar</button>`
-      : `<span><b>Arrasta</b> um jogador do banco para cima de um titular (no telemóvel: carrega uns instantes e arrasta).</span>${L.custom || L.r.capMine ? '<button type="button" class="btn small" data-v74reset>Repor o onze da app</button>' : ''}`}</div>
+      : `<span>✋ <b>Carrega e arrasta</b> um jogador para o trocar.</span>${L.custom || L.r.capMine ? '<button type="button" class="btn small" data-v74reset>Repor o onze da app</button>' : ''}`}</div>
       ${L.custom ? `<p class="note v74-pnote">Onze escolhido por ti: <b>${f1(L.r.total)}</b> pts esperados (o da app: ${f1(L.r0.total)}, ${sgn(L.r.total - L.r0.total)}). Muda também no site da FPL.</p>` : ''}`);
     if (pk) { const t = root.querySelector(`.pp[data-pid="${pk.id}"]`); if (t) t.classList.add('v74-pick'); }
   }
@@ -15629,6 +15667,88 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
   function v78Refresh() { try { v78Rows(); } catch (e) { console.error(e); } const s = document.getElementById('v78-ms'); if (s && !s.hidden && V78.e) try { v78Open(V78.e); } catch (e) {} }
   var V78_READY = true;
   v78Refresh();
+  // ===================================================================
+  // V79 (11 dez 2026): mais lógica e melhor no computador.
+  // 1. Cada informação num só sítio: nas Transferências o cartão roxo só mostra a troca (capitão e chip ficam no
+  //    Resumo); os mosaicos do Resumo passam a uma faixa de atalhos (pontos → Época, posição → Classificação…);
+  //    os 3 mosaicos da Classificação passam a uma linha.
+  // 2. Menos linhas antes do conteúdo: a ☆ fica ao lado dos separadores (só a estrela) e «Com a troca / Plantel
+  //    atual» vai para dentro do cartão do campo.
+  // 9. Computador: largura máxima do conteúdo e as folhas (jogador, gestor) abrem como painel à direita, ao lado
+  //    do conteúdo (dá para tocar noutro jogador/gestor com o painel aberto).
+  // ===================================================================
+  var V79 = {};
+  function v79Go(v, s) { return `data-v79go="${v}/${s}"`; }
+  // ---------- 1a. Transferências: só a troca ----------
+  function v79HeroT() {
+    const el = document.getElementById('sug-hero-t'); if (!el || el.hidden || !el.querySelector('.sh-eye')) return;
+    const eye = el.querySelector('.sh-eye'); if (eye && !eye.dataset.v79) { eye.textContent = eye.textContent.replace(/^A sugestão da app para a J(\d+)/, 'A troca da J$1'); eye.dataset.v79 = 1; }
+    el.querySelectorAll('.sh-row').forEach(r => {
+      const k = (r.querySelector('.sh-k') || {}).textContent || '';
+      if (k.trim() === 'Capitão' || (k.trim() === 'Chip' && r.querySelector('.sh-v.sh-fh'))) r.remove();
+    });
+    const acts = el.querySelector('.sh-acts');
+    if (acts && !acts.querySelector('.v79-res')) {
+      acts.querySelectorAll('[data-goto-sub="transferencias"], [data-goto-sub="onze"]').forEach(b => b.remove());
+      acts.insertAdjacentHTML('beforeend', `<button type="button" class="btn v79-res" ${v79Go('semana', 'resumo')}>Capitão e chip: no Resumo ›</button>`);
+    }
+  }
+  var v79RSH = renderSugHero;
+  renderSugHero = function () { v79RSH(); try { v79HeroT(); } catch (e) { console.error(e); } };
+  // ---------- 1b. Resumo: os mosaicos passam a uma faixa de atalhos ----------
+  function v79Strip() {
+    const leader = LEAGUE_STANDINGS[0];
+    [['bruno', HISTORY, LEAGUE_STANDINGS.find(r => r.mine)], ['marco', MARCO_HISTORY, LEAGUE_STANDINGS.find(r => r.marco)]].forEach(([m, hist, row]) => {
+      const el = document.getElementById('overview-kpis-' + m); if (!el || !row) return;
+      const last = hist.slice().sort((a, b) => a.gw - b.gw).at(-1), d = last.points - last.avgPoints, x = OVERVIEW_EXTRA[m];
+      const it = (go, big, small, sub) => `<button type="button" class="v79-it" ${go}><b>${big}</b><span>${small}</span><small>${sub}</small></button>`;
+      el.classList.add('v79-kpis');
+      el.innerHTML = it(v79Go('epoca', 'evolucao'), row.pts, 'pontos', row.rank === 1 ? 'líder' : `a ${leader.pts - row.pts} do 1.º`)
+        + it(v79Go('competicao', 'classificacao'), row.rank + '.º', 'na liga', 'de 20')
+        + it(v79Go('epoca', 'jornada'), last.points, `na J${last.gw}`, `<span class="${d >= 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${d}</span> na média`)
+        + it(v79Go('competicao', 'h2h'), x.h2hPos, 'no H2H', x.h2h);
+    });
+  }
+  var v79RO = renderOverview;
+  renderOverview = function () { v79RO(); try { v79Strip(); } catch (e) { console.error(e); } };
+  // ---------- 1c. Classificação: uma linha em vez de 3 mosaicos ----------
+  function v79LigaLine() {
+    const el = document.getElementById('liga-stats'); if (!el) return;
+    const leader = LEAGUE_STANDINGS[0];
+    el.innerHTML = [['bruno', LEAGUE_STANDINGS.find(r => r.mine)], ['marco', LEAGUE_STANDINGS.find(r => r.marco)]].map(([m, r]) => r ? `<div class="mgr-view" data-mgr="${m}"><p class="v79-line">`
+      + `<b>${r.rank}.º</b> de 20 · <b>${r.pts}</b> pts · ${r.pts === leader.pts ? 'és o líder' : `a <b>${leader.pts - r.pts}</b> do 1.º (${nwEsc(leader.manager)})`}</p></div>` : '').join('');
+  }
+  var v79RL = renderLiga;
+  renderLiga = function () { v79RL(); try { v79LigaLine(); } catch (e) { console.error(e); } };
+  // ---------- 2. menos linhas antes do conteúdo ----------
+  function v79Stars() {
+    document.querySelectorAll('.view > .fav-sub').forEach(b => {
+      const t = b.textContent.replace(/^[☆★]\s*/, '').trim();
+      b.setAttribute('aria-label', t); b.title = t; b.classList.toggle('on', /^★/.test(b.textContent.trim()));
+    });
+  }
+  var v79RS = renderShortcuts;
+  renderShortcuts = function () { v79RS(); try { v79Stars(); } catch (e) { console.error(e); } };
+  function v79PitchMode() {
+    const pm = document.getElementById('pitch-mode'), root = document.getElementById('pitch-root');
+    if (!pm || !root || pm.parentElement === root.parentElement) return;
+    root.parentElement.insertBefore(pm, root); pm.classList.add('v79-pm');
+    pm.querySelectorAll('.seg-btn').forEach(b => { if (b.dataset.mode === 'sug') b.textContent = 'Com a troca'; if (b.dataset.mode === 'cur') b.textContent = 'Atual'; });
+  }
+  // ---------- 9. computador: as folhas abrem como painel à direita ----------
+  function v79Side() {
+    const open = ['v74-ps', 'v78-ms'].some(id => { const s = document.getElementById(id); return s && !s.hidden; });
+    document.body.classList.toggle('v79-side', open && window.innerWidth >= 1100);
+  }
+  try { new MutationObserver(v79Side).observe(document.body, {attributes: true, attributeFilter: ['hidden'], subtree: true}); } catch (e) {}
+  window.addEventListener('resize', v79Side);
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-v79go]'); if (!b) return; const [v, s] = b.dataset.v79go.split('/'); showView(v, s); });
+  function v79Refresh() {
+    try { v79HeroT(); } catch (e) { console.error(e); }
+    try { v79Stars(); } catch (e) { console.error(e); }
+  }
+  var V79_READY = true;
+  try { v79PitchMode(); v79Strip(); v79LigaLine(); v79Refresh(); } catch (e) { console.error(e); }
   // ===== Navegação: menu lateral (áreas) + sub-abas (temas dentro de cada área) =====
   const views = [...document.querySelectorAll('.view[data-view]')];
   const viewNames = views.map(v => v.dataset.view);

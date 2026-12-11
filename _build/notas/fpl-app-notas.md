@@ -552,3 +552,10 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Também nesta sessão (10 dez, sem mexer na app): página «Ideias para melhorar» na tela de design (6 propostas, Hoje vs Proposta) e a nota de que a Pesquisa e o cartão dos Avisos são desenhados antes da calibração automática (Haaland 7,4 em vez de 5,8 até o `live.json` chegar).
 - Tutorial `gestor78`. APP_VERSION V78.
 
+## V79 (11 dez 2026) — mais lógica e o computador aproveitado
+- Pedido: das 12 ideias «melhorar o que já tem», fazer a 1 (cada informação num só sítio), 2 (no máximo 2 níveis antes do conteúdo), 4 (os mesmos nomes em todo o lado) e 9 (computador).
+- «Esta semana» → «Esta jornada»; «Esta jornada» (Jogos) → «Jogos da jornada»; «A troca desta semana» → «… desta jornada»; textos do cartão roxo «nesta jornada».
+- Transferências: o cartão roxo duplicado do Resumo passou a mostrar só a troca. Resumo: faixa de 4 atalhos (pontos → Época, posição → Classificação, última jornada → Por jornada, H2H → Confrontos). Classificação: uma linha.
+- Painel à direita no computador: a folha não tem fundo escuro (dá para tocar noutro jogador ou gestor); fecha com × ou Esc. Cuidado: o `.v74-psbox` é uma grelha — no painel alto precisa de `align-content: start` (senão os botões esticam).
+- Tutorial: `arruma79`, `painel79`. APP_VERSION V79.
+
