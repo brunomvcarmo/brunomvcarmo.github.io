@@ -545,3 +545,10 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Os onzes prováveis (RotoWire) batem com os nomes completos da FPL sem acentos; verificado: só o Saliba (fora do onze provável do Arsenal) ficou «fora» entre os jogadores com ≥3 pts esperados. Na J15 todos os 15 do Bruno e do Marco estão no onze provável (95%), por isso o cartão diz «Todos os titulares devem jogar».
 - Tutorial: `joga77`, `banco77`, `preco77`. APP_VERSION V77.
 
+## V78 (11 dez 2026) — a equipa e a previsão de cada gestor
+- Pedido (com fotografia da Classificação no computador): «quando clico na pessoa quero poder ver a equipa que usou na última jornada e uma previsão do que vai fazer na próxima».
+- Folha `#v78-ms` (mesmo aspeto da folha do jogador; no computador é uma janela ao centro que desliza). Previsões só a partir do `rivals.json` (no site) ou das regras da app; texto com a fiabilidade do backtest (13% / 26% / 51%).
+- Cuidado com o Free Hit: o `LEAGUE_SQUADS` da última jornada é a equipa do Free Hit; a previsão compara com `rivals.json → entries[e].gws[g-1]`.
+- Também nesta sessão (10 dez, sem mexer na app): página «Ideias para melhorar» na tela de design (6 propostas, Hoje vs Proposta) e a nota de que a Pesquisa e o cartão dos Avisos são desenhados antes da calibração automática (Haaland 7,4 em vez de 5,8 até o `live.json` chegar).
+- Tutorial `gestor78`. APP_VERSION V78.
+
