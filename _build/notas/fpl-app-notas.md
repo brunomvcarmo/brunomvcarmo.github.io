@@ -565,3 +565,9 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Nova parte Rivais › Classificação › «Jornada esperada»: pontos esperados de cada gestor nesta jornada (com as equipas reais), % de ser o melhor e posição esperada na geral no fim da jornada. Ao vivo: pontos de agora + esperados de quem falta.
 - Descoberto: depois do deadline o placar do H2H usava a equipa com a troca sugerida e o melhor capitão para o H2H (43.5) em vez da equipa real (45.8). Agora usa as contas da V80. O Frente a frente (V76) já usava a real.
 - Tutorial: `jesp80`. APP_VERSION V80.
+
+## V81 (12 dez 2026) — «atualiza sempre tudo» no meio da jornada
+- Queixa do Bruno depois da V80: «Tens de sempre atualizar tudo quando te peço para atualizares a jornada, como por exemplo a parte dos capitães e equipas de cada um». A `deadline` só mudava os dados; a folha do gestor (V78) ficava em «J15 · jogou» com tudo «—» (os pontos da J15 ainda não existiam) e uma «previsão da J15» que já não servia; «Capitães na J14» e «Plantel real dele na J14. Pode ainda fazer transferências» continuavam.
+- Agora: folha «J15 · escolheu» (pontos esperados de cada jogador, total e lugar esperado na jornada; ao vivo quando começam os jogos) + «J14 · jogou»; títulos na J15.
+- Nova verificação `_build/scripts/check_jornada.py` no fim da fase `deadline` (dados dos 20 + a app a mostrá-los). Regra: cada sítio novo que mostre equipas/capitães/chips entra nesta verificação.
+- Tutorial: `escolheu81`. APP_VERSION V81.

@@ -13,6 +13,7 @@ Fases:
             e, no fim, lab.py conselho (V62: guarda em lab/advice.json o conselho da app para a próxima jornada)
   semana    dados + gerar + testes (sem parar para as partes à mão — ver abaixo)
   deadline  depois do deadline da próxima jornada: fpl_fetch.py + apply_picks.py (plantéis, capitães e chips reais)
+            + check_jornada.py (confirma que a jornada chegou a toda a app: folhas dos gestores, capitães, H2H)
 
 Entre "dados" e "gerar" há trabalho à mão (ver CLAUDE.md, "Atualização semanal"): opiniões dos sites
 (_build/research/expert.json + expert_pt.json), a leitura própria (READING em _build/pool/model25.py) e as taças
@@ -40,10 +41,11 @@ FASES = {
                ('Testes do Laboratório', P('_build/scripts/test_lab.py')),
                ('Laboratório: fotografia do conselho', P('_build/pool/lab.py', 'conselho'))],
     'deadline': [('Dados oficiais da FPL', P('scripts/fpl_fetch.py')),
-                 ('Plantéis reais da jornada', P('_build/pool/apply_picks.py'))],
+                 ('Plantéis reais da jornada', P('_build/pool/apply_picks.py')),
+                 ('Verificar a jornada em toda a app', P('_build/scripts/check_jornada.py'))],
 }
 FASES['semana'] = FASES['dados'] + FASES['gerar'] + FASES['testes']
-OK_TEST = {'Testes da app': 'ERRORS 0', 'Testes do tutorial': 'TOTAL ERRORS 0', 'Testes do Ao vivo': 'ERRORS 0', 'Testes do Laboratório': 'ERRORS 0'}
+OK_TEST = {'Testes da app': 'ERRORS 0', 'Testes do tutorial': 'TOTAL ERRORS 0', 'Testes do Ao vivo': 'ERRORS 0', 'Testes do Laboratório': 'ERRORS 0', 'Verificar a jornada em toda a app': 'ERRORS 0'}
 
 
 def main():
