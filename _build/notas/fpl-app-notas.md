@@ -571,3 +571,8 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Agora: folha «J15 · escolheu» (pontos esperados de cada jogador, total e lugar esperado na jornada; ao vivo quando começam os jogos) + «J14 · jogou»; títulos na J15.
 - Nova verificação `_build/scripts/check_jornada.py` no fim da fase `deadline` (dados dos 20 + a app a mostrá-los). Regra: cada sítio novo que mostre equipas/capitães/chips entra nesta verificação.
 - Tutorial: `escolheu81`. APP_VERSION V81.
+
+## V82 (12 dez 2026) — «o onze do Marco não está bem»
+- No site (com o `live.json`) o Duelo saltava para a J16 logo depois do deadline da J15, porque o `pgTarget` (palpites) já via o deadline da J16; mostrava os onzes que a app escolheria para a J16 (ex.: Elvedi a titular no Bruno) em vez dos reais da J15. Abrindo o index.html como ficheiro não se via (sem `live.json`). Lição: verificar sempre como no site (`?live=1` num servidor local).
+- Marco › Chips dizia «Wildcard J15» e a explicação «Chip: Wildcard nesta jornada», mas ele não o ativou (fez Egan → Jair e Jackson → Mateta, capitão Haaland). Agora: «Sem chip na J15: o plano era o Wildcard…» e «O que fizeste na J15».
+- `check_jornada.py` alargado (servidor + live.json; onze/capitão do Bruno e do Marco em 4 sítios; Duelo na jornada a decorrer; chip planeada vs real; «O que fizeste»). Contra a versão anterior dá 5 erros, contra a V82 0.
