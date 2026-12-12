@@ -103,6 +103,10 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 - ☆ ao lado dos separadores (só a estrela; o `.fav-sub` continua filho direto da `.view`); «Com a troca / Atual» dentro do cartão do campo (`v79PitchMode`).
 - Computador: conteúdo com largura máxima 1120 px; a partir de 1100 px as folhas do jogador (`#v74-ps`) e do gestor (`#v78-ms`) abrem como painel à direita (`body.v79-side` dá espaço à página). Código: `_build/patches/v79.js`/`.css`, `patch79.py`.
 
+## Jornada esperada (V80)
+- Rivais › Classificação › **Jornada esperada** (`competicao/jornadaesp`, `#jesp-root`, `renderJesp`): os 20 ordenados pelos pontos esperados da jornada (onze, capitão e chip reais depois do deadline — `pickXi(…).real` e `LEAGUE_SQUADS[e]['chip'+g]`; antes, onze provável e capitão de `rivfCaps`), % de ser o melhor e a posição na geral no fim da jornada (80% de intervalo), com 3000 simulações (`labSim`, semente 1515); hits da jornada (`rivals.json` → `history[g][4]`) descontados. Com jogos a decorrer: pontos ao vivo (`avTeam`) + pontos esperados de quem ainda não jogou. Tocar num gestor abre a folha V78. Ligação por baixo da linha da Classificação (`#jesp-go`).
+- Depois do deadline o placar do H2H (`v74Placar`, embrulhado) usa estas mesmas contas (equipas reais), não a equipa sugerida. Código: `_build/patches/v80.js`/`.css`, `patch80.py`.
+
 ## Laboratório (V62) — experimentar equipas e segui-las
 Jogadores › Laboratório: o utilizador experimenta equipas sem mexer na equipa verdadeira. **Nada no Laboratório escreve no `SQUAD_STATE`, no registo nem no plano** (sexta lição) — uma experiência nunca é uma transferência feita.
 - **Onde ficam:** as experiências criadas na app ficam no browser (`localStorage` `fpl-lab`, separadas para o Bruno e o Marco; "Exportar"/"Importar" passam-nas para outro dispositivo com um código). As criadas pelo Claude Code ficam em **`lab/experiments.json`** e aparecem em todos os dispositivos (na app são só de leitura, com o botão "Copiar para as minhas experiências").

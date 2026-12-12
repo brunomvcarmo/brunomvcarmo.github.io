@@ -1,0 +1,27 @@
+  /* ===== V80: classificação esperada da jornada ===== */
+  .jesp-me { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+  .jesp-me > div { background: linear-gradient(135deg, #5B2C83 0%, #41205F 70%); color: #fff; border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; }
+  .jesp-me .l { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #D9C6F0; }
+  .jesp-me b { font: 700 24px var(--font-display); color: #fff; }
+  .jesp-me .s { font-size: 12.5px; color: #E9DDF7; }
+  .jesp-me .mv.up { color: #7BE0B5; } .jesp-me .mv.down { color: #FFB3A6; }
+  .jesp-list { display: grid; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .jesp-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 64px 70px 62px; align-items: center; gap: 8px; padding: 9px 12px; border: 0; border-top: 1px solid var(--line); background: var(--surface); font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+  .jesp-row:first-child { border-top: 0; }
+  .jesp-row:hover { background: var(--surface-2); }
+  .jesp-row.me { background: var(--accent-weak); }
+  .jesp-row.other { box-shadow: inset 3px 0 0 #0E8F8A; }
+  .jesp-rk { font: 700 15px var(--font-display); color: var(--muted); text-align: center; }
+  .jesp-who { display: grid; min-width: 0; line-height: 1.25; }
+  .jesp-who b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jesp-who small { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jesp-chip { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 4px; padding: 0 5px; }
+  .jesp-bar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .jesp-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent-mid); }
+  .jesp-row.me .jesp-bar i { background: var(--accent); }
+  .jesp-pts, .jesp-tot { display: grid; text-align: right; line-height: 1.2; }
+  .jesp-pts b, .jesp-tot b { font: 700 15px var(--font-display); }
+  .jesp-pts small, .jesp-tot small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .jesp-tot .mv { font-size: 11px; }
+  .jesp-chip .a { display: none; }
+  @media (max-width: 480px) { .jesp-chip .f { display: none; } .jesp-chip .a { display: inline; } .jesp-row { grid-template-columns: 22px minmax(0, 1fr) 62px 56px; padding: 9px 10px; } .jesp-bar { display: none; } }

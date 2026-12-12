@@ -559,3 +559,9 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Painel à direita no computador: a folha não tem fundo escuro (dá para tocar noutro jogador ou gestor); fecha com × ou Esc. Cuidado: o `.v74-psbox` é uma grelha — no painel alto precisa de `align-content: start` (senão os botões esticam).
 - Tutorial: `arruma79`, `painel79`. APP_VERSION V79.
 
+
+## V80 (12 dez 2026) — atualização de meio da jornada + classificação esperada da jornada
+- Pedido: «atualização de meio da jornada, para comparar as equipas com o que realmente fizeram» → `atualizar.py deadline` depois do deadline da J15 (plantéis, onzes, capitães e chips reais dos 20; rivals.json até à J15). Na J15: Tiago Guerreiro Bench Boost, rui moreira Wildcard; quase todos com Haaland capitão; ninguém com hits.
+- Nova parte Rivais › Classificação › «Jornada esperada»: pontos esperados de cada gestor nesta jornada (com as equipas reais), % de ser o melhor e posição esperada na geral no fim da jornada. Ao vivo: pontos de agora + esperados de quem falta.
+- Descoberto: depois do deadline o placar do H2H usava a equipa com a troca sugerida e o melhor capitão para o H2H (43.5) em vez da equipa real (45.8). Agora usa as contas da V80. O Frente a frente (V76) já usava a real.
+- Tutorial: `jesp80`. APP_VERSION V80.
