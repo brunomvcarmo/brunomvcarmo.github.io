@@ -10732,13 +10732,15 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     return {id, pts: a[0], min: a[1], bp: a[2], team: a[4], cls: AV_CLS[a[5]] || P.cls || 'mid', name, st: a[7]};
   }
   const avOut = p => p.min === 0 && (p.st === 3 || p.st === 0);   // não jogou e já não vai jogar
-  function avTeam(e) {
+  function avTeam(e, final) {
     const x = AV.d && AV.d.entries[e]; if (!x) return null;
+    // V84: como a FPL — substituições automáticas e braçadeira do vice só no fim da jornada (antes: «previstas», em proj)
+    const fim = !!(final || AV.d.finished);
     const P = x.picks.map(([id, pos, , c, v]) => Object.assign(avEl(id), {pos, c: !!c, v: !!v}));
     const bb = x.chip === 'bboost', capMult = x.chip === '3xc' ? 3 : 2;
     let xi = P.filter(p => p.pos <= 11);
     const bench = P.filter(p => p.pos > 11), subs = [];
-    if (!bb) {
+    if (!bb && fim) {
       // substituições automáticas pela ordem do onze: GR só por GR; o banco pela ordem; só entra quem jogou;
       // a formação tem de ficar com pelo menos 3 DEF, 2 MED e 1 AV
       xi.slice().forEach(o => {
@@ -10753,12 +10755,12 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     }
     const count = bb ? P : xi;
     const cap = P.find(p => p.c), vice = P.find(p => p.v);
-    const active = cap && count.includes(cap) && !avOut(cap) ? cap : vice && count.includes(vice) && !avOut(vice) ? vice : null;
+    const active = !fim ? (cap && count.includes(cap) ? cap : null) : cap && count.includes(cap) && !avOut(cap) ? cap : vice && count.includes(vice) && !avOut(vice) ? vice : null;
     P.forEach(p => { p.x = count.includes(p) ? (p === active ? capMult : 1) : 0; });
     const gross = count.reduce((s, p) => s + (p.pts + p.bp) * p.x, 0);
     return {e, x, P, count, bench: P.filter(p => !count.includes(p)).sort((a, b) => a.pos - b.pos), subs, cap, vice, active, capMult, bb,
             gross, cost: x.cost, net: gross - x.cost,
-            playing: count.filter(p => p.st === 2).length, toPlay: count.filter(p => p.st === 1).length};
+            playing: count.filter(p => p.st === 2).length, toPlay: count.filter(p => p.st === 1).length, fim, proj: fim ? null : avTeam(e, true)};
   }
   function avLeague() {
     const rows = Object.keys(AV.d.entries).map(Number).map(e => { const t = avTeam(e); return {e, t, x: t.x, prev: t.x.prev, total: t.x.prev + t.net}; });
@@ -10822,7 +10824,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
             <tr class="sep"><td colspan="3">Total${t.cost ? ` (−${t.cost} de hits)` : ''}</td><td class="num"><span class="av-pts">${t.net}</span></td></tr>
           </tbody>
         </table>
-        ${t.subs.length ? `<p class="note">Substituições automáticas: ${t.subs.map(([b, o]) => `${b.name} por ${o.name}`).join(', ')}. Só contam quando o jogo de quem sai acaba sem ele ter jogado.</p>` : ''}
+        ${t.subs.length ? `<p class="note">Substituições automáticas: ${t.subs.map(([b, o]) => `${b.name} por ${o.name}`).join(', ')}.</p>` : ''}${t.proj && (t.proj.subs.length || t.proj.active !== t.active) ? `<p class="note">Previstas para o fim da jornada (a FPL só as faz quando a jornada acaba): ${[...t.proj.subs.map(([b, o]) => `${b.name} por ${o.name}`), ...(t.proj.active && t.proj.active !== t.active ? [`braçadeira para o ${t.proj.active.name}`] : [])].join(', ')} — ficarias com <b>${t.proj.net}</b> pts.</p>` : ''}
       </section>
       <section class="card">
         <div class="card-head"><div><h2>Os melhores da jornada</h2><div class="card-sub">Quantos dos ${L.length} gestores os têm a contar (titular ou substituto que entrou).</div></div></div>
@@ -11915,7 +11917,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     } catch (e) { console.error(e); }
   }
   v53Texts();
-  var APP_VERSION = 'V83';
+  var APP_VERSION = 'V84';
   var TUT = {list: [], i: 0, mode: 'full', active: false, miss: []};
   const tutN = v => +(String(v || '').replace(/\D/g, '')) || 0;
   const tutSleep = ms => new Promise(r => setTimeout(r, ms));

@@ -66,6 +66,14 @@ async def main():
             if f'O que fizeste na J{g}' not in (h2 or ''): err.append(f'{nm}: «Antes do deadline» não passou a «O que fizeste na J{g}»')
             rc = pk.get('active_chip')
             if r['chip'] and not r['chipUsed'] and not rc: err.append(f'{nm}: o plano de chips diz {r["chip"]} na J{g}, mas não ativou nenhuma')
+        # V84: com jogos a decorrer, os pontos ao vivo de cada gestor = os da FPL (sem substituições automáticas antes do fim)
+        AVd = json.loads((R / 'aovivo.json').read_text(encoding='utf-8'))
+        if AVd.get('event') == g and any(f.get('s') for f in AVd.get('fixtures', [])):
+            av = await pg.evaluate("Object.keys(AV.d.entries).map(e=>{const t=avTeam(+e);return [AV.d.entries[e].player, t.gross, AV.d.entries[e].api]})")
+            for nm2, gross, api in av:
+                if api is None: continue
+                if abs(gross - api) >= 2: err.append(f'Ao vivo: {nm2} tem {gross} na app e {api} na FPL')
+                elif gross != api: print(f'Aviso: {nm2} tem {gross} na app e {api} na FPL (1 ponto: bónus ainda a acertar na FPL)')
         await pg.click('.mswitch-btn[data-manager="bruno"]'); await pg.wait_for_timeout(500)
         await pg.evaluate("showView('competicao','classificacao')"); await pg.wait_for_timeout(600)
         for e in list(LS)[:20]:

@@ -580,3 +580,8 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 ## V83 (13 dez 2026) — cores claras no que é mais importante
 - «Não estou a gostar muito do roxo carregado nas coisas mais importantes». Mostradas 4 alternativas (azul-noite, grafite, roxo mais leve, claro) → escolheu a clara → 4 versões da clara (lilás, branco com faixa, degradê, contorno) → «mistura entre o 2 e 3 mas um bocadinho mais intenso» = faixa roxa à esquerda + degradê branco → lilás, mais carregado. Topo do telemóvel também claro.
 - Só no modo claro. Cuidado: os cartões tinham textos com cores claras fixas (`.sh-k`, `.v74-steps`, `.sh-p .ep`, `.ept-p.big small`…) que ficavam invisíveis — todos com regra no `v83.css`.
+
+## V84 (13 dez 2026) — «o Filipe Borges não tem 33 pontos»
+- A app fazia as substituições automáticas logo que o jogo de um titular acabava sem ele jogar (Ajer → Bogle no Filipe: 33 em vez de 27; Dan Robinson 32 em vez de 24). A FPL só as faz no fim da jornada. Agora igual à FPL; as previstas aparecem à parte.
+- Miguel Bengalinha e Renato Pinela: 1 ponto a menos na app — a própria FPL dava o total da equipa com +1 de bónus do Neto e os pontos ao vivo do Neto sem ele. Fica como aviso (não é erro da app).
+- Lição: conferir SEMPRE os números ao vivo de todos os 20 com a API oficial (`check_jornada.py` faz isso agora).
