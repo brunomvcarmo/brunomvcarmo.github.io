@@ -72,7 +72,7 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 
 ## Visual (V73)
 - Desenho aprovado na tela https://claude.ai/artifact/TbejmXLwfSzzgTQRnWf55X («topo A»). No telemóvel (≤960 px) o topo é a faixa roxa escura `--topa` com a equipa (`#topa-av`, `#hero-h1`, `#topa-sub` = posição e pontos); tocar (`#topa-btn`) abre a folha `#team-sheet` com as duas equipas (`v73Sheet`); os botões ⚙ 🔍 🔔 ficam à direita (a `.statusbar` passa a absoluta); sem `.view-head`. No computador fica a lateral com o `.manager-switch`.
-- Cores: roxo escuro (`--accent-strong`, degradê do cartão da sugestão) no que é mais importante; lilás (`--lilas`, `--accent-weak`) no secundário (separadores, mosaicos, botões V72). Duelo: roxo (Bruno) e verde-azulado `#0E8F8A` (Marco). Letra Inter (texto) e Sora (títulos/números).
+- Cores: (desde a V83, no modo claro) o mais importante em claro — degradê branco → lilás com faixa roxa à esquerda; antes era roxo escuro (`--accent-strong`, degradê do cartão da sugestão); lilás (`--lilas`, `--accent-weak`) no secundário (separadores, mosaicos, botões V72). Duelo: roxo (Bruno) e verde-azulado `#0E8F8A` (Marco). Letra Inter (texto) e Sora (títulos/números).
 - Resumo › «Quando jogam os teus» (`#games-card`, `v73Games`, do `FIX_AHEAD[k]`). Testes: no telemóvel o gestor muda-se com `escolhe(pg, m)` (topo → folha), já em todos os `_build/scripts/test*.py`.
 
 ## Interação (V74)
@@ -113,6 +113,9 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 ## Duelo e textos depois do deadline (V82)
 - Com a jornada a decorrer o Duelo fica nela (`pgDuelGw` embrulhado: antes saltava para a jornada dos palpites seguintes e mostrava os onzes que a app escolheria) com os onzes e capitães reais. Plano de chips (`chipPlanFor` embrulhado): a chip planeada para a jornada que não foi ativada passa a «Sem chip … fica por usar» e o resto do plano fica «a rever». Transferências › «Antes do deadline» passa a «O que fizeste na J<n>» (`v82Done`: trocas, capitão, chip e banco reais ao lado do que a app sugeria). Código: `_build/patches/v82.js`, `patch82.py`.
 - O `check_jornada.py` abre a app como no site (servidor local + `?live=1`, com o `live.json` e o `rivals.json`) e compara o onze e o capitão do Bruno e do Marco com os oficiais no Onze, Duelo, Frente a frente e Jornada esperada; testes à mão do mesmo modo: `python3 -m http.server` na raiz e abrir `http://127.0.0.1:<porta>/index.html?live=1` (aberto como ficheiro a app não lê o `live.json` e esconde estes erros).
+
+## Cores claras (V83)
+- Pedido do Bruno: menos roxo carregado. No modo claro, o cartão da jornada (`.sug-hero`), o placar do H2H (`.v74-placar`), «O melhor da J» (`.ept-b1`), os 2 mosaicos da Jornada esperada (`.jesp-me`) e o topo do telemóvel (`.sidebar`, `--topa`) passam a degradê branco → lilás (#FFFFFF → #E2D2F7) com faixa roxa de 5 px à esquerda, texto escuro (#2A1A3D), títulos pequenos e números em roxo (#6A3FA0 / #4A2370), botão principal roxo cheio. O modo escuro não muda. Código: `_build/patches/v83.css` (linhas com prefixo `S `, que o `patch83.py` escreve para `:root[data-theme="light"]` e para o claro do sistema). Um texto novo dentro destes cartões com cor clara fixa (#fff, #D9C6F0…) precisa de uma regra no `v83.css`.
 
 ## Laboratório (V62) — experimentar equipas e segui-las
 Jogadores › Laboratório: o utilizador experimenta equipas sem mexer na equipa verdadeira. **Nada no Laboratório escreve no `SQUAD_STATE`, no registo nem no plano** (sexta lição) — uma experiência nunca é uma transferência feita.

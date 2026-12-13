@@ -2340,6 +2340,91 @@
   @media (max-width: 480px) { .jesp-chip .f { display: none; } .jesp-chip .a { display: inline; } .jesp-row { grid-template-columns: 22px minmax(0, 1fr) 62px 56px; padding: 9px 10px; } .jesp-bar { display: none; } }
   /* ===== V81: folha do gestor depois do deadline ===== */
   .v81-next { margin: 10px 2px 0; }
+  /* ===== V83: cartões importantes em claro ===== */
+/* V83: os cartões mais importantes em claro (pedido do Bruno: misturar a «faixa» e o «degradê», um pouco mais intenso).
+   Só no modo claro; cada linha começa por «S » e o patch83.py escreve-a para :root[data-theme="light"] e para o claro do sistema. */
+:root[data-theme="light"] .sug-hero, :root[data-theme="light"] .v74-placar, :root[data-theme="light"] .ept-b1, :root[data-theme="light"] .jesp-me > div { background: linear-gradient(160deg, #FFFFFF 0%, #F1E9FC 45%, #E2D2F7 100%); color: #3B2E4A; border: 1px solid #D6C2F0; border-left: 5px solid #5B2C83; box-shadow: 0 10px 24px -14px rgba(65, 32, 95, .45); }
+:root[data-theme="light"] .sug-hero h2, :root[data-theme="light"] .sug-hero b, :root[data-theme="light"] .sug-hero strong { color: #2A1A3D; }
+:root[data-theme="light"] .sug-hero .sh-eye, :root[data-theme="light"] .v74-pl-eye, :root[data-theme="light"] .ept-b1 .l, :root[data-theme="light"] .jesp-me .l { color: #6A3FA0; }
+:root[data-theme="light"] .sug-hero .v74-c, :root[data-theme="light"] .sh-alt { color: #4A3D5C; }
+:root[data-theme="light"] .sh-row { background: rgba(255, 255, 255, .82); border-color: #E0D0F4; }
+:root[data-theme="light"] .sh-acts .btn { background: #fff; border-color: #CDB6EC; color: #5B2C83; }
+:root[data-theme="light"] .sh-acts .btn:hover { background: #F4EEFB; }
+:root[data-theme="light"] .sug-hero .btn.v74-b.primary, :root[data-theme="light"] .sh-acts .btn.primary { background: #5B2C83; border-color: #5B2C83; color: #fff; }
+:root[data-theme="light"] .sh-alt { border-top-color: #CDB6EC; }
+:root[data-theme="light"] .sh-ft th { color: #6A3FA0; border-bottom-color: #DCCBF2; }
+:root[data-theme="light"] .sh-ft td { border-bottom-color: #EBE1F8; }
+:root[data-theme="light"] .sug-hero .v74-bar, :root[data-theme="light"] .v74-placar .winbar { background: #E2D3F5; }
+:root[data-theme="light"] .sug-hero .v74-bar i { background: linear-gradient(90deg, #8E62C8, #5B2C83); }
+:root[data-theme="light"] .sug-hero .v74-d.up { color: #12805C; } :root[data-theme="light"] .sug-hero .v74-d.dn { color: #C2412D; }
+:root[data-theme="light"] .v74-pl .s b, :root[data-theme="light"] .ept-b1 b, :root[data-theme="light"] .jesp-me b { color: #4A2370; }
+:root[data-theme="light"] .v74-pl .s .n, :root[data-theme="light"] .v74-pl-t, :root[data-theme="light"] .v74-placar .winlbl, :root[data-theme="light"] .v74-placar .v74-pl-n, :root[data-theme="light"] .jesp-me .s, :root[data-theme="light"] .ept-b1 { color: #4A3D5C; }
+:root[data-theme="light"] .v74-pl .x { color: #B39AD6; }
+:root[data-theme="light"] .v74-placar .v74-pl-go { color: #5B2C83; }
+:root[data-theme="light"] .jesp-me .mv.up { color: #12805C; } :root[data-theme="light"] .jesp-me .mv.down { color: #C2412D; }
+:root[data-theme="light"] .sh-k { color: #6A3FA0; }
+:root[data-theme="light"] .sh-p, :root[data-theme="light"] .sh-ft table, :root[data-theme="light"] .v74-live .sh-big, :root[data-theme="light"] .v74-st.ok, :root[data-theme="light"] .sh-alt b { color: #2A1A3D; }
+:root[data-theme="light"] .sug-hero .sh-p .ep, :root[data-theme="light"] .sh-tot .note, :root[data-theme="light"] .sh-ft .note, :root[data-theme="light"] .v74-steps, :root[data-theme="light"] .v74-live, :root[data-theme="light"] .v74-lt, :root[data-theme="light"] .sh-fh { color: #5E4F70; }
+:root[data-theme="light"] .v74-st.ok b { color: #12805C; }
+:root[data-theme="light"] .sh-p svg { filter: none; }
+:root[data-theme="light"] .ept-b1 .ept-p small { color: #5E4F70; }
+/* topo do telemóvel */
+:root[data-theme="light"] { --topa: #EFE6FA; }
+@media (max-width: 960px) {
+  :root[data-theme="light"] .sidebar { background: linear-gradient(90deg, #FFFFFF 0%, #F1E9FC 55%, #E6D8F8 100%); color: #2A1A3D; border-bottom: 1px solid #DCCBF2; }
+  :root[data-theme="light"] .team-name { color: #2A1A3D; } :root[data-theme="light"] .team-name::after { color: #8A6BB5; }
+  :root[data-theme="light"] .topa-sub { color: #5E4F70; }
+  :root[data-theme="light"] .statusbar .theme-btn { background: rgba(91, 44, 131, .09) !important; }
+  :root[data-theme="light"] .statusbar .set-btn::before, :root[data-theme="light"] .statusbar .bell::before, :root[data-theme="light"] .statusbar .srch-btn::before { background: #41205F; }
+  :root[data-theme="light"] .sidebar .topa-av { background: #5B2C83; color: #fff; }
+  :root[data-theme="light"] body.mgr-marco .sidebar .topa-av { background: #0E8F8A; color: #fff; }
+  :root[data-theme="light"] .sidebar .mfav .fav-chip { background: rgba(91, 44, 131, .09); color: #41205F; }
+  :root[data-theme="light"] .sidebar .v74-d.up { color: #12805C; } :root[data-theme="light"] .sidebar .v74-d.dn { color: #C2412D; }
+}
+
+@media (prefers-color-scheme: light) {
+/* V83: os cartões mais importantes em claro (pedido do Bruno: misturar a «faixa» e o «degradê», um pouco mais intenso).
+   Só no modo claro; cada linha começa por «S » e o patch83.py escreve-a para :root[data-theme="light"] e para o claro do sistema. */
+:root:not([data-theme="dark"]) .sug-hero, :root:not([data-theme="dark"]) .v74-placar, :root:not([data-theme="dark"]) .ept-b1, :root:not([data-theme="dark"]) .jesp-me > div { background: linear-gradient(160deg, #FFFFFF 0%, #F1E9FC 45%, #E2D2F7 100%); color: #3B2E4A; border: 1px solid #D6C2F0; border-left: 5px solid #5B2C83; box-shadow: 0 10px 24px -14px rgba(65, 32, 95, .45); }
+:root:not([data-theme="dark"]) .sug-hero h2, :root:not([data-theme="dark"]) .sug-hero b, :root:not([data-theme="dark"]) .sug-hero strong { color: #2A1A3D; }
+:root:not([data-theme="dark"]) .sug-hero .sh-eye, :root:not([data-theme="dark"]) .v74-pl-eye, :root:not([data-theme="dark"]) .ept-b1 .l, :root:not([data-theme="dark"]) .jesp-me .l { color: #6A3FA0; }
+:root:not([data-theme="dark"]) .sug-hero .v74-c, :root:not([data-theme="dark"]) .sh-alt { color: #4A3D5C; }
+:root:not([data-theme="dark"]) .sh-row { background: rgba(255, 255, 255, .82); border-color: #E0D0F4; }
+:root:not([data-theme="dark"]) .sh-acts .btn { background: #fff; border-color: #CDB6EC; color: #5B2C83; }
+:root:not([data-theme="dark"]) .sh-acts .btn:hover { background: #F4EEFB; }
+:root:not([data-theme="dark"]) .sug-hero .btn.v74-b.primary, :root:not([data-theme="dark"]) .sh-acts .btn.primary { background: #5B2C83; border-color: #5B2C83; color: #fff; }
+:root:not([data-theme="dark"]) .sh-alt { border-top-color: #CDB6EC; }
+:root:not([data-theme="dark"]) .sh-ft th { color: #6A3FA0; border-bottom-color: #DCCBF2; }
+:root:not([data-theme="dark"]) .sh-ft td { border-bottom-color: #EBE1F8; }
+:root:not([data-theme="dark"]) .sug-hero .v74-bar, :root:not([data-theme="dark"]) .v74-placar .winbar { background: #E2D3F5; }
+:root:not([data-theme="dark"]) .sug-hero .v74-bar i { background: linear-gradient(90deg, #8E62C8, #5B2C83); }
+:root:not([data-theme="dark"]) .sug-hero .v74-d.up { color: #12805C; } :root:not([data-theme="dark"]) .sug-hero .v74-d.dn { color: #C2412D; }
+:root:not([data-theme="dark"]) .v74-pl .s b, :root:not([data-theme="dark"]) .ept-b1 b, :root:not([data-theme="dark"]) .jesp-me b { color: #4A2370; }
+:root:not([data-theme="dark"]) .v74-pl .s .n, :root:not([data-theme="dark"]) .v74-pl-t, :root:not([data-theme="dark"]) .v74-placar .winlbl, :root:not([data-theme="dark"]) .v74-placar .v74-pl-n, :root:not([data-theme="dark"]) .jesp-me .s, :root:not([data-theme="dark"]) .ept-b1 { color: #4A3D5C; }
+:root:not([data-theme="dark"]) .v74-pl .x { color: #B39AD6; }
+:root:not([data-theme="dark"]) .v74-placar .v74-pl-go { color: #5B2C83; }
+:root:not([data-theme="dark"]) .jesp-me .mv.up { color: #12805C; } :root:not([data-theme="dark"]) .jesp-me .mv.down { color: #C2412D; }
+:root:not([data-theme="dark"]) .sh-k { color: #6A3FA0; }
+:root:not([data-theme="dark"]) .sh-p, :root:not([data-theme="dark"]) .sh-ft table, :root:not([data-theme="dark"]) .v74-live .sh-big, :root:not([data-theme="dark"]) .v74-st.ok, :root:not([data-theme="dark"]) .sh-alt b { color: #2A1A3D; }
+:root:not([data-theme="dark"]) .sug-hero .sh-p .ep, :root:not([data-theme="dark"]) .sh-tot .note, :root:not([data-theme="dark"]) .sh-ft .note, :root:not([data-theme="dark"]) .v74-steps, :root:not([data-theme="dark"]) .v74-live, :root:not([data-theme="dark"]) .v74-lt, :root:not([data-theme="dark"]) .sh-fh { color: #5E4F70; }
+:root:not([data-theme="dark"]) .v74-st.ok b { color: #12805C; }
+:root:not([data-theme="dark"]) .sh-p svg { filter: none; }
+:root:not([data-theme="dark"]) .ept-b1 .ept-p small { color: #5E4F70; }
+/* topo do telemóvel */
+:root:not([data-theme="dark"]) { --topa: #EFE6FA; }
+@media (max-width: 960px) {
+  :root:not([data-theme="dark"]) .sidebar { background: linear-gradient(90deg, #FFFFFF 0%, #F1E9FC 55%, #E6D8F8 100%); color: #2A1A3D; border-bottom: 1px solid #DCCBF2; }
+  :root:not([data-theme="dark"]) .team-name { color: #2A1A3D; } :root:not([data-theme="dark"]) .team-name::after { color: #8A6BB5; }
+  :root:not([data-theme="dark"]) .topa-sub { color: #5E4F70; }
+  :root:not([data-theme="dark"]) .statusbar .theme-btn { background: rgba(91, 44, 131, .09) !important; }
+  :root:not([data-theme="dark"]) .statusbar .set-btn::before, :root:not([data-theme="dark"]) .statusbar .bell::before, :root:not([data-theme="dark"]) .statusbar .srch-btn::before { background: #41205F; }
+  :root:not([data-theme="dark"]) .sidebar .topa-av { background: #5B2C83; color: #fff; }
+  :root:not([data-theme="dark"]) body.mgr-marco .sidebar .topa-av { background: #0E8F8A; color: #fff; }
+  :root:not([data-theme="dark"]) .sidebar .mfav .fav-chip { background: rgba(91, 44, 131, .09); color: #41205F; }
+  :root:not([data-theme="dark"]) .sidebar .v74-d.up { color: #12805C; } :root:not([data-theme="dark"]) .sidebar .v74-d.dn { color: #C2412D; }
+}
+
+}
 </style>
 </head>
 <body>
@@ -11830,7 +11915,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 12 Dez, 15:00", "h": 14, "a": 13, "
     } catch (e) { console.error(e); }
   }
   v53Texts();
-  var APP_VERSION = 'V82';
+  var APP_VERSION = 'V83';
   var TUT = {list: [], i: 0, mode: 'full', active: false, miss: []};
   const tutN = v => +(String(v || '').replace(/\D/g, '')) || 0;
   const tutSleep = ms => new Promise(r => setTimeout(r, ms));

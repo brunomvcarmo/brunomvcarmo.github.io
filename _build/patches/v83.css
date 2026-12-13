@@ -1,0 +1,40 @@
+/* V83: os cartões mais importantes em claro (pedido do Bruno: misturar a «faixa» e o «degradê», um pouco mais intenso).
+   Só no modo claro; cada linha começa por «S » e o patch83.py escreve-a para :root[data-theme="light"] e para o claro do sistema. */
+S .sug-hero, S .v74-placar, S .ept-b1, S .jesp-me > div { background: linear-gradient(160deg, #FFFFFF 0%, #F1E9FC 45%, #E2D2F7 100%); color: #3B2E4A; border: 1px solid #D6C2F0; border-left: 5px solid #5B2C83; box-shadow: 0 10px 24px -14px rgba(65, 32, 95, .45); }
+S .sug-hero h2, S .sug-hero b, S .sug-hero strong { color: #2A1A3D; }
+S .sug-hero .sh-eye, S .v74-pl-eye, S .ept-b1 .l, S .jesp-me .l { color: #6A3FA0; }
+S .sug-hero .v74-c, S .sh-alt { color: #4A3D5C; }
+S .sh-row { background: rgba(255, 255, 255, .82); border-color: #E0D0F4; }
+S .sh-acts .btn { background: #fff; border-color: #CDB6EC; color: #5B2C83; }
+S .sh-acts .btn:hover { background: #F4EEFB; }
+S .sug-hero .btn.v74-b.primary, S .sh-acts .btn.primary { background: #5B2C83; border-color: #5B2C83; color: #fff; }
+S .sh-alt { border-top-color: #CDB6EC; }
+S .sh-ft th { color: #6A3FA0; border-bottom-color: #DCCBF2; }
+S .sh-ft td { border-bottom-color: #EBE1F8; }
+S .sug-hero .v74-bar, S .v74-placar .winbar { background: #E2D3F5; }
+S .sug-hero .v74-bar i { background: linear-gradient(90deg, #8E62C8, #5B2C83); }
+S .sug-hero .v74-d.up { color: #12805C; } S .sug-hero .v74-d.dn { color: #C2412D; }
+S .v74-pl .s b, S .ept-b1 b, S .jesp-me b { color: #4A2370; }
+S .v74-pl .s .n, S .v74-pl-t, S .v74-placar .winlbl, S .v74-placar .v74-pl-n, S .jesp-me .s, S .ept-b1 { color: #4A3D5C; }
+S .v74-pl .x { color: #B39AD6; }
+S .v74-placar .v74-pl-go { color: #5B2C83; }
+S .jesp-me .mv.up { color: #12805C; } S .jesp-me .mv.down { color: #C2412D; }
+S .sh-k { color: #6A3FA0; }
+S .sh-p, S .sh-ft table, S .v74-live .sh-big, S .v74-st.ok, S .sh-alt b { color: #2A1A3D; }
+S .sug-hero .sh-p .ep, S .sh-tot .note, S .sh-ft .note, S .v74-steps, S .v74-live, S .v74-lt, S .sh-fh { color: #5E4F70; }
+S .v74-st.ok b { color: #12805C; }
+S .sh-p svg { filter: none; }
+S .ept-b1 .ept-p small { color: #5E4F70; }
+/* topo do telemóvel */
+S { --topa: #EFE6FA; }
+@media (max-width: 960px) {
+  S .sidebar { background: linear-gradient(90deg, #FFFFFF 0%, #F1E9FC 55%, #E6D8F8 100%); color: #2A1A3D; border-bottom: 1px solid #DCCBF2; }
+  S .team-name { color: #2A1A3D; } S .team-name::after { color: #8A6BB5; }
+  S .topa-sub { color: #5E4F70; }
+  S .statusbar .theme-btn { background: rgba(91, 44, 131, .09) !important; }
+  S .statusbar .set-btn::before, S .statusbar .bell::before, S .statusbar .srch-btn::before { background: #41205F; }
+  S .sidebar .topa-av { background: #5B2C83; color: #fff; }
+  S body.mgr-marco .sidebar .topa-av { background: #0E8F8A; color: #fff; }
+  S .sidebar .mfav .fav-chip { background: rgba(91, 44, 131, .09); color: #41205F; }
+  S .sidebar .v74-d.up { color: #12805C; } S .sidebar .v74-d.dn { color: #C2412D; }
+}

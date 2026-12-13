@@ -576,3 +576,7 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - No site (com o `live.json`) o Duelo saltava para a J16 logo depois do deadline da J15, porque o `pgTarget` (palpites) já via o deadline da J16; mostrava os onzes que a app escolheria para a J16 (ex.: Elvedi a titular no Bruno) em vez dos reais da J15. Abrindo o index.html como ficheiro não se via (sem `live.json`). Lição: verificar sempre como no site (`?live=1` num servidor local).
 - Marco › Chips dizia «Wildcard J15» e a explicação «Chip: Wildcard nesta jornada», mas ele não o ativou (fez Egan → Jair e Jackson → Mateta, capitão Haaland). Agora: «Sem chip na J15: o plano era o Wildcard…» e «O que fizeste na J15».
 - `check_jornada.py` alargado (servidor + live.json; onze/capitão do Bruno e do Marco em 4 sítios; Duelo na jornada a decorrer; chip planeada vs real; «O que fizeste»). Contra a versão anterior dá 5 erros, contra a V82 0.
+
+## V83 (13 dez 2026) — cores claras no que é mais importante
+- «Não estou a gostar muito do roxo carregado nas coisas mais importantes». Mostradas 4 alternativas (azul-noite, grafite, roxo mais leve, claro) → escolheu a clara → 4 versões da clara (lilás, branco com faixa, degradê, contorno) → «mistura entre o 2 e 3 mas um bocadinho mais intenso» = faixa roxa à esquerda + degradê branco → lilás, mais carregado. Topo do telemóvel também claro.
+- Só no modo claro. Cuidado: os cartões tinham textos com cores claras fixas (`.sh-k`, `.v74-steps`, `.sh-p .ep`, `.ept-p.big small`…) que ficavam invisíveis — todos com regra no `v83.css`.
