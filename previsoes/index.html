@@ -497,17 +497,17 @@ table.cl tr.zfim td{border-bottom:2px solid var(--zf,var(--line))}
 <script>
 // ============ App de previsões V3 · lê dados.json e evolucao.json (escritos pela GitHub Action, scripts/previsoes.py)
 var D = null, EVOL = null;
-var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false, mult: false, mOdd: 5, mMax: 8, mVal: false, mPor: 'app', mOMax: 0, mFora: {}, aComp: 'todas', aDias: [], rOdd: 100};
+var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false, mult: false, mOdd: 5, mMax: 8, mVal: false, mPor: 'real', mOMax: 0, mFora: {}, aComp: 'todas', aDias: [], rOdd: 100};
 try {
   var g = JSON.parse(localStorage.getItem('prev-estado') || '{}');
   ['comp', 'tab', 'vista', 'simC', 'simF', 'corr', 'mOdd', 'aComp', 'rOdd'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; });
   if (g.mOMax != null) { ['mMax', 'mOMax'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; }); }   // as da V5 (até 10 jogos, % da casa) não passam
-  if (g.mPor2) EST.mPor = g.mPor2;   // desde a V6.1 a app escolhe pela sua opinião (antes guardava-se «real» em mPor)
+  if (g.mPor3) EST.mPor = g.mPor3;   // V6.3: por defeito escolhe pelo «mais provável» (casas + teste); a opinião da app é opção
   if (EST.mMax > 20) EST.mMax = 20;   // a opção «30 jogos» saiu
   if (g.mVal != null) EST.mVal = !!g.mVal;
   if (g.simN != null) EST.simN = !!g.simN;
 } catch (e) {}
-function guarda() { try { localStorage.setItem('prev-estado', JSON.stringify({comp: EST.comp, tab: EST.tab, vista: EST.vista, simC: EST.simC, simF: EST.simF, simN: EST.simN, corr: EST.corr, mOdd: EST.mOdd, mMax: EST.mMax, mVal: EST.mVal, mPor2: EST.mPor, mOMax: EST.mOMax, aComp: EST.aComp, rOdd: EST.rOdd})); } catch (e) {} }
+function guarda() { try { localStorage.setItem('prev-estado', JSON.stringify({comp: EST.comp, tab: EST.tab, vista: EST.vista, simC: EST.simC, simF: EST.simF, simN: EST.simN, corr: EST.corr, mOdd: EST.mOdd, mMax: EST.mMax, mVal: EST.mVal, mPor3: EST.mPor, mOMax: EST.mOMax, aComp: EST.aComp, rOdd: EST.rOdd})); } catch (e) {} }
 var FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('prev-fav') || '[]') || []; } catch (e) { FAV = []; }
 function eFav(t) { return FAV.indexOf(String(t)) >= 0; }
@@ -913,7 +913,24 @@ function mOddDe(v) { var o = Math.exp(Math.log(MULT_MIN) + (Math.log(MULT_MAX) -
 function mPosDe(o) { return Math.round((Math.log(o) - Math.log(MULT_MIN)) / (Math.log(MULT_MAX) - Math.log(MULT_MIN)) * MULT_PASSOS); }
 function curva() { var t = (D && D.apostas_teste) || {}; return t.curva || [-0.1271, 0.9834]; }
 function probCurva(o) { var c = curva(), x = Math.log((1 / o) / (1 - 1 / o)); return 1 / (1 + Math.exp(-(c[0] + c[1] * x))); }
-function probReal(m) { return 0.8 * probCurva(m[1]) + 0.2 * m[2]; }   // m = [código, odd, prob. app, prob. casa]
+// Hipótese «mais provável» de uma aposta: a % da casa sem margem (no teste previu melhor do que a app) com metade da correção
+// medida em cada tipo de aposta (o favorito e o «favorito ou empate» acertaram um pouco mais do que a casa dizia, o azarão menos;
+// a app dava menos ao favorito e ao empate e mais ao azarão). m = [código, odd, prob. app, prob. casa, odd estimada?, tipo]
+var FAMILIAS = {'favorito ganha': 1.017, 'favorito ou empate': 1.012, 'mais golos': 1.011, 'empate': 1.002, 'não há empate': 1.0,
+  'handicap': 1.0, 'menos golos': 0.989, 'azarão ou empate': 0.981, 'azarão ganha': 0.963};
+function fatorFam(f) { var t = ((D && D.apostas_teste) || {}).familias || FAMILIAS, x = t[f] || 1; return 1 + 0.5 * (x - 1); }
+function probReal(m) { return Math.min(0.99, m[3] * fatorFam(m[5])); }
+function familia(cod, fav) {
+  // fav = '1' ou '2' (o favorito pelas odds); handicap de ±0,5 = dupla hipótese / ganhar
+  if (cod === 'H+0.5') cod = '1X'; else if (cod === 'A+0.5') cod = 'X2'; else if (cod === 'H-0.5') cod = '1'; else if (cod === 'A-0.5') cod = '2';
+  if (cod === 'X') return 'empate';
+  if (cod === '1' || cod === '2') return cod === fav ? 'favorito ganha' : 'azarão ganha';
+  if (cod === '1X' || cod === 'X2') return cod.indexOf(fav) >= 0 ? 'favorito ou empate' : 'azarão ou empate';
+  if (cod === '12') return 'não há empate';
+  if (cod[0] === 'O') return 'mais golos';
+  if (cod[0] === 'U') return 'menos golos';
+  return 'handicap';
+}
 function mercadosOddsJ(j) {
   // igual a mercados_odds() no previsoes.py: [código, odd, a nossa prob., prob. da casa sem margem]
   var o = j.od; if (!o) return [];
@@ -935,6 +952,8 @@ function mercadosMult(j) {
     var a = u[c[0]], b = u[c[1]];
     out.push([c[2], Math.floor(100 / (1 / a[1] + 1 / b[1])) / 100, a[2] + b[2], a[3] + b[3], true]);
   });
+  var fav = j.od.h <= j.od.a ? '1' : '2';
+  out.forEach(function (m) { m[4] = !!m[4]; m[5] = familia(m[0], fav); });
   return out;
 }
 function multPernas(j, op) {
@@ -943,53 +962,56 @@ function multPernas(j, op) {
   return mercadosMult(j).filter(function (m) { return m[1] > 1.01 && m[1] <= om && m[2] - m[3] <= 0.10 && (!op.soValor || m[2] * m[1] > 1); });
 }
 function multCalc(js, alvo, op) {
-  // op = {maxJ, por: 'real'|'app', oMax, soValor, sorte}. Cada jogo dá no máximo uma aposta. Minimiza −Σ log(prob.) com
-  // Σ log(odd) ≥ log(alvo) e no máximo maxJ jogos (mochila com escolha múltipla, em 1/500 de log). 1.ª volta com folga
-  // (cada odd arredondada para baixo perde menos de 1/500): se a melhor combinação chega mesmo à odd pedida, é a melhor
-  // de todas; senão, 2.ª volta sem folga (a odd nunca fica abaixo da pedida). «sorte»: deixa de fora essa fração dos jogos,
-  // à sorte (raspadinha: cada uma sai diferente sem preferir mais jogos).
-  var U = 500, G0 = Math.ceil(Math.log(alvo) * U - 1e-9), INF = 1e18, jogos = [];
+  // op = {maxJ, por: 'real'|'app', oMax, soValor, sorte, U}. Cada jogo dá no máximo uma aposta. Minimiza −Σ log(prob.) com
+  // Σ log(odd) ≥ log(alvo) e no máximo maxJ jogos: mochila com escolha múltipla, com log(odd) arredondado para baixo a 1/U
+  // (U entre 500 e 4000, o mais fino que fica rápido). Cada odd arredondada perde menos de 1/U, por isso guardam-se à parte
+  // as somas até K+1 abaixo da odd pedida e, no fim, de todas essas a melhor que chega mesmo à odd (contada com as odds certas).
+  // «sorte»: deixa de fora essa fração dos jogos, à sorte (raspadinha: cada uma sai diferente sem preferir mais jogos).
+  var INF = 1e18, jogos = [], nl = 0;
   js.forEach(function (j) {
     if (!j.od || estadoJogo(j).st !== 'MARCADO' || EST.mFora[j.id] || (op.sorte && Math.random() < op.sorte)) return;
     var ls = multPernas(j, op);
-    if (ls.length) jogos.push({j: j, ls: ls, co: ls.map(function (m) { return -Math.log(op.por === 'app' ? m[2] : probReal(m)); })});
+    if (ls.length) { nl += ls.length; jogos.push({j: j, ls: ls, co: ls.map(function (m) { return -Math.log(op.por === 'app' ? m[2] : probReal(m)); })}); }
   });
   var K = Math.min(op.maxJ, jogos.length);
   if (!K) return {legs: [], n: 0};
-  function volta(G) {
-    G = Math.max(0, G); var W = G + 1;
-    var dp = new Float64Array((K + 1) * W).fill(INF); dp[0] = 0;
-    var hist = [];
-    jogos.forEach(function (x, gi) {
-      var nd = dp.slice(), ch = new Int8Array((K + 1) * W).fill(-1), pg = new Int16Array((K + 1) * W), km = Math.min(K - 1, gi);
-      x.ls.forEach(function (m, li) {
-        var ga = Math.floor(Math.log(m[1]) * U + 1e-9), co = x.co[li];
-        for (var k = 0; k <= km; k++) {
-          var b0 = k * W, b1 = (k + 1) * W;
-          for (var gg = 0; gg < W; gg++) {
-            var v = dp[b0 + gg]; if (v >= INF) continue;
-            var ng = gg + ga; if (ng > G) ng = G;
-            if (v + co < nd[b1 + ng] - 1e-12) { nd[b1 + ng] = v + co; ch[b1 + ng] = li; pg[b1 + ng] = gg; }
-          }
+  var la = Math.max(Math.log(alvo), 0.05);
+  var U = op.U || Math.max(500, Math.min(4000, Math.floor(3e7 / (nl * K * la)), Math.floor(30000 / la)));
+  var G = Math.ceil(Math.log(alvo) * U - 1e-9), W = G + 1;
+  var dp = new Float64Array((K + 1) * W).fill(INF); dp[0] = 0;
+  var hist = [];
+  jogos.forEach(function (x, gi) {
+    var nd = dp.slice(), ch = new Int8Array((K + 1) * W).fill(-1), pg = new Int16Array((K + 1) * W), km = Math.min(K - 1, gi);
+    x.ls.forEach(function (m, li) {
+      var ga = Math.floor(Math.log(m[1]) * U + 1e-9), co = x.co[li];
+      for (var k = 0; k <= km; k++) {
+        var b0 = k * W, b1 = (k + 1) * W;
+        for (var gg = 0; gg < W; gg++) {
+          var v = dp[b0 + gg]; if (v >= INF) continue;
+          var ng = gg + ga; if (ng > G) ng = G;
+          if (v + co < nd[b1 + ng] - 1e-12) { nd[b1 + ng] = v + co; ch[b1 + ng] = li; pg[b1 + ng] = gg; }
         }
-      });
-      hist.push({ch: ch, pg: pg}); dp = nd;
+      }
     });
-    var best = -1, bv = INF;
-    for (var k = 1; k <= K; k++) if (dp[k * W + G] < bv - 1e-12) { bv = dp[k * W + G]; best = k; }
-    if (best < 0) return [];
-    var legs = [], k2 = best, g2 = G;
+    hist.push({ch: ch, pg: pg}); dp = nd;
+  });
+  function monta(k2, g2) {
+    var legs = [];
     for (var i = jogos.length - 1; i >= 0 && k2 > 0; i--) {
       var idx = k2 * W + g2, c = hist[i].ch[idx];
       if (c >= 0) { var m = jogos[i].ls[c]; legs.push({j: jogos[i].j, m: m[0], o: m[1], p: m[2], q: m[3], r: probReal(m), est: !!m[4]}); g2 = hist[i].pg[idx]; k2--; }
     }
     return legs;
   }
-  function chega(ls) { return ls.length && ls.reduce(function (a, l) { return a * l.o; }, 1) >= alvo - 1e-9; }
-  var legs = volta(G0 - K - 1);
-  if (!chega(legs)) legs = volta(G0);
-  legs.sort(function (a, b) { return dt(a.j.data) - dt(b.j.data); });
-  return {legs: legs, n: jogos.length};
+  var melhor = [], bv = INF;
+  for (var k = 1; k <= K; k++) for (var g = Math.max(0, G - k - 1); g <= G; g++) {
+    var v = dp[k * W + g]; if (v >= bv - 1e-12) continue;
+    var ls = g === G ? null : monta(k, g);
+    if (ls && ls.reduce(function (a, l) { return a * l.o; }, 1) < alvo - 1e-9) continue;
+    bv = v; melhor = ls || monta(k, g);
+  }
+  melhor.sort(function (a, b) { return dt(a.j.data) - dt(b.j.data); });
+  return {legs: melhor, n: jogos.length};
 }
 function multTot(L) { var t = {O: 1, R: 1, P: 1}; L.forEach(function (l) { t.O *= l.o; t.R *= l.r; t.P *= l.p; }); return t; }
 function inteiro(x) { return Math.round(x).toLocaleString('pt-PT'); }
@@ -1011,7 +1033,7 @@ function multHtml() {
     '<div class="m-esc"><span>' + oddTxt(MULT_MIN) + '</span><span>5</span><span>20</span><span>' + MULT_MAX + '</span></div>';
   h += '<div class="m-op"><span class="k">Até quantos jogos</span>' + MULT_MAXJ.map(function (k) { return '<button data-mmax="' + k + '"' + (EST.mMax === k ? ' class="on"' : '') + '>até ' + k + '</button>'; }).join('') + '</div>';
   h += '<div class="m-op"><span class="k">Odd de cada jogo</span>' + MULT_OMAX.map(function (o) { return '<button data-momax="' + o + '"' + (EST.mOMax === o ? ' class="on"' : '') + '>' + (o ? 'até ' + oddTxt(o) : 'qualquer') + '</button>'; }).join('') + '</div>';
-  h += '<div class="m-op"><span class="k">Escolher pela</span><button data-mpor="app"' + (EST.mPor !== 'real' ? ' class="on"' : '') + '>Opinião da app</button><button data-mpor="real"' + (EST.mPor === 'real' ? ' class="on"' : '') + '>Só pelas odds</button></div>';
+  h += '<div class="m-op"><span class="k">Escolher pelo</span><button data-mpor="real"' + (EST.mPor !== 'app' ? ' class="on"' : '') + '>Mais provável</button><button data-mpor="app"' + (EST.mPor === 'app' ? ' class="on"' : '') + '>Opinião da app</button></div>';
   h += '<div class="m-op"><button data-mval="1"' + (EST.mVal ? ' class="on"' : '') + '>' + (EST.mVal ? '✓ ' : '') + 'Só apostas com boa relação</button></div>';
   h += '<div id="m-res">' + multRes() + '</div></div>';
   return h;
@@ -1026,7 +1048,7 @@ function multRes() {
     '<div><div class="k">Hipótese real</div><div class="x">' + hipTxt(t.R) + '</div></div>' +
     '<div><div class="k">Pela app</div><div class="x">' + hipTxt(t.P) + '</div></div></div>';
   h += '<div class="m-nota">' + L.length + (L.length === 1 ? ' jogo' : ' jogos') + ' · com 10 € recebes <b>' + dec(10 * t.O, 2) + ' €</b> se acertares em todos. ' +
-    (EST.mPor === 'real' ? 'Entre todas as combinações com pelo menos esta odd, é a que mais vezes acertou no teste (só pelas odds).' : 'Os jogos que a app acha melhores: entre todas as combinações com pelo menos esta odd, é a que a app acha com mais hipóteses de acertar' + (EST.mOMax ? '' : ' (escolhe sozinha quantos jogos e de que odd)') + '.') + ' Toca em ✕ para tirar um jogo. A % ao lado de cada aposta é a hipótese real, medida no teste (as casas costumam acertar mais do que a app).</div>';
+    (EST.mPor === 'app' ? 'Pela opinião da app: entre todas as combinações com pelo menos esta odd, é a que a app acha mais provável. Atenção: nos jogos antigos a app deu menos hipóteses ao favorito e ao empate e mais ao azarão do que aconteceu.' : 'A combinação mais provável com pelo menos esta odd' + (EST.mOMax ? '' : ' (escolhe sozinha quantos jogos e de que odd)') + ': conta com a % das casas de apostas, corrigida pelo que aconteceu em 2298 jogos antigos (por exemplo, quando o favorito não ganha empata mais vezes do que perde).') + ' Toca em ✕ para tirar um jogo. A % ao lado de cada aposta é a hipótese real.</div>';
   h += '<div class="m-acoes"><button class="btn" data-mshare="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>Partilhar</button></div>';
   h += maisJogosHtml(EST.mOdd);
   MULT_ULT = {legs: L, O: t.O, R: t.R};
@@ -1050,7 +1072,7 @@ var MULT_ULT = null;
 function multAtualiza() { var el = document.getElementById('m-res'); if (el) el.innerHTML = multRes(); }
 // ---------------- Raspadinha: muitos acontecimentos muito prováveis numa múltipla de odd 100-1000, escondida por baixo de uma camada para raspar
 function raspaHtml() {
-  var h = '<div class="card raspa"><div class="m-tit">🎟️ Raspadinha</div><div class="m-nota">Muitos acontecimentos muito prováveis juntos numa múltipla, até chegar à odd:</div>';
+  var h = '<div class="card raspa"><div class="m-tit">🎟️ Raspadinha</div><div class="m-nota">Muitos acontecimentos muito prováveis juntos numa múltipla (os que mais vezes acertaram nos jogos antigos), até chegar à odd:</div>';
   h += '<div class="m-op">' + RASPA_ODDS.map(function (o) { return '<button data-rodd="' + o + '"' + (EST.rOdd === o ? ' class="on"' : '') + '>' + o + '</button>'; }).join('') +
     '<button class="btn pri" data-rnova="1">🎟️ Nova raspadinha</button></div><div id="r-box">' + raspaBox() + '</div></div>';
   return h;
@@ -1081,17 +1103,17 @@ function raspaChega(js, teto, alvo) {
 }
 function raspaNova() {
   // a odd mais baixa possível em cada aposta (o teto mais baixo que ainda chega à odd pedida) e, entre essas, a combinação
-  // que a app acha mais provável; deixa de fora 25% dos jogos à sorte para cada raspadinha sair diferente (se ainda chegar)
+  // mais provável (casas + correção do teste); deixa de fora 25% dos jogos à sorte para cada raspadinha sair diferente (se ainda chegar)
   var js = multJogos(), r = {legs: []}, teto = 0;
   for (var i = 0; i < RASPA_TETOS.length && !r.legs.length; i++) {
     teto = RASPA_TETOS[i];
     if (!raspaChega(js, teto, EST.rOdd)) continue;
-    var op = {maxJ: RASPA_MAXJ, por: 'app', oMax: teto};
+    var op = {maxJ: RASPA_MAXJ, por: 'real', oMax: teto, U: 200};
     r = multCalc(js.filter(function () { return Math.random() >= 0.25; }), EST.rOdd, op);
     if (!r.legs.length) r = multCalc(js, EST.rOdd, op);
   }
-  // para comparar: a mesma odd com poucos jogos (a combinação que mais vezes acertou no teste, só pelas odds)
-  var alt = r.legs.length ? multCalc(js, EST.rOdd, {maxJ: 20, por: 'real'}).legs : [];
+  // para comparar: a mesma odd com poucos jogos (até 8) (a combinação que mais vezes acertou no teste, só pelas odds)
+  var alt = r.legs.length ? multCalc(js, EST.rOdd, {maxJ: 8, por: 'real', U: 200}).legs : [];
   RASPA = {alvo: EST.rOdd, legs: r.legs, teto: teto, alt: alt.length ? multTot(alt) : null, nAlt: alt.length, raspado: false};
   var b = document.getElementById('r-box'); if (b) { b.innerHTML = raspaBox(); raspaCapa(); }
 }

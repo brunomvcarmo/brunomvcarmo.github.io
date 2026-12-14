@@ -202,7 +202,14 @@ APOSTAS_TESTE = {'jogos': 2298, 'de': '2025-08', 'ate': '2026-12',
                  # «faixas»: [de, até, apostas, euros devolvidos por euro] — as odds baixas perdem menos por jogo,
                  # mas cada jogo a mais de uma múltipla junta a sua margem (por isso mais jogos = menos hipóteses).
                  'curva': [-0.1271, 0.9834],
-                 'faixas': [[1.01, 1.35, 295, 0.993], [1.35, 2, 6013, 0.933], [2, 4, 6497, 0.944], [4, 10, 1759, 0.885]]}
+                 'faixas': [[1.01, 1.35, 295, 0.993], [1.35, 2, 6013, 0.933], [2, 4, 6497, 0.944], [4, 10, 1759, 0.885]],
+                 # por tipo de aposta (com a dupla hipótese, odd estimada 1/(1/a+1/b)): acertou de facto ÷ a % da casa sem margem.
+                 # O favorito ganha (54,0% contra 53,0% da casa; a app dava 51,5%) e o «favorito ou empate» (77,6% · 76,7% · app 74,1%)
+                 # acertam um pouco mais do que a casa diz; o azarão menos (22,8% · 23,7% · app 26,3%). Quando o favorito não ganha
+                 # empata 53% das vezes (57-75% com favoritos de 55% ou mais). A app usa metade destas correções.
+                 'familias': {'favorito ganha': 1.017, 'favorito ou empate': 1.012, 'mais golos': 1.011, 'empate': 1.002,
+                              'não há empate': 1.0, 'handicap': 1.0, 'menos golos': 0.989, 'azarão ou empate': 0.981,
+                              'azarão ganha': 0.963}}
 ESCALOES = [('segura', 0.60, 1.01), ('media', 0.38, 0.60), ('arriscada', 0.0, 0.38)]  # pela nossa probabilidade
 ODD_MAX = 10.0       # odds maiores não entram (a «arriscada» fica nas que ainda são razoáveis)
 DISCORDA_MAX = 0.10  # se a app dá mais 10 pontos do que a casa, não aposta: é quase sempre algo que a casa sabe
