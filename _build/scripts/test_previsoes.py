@@ -109,6 +109,8 @@ def main():
             if D['jogos'] and not pg.locator('#v-jogos .hero').count():
                 erro(f'{nome}: falta o jogo em destaque')
             pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-jogos.png'))
+            if pg.locator('#titulo').inner_text() != 'Jogos' or not any(x in pg.locator('#sub').inner_text() for x in ('hoje', 'próximo jogo')):
+                erro(f'{nome}: topo sem o título «Jogos» ou sem os jogos de hoje: {pg.locator("#sub").inner_text()!r}')
             largura('jogos')
             if n:
                 pg.locator('#v-jogos .jogo').first.click()
@@ -192,6 +194,8 @@ def main():
             if any(r.get('prev') and r['prev'].get('o25') is not None for r in D['recentes']) and not pg.locator('#v-resultados .res .extra').count():
                 erro(f'{nome}: resultados sem a linha dos golos')
             pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-resultados.png'))
+            if pg.locator('#titulo').inner_text() != 'Resultados':
+                erro(f'{nome}: o título do topo não muda com o separador')
             # tabelas
             pg.locator('#tabs [data-v="tabelas"]').click()
             for c, t in D['tabelas'].items():

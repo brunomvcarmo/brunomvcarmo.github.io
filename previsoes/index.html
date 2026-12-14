@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Previsões</title>
-<meta name="theme-color" content="#0B5D45">
+<meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1210" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
@@ -20,7 +21,6 @@
   --accent:#0B5D45; --accent-2:#0E8A64; --accent-weak:#E2F2EB;
   --c1:#0E8A64; --cx:#A3ADA9; --c2:#3155C8;
   --good:#0E8A64; --bad:#C2413B; --star:#C88A04; --gold:#E0A526;
-  --top1:#083F2F; --top2:#0E7A5A; --top-ink:#FFFFFF;
   --hero1:#0B4D3A; --hero2:#12795A;
   --shadow:0 1px 2px rgba(16,24,20,.05),0 4px 14px rgba(16,24,20,.05);
   --r:16px;
@@ -31,7 +31,6 @@
     --accent:#3FC79A; --accent-2:#3FC79A; --accent-weak:#1B3029;
     --c1:#34B98B; --cx:#6E7A75; --c2:#7B97F2;
     --good:#3FC79A; --bad:#F0736C; --star:#F2C14E; --gold:#F2C14E;
-    --top1:#0A1F18; --top2:#123B2E; --top-ink:#E9EFEC;
     --hero1:#0F2C22; --hero2:#16493A;
     --shadow:none;
   }
@@ -46,16 +45,21 @@ img{max-width:none}
 /* palpite */
 .pp-p{font-size:.92em;font-weight:600;color:var(--muted)}
 .hero .pp-p{color:inherit;opacity:.8}
-/* topo */
-.top{background:linear-gradient(135deg,var(--top1),var(--top2));color:var(--top-ink);padding:calc(16px + env(safe-area-inset-top)) 16px 18px;position:relative;overflow:hidden}
-.top::after{content:"";position:absolute;right:-60px;top:-40px;width:220px;height:220px;border:2px solid rgba(255,255,255,.08);border-radius:50%;
-  box-shadow:0 0 0 38px rgba(255,255,255,.025)}
-.top-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.logo{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
-.top h1{font-size:20px;margin:0;line-height:1.1;letter-spacing:-.01em}
-.top .sub{font-size:12.5px;opacity:.8}
-.pill{margin-left:auto;background:rgba(255,255,255,.14);border:0;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;color:inherit;cursor:pointer;white-space:nowrap}
+/* topo (V4, «Limpo»): linha discreta com a marca e o acerto + título grande do separador */
+.top{background:var(--bg);color:var(--ink);padding:calc(12px + env(safe-area-inset-top)) 16px 2px}
+.top-in{max-width:1040px;margin:0 auto}
+.top .lin{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{width:28px;height:28px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+@media (prefers-color-scheme: dark){.logo{color:#0D1210}}
+.marca{font:700 15px Sora,sans-serif;letter-spacing:-.01em}
+.quando{font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--accent-weak);color:var(--accent);border:0;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .pill b{font-family:Sora,sans-serif}
+.top h1{font:800 30px/1.05 Sora,sans-serif;margin:14px 0 0;letter-spacing:-.02em}
+.top .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.top .sub b{color:var(--ink)}
+.top .sub .vv{color:var(--bad);font-weight:700;white-space:nowrap}
+@media (min-width:900px){.top{padding-top:18px}.top h1{font-size:34px}}
 .wrap{max-width:1040px;margin:0 auto;padding:0 12px}
 /* navegação */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -92,7 +96,7 @@ nav.tabs button.on .ic{background:var(--accent-weak)}
 .dias button.on b{color:var(--accent)}
 .dias button i{font-style:normal;font-size:10.5px;color:var(--faint)}
 /* títulos */
-.dia{font:700 14px Sora,sans-serif;color:var(--ink);text-transform:capitalize;margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.dia{font:700 14px Sora,sans-serif;color:var(--ink);margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:baseline}
 .dia small{font:500 12px Inter,sans-serif;color:var(--faint);text-transform:none}
 .grupo{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted);margin:10px 4px 6px;text-transform:uppercase;letter-spacing:.04em}
 .grupo img,.lg{width:18px;height:18px;object-fit:contain;flex:none}
@@ -375,14 +379,13 @@ table.cl td.pts{font-weight:700}
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="logo" aria-hidden="true">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M15 6h3v3"/><circle cx="5" cy="20" r="1.2" fill="currentColor"/></svg>
+    <div class="lin">
+      <span class="logo" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M15 6h3v3"/></svg></span>
+      <span class="marca">Previsões</span><span class="quando" id="quando"></span>
+      <button class="pill" id="pill" hidden></button>
     </div>
-    <div>
-      <h1>Previsões</h1>
-      <div class="sub" id="sub">A carregar…</div>
-    </div>
-    <button class="pill" id="pill" hidden></button>
+    <h1 id="titulo">Jogos</h1>
+    <div class="sub" id="sub">A carregar…</div>
   </div>
 </header>
 
@@ -449,7 +452,8 @@ function nomeDia(d) {
   if (k === hoje) return 'Hoje';
   if (k === am) return 'Amanhã';
   if (k === on) return 'Ontem';
-  return fDia.format(d);
+  var x = fDia.format(d);
+  return x.charAt(0).toUpperCase() + x.slice(1);
 }
 function corEq(id, claraOk) {
   var e = D.equipas[id] || {}, cor = '#5F6B67';
@@ -828,7 +832,7 @@ function aoVivo() {
         mudou = true;
       });
     });
-    if (mudou && EST.vista === 'jogos') renderJogos();
+    if (mudou && EST.vista === 'jogos') { renderJogos(); topo(); }
     vivoTimer = setTimeout(aoVivo, 60e3);
   });
 }
@@ -1270,11 +1274,41 @@ function partilha(id) {
 
 // ---------------- navegação
 var RENDER = {jogos: renderJogos, resultados: renderResultados, tabelas: renderTabelas, equipas: renderEquipas, acerto: renderAcerto};
+var TITULOS = {jogos: 'Jogos', resultados: 'Resultados', tabelas: 'Tabelas', equipas: 'Equipas', acerto: 'Acerto'};
+function aoVivoAgora(j) {
+  var e = estadoJogo(j);
+  return e.st === 'LIVE' || (e.st === 'COMECOU' && agoraMs() < +dt(j.data) + 115 * 60e3);
+}
+function proximoTxt() {
+  var now = agoraMs(), px = D.jogos.filter(function (j) { return +dt(j.data) > now; }).sort(function (a, b) { return dt(a.data) - dt(b.data); })[0];
+  if (!px) return 'sem jogos marcados';
+  var d = dt(px.data), n = nomeDia(d);
+  n = n === 'Hoje' || n === 'Amanhã' ? n.toLowerCase() : fDiaC.format(d).replace('.', '').replace(/-feira/, '');
+  return 'próximo jogo <b>' + esc(n) + ' às ' + fHora.format(d) + '</b>';
+}
+function topo() {
+  var v = EST.vista, t = document.getElementById('titulo'), s = document.getElementById('sub');
+  t.textContent = TITULOS[v] || 'Previsões';
+  if (!D) return;
+  var hoje = new Date(agoraMs()), k = chaveDia(hoje), dia = fDia.format(hoje).replace('-feira', '');
+  dia = dia.charAt(0).toUpperCase() + dia.slice(1);
+  var h;
+  if (v === 'jogos') {
+    var js = D.jogos.filter(function (j) { return chaveDia(dt(j.data)) === k; }), nv = js.filter(aoVivoAgora).length;
+    h = esc(dia) + ' · ' + (js.length ? '<b>' + js.length + (js.length === 1 ? ' jogo' : ' jogos') + ' hoje</b>' : proximoTxt()) +
+      (nv ? ' · <span class="vv">● ' + nv + ' ao vivo</span>' : '');
+  } else {
+    h = {resultados: 'Últimas 3 semanas, com o que a app dava', tabelas: 'Classificações e hipóteses até ao fim da época',
+         equipas: 'Procura, segue e compara equipas', acerto: 'Como a app se tem saído'}[v] || '';
+  }
+  s.innerHTML = h;
+}
 function mostra(v) {
   EST.vista = v; guarda();
   document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
   document.querySelectorAll('.vista').forEach(function (s) { s.hidden = s.id !== 'v-' + v; });
   RENDER[v]();
+  topo();
   window.scrollTo(0, 0);
 }
 document.getElementById('tabs').addEventListener('click', function (e) {
@@ -1339,9 +1373,10 @@ function arranca(d) {
   var g = new Date(d.gerado);
   var mins = Math.round((Date.now() - g) / 60000);
   var quando = mins < 60 ? 'há ' + Math.max(1, mins) + ' min' : (mins < 48 * 60 ? 'há ' + Math.round(mins / 60) + ' h' : 'em ' + fDia.format(g));
-  document.getElementById('sub').textContent = 'Atualizado ' + quando + ' · ' + d.jogos.length + ' jogos previstos';
+  document.getElementById('quando').textContent = '· ' + quando;
+  document.getElementById('quando').title = 'Previsões atualizadas ' + quando + ' (' + d.jogos.length + ' jogos)';
   var t = (d.acerto || {}).todos;
-  if (t && t.n) { var pl = document.getElementById('pill'); pl.hidden = false; pl.innerHTML = '🎯 <b>' + pcs((t.okp != null ? t.okp : t.ok) / t.n) + '</b> de acerto'; }
+  if (t && t.n) { var pl = document.getElementById('pill'); pl.hidden = false; pl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><b>' + pcs((t.okp != null ? t.okp : t.ok) / t.n) + '</b> de acerto'; }
   if (!RENDER[EST.vista]) EST.vista = 'jogos';
   if (EST.comp !== 'todas' && EST.comp !== 'fav' && !mostrada(EST.comp)) EST.comp = 'todas';
   if (EST.comp === 'fav' && !FAV.length) EST.comp = 'todas';
