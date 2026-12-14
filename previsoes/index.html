@@ -23,6 +23,7 @@
   --good:#0E8A64; --bad:#C2413B; --star:#C88A04; --gold:#E0A526;
   --hero1:#0B4D3A; --hero2:#12795A;
   --shadow:0 1px 2px rgba(16,24,20,.05),0 4px 14px rgba(16,24,20,.05);
+  --z-ucl:#0B7A55; --z-uclq:#4FB287; --z-uel:#2D63C8; --z-uelq:#7FA2E3; --z-uecl:#0E8FA3; --z-ueclq:#6CC3D1; --z-po:#DB8616; --z-po2:#8C9BB3; --z-desce:#D2443B;
   --r:16px;
 }
 @media (prefers-color-scheme: dark){
@@ -33,6 +34,7 @@
     --good:#3FC79A; --bad:#F0736C; --star:#F2C14E; --gold:#F2C14E;
     --hero1:#0F2C22; --hero2:#16493A;
     --shadow:none;
+    --z-ucl:#3FC79A; --z-uclq:#8FDDBC; --z-uel:#7B9BF0; --z-uelq:#AFC2F5; --z-uecl:#4CC3D4; --z-ueclq:#97DCE6; --z-po:#F2A84A; --z-po2:#A9B5C8; --z-desce:#F0736C;
   }
 }
 *{box-sizing:border-box}
@@ -259,6 +261,14 @@ table.cl td.l .eqc span{overflow:hidden;text-overflow:ellipsis;font-weight:600}
 table.cl .crest,table.cl .crest-f{width:20px;height:20px;font-size:8px}
 table.cl td.pts{font-weight:700}
 .pcell{display:inline-block;min-width:40px;padding:2px 4px;border-radius:6px;font-weight:600;font-size:12.5px;text-align:center}
+.zb{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 3px;border-radius:6px;color:#fff;font:700 11.5px Sora,sans-serif}
+@media (prefers-color-scheme: dark){.zb{color:#0D1210}}
+table.cl tr.zfim td{border-bottom:2px solid var(--zf,var(--line))}
+.zleg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 12px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.zleg span{display:inline-flex;align-items:center;gap:6px}
+.zleg i{width:11px;height:11px;border-radius:3px;flex:none}
+.sub-t .zt{margin-left:auto;display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub-t .zt i{width:9px;height:9px;border-radius:3px;flex:none}
 .zona-top td.pos{box-shadow:inset 3px 0 0 var(--c1)}
 .zona-desce td.pos{box-shadow:inset 3px 0 0 var(--bad)}
 .zona-po td.pos{box-shadow:inset 3px 0 0 #E59B2B}
@@ -929,6 +939,10 @@ function corrida(c) {
   h += s + '<div class="lgd">' + eqs.map(function (t, k) { return '<span data-eq="' + t + '"><i style="background:' + PALETA[k] + '"></i>' + esc(nome(t)) + ' <b>' + pcs(ult(t)) + '</b></span>'; }).join('') + '</div></div>';
   return h;
 }
+function zonaDe(rg, pos) {
+  for (var i = 0; i < (rg || []).length; i++) if (pos >= rg[i][0] && pos <= rg[i][1]) return rg[i];
+  return null;
+}
 function renderTabelas() {
   var el = document.getElementById('v-tabelas');
   var cs = ORDEM.filter(function (c) { return D.tabelas[c]; });
@@ -943,22 +957,33 @@ function renderTabelas() {
   if (eur) h += '<th>Fora</th>';
   h += '<th class="l c-forma">Forma</th></tr></thead><tbody>';
   var zTop = eur ? 8 : (T.zonas[1] ? parseInt(T.zonas[1].replace(/\D/g, ''), 10) || 0 : 0);
+  var RG = T.regioes;  // zonas da ESPN: [de, até, tipo, nome]
   T.linhas.forEach(function (l, i) {
-    var pos = i + 1, cls = '';
-    if (pos <= zTop) cls = 'zona-top';
+    var pos = i + 1, cls = '', z = RG ? zonaDe(RG, pos) : null, zp = RG ? zonaDe(RG, pos + 1) : null;
+    if (RG) {
+      // linha mais grossa a separar zonas diferentes (com a cor da zona de cima)
+      if (pos < n && (z || zp) && (!z || !zp || z[2] !== zp[2] || z[3] !== zp[3])) cls = 'zfim';
+    } else if (pos <= zTop) cls = 'zona-top';
     else if (eur && pos <= 24) cls = 'zona-po';
     else if (eur) cls = 'zona-desce';
     else if (T.desce && pos > n - T.desce) cls = 'zona-desce';
     else if (T.playoff && pos === T.playoff) cls = 'zona-po';
     var dg = l.gm - l.gs;
-    h += '<tr class="' + cls + '" data-eq="' + l.t + '"><td class="pos">' + pos + '</td><td class="l"><span class="eqc">' + crest(l.t) + '<span>' + esc(nome(l.t)) + (eFav(l.t) ? ' <span style="color:var(--gold)">★</span>' : '') + '</span></span></td>' +
+    h += '<tr class="' + cls + '"' + (cls === 'zfim' ? ' style="--zf:var(--z-' + (z || zp)[2] + ')"' : '') + ' data-eq="' + l.t + '"><td class="pos">' +
+      (z ? '<span class="zb" style="background:var(--z-' + z[2] + ')" title="' + esc(z[3]) + '">' + pos + '</span>' : pos) + '</td><td class="l"><span class="eqc">' + crest(l.t) + '<span>' + esc(nome(l.t)) + (eFav(l.t) ? ' <span style="color:var(--gold)">★</span>' : '') + '</span></span></td>' +
       '<td class="c-j">' + l.j + '</td><td class="c-dg">' + (dg > 0 ? '+' : '') + dg + '</td><td class="pts">' + l.pts + '</td><td>' + String(Math.round(l.ptsp)) + '</td>';
     l.z.forEach(function (x) { h += '<td><span class="pcell" style="' + cor(x) + '">' + pcz(x) + '</span></td>'; });
     if (T.desce) h += '<td><span class="pcell" style="' + cor(l.desce, 'mau') + '">' + pcz(l.desce) + '</span></td>';
     if (eur) h += '<td><span class="pcell" style="' + cor(l.fora, 'mau') + '">' + pcz(l.fora) + '</span></td>';
     h += '<td class="l c-forma"><span class="fd">' + l.forma.split('').map(function (f) { return '<i class="' + f + '" title="' + f + '"></i>'; }).join('') + '</span></td></tr>';
   });
-  h += '</tbody></table></div>';
+  h += '</tbody></table>';
+  if (RG) {
+    var vistas = {};
+    h += '<div class="zleg">' + RG.filter(function (z) { var k = z[2] + z[3]; if (vistas[k]) return false; vistas[k] = 1; return true; })
+      .map(function (z) { return '<span><i style="background:var(--z-' + z[2] + ')"></i>' + esc(z[3]) + '</span>'; }).join('') + '</div>';
+  }
+  h += '</div>';
   h += '<div class="nota">' + (T.falta ? 'Faltam <b>' + T.falta + '</b> jogos. ' : '') +
     'As percentagens vêm de 3000 simulações do resto ' + (eur ? 'da fase de liga' : 'da época') + ' com o modelo. «Prev.» = pontos previstos no fim. Toca numa equipa para ver a página dela. ' +
     (eur ? 'Top 8 passa direto aos oitavos; 9.º a 24.º vai ao play-off; «Fora» = 25.º ou pior.' :
@@ -1117,7 +1142,9 @@ function abreEquipa(t) {
     var i = -1; T.linhas.forEach(function (l, k) { if (l.t === t) i = k; });
     if (i < 0) return;
     var l = T.linhas[i], eur = D.comps[c].europa;
-    h += '<div class="card"><div class="sub-t" style="display:flex;align-items:center;gap:6px">' + logoComp(c) + esc(D.comps[c].nome) + '</div><div class="tiles t4">' +
+    var zn = zonaDe(T.regioes, i + 1);
+    h += '<div class="card"><div class="sub-t" style="display:flex;align-items:center;gap:6px">' + logoComp(c) + esc(D.comps[c].nome) +
+      (zn ? '<span class="zt"><i style="background:var(--z-' + zn[2] + ')"></i>' + esc(zn[3]) + '</span>' : '') + '</div><div class="tiles t4">' +
       tile('Posição', (i + 1) + '.º') + tile('Pontos', l.pts) + tile('Jogos', l.j) + tile('Prev. no fim', Math.round(l.ptsp) + ' pts') + '</div><div class="tiles" style="margin-top:6px">';
     T.zonas.forEach(function (z, k) { h += tile(z, pcs(l.z[k]), l.z[k] >= 0.5); });
     if (T.desce) h += tile('Desce', pcs(l.desce));

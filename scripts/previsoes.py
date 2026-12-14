@@ -103,6 +103,76 @@ def buscar(comp, ano, cache=None):
     return d
 
 
+URL_CLASS = 'https://site.api.espn.com/apis/v2/sports/soccer/{c}/standings'
+# zonas da classificação (Champions, Liga Europa, descida…): a ESPN marca-as em cada lugar («note»); aqui em português,
+# com um tipo que dá a cor na app. A ordem conta: a primeira que aparecer na descrição ganha.
+ZONA_PT = [
+    ('round of 16', 'ucl', 'Oitavos de final'),
+    ('playoffs - seeded', 'uclq', 'Play-off (cabeça de série)'),
+    ('playoffs - unseeded', 'po2', 'Play-off'),
+    ('eliminated', 'desce', 'Eliminado'),
+    ('champions league qualifying', 'uclq', 'Pré-eliminatória da Champions'),
+    ('champions league', 'ucl', 'Liga dos Campeões'),
+    ('europa league qualifying', 'uelq', 'Pré-eliminatória da Liga Europa'),
+    ('europa league', 'uel', 'Liga Europa'),
+    ('conference league qualifying', 'ueclq', 'Pré-eliminatória da Conferência'),
+    ('conference league', 'uecl', 'Liga Conferência'),
+    ('relegation playoff', 'po', 'Play-off de descida'),
+    ('relegat', 'desce', 'Descida'),
+]
+
+
+def zonas_classificacao(comp, cache=None):
+    """Zonas de cada lugar da classificação, da ESPN: [[de, até, tipo, nome], …] (lugares seguidos com a mesma zona juntos).
+    None se a ESPN falhar (a app usa então as zonas de antes)."""
+    f = os.path.join(cache, f'{comp}-class.json') if cache else None
+    try:
+        if f and os.path.exists(f) and time.time() - os.path.getmtime(f) < 6 * 3600:
+            with open(f, encoding='utf-8') as fh:
+                d = json.load(fh)
+        else:
+            req = urllib.request.Request(URL_CLASS.format(c=comp), headers={'User-Agent': 'previsoes-app/1.0', 'Accept-Encoding': 'identity'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                d = json.loads(r.read().decode('utf-8'))
+            if f:
+                os.makedirs(cache, exist_ok=True)
+                with open(f, 'w', encoding='utf-8') as fh:
+                    json.dump(d, fh)
+    except Exception as e:  # noqa: BLE001
+        print(f'  zonas {comp}: falhou ({e})', file=sys.stderr)
+        return None
+    lugares, total = {}, 0
+    for g in d.get('children') or [d]:
+        for e in (g.get('standings') or {}).get('entries') or []:
+            total += 1
+            n = e.get('note') or {}
+            desc, rank = str(n.get('description') or '').lower(), n.get('rank')
+            if not desc or not rank:
+                continue
+            for chave, tipo, nome in ZONA_PT:
+                if chave in desc:
+                    lugares[int(rank)] = (tipo, nome)
+                    break
+    # só as zonas seguidas a partir do 1.º e do último lugar (uma marca solta a meio, como uma vaga europeia de quem
+    # ganhou a taça, é de uma equipa e não do lugar)
+    ok = set()
+    r = 1
+    while r in lugares:
+        ok.add(r); r += 1
+    r = total
+    while r in lugares:
+        ok.add(r); r -= 1
+    lugares = {r: v for r, v in lugares.items() if r in ok}
+    out = []
+    for r in sorted(lugares):
+        tipo, nome = lugares[r]
+        if out and out[-1][1] == r - 1 and out[-1][2] == tipo and out[-1][3] == nome:
+            out[-1][1] = r
+        else:
+            out.append([r, r, tipo, nome])
+    return out or None
+
+
 def estado(st):
     t = st.get('type', {})
     nome = t.get('name', '')
@@ -700,6 +770,15 @@ def main():
                 continue
         print(f'  simular {comp}: {len(je)} jogos', file=sys.stderr)
         tabelas[comp] = simular(mod, comp, je)
+        zn = zonas_classificacao(comp, cache)
+        if zn is None:  # a ESPN falhou: ficam as zonas da última vez
+            try:
+                with open(os.path.join(PASTA, 'dados.json'), encoding='utf-8') as fh:
+                    zn = json.load(fh)['tabelas'][comp].get('regioes')
+            except Exception:  # noqa: BLE001
+                zn = None
+        if zn:
+            tabelas[comp]['regioes'] = zn
         evol_ponto(evol, comp, hoje, tabelas[comp])
     for comp in evol:
         evol[comp]['epoca'] = ep.get(comp)

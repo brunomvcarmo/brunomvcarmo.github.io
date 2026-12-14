@@ -203,6 +203,13 @@ def main():
                 linhas = pg.locator('#v-tabelas tbody tr').count()
                 if linhas != len(t['linhas']):
                     erro(f'{nome}: tabela {c}: {linhas} linhas, esperava {len(t["linhas"])}')
+                # zonas (Champions, descida…): um número colorido em cada lugar com zona e a legenda
+                if t.get('regioes'):
+                    nz = sum(min(b, len(t['linhas'])) - a + 1 for a, b, _, _ in t['regioes'] if a <= len(t['linhas']))
+                    if pg.locator('#v-tabelas tbody .zb').count() != nz:
+                        erro(f'{nome}: tabela {c}: {pg.locator("#v-tabelas tbody .zb").count()} lugares com zona, esperava {nz}')
+                    if pg.locator('#v-tabelas .zleg span').count() != len({(z[2], z[3]) for z in t['regioes']}):
+                        erro(f'{nome}: tabela {c}: legenda das zonas incompleta')
                 if E and c in E and len(E[c]['datas']) >= 2 and not pg.locator('#v-tabelas .graf svg polyline').count():
                     erro(f'{nome}: tabela {c} sem a corrida')
                 if c == 'por.1':
