@@ -46,6 +46,7 @@ COMPS = {
     'uefa.europa.conf': {'nome': 'Liga Conferência', 'curto': 'Conferência', 'pais': 'eu', 'mostra': False, 'europa': True},
 }
 LIGAS = [c for c in COMPS if not COMPS[c].get('europa')]
+LOGOS = {}           # logotipo de cada competição (da ESPN)
 
 # Parâmetros do modelo (afinados com o teste de set. 2025 a dez. 2026, 3016 jogos:
 # log-loss 0,979, RPS 0,200, vencedor certo 53%)
@@ -56,6 +57,8 @@ K_EQUIPA = 3.0       # quanto cada equipa é puxada para a média da sua liga
 K_LIGA = 0.5         # quanto a média de cada liga é puxada para zero
 NOVA = -0.15         # equipas que não estavam na liga na época anterior (promovidas) começam abaixo da média
 MAXG = 10            # golos máximos na grelha de resultados
+DIAS_CAL = 42        # calendário (página de cada equipa): jogos das próximas 6 semanas
+SIMS_EVOL = 1000     # simulações por semana na «corrida» refeita para trás
 DIAS_PROX = 9        # previsões dos jogos dos próximos N dias (a Champions: até à próxima jornada)
 SIMS = 3000          # simulações das classificações
 SIGMA_SIM = 0.10     # incerteza na força de cada equipa nas simulações
@@ -125,6 +128,10 @@ def ler_tudo(cache=None):
             except Exception as e:  # noqa: BLE001
                 print(f'AVISO: sem dados de {comp} {y}: {e}', file=sys.stderr)
                 continue
+            for lg in d.get('leagues') or []:
+                for lo in lg.get('logos') or []:
+                    if lo.get('href') and 'dark' not in (lo.get('rel') or []):
+                        LOGOS.setdefault(comp, lo['href'])
             for e in d.get('events') or []:
                 c = (e.get('competitions') or [{}])[0]
                 cs = c.get('competitors') or []
@@ -476,8 +483,9 @@ def pontuar(p, gc, gf):
     return esc == real, real, brier
 
 
-def teste_historico(jogos, desde):
-    """Para cada semana desde `desde`, ajusta só com o que havia antes e prevê os jogos dessa semana."""
+def teste_historico(jogos, desde, ep=None, evol=None):
+    """Para cada semana desde `desde`, ajusta só com o que havia antes e prevê os jogos dessa semana.
+    Com `evol`, também simula as classificações como estavam nessa semana (para a «corrida»)."""
     out = {}
     d = desde
     fim = agora()
@@ -485,14 +493,64 @@ def teste_historico(jogos, desde):
         prox = d + timedelta(days=7)
         alvo = [m for m in jogos if COMPS[m['comp']]['mostra'] and m['st'] in ('FT', 'AET', 'PEN')
                 and d <= pdata(m['data']) < prox]
-        if alvo:
+        if alvo or evol is not None:
             mod = ajustar(jogos, d)
             for m in alvo:
                 pv = prever(mod, m)
                 out[m['id']] = para_registo(pv, d.strftime('%Y-%m-%d'), teste=True)
+            if evol is not None and ep:
+                for comp, je in jogos_tabela(jogos, ep, ate=d).items():
+                    if any(m['st'] in ('FT', 'AET', 'PEN') for m in je):
+                        evol_ponto(evol, comp, d, simular(mod, comp, je, sims=SIMS_EVOL))
             print(f'  teste {d:%Y-%m-%d}: {len(alvo)} jogos', file=sys.stderr)
         d = prox
     return out
+
+
+def jogos_tabela(jogos, ep, ate=None):
+    """Jogos da época atual de cada competição com classificação (a Champions: só a fase de liga).
+    Com `ate`, os jogos depois dessa data contam como por jogar (classificação como estava nesse dia)."""
+    out = {}
+    for comp in COMPS:
+        if not COMPS[comp]['mostra']:
+            continue
+        je = [m for m in jogos if m['comp'] == comp and m['epoca'] == ep[comp]
+              and m['st'] not in ('ADIADO',)
+              and (not COMPS[comp].get('europa') or m['fase'] == 'league-phase')]
+        if ate is not None:
+            je = [m if (m['st'] in ('FT', 'AET', 'PEN') and pdata(m['data']) < ate) else {**m, 'st': 'MARCADO'} for m in je]
+        if je:
+            out[comp] = je
+    return out
+
+
+def segunda(d):
+    """A segunda-feira da semana de `d` (chave de cada ponto da «corrida»)."""
+    return (d - timedelta(days=d.weekday())).strftime('%Y-%m-%d')
+
+
+def evol_ponto(evol, comp, d, tab):
+    """Guarda (ou substitui, se for da mesma semana) a % do 1.º objetivo (campeão / top 8) e da descida de cada equipa."""
+    e = evol.setdefault(comp, {'datas': [], 'z': {}, 'desce': {}})
+    k = segunda(d)
+    if k in e['datas']:
+        i = e['datas'].index(k)
+    else:
+        e['datas'].append(k)
+        e['datas'].sort()
+        i = e['datas'].index(k)
+        for serie in (e['z'], e['desce']):
+            for t in serie:
+                serie[t].insert(i, None)
+    n = len(e['datas'])
+    for lin in tab['linhas']:
+        for chave, val in (('z', lin['z'][0] if lin.get('z') else None), ('desce', lin.get('desce', lin.get('fora')))):
+            if val is None:
+                continue
+            serie = e[chave].setdefault(lin['t'], [None] * n)
+            while len(serie) < n:
+                serie.append(None)
+            serie[i] = round(val, 3)
 
 
 def resumo_acerto(registo, jogos_id):
@@ -521,6 +579,23 @@ def resumo_acerto(registo, jogos_id):
     for a in por.values():
         a['brier'] = round(a['brier'] / a['n'], 4)
         a['gp'] = round(a['gp'], 1)
+    # «quando a app diz 60%, acontece?» (as 3 hipóteses de cada jogo, em grupos de 10%) e acerto por semana
+    bins = [[0, 0.0, 0] for _ in range(10)]
+    sem = {}
+    for mid, r in registo.items():
+        m = jogos_id.get(mid)
+        if not m or m['st'] not in ('FT', 'AET', 'PEN'):
+            continue
+        ok, real, _ = pontuar(r['p'], m['gc'], m['gf'])
+        for i in range(3):
+            b = bins[min(9, int(r['p'][i] * 10))]
+            b[0] += 1; b[1] += r['p'][i]; b[2] += (i == real)
+        k = segunda(pdata(m['data']))
+        w = sem.setdefault(k, [0, 0])
+        w[0] += 1; w[1] += ok
+    if por:
+        por['todos']['calib'] = [[b[0], round(b[1] / b[0], 3), round(b[2] / b[0], 3)] for b in bins if b[0] >= 8]
+        por['todos']['semanas'] = [[k, v[0], v[1]] for k, v in sorted(sem.items())]
     return por
 
 
@@ -562,11 +637,19 @@ def main():
     if os.path.exists(f_reg):
         with open(f_reg, encoding='utf-8') as fh:
             registo = json.load(fh).get('jogos', {})
-    if '--teste-historico' in args or not registo:
+    f_evol = os.path.join(PASTA, 'evolucao.json')
+    evol = {}
+    if os.path.exists(f_evol):
+        with open(f_evol, encoding='utf-8') as fh:
+            evol = json.load(fh).get('comps', {})
+        # a «corrida» é só da época atual: quando muda a época, começa de novo
+        evol = {c: e for c, e in evol.items() if e.get('epoca') == ep.get(c)}
+    if '--teste-historico' in args or not registo or not evol:
         inicio = min(pdata(m['data']) for m in jogos
                      if m['comp'] in LIGAS and m['epoca'] == ep[m['comp']])
         inicio = (inicio + timedelta(days=21)).replace(hour=0, minute=0, second=0, microsecond=0)
-        bt = teste_historico(jogos, inicio)
+        evol = {}
+        bt = teste_historico(jogos, inicio, ep=ep, evol=evol)
         for k, v in bt.items():
             if k not in registo or registo[k].get('teste'):
                 registo[k] = v
@@ -601,20 +684,16 @@ def main():
 
     # classificações simuladas
     tabelas = {}
-    for comp in COMPS:
-        if not COMPS[comp]['mostra']:
-            continue
-        je = [m for m in jogos if m['comp'] == comp and m['epoca'] == ep[comp]
-              and m['st'] not in ('ADIADO',)
-              and (not COMPS[comp].get('europa') or m['fase'] == 'league-phase')]
+    for comp, je in jogos_tabela(jogos, ep).items():
         if COMPS[comp].get('europa'):
             # só a fase de liga; se já acabou, não há classificação a simular
-            if not je or all(m['st'] in ('FT', 'AET', 'PEN') for m in je) and pdata(je[-1]['data']) < hoje - timedelta(days=30):
+            if all(m['st'] in ('FT', 'AET', 'PEN') for m in je) and pdata(je[-1]['data']) < hoje - timedelta(days=30):
                 continue
-        if not je:
-            continue
         print(f'  simular {comp}: {len(je)} jogos', file=sys.stderr)
         tabelas[comp] = simular(mod, comp, je)
+        evol_ponto(evol, comp, hoje, tabelas[comp])
+    for comp in evol:
+        evol[comp]['epoca'] = ep.get(comp)
 
     # força das equipas (para o ecrã de equipas): só as que jogam nas ligas mostradas ou na Champions
     usadas = set()
@@ -634,13 +713,53 @@ def main():
 
     acerto = resumo_acerto(registo, jogos_id)
 
+    # parâmetros do modelo (para o «Frente a frente»: qualquer equipa contra qualquer outra)
+    params = {'rho': mod['rho'],
+              'mu': {c: round(mod['mu'][c], 4) for c in mod['mu']},
+              'home': {c: round(mod['home'][c], 4) for c in mod['home']},
+              't': {t: [round(mod['att'][t], 4), round(mod['def'][t], 4)] for t in sorted(usadas) if t in mod['att']},
+              'liga': {t: mod['grupo'].get(t, 'outros') for t in sorted(usadas) if t in mod['att']}}
+
+    # forma: os últimos 10 jogos de cada equipa (todas as competições), com o que a app dava
+    terminados = [m for m in jogos if m['st'] in ('FT', 'AET', 'PEN')]
+    forma = {}
+    for m in reversed(terminados):
+        for t, casa in ((m['casa'], 1), (m['fora'], 0)):
+            if t not in usadas or len(forma.get(t, [])) >= 10:
+                continue
+            r = registo.get(m['id'])
+            prev = None
+            if r:
+                prev = 1 if pontuar(r['p'], m['gc'], m['gf'])[0] else 0
+            gm, gs = (m['gc'], m['gf']) if casa else (m['gf'], m['gc'])
+            forma.setdefault(t, []).append([m['data'][:10], m['comp'], m['fora'] if casa else m['casa'], casa, gm, gs, prev])
+
+    # confrontos diretos dos próximos jogos (os últimos 5, todas as competições)
+    for j in saida_jogos:
+        par = {j['casa'], j['fora']}
+        h2h = [[m['data'][:10], m['comp'], m['casa'], m['fora'], m['gc'], m['gf']]
+               for m in reversed(terminados) if {m['casa'], m['fora']} == par][:5]
+        j['h2h'] = h2h
+
+    # calendário das próximas semanas (para a página de cada equipa), sem os jogos que já estão em «jogos»
+    ja = {j['id'] for j in saida_jogos}
+    cal = []
+    for m in jogos:
+        if (COMPS[m['comp']]['mostra'] and m['st'] == 'MARCADO' and m['id'] not in ja
+                and hoje < pdata(m['data']) <= hoje + timedelta(days=DIAS_CAL)):
+            pv = prever(mod, m)
+            cal.append({'id': m['id'], 'comp': m['comp'], 'data': m['data'], 'casa': m['casa'], 'fora': m['fora'],
+                        'p': pv['p'], 'top': pv['top'][0], 'xg': pv['xg']})
+
     eq_usadas = set(usadas)
-    for j in saida_jogos + recentes:
+    for j in saida_jogos + recentes + cal:
         eq_usadas.update((j['casa'], j['fora']))
+    for fs in forma.values():
+        eq_usadas.update(x[2] for x in fs)
     out = {
         'gerado': hoje.strftime('%Y-%m-%dT%H:%MZ'),
-        'comps': {c: {k: v for k, v in COMPS[c].items() if k in ('nome', 'curto', 'pais', 'europa')}
-                  for c in COMPS if COMPS[c]['mostra']},
+        'comps': {c: {**{k: v for k, v in COMPS[c].items() if k in ('nome', 'curto', 'pais', 'europa', 'mostra')},
+                      'logo': LOGOS.get(c, '')} for c in COMPS},
         'modelo': {'jogos': mod['n'], 'rho': mod['rho'],
                    'casa': {c: round(math.exp(mod['home'][c]), 3) for c in mod['home'] if COMPS[c]['mostra']},
                    'golos': {c: round(math.exp(mod['mu'][c]) * (1 + math.exp(mod['home'][c])), 2)
@@ -651,6 +770,9 @@ def main():
         'tabelas': tabelas,
         'forcas': forcas,
         'acerto': acerto,
+        'params': params,
+        'forma': forma,
+        'calendario': cal,
     }
     with open(os.path.join(PASTA, 'dados.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
@@ -660,6 +782,8 @@ def main():
     with open(f_reg, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'atualizado': hoje.strftime('%Y-%m-%dT%H:%MZ'), 'jogos': dict(sorted(registo.items()))},
                   fh, ensure_ascii=False, separators=(',', ':'))
+    with open(f_evol, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump({'atualizado': hoje.strftime('%Y-%m-%dT%H:%MZ'), 'comps': evol}, fh, ensure_ascii=False, separators=(',', ':'))
     a = acerto.get('todos', {})
     print(f'OK: {len(saida_jogos)} próximos jogos, {len(tabelas)} classificações, '
           f'acerto 1X2 {a.get("ok", 0)}/{a.get("n", 0)} em {time.time() - t_ini:.0f}s', file=sys.stderr)

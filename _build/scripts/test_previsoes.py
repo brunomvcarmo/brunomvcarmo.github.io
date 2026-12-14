@@ -2,11 +2,13 @@
 """Testa a app de previsões (previsoes/index.html) com o Playwright.
 
 Abre a app por um servidor local (como no site), no computador (1280) e no telemóvel (390),
-passa pelos 4 separadores e por todas as competições e confere que:
-  - não há erros na consola nem na página;
-  - os jogos têm 1X2 que soma 100% e o resultado mais provável;
-  - as tabelas têm as linhas da classificação e as percentagens;
-  - o acerto mostra números.
+e passa por tudo:
+  - Jogos: cartões, as 5 partes do cartão aberto, contas dos mercados (somam 100%), destaques,
+    jogo em destaque, filtros de competição e de dia, partilhar;
+  - Resultados (com a linha dos golos), Tabelas (corrida ao título, tocar numa equipa abre a página dela);
+  - Equipas: procurar, página da equipa, seguir (⭐ e filtro «Minhas»), frente a frente, força;
+  - Acerto (gráficos), marcador ao vivo (resposta da ESPN de imitação);
+  - sem erros na consola e nada mais largo do que o ecrã.
 Tira fotografias para _build/shots/previsoes-*.png. Uso: python3 _build/scripts/test_previsoes.py
 """
 import functools
@@ -15,6 +17,7 @@ import json
 import os
 import sys
 import threading
+from datetime import datetime
 
 from playwright.sync_api import sync_playwright
 
@@ -34,14 +37,12 @@ class Silencioso(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def main():
-    with open(os.path.join(RAIZ, 'previsoes', 'dados.json'), encoding='utf-8') as fh:
-        D = json.load(fh)
-    # dados coerentes
+def verifica_dados(D, E):
     for j in D['jogos']:
-        s = sum(j['p'])
-        if abs(s - 1) > 0.002:
-            erro(f'jogo {j["id"]}: 1X2 soma {s}')
+        if abs(sum(j['p']) - 1) > 0.002:
+            erro(f'jogo {j["id"]}: 1X2 soma {sum(j["p"])}')
+        if abs(sum(map(sum, j['g'])) - 1) > 0.003:
+            erro(f'jogo {j["id"]}: a grelha de resultados soma {sum(map(sum, j["g"]))}')
         if j['casa'] not in D['equipas'] or j['fora'] not in D['equipas']:
             erro(f'jogo {j["id"]}: equipa sem nome')
     for c, t in D['tabelas'].items():
@@ -51,6 +52,30 @@ def main():
         k = int(''.join(ch for ch in t['zonas'][0] if ch.isdigit()) or 1)  # Campeão = 1, Top 8 = 8
         if abs(tot - k) > 0.01 * k:
             erro(f'tabela {c}: % de {t["zonas"][0]} soma {tot:.3f}')
+    for j in D.get('calendario', []):
+        if j['casa'] not in D['equipas'] or j['fora'] not in D['equipas']:
+            erro(f'calendário {j["id"]}: equipa sem nome')
+    for t, fs in D.get('forma', {}).items():
+        for x in fs:
+            if x[2] not in D['equipas']:
+                erro(f'forma de {t}: adversário {x[2]} sem nome')
+                break
+    for c, e in (E or {}).items():
+        n = len(e['datas'])
+        if any(len(v) != n for v in e['z'].values()):
+            erro(f'evolução {c}: séries com tamanho diferente das datas')
+
+
+def main():
+    with open(os.path.join(RAIZ, 'previsoes', 'dados.json'), encoding='utf-8') as fh:
+        D = json.load(fh)
+    E = None
+    fe = os.path.join(RAIZ, 'previsoes', 'evolucao.json')
+    if os.path.exists(fe):
+        with open(fe, encoding='utf-8') as fh:
+            E = json.load(fh).get('comps')
+    verifica_dados(D, E)
+    mostra = [c for c, v in D['comps'].items() if v.get('mostra', True)]
 
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Silencioso, directory=RAIZ))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -69,19 +94,29 @@ def main():
             pg = ctx.new_page()
             pg.on('pageerror', lambda e: erro(f'{nome}: erro na página: {e}'))
             pg.on('console', lambda m: erro(f'{nome}: consola: {m.text}') if m.type == 'error' and 'net::' not in m.text and 'Failed to load resource' not in m.text else None)
+
+            def largura(onde):
+                lg = pg.evaluate('document.documentElement.scrollWidth')
+                if lg > vp['width'] + 1:
+                    erro(f'{nome}: {onde}: a página é mais larga do que o ecrã ({lg} px)')
+
             pg.goto(url)
             pg.wait_for_selector('#v-jogos .jogo, #v-jogos .vazio', timeout=15000)
             n = pg.locator('#v-jogos .jogo').count()
             print(f'  jogos: {n} (dados: {len(D["jogos"])})')
             if n != len(D['jogos']):
                 erro(f'{nome}: {n} cartões de jogo, esperava {len(D["jogos"])}')
+            if D['jogos'] and not pg.locator('#v-jogos .hero').count():
+                erro(f'{nome}: falta o jogo em destaque')
+            pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-jogos.png'))
+            largura('jogos')
             if n:
                 pg.locator('#v-jogos .jogo').first.click()
                 if not pg.locator('#v-jogos .jogo.aberto .scores div').count():
                     erro(f'{nome}: o cartão não abre')
-                # as 4 partes do cartão aberto (V2: mais previsões)
                 cart = '#v-jogos .jogo.aberto'
-                for sec, texto in (('golos', 'Mais ou menos golos'), ('equipas', 'Marca primeiro'), ('intervalo', 'Intervalo / final'), ('resultado', 'Margem de vitória')):
+                for sec, texto in (('golos', 'Mais ou menos golos'), ('equipas', 'Marca primeiro'), ('intervalo', 'Intervalo / final'),
+                                   ('forma', 'Confrontos diretos'), ('resultado', 'Margem de vitória')):
                     pg.locator(f'{cart} [data-sec="{sec}"]').click()
                     if not pg.locator(cart).count():
                         erro(f'{nome}: o cartão fechou ao mudar para {sec}')
@@ -89,13 +124,9 @@ def main():
                     t = pg.locator(cart).text_content()
                     if texto not in t:
                         erro(f'{nome}: parte {sec} sem «{texto}»')
-                    if sec == 'golos':
-                        pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-golos.png'))
-                    if sec == 'intervalo' and nome == 'tel':
-                        pg.locator(cart).screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-intervalo.png'))
-                    if sec == 'equipas' and nome == 'tel':
-                        pg.locator(cart).screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-equipas.png'))
-                # contas do browser: distribuições a somar 100%
+                    if nome == 'tel' and sec in ('golos', 'forma', 'resultado'):
+                        pg.locator(cart).screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-cartao-{sec}.png'))
+                largura('cartão aberto')
                 somas = pg.evaluate('''() => D.jogos.map(j => { var M = mercados(j);
                     return [M.tot.reduce((a, b) => a + b, 0), M.hd.reduce((a, b) => a + b, 0), M.ht[0] + M.ht[1] + M.ht[2],
                             M.htft.flat().reduce((a, b) => a + b, 0), M.parte[0] + M.parte[1] + M.parte[2],
@@ -104,32 +135,52 @@ def main():
                     if any(abs(x - 1) > 0.01 for x in sm[:6]) or sm[6] > 0.01:
                         erro(f'{nome}: jogo {D["jogos"][i]["id"]}: contas dos mercados não batem {sm}')
                         break
-                # destaques: tocar num abre esse jogo
+                # o modelo no browser (frente a frente) dá o mesmo que o Python para um jogo da mesma liga
+                j0 = next((j for j in D['jogos'] if j['comp'] != 'uefa.champions' and D['params']['liga'].get(j['casa']) == j['comp']
+                           and D['params']['liga'].get(j['fora']) == j['comp']), None)
+                if j0:
+                    p = pg.evaluate(f'preverPar("{j0["casa"]}", "{j0["fora"]}", false).p')
+                    if max(abs(a - b) for a, b in zip(p, j0['p'])) > 0.01:
+                        erro(f'{nome}: frente a frente ≠ previsão do jogo {j0["id"]}: {p} vs {j0["p"]}')
+                # partilhar (sem navigator.share no teste: copia)
+                pg.evaluate('navigator.share = undefined')
+                pg.locator(f'{cart} [data-partilha]').click()
+                pg.locator(f'{cart} .meta').first.click()
+                # destaques e jogo em destaque abrem o jogo
                 if pg.locator('#v-jogos details.dest').count():
                     pg.locator('#v-jogos details.dest summary').click()
                     alvo = pg.locator('#v-jogos details.dest [data-ir]').first.get_attribute('data-ir')
                     pg.locator('#v-jogos details.dest [data-ir]').first.click()
                     if not pg.locator(f'#v-jogos .jogo.aberto[data-j="{alvo}"]').count():
                         erro(f'{nome}: o destaque não abre o jogo')
-                # fechar: tocar no topo do cartão
-                pg.locator(f'{cart} .meta').first.click()
-            pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-jogos.png'))
-            # filtros
-            for c in ['todas'] + [k for k in D['comps']]:
+                alvo = pg.locator('#v-jogos .hero').get_attribute('data-ir')
+                pg.locator('#v-jogos .hero').click()
+                if not pg.locator(f'#v-jogos .jogo.aberto[data-j="{alvo}"]').count():
+                    erro(f'{nome}: o jogo em destaque não abre o jogo')
+            # filtros de competição e de dia
+            for c in ['todas'] + mostra:
                 pg.locator(f'#v-jogos [data-comp="{c}"]').click()
                 esp = len([j for j in D['jogos'] if c == 'todas' or j['comp'] == c])
                 got = pg.locator('#v-jogos .jogo').count()
                 if got != esp:
                     erro(f'{nome}: filtro {c}: {got} jogos, esperava {esp}')
             pg.locator('#v-jogos [data-comp="todas"]').click()
+            dias = pg.locator('#v-jogos .dias [data-dia]')
+            if dias.count() > 2:
+                k = dias.nth(2).get_attribute('data-dia')
+                dias.nth(2).click()
+                esp = pg.evaluate(f'D.jogos.filter(j => chaveDia(dt(j.data)) === "{k}").length')
+                if pg.locator('#v-jogos .jogo').count() != esp:
+                    erro(f'{nome}: filtro do dia {k}: {pg.locator("#v-jogos .jogo").count()} jogos, esperava {esp}')
+                pg.locator('#v-jogos [data-dia="todos"]').click()
             # resultados
             pg.locator('#tabs [data-v="resultados"]').click()
             nr = pg.locator('#v-resultados .res').count()
-            if any(r.get('prev') and r['prev'].get('o25') is not None for r in D['recentes']) and not pg.locator('#v-resultados .res .extra').count():
-                erro(f'{nome}: resultados sem a linha dos golos')
             print(f'  resultados: {nr}')
             if nr != len(D['recentes']):
                 erro(f'{nome}: {nr} resultados, esperava {len(D["recentes"])}')
+            if any(r.get('prev') and r['prev'].get('o25') is not None for r in D['recentes']) and not pg.locator('#v-resultados .res .extra').count():
+                erro(f'{nome}: resultados sem a linha dos golos')
             pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-resultados.png'))
             # tabelas
             pg.locator('#tabs [data-v="tabelas"]').click()
@@ -138,31 +189,89 @@ def main():
                 linhas = pg.locator('#v-tabelas tbody tr').count()
                 if linhas != len(t['linhas']):
                     erro(f'{nome}: tabela {c}: {linhas} linhas, esperava {len(t["linhas"])}')
+                if E and c in E and len(E[c]['datas']) >= 2 and not pg.locator('#v-tabelas .graf svg polyline').count():
+                    erro(f'{nome}: tabela {c} sem a corrida')
                 if c == 'por.1':
-                    pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-tabela.png'))
-            pg.locator('#v-tabelas [data-tab="forca"]').click()
-            if pg.locator('#v-tabelas tbody tr').count() < 20:
+                    pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-tabela.png'), full_page=nome == 'tel')
+                    if pg.locator('#v-tabelas [data-corr="desce"]').count():
+                        pg.locator('#v-tabelas [data-corr="desce"]').click()
+                        pg.locator('#v-tabelas [data-corr="z"]').click()
+            largura('tabelas')
+            # tocar numa linha da tabela abre a página da equipa
+            pg.locator(f'#v-tabelas [data-tab="{next(iter(D["tabelas"]))}"]').click()
+            pg.locator('#v-tabelas tbody tr').first.click()
+            pg.wait_for_selector('#folha.on', timeout=5000)
+            txt = pg.locator('#folha').text_content()
+            for palavra in ('Próximos jogos', 'Força segundo o modelo'):
+                if palavra not in txt:
+                    erro(f'{nome}: página da equipa sem «{palavra}»')
+            pg.wait_for_timeout(350)
+            pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-equipa.png'))
+            pg.locator('#folha [data-fechar]').click()
+            pg.wait_for_timeout(300)
+            if pg.locator('#folha.on').count():
+                erro(f'{nome}: a página da equipa não fecha')
+            # equipas: procurar, seguir, frente a frente
+            pg.locator('#tabs [data-v="equipas"]').click()
+            pg.locator('#busca').fill('benf')
+            if not pg.locator('#busca-res .le').count():
+                erro(f'{nome}: a procura de «benf» não encontra nada')
+            else:
+                pg.locator('#busca-res .le').first.click()
+                pg.wait_for_selector('#folha.on', timeout=5000)
+                pg.locator('#folha [data-fav]').click()
+                pg.locator('#folha [data-fechar]').click()
+                pg.wait_for_timeout(300)
+                if not pg.locator('#v-equipas .favc').count():
+                    erro(f'{nome}: a equipa seguida não aparece em «As minhas equipas»')
+            if not pg.locator('#ff .res-ff').count():
+                erro(f'{nome}: frente a frente sem resultado')
+            else:
+                opts = pg.locator('#ff-f option')
+                if opts.count() > 5:
+                    v = opts.nth(5).get_attribute('value')
+                    pg.select_option('#ff-f', v)
+                    sm = pg.evaluate('SIM.p[0] + SIM.p[1] + SIM.p[2]')
+                    if abs(sm - 1) > 0.002 or pg.evaluate('SIM.fora') != v:
+                        erro(f'{nome}: frente a frente não muda/soma {sm}')
+                pg.locator('#ff [data-campo="neutro"]').click()
+                pg.locator('#ff [data-sec="golos"]').click()
+                if 'Mais ou menos golos' not in pg.locator('#ff').text_content():
+                    erro(f'{nome}: frente a frente: a parte dos golos não abre')
+                pg.locator('#ff-t').click()
+            if pg.locator('#v-equipas table.cl tbody tr').count() < 20:
                 erro(f'{nome}: força das equipas com poucas linhas')
-            # largura: nada a sair do ecrã (a tabela desliza dentro do cartão)
-            larg = pg.evaluate('document.documentElement.scrollWidth')
-            if larg > vp['width'] + 1:
-                erro(f'{nome}: a página é mais larga do que o ecrã ({larg} px)')
+            pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-equipas.png'), full_page=True)
+            largura('equipas')
+            # o filtro «Minhas» nos jogos
+            pg.locator('#tabs [data-v="jogos"]').click()
+            if not pg.locator('#v-jogos [data-comp="fav"]').count():
+                erro(f'{nome}: falta o filtro «⭐ Minhas»')
+            else:
+                pg.locator('#v-jogos [data-comp="fav"]').click()
+                esp = pg.evaluate('D.jogos.filter(j => eFav(j.casa) || eFav(j.fora)).length')
+                if pg.locator('#v-jogos .jogo').count() != esp:
+                    erro(f'{nome}: filtro «Minhas»: {pg.locator("#v-jogos .jogo").count()} jogos, esperava {esp}')
+                pg.locator('#v-jogos [data-comp="todas"]').click()
             # acerto
             pg.locator('#tabs [data-v="acerto"]').click()
             txt = pg.locator('#v-acerto').inner_text()
-            if 'Acerta no vencedor' not in txt and D['acerto'].get('todos'):
-                erro(f'{nome}: acerto sem números')
+            if D['acerto'].get('todos'):
+                if 'Acerta no vencedor' not in txt:
+                    erro(f'{nome}: acerto sem números')
+                if D['acerto']['todos'].get('calib') and pg.locator('#v-acerto .graf svg').count() < 1:
+                    erro(f'{nome}: acerto sem gráficos')
             pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-acerto.png'), full_page=True)
+            largura('acerto')
             # volta a abrir: lembra-se do separador
             pg.reload()
             pg.wait_for_selector('#v-acerto:not([hidden])', timeout=10000)
-            pg.locator('#tabs [data-v="jogos"]').click()
             ctx.close()
+
         # ao vivo: a app pede o marcador à ESPN (aqui uma resposta de imitação)
         if D['jogos']:
             print('== ao vivo')
             j0, j1 = D['jogos'][0], (D['jogos'][1] if len(D['jogos']) > 1 else None)
-            from datetime import datetime
             t0 = datetime.fromisoformat(j0['data'].replace('Z', '+00:00')).timestamp() * 1000
 
             def ev(j, estado, gc, gf, completo, nomeest):
@@ -180,13 +289,13 @@ def main():
             ctx = br.new_context(viewport={'width': 390, 'height': 844})
             ctx.route(lambda u: not u.startswith('http://127.0.0.1') and 'site.api.espn.com' not in u, lambda r: r.abort())
             ctx.route('**/site.api.espn.com/**', espn)
-            ctx.add_init_script(f'window.__PREV_AGORA = {t0 + 30 * 60000};')
+            ctx.add_init_script(f'window.__PREV_AGORA = {t0 + 30 * 60000}; localStorage.clear();')
             pg = ctx.new_page()
             pg.on('pageerror', lambda e: erro(f'vivo: erro na página: {e}'))
             pg.goto(url)
             pg.wait_for_selector(f'.jogo[data-j="{j0["id"]}"] .live', timeout=10000)
             txt = pg.locator(f'.jogo[data-j="{j0["id"]}"]').inner_text()
-            if "55'" not in txt or '1\n' not in txt and '1' not in txt.split('\n'):
+            if "55'" not in txt or '1' not in txt.split('\n'):
                 erro(f'vivo: o marcador ao vivo não aparece: {txt[:120]!r}')
             if j1:
                 t1 = pg.locator(f'.jogo[data-j="{j1["id"]}"]').inner_text()
