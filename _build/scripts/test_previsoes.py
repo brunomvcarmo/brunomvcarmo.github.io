@@ -195,6 +195,18 @@ def main():
                         tot = pg.locator('#m-res .m-tot .x').first.inner_text() if pg.locator('#m-res .m-tot').count() else None
                         if tot is None or float(tot.replace(',', '.')) < alvo - 0.01:
                             erro(f'{nome}: barra da múltipla: odd {alvo}, total {tot}')
+                    # vários dias de uma vez: a múltipla só usa jogos desses dias
+                    ds = pg.locator('#v-apostas [data-adia]:not([data-adia="todos"])')
+                    if ds.count() >= 3:
+                        k1, k2 = ds.nth(0).get_attribute('data-adia'), ds.nth(2).get_attribute('data-adia')
+                        ds.nth(0).click(); pg.locator(f'#v-apostas [data-adia="{k2}"]').click(); pg.wait_for_timeout(300)
+                        dd = pg.evaluate("() => [EST.aDias.slice().sort(), multJogos().every(j => EST.aDias.indexOf(chaveDia(dt(j.data))) >= 0), document.querySelectorAll('#v-apostas [data-adia].on').length]")
+                        if dd[0] != sorted([k1, k2]) or not dd[1] or dd[2] != 2:
+                            erro(f'{nome}: escolher vários dias nas Apostas: {dd}')
+                        pg.locator(f'#v-apostas [data-adia="{k1}"]').click(); pg.wait_for_timeout(200)
+                        if pg.evaluate('EST.aDias') != [k2]:
+                            erro(f'{nome}: tirar um dia nas Apostas não funciona')
+                        pg.locator('#v-apostas [data-adia="todos"]').click(); pg.wait_for_timeout(200)
                     pg.locator('[data-mmax="20"]').click()
                     pg.locator('[data-momax="1.5"]').click()
                     pg.wait_for_timeout(300)

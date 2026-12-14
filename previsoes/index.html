@@ -497,7 +497,7 @@ table.cl tr.zfim td{border-bottom:2px solid var(--zf,var(--line))}
 <script>
 // ============ App de previsões V3 · lê dados.json e evolucao.json (escritos pela GitHub Action, scripts/previsoes.py)
 var D = null, EVOL = null;
-var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false, mult: false, mOdd: 5, mMax: 8, mVal: false, mPor: 'app', mOMax: 0, mFora: {}, aComp: 'todas', aDia: 'todos', rOdd: 100};
+var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false, mult: false, mOdd: 5, mMax: 8, mVal: false, mPor: 'app', mOMax: 0, mFora: {}, aComp: 'todas', aDias: [], rOdd: 100};
 try {
   var g = JSON.parse(localStorage.getItem('prev-estado') || '{}');
   ['comp', 'tab', 'vista', 'simC', 'simF', 'corr', 'mOdd', 'aComp', 'rOdd'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; });
@@ -996,7 +996,8 @@ function inteiro(x) { return Math.round(x).toLocaleString('pt-PT'); }
 function hipTxt(x) { return x >= 0.1 ? pc(x, 0) : (x >= 0.01 ? pc(x, 1) : '1 em ' + inteiro(1 / x)); }
 // filtros próprios do separador (competição e dia), só com jogos que ainda não começaram e têm odds
 function apJogosComp() { return D.jogos.filter(function (j) { return j.od && estadoJogo(j).st === 'MARCADO' && passaFiltro(j, EST.aComp); }); }
-function multJogos() { return apJogosComp().filter(function (j) { return EST.aDia === 'todos' || chaveDia(dt(j.data)) === EST.aDia; }); }
+// dias escolhidos (vários de uma vez; nenhum = todos)
+function multJogos() { return apJogosComp().filter(function (j) { return !EST.aDias.length || EST.aDias.indexOf(chaveDia(dt(j.data))) >= 0; }); }
 function pernaHtml(l, x) {
   return '<div class="m-leg"><div><div class="q">' + esc(nomeDia(dt(l.j.data))) + ' ' + fHora.format(dt(l.j.data)) + ' · ' + esc(compNome(l.j.comp)) + '</div>' +
     '<div class="j" data-ir="' + l.j.id + '">' + esc(nome(l.j.casa)) + ' – ' + esc(nome(l.j.fora)) + '</div>' +
@@ -1143,14 +1144,15 @@ function renderApostas() {
   var porComp = apJogosComp(), dias = [];
   porComp.forEach(function (j) { var k = chaveDia(dt(j.data)); if (dias.indexOf(k) < 0) dias.push(k); });
   dias.sort();
-  if (EST.aDia !== 'todos' && dias.indexOf(EST.aDia) < 0) EST.aDia = 'todos';
+  EST.aDias = EST.aDias.filter(function (k) { return dias.indexOf(k) >= 0; });
+  if (EST.aDias.length === dias.length) EST.aDias = [];
   var h = '<div class="filtros">' + chipsComp('data-acomp', EST.aComp);
   if (dias.length > 1) {
-    h += '<div class="dias"><button data-adia="todos"' + (EST.aDia === 'todos' ? ' class="on"' : '') + '><small>Todos</small><b>' + porComp.length + '</b><i>jogos</i></button>';
+    h += '<div class="m-nota">Toca em vários dias para os juntar.</div><div class="dias"><button data-adia="todos"' + (!EST.aDias.length ? ' class="on"' : '') + '><small>Todos</small><b>' + porComp.length + '</b><i>jogos</i></button>';
     dias.forEach(function (k) {
       var d = new Date(k + 'T12:00:00Z'), n = porComp.filter(function (j) { return chaveDia(dt(j.data)) === k; }).length;
       var nm = nomeDia(d); nm = nm === 'Hoje' || nm === 'Amanhã' ? nm : fDiaC.format(d).replace('.', '');
-      h += '<button data-adia="' + k + '"' + (EST.aDia === k ? ' class="on"' : '') + '><small>' + esc(nm) + '</small><b>' + fNum.format(d) + '</b><i>' + n + (n === 1 ? ' jogo' : ' jogos') + '</i></button>';
+      h += '<button data-adia="' + k + '"' + (EST.aDias.indexOf(k) >= 0 ? ' class="on"' : '') + '><small>' + esc(nm) + '</small><b>' + fNum.format(d) + '</b><i>' + n + (n === 1 ? ' jogo' : ' jogos') + '</i></button>';
     });
     h += '</div>';
   }
@@ -1812,9 +1814,13 @@ function cliques(e) {
   if (e.target.closest('[data-rrev]')) { raspaRevela(); return; }
   if (e.target.closest('[data-rshare]') && RASPA) { partilhaMult('Raspadinha', RASPA.legs); return; }
   var ac = e.target.closest('[data-acomp]');
-  if (ac) { EST.aComp = ac.dataset.acomp; EST.aDia = 'todos'; RASPA = null; guarda(); renderApostas(); return; }
+  if (ac) { EST.aComp = ac.dataset.acomp; EST.aDias = []; RASPA = null; guarda(); renderApostas(); return; }
   var ad = e.target.closest('[data-adia]');
-  if (ad) { EST.aDia = ad.dataset.adia; RASPA = null; renderApostas(); return; }
+  if (ad) {
+    var dk = ad.dataset.adia, ix = EST.aDias.indexOf(dk);
+    if (dk === 'todos') EST.aDias = []; else if (ix >= 0) EST.aDias.splice(ix, 1); else EST.aDias.push(dk);
+    RASPA = null; renderApostas(); return;
+  }
   var fv = e.target.closest('[data-fav]');
   if (fv) { trocaFav(fv.dataset.fav); fv.classList.toggle('on', eFav(fv.dataset.fav)); fv.textContent = eFav(fv.dataset.fav) ? '★ A seguir' : '☆ Seguir'; RENDER[EST.vista](); return; }
   var sm = e.target.closest('[data-sim]');
