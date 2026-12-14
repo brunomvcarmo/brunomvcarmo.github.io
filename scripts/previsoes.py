@@ -196,7 +196,13 @@ def estado(st):
 # com «boa relação» (probabilidade do modelo × odd > 1) perdeu dinheiro em todas as categorias.
 APOSTAS_TESTE = {'jogos': 2298, 'de': '2025-08', 'ate': '2026-12',
                  'segura': [675, 0.61, -0.018], 'media': [1319, 0.47, -0.011], 'arriscada': [1120, 0.19, -0.156],
-                 'favorito': -0.043}   # [apostas, % ganhas, lucro por euro]; «favorito» = apostar sempre no favorito das odds
+                 'favorito': -0.043,   # [apostas, % ganhas, lucro por euro]; «favorito» = apostar sempre no favorito das odds
+                 # múltiplas (V6): as 14564 apostas possíveis desses jogos (1X2, golos, handicap; odd 1,01-10).
+                 # «curva»: hipótese real de uma aposta com odd o = 1/(1+exp(-(a + b·logit(1/o)))) (regressão logística);
+                 # «faixas»: [de, até, apostas, euros devolvidos por euro] — as odds baixas perdem menos por jogo,
+                 # mas cada jogo a mais de uma múltipla junta a sua margem (por isso mais jogos = menos hipóteses).
+                 'curva': [-0.1271, 0.9834],
+                 'faixas': [[1.01, 1.35, 295, 0.993], [1.35, 2, 6013, 0.933], [2, 4, 6497, 0.944], [4, 10, 1759, 0.885]]}
 ESCALOES = [('segura', 0.60, 1.01), ('media', 0.38, 0.60), ('arriscada', 0.0, 0.38)]  # pela nossa probabilidade
 ODD_MAX = 10.0       # odds maiores não entram (a «arriscada» fica nas que ainda são razoáveis)
 DISCORDA_MAX = 0.10  # se a app dá mais 10 pontos do que a casa, não aposta: é quase sempre algo que a casa sabe

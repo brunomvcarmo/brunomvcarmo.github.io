@@ -156,47 +156,91 @@ def main():
                     pg.locator(f'{c2} [data-sec="resultado"]').click()
                     pg.locator(f'{c2} .meta').first.click()
                     pg.locator('#v-jogos .jogo').first.click()
-                # aposta múltipla: a melhor combinação (comparada com todas as combinações em 6 jogos) e a barra
+                # separador Apostas: múltipla (a melhor combinação, comparada com todas as combinações em 6 jogos), barra,
+                # odd máxima por jogo, «muitos jogos de odd baixa?» e raspadinha (odd ≥ 500/1000, raspar e revelar)
                 if any(j.get('od') for j in D['jogos']):
+                    if pg.locator('#v-jogos .mult').count():
+                        erro(f'{nome}: a múltipla ainda está nos Jogos')
                     mc = pg.evaluate("""() => {
                       var js = D.jogos.filter(j => j.od && estadoJogo(j).st === 'MARCADO').slice(0, 6), out = [];
-                      [[1.8, 2], [3, 3], [15, 3], [40, 3], [40, 6]].forEach(function (c) {
-                        [false, true].forEach(function (casa) {
-                          var r = multCalc(js, c[0], c[1], false, casa), k = casa ? 'q' : 'p';
+                      [[1.8, 2, 0], [3, 3, 0], [15, 3, 0], [40, 3, 0], [40, 6, 0], [6, 6, 1.5], [12, 6, 2]].forEach(function (c) {
+                        ['real', 'app'].forEach(function (por) {
+                          var op = {maxJ: c[1], por: por, oMax: c[2]}, r = multCalc(js, c[0], op), k = por === 'app' ? 'p' : 'r';
                           var P = r.legs.reduce((a, l) => a * l[k], 1), O = r.legs.reduce((a, l) => a * l.o, 1), best = 0;
-                          var ls = js.map(j => mercadosOddsJ(j).filter(m => m[1] > 1.01 && m[1] <= 10 && m[2] - m[3] <= 0.10));
+                          var bad = r.legs.some(l => c[2] && l.o > c[2]);
+                          var ls = js.map(j => multPernas(j, op));
                           (function rec(i, o, pp, n) {
                             if (i === ls.length) { if (n > 0 && o >= c[0] - 1e-9 && pp > best) best = pp; return; }
                             rec(i + 1, o, pp, n);
-                            if (n < c[1]) ls[i].forEach(m => rec(i + 1, o * m[1], pp * m[casa ? 3 : 2], n + 1));
+                            if (n < c[1]) ls[i].forEach(m => rec(i + 1, o * m[1], pp * (por === 'app' ? m[2] : probReal(m)), n + 1));
                           })(0, 1, 1, 0);
-                          out.push([c[0], c[1], casa, r.legs.length, O, P, best]);
+                          out.push([c[0], c[1], por, r.legs.length, O, P, best, bad]);
                         });
                       });
                       return out; }""")
-                    for alvo, mx, casa, n, O, P, best in mc:
-                        if n and (O < alvo - 1e-6 or n > mx):
+                    for alvo, mx, por, n, O, P, best, bad in mc:
+                        if n and (O < alvo - 1e-6 or n > mx or bad):
                             erro(f'{nome}: múltipla odd {alvo} até {mx}: odd {O:.2f} com {n} jogos')
                         if best and P < best * 0.999:
-                            erro(f'{nome}: múltipla odd {alvo} até {mx} ({"casa" if casa else "app"}): {P:.4f}, mas havia {best:.4f}')
-                    pg.locator('details.mult summary').click()
-                    for v, nn in (('0', None), ('130', None)):
+                            erro(f'{nome}: múltipla odd {alvo} até {mx} ({por}): {P:.4f}, mas havia {best:.4f}')
+                        if best and not n:
+                            erro(f'{nome}: múltipla odd {alvo} até {mx} ({por}): não encontrou nada')
+                    pg.locator('#tabs [data-v="apostas"]').click()
+                    if pg.locator('#titulo').inner_text() != 'Apostas':
+                        erro(f'{nome}: título do separador Apostas')
+                    for v in ('0', '130', '200'):
                         pg.locator('#m-odd').fill(v)
-                        pg.wait_for_timeout(150)
+                        pg.wait_for_timeout(350)
                         alvo = float(pg.locator('#m-odd-v').inner_text().replace(',', '.'))
                         tot = pg.locator('#m-res .m-tot .x').first.inner_text() if pg.locator('#m-res .m-tot').count() else None
                         if tot is None or float(tot.replace(',', '.')) < alvo - 0.01:
                             erro(f'{nome}: barra da múltipla: odd {alvo}, total {tot}')
-                    n0 = pg.locator('#m-res .m-leg').count()
+                    pg.locator('[data-mmax="30"]').click()
+                    pg.locator('[data-momax="1.5"]').click()
+                    pg.wait_for_timeout(300)
+                    os_ = [float(x.replace(',', '.')) for x in pg.locator('#m-res .m-leg .o').all_inner_texts()]
+                    if any(o > 1.5 for o in os_) or len(os_) > 30:
+                        erro(f'{nome}: «odd de cada jogo até 1,50» não respeitado: {os_}')
+                    pg.locator('[data-momax="0"]').click()
+                    pg.locator('[data-mmax="8"]').click()
+                    pg.locator('#m-odd').fill('80')
+                    pg.wait_for_timeout(300)
                     pg.locator('#m-res [data-mx]').first.click()
                     if 'Repor' not in pg.locator('#m-res').inner_text():
                         erro(f'{nome}: tirar um jogo da múltipla não funciona')
                     pg.locator('#m-res [data-mrep]').click()
-                    pg.locator('[data-mpor="casa"]').click()
                     pg.locator('[data-mpor="app"]').click()
+                    pg.locator('[data-mpor="real"]').click()
+                    pg.locator('.m-mais summary').click()
+                    if pg.locator('.m-mais .m-bar').count() < 2:
+                        erro(f'{nome}: «muitos jogos de odd baixa?» sem barras')
                     if nome == 'tel':
-                        pg.locator('details.mult').screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-multipla.png'))
-                    pg.locator('details.mult summary').click()
+                        pg.locator('.mult').screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-multipla.png'))
+                    for odd in (500, 1000):
+                        pg.locator(f'[data-rodd="{odd}"]').click()
+                        pg.wait_for_timeout(400)
+                        if not pg.locator('#r-box .r-capa').count():
+                            erro(f'{nome}: raspadinha {odd} sem camada para raspar'); continue
+                        o = float(pg.locator('#r-box .r-topo b').inner_text().replace('.', '').replace(',', '.'))
+                        nl = pg.locator('#r-box .m-leg').count()
+                        if o < odd or nl > 20:
+                            erro(f'{nome}: raspadinha {odd}: odd {o} com {nl} jogos')
+                    pg.locator('.raspa').scroll_into_view_if_needed()
+                    bx = pg.locator('#r-box .r-capa').bounding_box()
+                    pg.mouse.move(bx['x'] + 10, bx['y'] + 10); pg.mouse.down()
+                    for yy in range(10, int(bx['height']), 30):
+                        pg.mouse.move(bx['x'] + 10, bx['y'] + yy, steps=2)
+                        pg.mouse.move(bx['x'] + bx['width'] - 10, bx['y'] + yy, steps=4)
+                    pg.mouse.up(); pg.wait_for_timeout(600)
+                    if pg.locator('#r-box .r-capa').count():
+                        erro(f'{nome}: raspar a raspadinha não a revela')
+                    if nome == 'tel':
+                        pg.locator('.raspa').screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-raspadinha.png'))
+                    pg.locator('[data-rnova]').click(); pg.wait_for_timeout(300)
+                    pg.locator('#r-box [data-rrev]').click(); pg.wait_for_timeout(600)
+                    if pg.locator('#r-box .r-capa').count():
+                        erro(f'{nome}: «Revelar» não revela a raspadinha')
+                    pg.locator('#tabs [data-v="jogos"]').click()
                 # «ganhou?» igual no Python e na app
                 sys.path.insert(0, os.path.join(RAIZ, 'scripts'))
                 import previsoes as PV

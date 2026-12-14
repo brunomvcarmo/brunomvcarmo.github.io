@@ -235,12 +235,22 @@ table.ou td.on{color:var(--accent);font-weight:700}
 /* destaques */
 .dest{padding:2px 14px;margin:12px 0 4px}
 /* aposta múltipla (V5) */
-.mult{padding:2px 14px 4px;margin:8px 0 4px}
-.mult summary{list-style:none;cursor:pointer;padding:11px 0;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
-.mult summary::-webkit-details-marker{display:none}
-.mult summary::after{content:"▾";color:var(--faint)}
-.mult[open] summary::after{content:"▴"}
-.mult summary small{font-weight:500;color:var(--faint);font-size:12px;margin-left:auto;margin-right:8px}
+.mult,.raspa{padding:4px 14px 6px;margin:12px 0}
+.m-tit{font:700 16px Sora,sans-serif;padding:10px 0 2px}
+.m-mais{border-top:1px solid var(--line);margin-top:4px}
+.m-mais summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:13px;color:var(--accent)}
+.m-bar{display:grid;grid-template-columns:118px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}
+.m-bar i{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.m-bar i b{display:block;height:100%;background:var(--accent);border-radius:99px}
+.m-bar em{font-style:normal;font-weight:700;text-align:right}
+.r-vazio{background:var(--soft);border-radius:14px;padding:22px 12px;text-align:center;color:var(--muted);font-size:13px;margin:8px 0}
+.r-card{position:relative;border-radius:16px;overflow:hidden;margin:8px 0;border:2px dashed var(--line)}
+.r-in{padding:4px 12px 2px}
+.r-topo{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0 4px}
+.r-topo span{font-size:13px;color:var(--muted);font-weight:600}
+.r-topo b{font:800 30px Sora,sans-serif;color:var(--accent)}
+.r-capa{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .4s}
+.r-rev{position:absolute;right:8px;bottom:8px;border:0;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;cursor:pointer}
 .m-alvo{display:flex;align-items:baseline;justify-content:space-between;margin-top:4px}
 .m-alvo span{font-size:13px;color:var(--muted);font-weight:600}
 .m-alvo b{font:800 30px Sora,sans-serif;color:var(--accent)}
@@ -461,6 +471,7 @@ table.cl tr.zfim td{border-bottom:2px solid var(--zf,var(--line))}
   <button data-v="resultados"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Resultados</button>
   <button data-v="tabelas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>Tabelas</button>
   <button data-v="equipas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span>Equipas</button>
+  <button data-v="apostas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg></span>Apostas</button>
   <button data-v="acerto"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>Acerto</button>
 </nav>
 
@@ -469,6 +480,7 @@ table.cl tr.zfim td{border-bottom:2px solid var(--zf,var(--line))}
   <section id="v-resultados" class="vista" hidden></section>
   <section id="v-tabelas" class="vista" hidden></section>
   <section id="v-equipas" class="vista" hidden></section>
+  <section id="v-apostas" class="vista" hidden></section>
   <section id="v-acerto" class="vista" hidden></section>
 </main>
 <div class="veu" id="veu"></div>
@@ -478,14 +490,15 @@ table.cl tr.zfim td{border-bottom:2px solid var(--zf,var(--line))}
 <script>
 // ============ App de previsões V3 · lê dados.json e evolucao.json (escritos pela GitHub Action, scripts/previsoes.py)
 var D = null, EVOL = null;
-var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false, mult: false, mOdd: 5, mMax: 5, mVal: false, mPor: 'app', mFora: {}};
+var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false, mult: false, mOdd: 5, mMax: 8, mVal: false, mPor: 'real', mOMax: 0, mFora: {}, aComp: 'todas', aDia: 'todos', rOdd: 500};
 try {
   var g = JSON.parse(localStorage.getItem('prev-estado') || '{}');
-  ['comp', 'tab', 'vista', 'simC', 'simF', 'corr', 'mOdd', 'mMax', 'mPor'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; });
+  ['comp', 'tab', 'vista', 'simC', 'simF', 'corr', 'mOdd', 'aComp', 'rOdd'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; });
+  if (g.mOMax != null) { ['mMax', 'mPor', 'mOMax'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; }); }   // as da V5 (até 10 jogos, % da casa) não passam
   if (g.mVal != null) EST.mVal = !!g.mVal;
   if (g.simN != null) EST.simN = !!g.simN;
 } catch (e) {}
-function guarda() { try { localStorage.setItem('prev-estado', JSON.stringify({comp: EST.comp, tab: EST.tab, vista: EST.vista, simC: EST.simC, simF: EST.simF, simN: EST.simN, corr: EST.corr, mOdd: EST.mOdd, mMax: EST.mMax, mVal: EST.mVal, mPor: EST.mPor})); } catch (e) {} }
+function guarda() { try { localStorage.setItem('prev-estado', JSON.stringify({comp: EST.comp, tab: EST.tab, vista: EST.vista, simC: EST.simC, simF: EST.simF, simN: EST.simN, corr: EST.corr, mOdd: EST.mOdd, mMax: EST.mMax, mVal: EST.mVal, mPor: EST.mPor, mOMax: EST.mOMax, aComp: EST.aComp, rOdd: EST.rOdd})); } catch (e) {} }
 var FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('prev-fav') || '[]') || []; } catch (e) { FAV = []; }
 function eFav(t) { return FAV.indexOf(String(t)) >= 0; }
@@ -877,10 +890,17 @@ function refazCartao(id) {
   if (!el || !j) return;
   var tmp = document.createElement('div'); tmp.innerHTML = cartaoJogo(j); el.replaceWith(tmp.firstChild);
 }
-// ---------------- Aposta múltipla (V5): escolhe a combinação com mais hipóteses de acertar (pela app) que chega à odd pedida
-var MULT_MIN = 1.5, MULT_MAX = 100, MULT_PASSOS = 200, MULT_MAXJ = [2, 3, 4, 5, 6, 8, 10];
+// ---------------- Apostas (V6): aposta múltipla e raspadinha, no separador «Apostas»
+// Hipótese «real» de cada aposta: a curva medida nos 2298 jogos do teste (que hipótese tiveram de facto as apostas
+// com cada odd: as odds baixas perdem ~1% por euro, as altas ~12%) com 20% da % da app (desempata entre odds iguais).
+// Cada jogo a mais de uma múltipla junta a sua margem: para a mesma odd total, mais jogos = menos hipóteses.
+var MULT_MIN = 1.5, MULT_MAX = 100, MULT_PASSOS = 200, MULT_MAXJ = [3, 5, 8, 10, 15, 20, 30], MULT_OMAX = [0, 2, 1.5, 1.3];
+var RASPA_ODDS = [500, 1000], RASPA_MAXJ = 20, RASPA = null;
 function mOddDe(v) { var o = Math.exp(Math.log(MULT_MIN) + (Math.log(MULT_MAX) - Math.log(MULT_MIN)) * v / MULT_PASSOS); return o < 3 ? Math.round(o * 20) / 20 : (o < 10 ? Math.round(o * 10) / 10 : (o < 30 ? Math.round(o) : Math.round(o / 5) * 5)); }
 function mPosDe(o) { return Math.round((Math.log(o) - Math.log(MULT_MIN)) / (Math.log(MULT_MAX) - Math.log(MULT_MIN)) * MULT_PASSOS); }
+function curva() { var t = (D && D.apostas_teste) || {}; return t.curva || [-0.1271, 0.9834]; }
+function probCurva(o) { var c = curva(), x = Math.log((1 / o) / (1 - 1 / o)); return 1 / (1 + Math.exp(-(c[0] + c[1] * x))); }
+function probReal(m) { return 0.8 * probCurva(m[1]) + 0.2 * m[2]; }   // m = [código, odd, prob. app, prob. casa]
 function mercadosOddsJ(j) {
   // igual a mercados_odds() no previsoes.py: [código, odd, a nossa prob., prob. da casa sem margem]
   var o = j.od; if (!o) return [];
@@ -893,30 +913,40 @@ function mercadosOddsJ(j) {
   if (o.sl != null) { var S = o.sl, ph = soma(function (i, k) { return i + S > k; }), qh = par(o.sh, o.sa); out.push(['H' + (S > 0 ? '+' : '') + S, o.sh, ph, qh[0]], ['A' + (-S > 0 ? '+' : '') + (-S), o.sa, 1 - ph, qh[1]]); }
   return out;
 }
-function multCalc(js, alvo, maxJ, soValor, porCasa) {
-  // Cada jogo dá no máximo uma aposta. Minimiza −Σ log(prob.) com Σ log(odd) ≥ log(alvo) e no máximo maxJ jogos
-  // (mochila com escolha múltipla, em 1/500 de log). 1.ª volta com folga (cada odd arredondada para baixo perde
-  // menos de 1/500): se a melhor combinação chega mesmo à odd pedida, é a melhor de todas; senão, 2.ª volta
-  // sem folga (a odd nunca fica abaixo da pedida).
-  var U = 500, G0 = Math.ceil(Math.log(alvo) * U - 1e-9), K = maxJ, INF = 1e18;
-  var jogos = [];
+function multPernas(j, op) {
+  // as apostas possíveis de um jogo: odd 1,01-10 (ou até à odd máxima escolhida), sem as que a app dá 10 pontos acima da casa
+  var om = op.oMax || 10;
+  return mercadosOddsJ(j).filter(function (m) { return m[1] > 1.01 && m[1] <= om && m[2] - m[3] <= 0.10 && (!op.soValor || m[2] * m[1] > 1); });
+}
+function multCalc(js, alvo, op) {
+  // op = {maxJ, por: 'real'|'app', oMax, soValor, sorte}. Cada jogo dá no máximo uma aposta. Minimiza −Σ log(prob.) com
+  // Σ log(odd) ≥ log(alvo) e no máximo maxJ jogos (mochila com escolha múltipla, em 1/500 de log). 1.ª volta com folga
+  // (cada odd arredondada para baixo perde menos de 1/500): se a melhor combinação chega mesmo à odd pedida, é a melhor
+  // de todas; senão, 2.ª volta sem folga (a odd nunca fica abaixo da pedida). «sorte»: deixa de fora essa fração dos jogos,
+  // à sorte (raspadinha: cada uma sai diferente sem preferir mais jogos).
+  var U = 500, G0 = Math.ceil(Math.log(alvo) * U - 1e-9), INF = 1e18, jogos = [];
   js.forEach(function (j) {
-    if (!j.od || estadoJogo(j).st !== 'MARCADO' || EST.mFora[j.id]) return;
-    var ls = mercadosOddsJ(j).filter(function (m) { return m[1] > 1.01 && m[1] <= 10 && m[2] - m[3] <= 0.10 && (!soValor || m[2] * m[1] > 1); });
-    if (ls.length) jogos.push({j: j, ls: ls});
+    if (!j.od || estadoJogo(j).st !== 'MARCADO' || EST.mFora[j.id] || (op.sorte && Math.random() < op.sorte)) return;
+    var ls = multPernas(j, op);
+    if (ls.length) jogos.push({j: j, ls: ls, co: ls.map(function (m) { return -Math.log(op.por === 'app' ? m[2] : probReal(m)); })});
   });
+  var K = Math.min(op.maxJ, jogos.length);
+  if (!K) return {legs: [], n: 0};
   function volta(G) {
     G = Math.max(0, G); var W = G + 1;
     var dp = new Float64Array((K + 1) * W).fill(INF); dp[0] = 0;
     var hist = [];
-    jogos.forEach(function (x) {
-      var nd = dp.slice(), ch = new Int16Array((K + 1) * W).fill(-1), pg = new Int16Array((K + 1) * W);
+    jogos.forEach(function (x, gi) {
+      var nd = dp.slice(), ch = new Int8Array((K + 1) * W).fill(-1), pg = new Int16Array((K + 1) * W), km = Math.min(K - 1, gi);
       x.ls.forEach(function (m, li) {
-        var ga = Math.floor(Math.log(m[1]) * U + 1e-9), co = -Math.log(porCasa ? m[3] : m[2]);
-        for (var k = 0; k < K; k++) for (var gg = 0; gg < W; gg++) {
-          var v = dp[k * W + gg]; if (v >= INF) continue;
-          var ng = Math.min(G, gg + ga), idx = (k + 1) * W + ng;
-          if (v + co < nd[idx] - 1e-12) { nd[idx] = v + co; ch[idx] = li; pg[idx] = gg; }
+        var ga = Math.floor(Math.log(m[1]) * U + 1e-9), co = x.co[li];
+        for (var k = 0; k <= km; k++) {
+          var b0 = k * W, b1 = (k + 1) * W;
+          for (var gg = 0; gg < W; gg++) {
+            var v = dp[b0 + gg]; if (v >= INF) continue;
+            var ng = gg + ga; if (ng > G) ng = G;
+            if (v + co < nd[b1 + ng] - 1e-12) { nd[b1 + ng] = v + co; ch[b1 + ng] = li; pg[b1 + ng] = gg; }
+          }
         }
       });
       hist.push({ch: ch, pg: pg}); dp = nd;
@@ -927,7 +957,7 @@ function multCalc(js, alvo, maxJ, soValor, porCasa) {
     var legs = [], k2 = best, g2 = G;
     for (var i = jogos.length - 1; i >= 0 && k2 > 0; i--) {
       var idx = k2 * W + g2, c = hist[i].ch[idx];
-      if (c >= 0) { var m = jogos[i].ls[c]; legs.push({j: jogos[i].j, m: m[0], o: m[1], p: m[2], q: m[3]}); g2 = hist[i].pg[idx]; k2--; }
+      if (c >= 0) { var m = jogos[i].ls[c]; legs.push({j: jogos[i].j, m: m[0], o: m[1], p: m[2], q: m[3], r: probReal(m)}); g2 = hist[i].pg[idx]; k2--; }
     }
     return legs;
   }
@@ -937,47 +967,150 @@ function multCalc(js, alvo, maxJ, soValor, porCasa) {
   legs.sort(function (a, b) { return dt(a.j.data) - dt(b.j.data); });
   return {legs: legs, n: jogos.length};
 }
-function multJogos() {
-  return D.jogos.filter(function (j) { return passaFiltro(j) && (EST.dia === 'todos' || chaveDia(dt(j.data)) === EST.dia); });
+function multTot(L) { var t = {O: 1, R: 1, P: 1}; L.forEach(function (l) { t.O *= l.o; t.R *= l.r; t.P *= l.p; }); return t; }
+function inteiro(x) { return Math.round(x).toLocaleString('pt-PT'); }
+function hipTxt(x) { return x >= 0.1 ? pc(x, 0) : (x >= 0.01 ? pc(x, 1) : '1 em ' + inteiro(1 / x)); }
+// filtros próprios do separador (competição e dia), só com jogos que ainda não começaram e têm odds
+function apJogosComp() { return D.jogos.filter(function (j) { return j.od && estadoJogo(j).st === 'MARCADO' && passaFiltro(j, EST.aComp); }); }
+function multJogos() { return apJogosComp().filter(function (j) { return EST.aDia === 'todos' || chaveDia(dt(j.data)) === EST.aDia; }); }
+function pernaHtml(l, x) {
+  return '<div class="m-leg"><div><div class="q">' + esc(nomeDia(dt(l.j.data))) + ' ' + fHora.format(dt(l.j.data)) + ' · ' + esc(compNome(l.j.comp)) + '</div>' +
+    '<div class="j" data-ir="' + l.j.id + '">' + esc(nome(l.j.casa)) + ' – ' + esc(nome(l.j.fora)) + '</div>' +
+    '<div class="a">' + esc(apostaTxt(l.m, l.j.casa, l.j.fora)) + ' <small>' + pcs(l.r) + '</small></div></div>' +
+    '<div class="o">' + oddTxt(l.o) + '</div>' + (x ? '<button data-mx="' + l.j.id + '" title="Tirar este jogo" aria-label="Tirar este jogo">✕</button>' : '<span></span>') + '</div>';
 }
 function multHtml() {
-  var n = multJogos().filter(function (j) { return j.od && estadoJogo(j).st === 'MARCADO'; }).length;
-  if (!n) return '';
-  var h = '<details class="card mult"' + (EST.mult ? ' open' : '') + '><summary>🧮 Aposta múltipla<small>' + n + ' jogos com odds</small></summary>';
+  var h = '<div class="card mult"><div class="m-tit">🧮 Aposta múltipla</div>';
   h += '<div class="m-alvo"><span>Odd mínima que queres</span><b id="m-odd-v">' + oddTxt(EST.mOdd) + '</b></div>' +
     '<input type="range" class="m-range" id="m-odd" min="0" max="' + MULT_PASSOS + '" step="1" value="' + mPosDe(EST.mOdd) + '" aria-label="Odd mínima">' +
     '<div class="m-esc"><span>' + oddTxt(MULT_MIN) + '</span><span>5</span><span>20</span><span>' + MULT_MAX + '</span></div>';
-  h += '<div class="m-op"><span class="k">Até</span>' + MULT_MAXJ.map(function (k) { return '<button data-mmax="' + k + '"' + (EST.mMax === k ? ' class="on"' : '') + '>' + k + '</button>'; }).join('') + '<span class="k">jogos</span></div>';
-  h += '<div class="m-op"><span class="k">Contar com a % da</span><button data-mpor="app"' + (EST.mPor !== 'casa' ? ' class="on"' : '') + '>App</button><button data-mpor="casa"' + (EST.mPor === 'casa' ? ' class="on"' : '') + '>Casa de apostas</button></div>';
+  h += '<div class="m-op"><span class="k">Máximo de jogos</span>' + MULT_MAXJ.map(function (k) { return '<button data-mmax="' + k + '"' + (EST.mMax === k ? ' class="on"' : '') + '>' + k + '</button>'; }).join('') + '</div>';
+  h += '<div class="m-op"><span class="k">Odd de cada jogo</span>' + MULT_OMAX.map(function (o) { return '<button data-momax="' + o + '"' + (EST.mOMax === o ? ' class="on"' : '') + '>' + (o ? 'até ' + oddTxt(o) : 'qualquer') + '</button>'; }).join('') + '</div>';
+  h += '<div class="m-op"><span class="k">Contar com a hipótese</span><button data-mpor="real"' + (EST.mPor !== 'app' ? ' class="on"' : '') + '>Real (teste)</button><button data-mpor="app"' + (EST.mPor === 'app' ? ' class="on"' : '') + '>Da app</button></div>';
   h += '<div class="m-op"><button data-mval="1"' + (EST.mVal ? ' class="on"' : '') + '>' + (EST.mVal ? '✓ ' : '') + 'Só apostas com boa relação</button></div>';
-  h += '<div id="m-res">' + multRes() + '</div></details>';
+  h += '<div id="m-res">' + multRes() + '</div></div>';
   return h;
 }
 function multRes() {
-  var r = multCalc(multJogos(), EST.mOdd, EST.mMax, EST.mVal, EST.mPor === 'casa'), L = r.legs, nf = Object.keys(EST.mFora).length;
-  var h = '<div class="m-nota">Usa os ' + r.n + ' jogos que ainda não começaram dos filtros de cima (competição e dia).' + (nf ? ' <a href="#" data-mrep="1">Repor ' + nf + (nf === 1 ? ' jogo tirado' : ' jogos tirados') + '</a>' : '') + '</div>';
-  if (!L.length) return h + '<div class="m-nota"><b>Não dá para chegar a ' + oddTxt(EST.mOdd) + ' com até ' + EST.mMax + ' jogos.</b> Aumenta o número de jogos, baixa a odd ou tira o filtro «Só apostas com boa relação».</div>';
-  var O = 1, P = 1, Q = 1;
-  L.forEach(function (l) { O *= l.o; P *= l.p; Q *= l.q; });
-  L.forEach(function (l) {
-    h += '<div class="m-leg"><div><div class="q">' + esc(nomeDia(dt(l.j.data))) + ' ' + fHora.format(dt(l.j.data)) + ' · ' + esc(compNome(l.j.comp)) + '</div>' +
-      '<div class="j" data-ir="' + l.j.id + '">' + esc(nome(l.j.casa)) + ' – ' + esc(nome(l.j.fora)) + '</div>' +
-      '<div class="a">' + esc(apostaTxt(l.m, l.j.casa, l.j.fora)) + ' <small>' + pcs(l.p) + '</small></div></div>' +
-      '<div class="o">' + oddTxt(l.o) + '</div><button data-mx="' + l.j.id + '" title="Tirar este jogo" aria-label="Tirar este jogo">✕</button></div>';
-  });
-  h += '<div class="m-tot"><div class="on"><div class="k">Odd total</div><div class="x">' + oddTxt(O) + '</div></div>' +
-    '<div><div class="k">Hipótese (app)</div><div class="x">' + pc(P, P < 0.1 ? 1 : 0) + '</div></div>' +
-    '<div><div class="k">Hipótese (casa)</div><div class="x">' + pc(Q, Q < 0.1 ? 1 : 0) + '</div></div></div>';
-  h += '<div class="m-nota">' + L.length + (L.length === 1 ? ' jogo' : ' jogos') + ' · com 10 € recebes <b>' + dec(10 * O, 2) + ' €</b> se acertares em todos. ' +
-    'Entre todas as combinações, esta é a que tem mais hipóteses de acertar (pela % da ' + (EST.mPor === 'casa' ? 'casa de apostas' : 'app') + ') com pelo menos esta odd; toca em ✕ para tirar um jogo. ' +
-    'No teste com 2298 jogos a % da casa acertou mais do que a da app, por isso a hipótese da casa é a mais realista. ' +
-    'Cada jogo a mais junta a margem da casa (cerca de 6% por jogo), por isso as múltiplas grandes perdem mais. Aposta só o que podes perder.</div>';
+  var r = multCalc(multJogos(), EST.mOdd, {maxJ: EST.mMax, por: EST.mPor, oMax: EST.mOMax, soValor: EST.mVal}), L = r.legs, nf = Object.keys(EST.mFora).length;
+  var h = '<div class="m-nota">Escolhe entre ' + r.n + ' jogos (dos filtros de cima).' + (nf ? ' <a href="#" data-mrep="1">Repor ' + nf + (nf === 1 ? ' jogo tirado' : ' jogos tirados') + '</a>' : '') + '</div>';
+  if (!L.length) return h + '<div class="m-nota"><b>Não dá para chegar a ' + oddTxt(EST.mOdd) + ' com até ' + EST.mMax + ' jogos' + (EST.mOMax ? ' de odd até ' + oddTxt(EST.mOMax) : '') + '.</b> Aumenta o número de jogos, baixa a odd, deixa odds maiores em cada jogo ou tira o filtro «Só apostas com boa relação».</div>';
+  var t = multTot(L);
+  L.forEach(function (l) { h += pernaHtml(l, true); });
+  h += '<div class="m-tot"><div class="on"><div class="k">Odd total</div><div class="x">' + oddTxt(t.O) + '</div></div>' +
+    '<div><div class="k">Hipótese real</div><div class="x">' + hipTxt(t.R) + '</div></div>' +
+    '<div><div class="k">Pela app</div><div class="x">' + hipTxt(t.P) + '</div></div></div>';
+  h += '<div class="m-nota">' + L.length + (L.length === 1 ? ' jogo' : ' jogos') + ' · com 10 € recebes <b>' + dec(10 * t.O, 2) + ' €</b> se acertares em todos. ' +
+    'Entre todas as combinações com pelo menos esta odd, é a que tem mais hipóteses de acertar' + (EST.mPor === 'app' ? ' pela % da app' : '') + '; toca em ✕ para tirar um jogo. A % ao lado de cada aposta é a hipótese real.</div>';
   h += '<div class="m-acoes"><button class="btn" data-mshare="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>Partilhar</button></div>';
-  MULT_ULT = {legs: L, O: O, P: P};
+  h += maisJogosHtml(EST.mOdd);
+  MULT_ULT = {legs: L, O: t.O, R: t.R};
+  return h;
+}
+function maisJogosHtml(T) {
+  // para a mesma odd total: quantas vezes acerta com 1, 2, 3… jogos de odd igual (pela curva do teste)
+  var ns = [1, 2, 3, 5, 8, 12, 20].filter(function (n) { var o = Math.pow(T, 1 / n); return o >= 1.06 && o <= 10; });
+  var v = ns.map(function (n) { var o = Math.pow(T, 1 / n); return [n, o, Math.pow(probCurva(o), n)]; }), mx = Math.max.apply(null, v.map(function (x) { return x[2]; }));
+  var fx = ((D.apostas_teste || {}).faixas) || [];
+  var h = '<details class="m-mais"><summary>Muitos jogos de odd baixa acertam mais vezes?</summary>' +
+    '<div class="m-nota">Para chegar a <b>' + oddTxt(T) + '</b> com jogos de odd parecida, a hipótese real só pela odd (medida no teste com ' + ((D.apostas_teste || {}).jogos || 2298) + ' jogos):</div>';
+  v.forEach(function (x) {
+    h += '<div class="m-bar"><span>' + x[0] + (x[0] === 1 ? ' jogo' : ' jogos') + ' de ' + oddTxt(x[1]) + '</span><i><b style="width:' + Math.round(100 * x[2] / mx) + '%"></b></i><em>' + hipTxt(x[2]) + '</em></div>';
+  });
+  h += '<div class="m-nota">Não: a odd total já diz quase tudo. As odds baixas são mais justas (a casa fica com menos), mas cada jogo a mais junta a sua margem, por isso, para a mesma odd, mais jogos acertam um pouco menos vezes. No teste, por cada euro apostado, as casas devolveram: ' +
+    fx.map(function (f) { return 'odd ' + oddTxt(f[0]) + '-' + oddTxt(f[1]) + ' → ' + dec(f[3], 2) + ' €'; }).join(' · ') + '. Aposta só o que podes perder.</div></details>';
   return h;
 }
 var MULT_ULT = null;
 function multAtualiza() { var el = document.getElementById('m-res'); if (el) el.innerHTML = multRes(); }
+// ---------------- Raspadinha: uma múltipla de odd 500 ou 1000 escondida por baixo de uma camada para raspar
+function raspaHtml() {
+  var h = '<div class="card raspa"><div class="m-tit">🎟️ Raspadinha</div><div class="m-nota">Uma múltipla à sorte, entre as boas, com odd de pelo menos:</div>';
+  h += '<div class="m-op">' + RASPA_ODDS.map(function (o) { return '<button data-rodd="' + o + '"' + (EST.rOdd === o ? ' class="on"' : '') + '>' + o + '</button>'; }).join('') +
+    '<button class="btn pri" data-rnova="1">🎟️ Nova raspadinha</button></div><div id="r-box">' + raspaBox() + '</div></div>';
+  return h;
+}
+function raspaBox() {
+  if (!RASPA) return '<div class="r-vazio">Toca em «Nova raspadinha» e raspa com o dedo.</div>';
+  if (!RASPA.legs.length) return '<div class="m-nota"><b>Não há jogos suficientes para chegar a ' + RASPA.alvo + '.</b> Escolhe mais competições ou dias.</div>';
+  var t = multTot(RASPA.legs), h = '<div class="r-card"><div class="r-in"><div class="r-topo"><span>Odd</span><b>' + oddTxt(t.O) + '</b></div>';
+  RASPA.legs.forEach(function (l) { h += pernaHtml(l, false); });
+  h += '<div class="m-nota">' + RASPA.legs.length + ' jogos · com 1 € recebes <b>' + inteiro(t.O) + ' €</b> se acertares em todos · hipótese real <b>' + hipTxt(t.R) + '</b>.</div>' +
+    '<div class="m-acoes"><button class="btn" data-rshare="1">Partilhar</button></div></div>' +
+    (RASPA.raspado ? '' : '<canvas class="r-capa" aria-label="Raspa para ver a aposta"></canvas><button class="r-rev" data-rrev="1">Revelar</button>') + '</div>';
+  return h + '<div class="m-nota">É uma brincadeira: acerta muito raramente e, pelas contas do teste, cada euro apostado nela devolve em média ' + dec(multTot(RASPA.legs).R * multTot(RASPA.legs).O, 2) + ' €. Aposta só o que podes perder.</div>';
+}
+function raspaNova() {
+  var r = multCalc(multJogos(), EST.rOdd, {maxJ: RASPA_MAXJ, por: 'real', sorte: 0.4});
+  RASPA = {alvo: EST.rOdd, legs: r.legs, raspado: false};
+  var b = document.getElementById('r-box'); if (b) { b.innerHTML = raspaBox(); raspaCapa(); }
+}
+function raspaCapa() {
+  var cv = document.querySelector('#r-box .r-capa'); if (!cv) return;
+  var box = cv.parentNode, w = box.clientWidth, h = box.clientHeight, dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  var c = cv.getContext('2d'); c.scale(dpr, dpr);
+  var g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#B9C2BE'); g.addColorStop(0.5, '#E4E9E6'); g.addColorStop(1, '#A7B1AC');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.fillStyle = 'rgba(255,255,255,.35)';
+  for (var y = 0; y < h; y += 26) for (var x = (y / 26 % 2) * 13; x < w; x += 26) { c.beginPath(); c.arc(x, y, 2, 0, 7); c.fill(); }
+  c.fillStyle = '#4A5550'; c.textAlign = 'center'; c.font = '800 22px Sora, sans-serif'; c.fillText('RASPA AQUI', w / 2, h / 2 - 4);
+  c.font = '600 13px Inter, sans-serif'; c.fillText('odd ' + RASPA.alvo + '+ · arrasta o dedo', w / 2, h / 2 + 20);
+  c.globalCompositeOperation = 'destination-out';
+  var aRaspar = false, n = 0, ult = null;
+  function ponto(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function risca(p) {
+    c.lineWidth = 44; c.lineCap = 'round'; c.beginPath(); c.moveTo((ult || p)[0], (ult || p)[1]); c.lineTo(p[0], p[1]); c.stroke(); ult = p;
+    if (++n % 12 === 0 && limpo() > 0.5) raspaRevela();
+  }
+  function limpo() {
+    var d = c.getImageData(0, 0, cv.width, cv.height).data, t = 0, z = 0;
+    for (var i = 3; i < d.length; i += 64) { t++; if (d[i] === 0) z++; }
+    return z / t;
+  }
+  cv.addEventListener('pointerdown', function (e) { aRaspar = true; ult = null; cv.setPointerCapture(e.pointerId); risca(ponto(e)); });
+  cv.addEventListener('pointermove', function (e) { if (aRaspar) risca(ponto(e)); });
+  cv.addEventListener('pointerup', function () { aRaspar = false; ult = null; });
+  cv.addEventListener('pointercancel', function () { aRaspar = false; ult = null; });
+}
+function raspaRevela() {
+  if (!RASPA || RASPA.raspado) return;
+  RASPA.raspado = true;
+  var cv = document.querySelector('#r-box .r-capa'), bt = document.querySelector('#r-box .r-rev');
+  if (bt) bt.remove();
+  if (cv) { cv.style.opacity = 0; setTimeout(function () { cv.remove(); }, 400); }
+}
+function partilhaMult(tit, L) {
+  var t = multTot(L);
+  var tx = tit + ' (odd ' + oddTxt(t.O) + ', hipótese real ' + hipTxt(t.R) + '):\n' + L.map(function (l) {
+    return '• ' + nome(l.j.casa) + ' – ' + nome(l.j.fora) + ': ' + apostaTxt(l.m, l.j.casa, l.j.fora) + ' @ ' + oddTxt(l.o);
+  }).join('\n') + '\n' + URL_APP;
+  if (navigator.share) navigator.share({text: tx}).catch(function () {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(tx).then(function () { aviso('Aposta copiada'); }, function () { aviso('Não deu para copiar'); });
+}
+function renderApostas() {
+  var el = document.getElementById('v-apostas');
+  var porComp = apJogosComp(), dias = [];
+  porComp.forEach(function (j) { var k = chaveDia(dt(j.data)); if (dias.indexOf(k) < 0) dias.push(k); });
+  dias.sort();
+  if (EST.aDia !== 'todos' && dias.indexOf(EST.aDia) < 0) EST.aDia = 'todos';
+  var h = '<div class="filtros">' + chipsComp('data-acomp', EST.aComp);
+  if (dias.length > 1) {
+    h += '<div class="dias"><button data-adia="todos"' + (EST.aDia === 'todos' ? ' class="on"' : '') + '><small>Todos</small><b>' + porComp.length + '</b><i>jogos</i></button>';
+    dias.forEach(function (k) {
+      var d = new Date(k + 'T12:00:00Z'), n = porComp.filter(function (j) { return chaveDia(dt(j.data)) === k; }).length;
+      var nm = nomeDia(d); nm = nm === 'Hoje' || nm === 'Amanhã' ? nm : fDiaC.format(d).replace('.', '');
+      h += '<button data-adia="' + k + '"' + (EST.aDia === k ? ' class="on"' : '') + '><small>' + esc(nm) + '</small><b>' + fNum.format(d) + '</b><i>' + n + (n === 1 ? ' jogo' : ' jogos') + '</i></button>';
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  if (!porComp.length) h += '<div class="card vazio">Ainda não há odds para os próximos jogos' + (EST.aComp !== 'todas' ? ' desta competição' : '') + '. As casas de apostas só as põem uns dias antes.</div>';
+  else h += multHtml() + raspaHtml();
+  el.innerHTML = h;
+  raspaCapa();
+  colar();
+}
 function renderJogos() {
   var el = document.getElementById('v-jogos');
   var porComp = D.jogos.filter(function (j) { return passaFiltro(j); });
@@ -999,7 +1132,7 @@ function renderJogos() {
   if (!js.length) {
     h += '<div class="card vazio">' + (EST.comp === 'fav' ? 'As tuas equipas não jogam nos próximos dias.' : 'Não há jogos marcados nos próximos dias' + (EST.comp !== 'todas' ? ' na ' + esc(compNome(EST.comp)) : '') + '.') + '</div>';
   } else {
-    h += heroi(js) + destaques(js) + multHtml();
+    h += heroi(js) + destaques(js);
   }
   var dia = null, comp = null, grid = false;
   js.forEach(function (j) {
@@ -1066,7 +1199,6 @@ function aoVivo() {
 document.addEventListener('toggle', function (e) {
   if (!e.target.classList) return;
   if (e.target.classList.contains('dest')) EST.dest = e.target.open;
-  if (e.target.classList.contains('mult')) EST.mult = e.target.open;
 }, true);
 document.addEventListener('visibilitychange', function () { if (!document.hidden && D) aoVivo(); });
 
@@ -1557,8 +1689,8 @@ function partilha(id) {
 }
 
 // ---------------- navegação
-var RENDER = {jogos: renderJogos, resultados: renderResultados, tabelas: renderTabelas, equipas: renderEquipas, acerto: renderAcerto};
-var TITULOS = {jogos: 'Jogos', resultados: 'Resultados', tabelas: 'Tabelas', equipas: 'Equipas', acerto: 'Acerto'};
+var RENDER = {jogos: renderJogos, resultados: renderResultados, tabelas: renderTabelas, equipas: renderEquipas, apostas: renderApostas, acerto: renderAcerto};
+var TITULOS = {jogos: 'Jogos', resultados: 'Resultados', tabelas: 'Tabelas', equipas: 'Equipas', apostas: 'Apostas', acerto: 'Acerto'};
 function aoVivoAgora(j) {
   var e = estadoJogo(j);
   return e.st === 'LIVE' || (e.st === 'COMECOU' && agoraMs() < +dt(j.data) + 115 * 60e3);
@@ -1583,7 +1715,7 @@ function topo() {
       (nv ? ' · <span class="vv">● ' + nv + ' ao vivo</span>' : '');
   } else {
     h = {resultados: 'Últimas 3 semanas, com o que a app dava', tabelas: 'Classificações e hipóteses até ao fim da época',
-         equipas: 'Procura, segue e compara equipas', acerto: 'Como a app se tem saído'}[v] || '';
+         equipas: 'Procura, segue e compara equipas', apostas: 'Múltiplas e raspadinha com as odds dos próximos jogos · aposta só o que podes perder', acerto: 'Como a app se tem saído'}[v] || '';
   }
   s.innerHTML = h;
 }
@@ -1621,15 +1753,18 @@ function cliques(e) {
   if (mx) { EST.mFora[mx.dataset.mx] = 1; multAtualiza(); return; }
   var mr = e.target.closest('[data-mrep]');
   if (mr) { e.preventDefault(); EST.mFora = {}; multAtualiza(); return; }
-  var ms = e.target.closest('[data-mshare]');
-  if (ms && MULT_ULT) {
-    var tx = 'Aposta múltipla (odd ' + oddTxt(MULT_ULT.O) + ', a app dá ' + pc(MULT_ULT.P, 1) + '):\n' + MULT_ULT.legs.map(function (l) {
-      return '• ' + nome(l.j.casa) + ' – ' + nome(l.j.fora) + ': ' + apostaTxt(l.m, l.j.casa, l.j.fora) + ' @ ' + oddTxt(l.o);
-    }).join('\n') + '\n' + URL_APP;
-    if (navigator.share) navigator.share({text: tx}).catch(function () {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(tx).then(function () { aviso('Múltipla copiada'); }, function () { aviso('Não deu para copiar'); });
-    return;
-  }
+  var ms = e.target.closest('[data-mshare]'); if (ms && MULT_ULT) { partilhaMult('Aposta múltipla', MULT_ULT.legs); return; }
+  var mo = e.target.closest('[data-momax]');
+  if (mo) { EST.mOMax = +mo.dataset.momax; guarda(); mo.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === mo); }); multAtualiza(); return; }
+  var ro = e.target.closest('[data-rodd]');
+  if (ro) { EST.rOdd = +ro.dataset.rodd; guarda(); ro.parentNode.querySelectorAll('[data-rodd]').forEach(function (b) { b.classList.toggle('on', b === ro); }); raspaNova(); return; }
+  if (e.target.closest('[data-rnova]')) { raspaNova(); return; }
+  if (e.target.closest('[data-rrev]')) { raspaRevela(); return; }
+  if (e.target.closest('[data-rshare]') && RASPA) { partilhaMult('Raspadinha', RASPA.legs); return; }
+  var ac = e.target.closest('[data-acomp]');
+  if (ac) { EST.aComp = ac.dataset.acomp; EST.aDia = 'todos'; RASPA = null; guarda(); renderApostas(); return; }
+  var ad = e.target.closest('[data-adia]');
+  if (ad) { EST.aDia = ad.dataset.adia; RASPA = null; renderApostas(); return; }
   var fv = e.target.closest('[data-fav]');
   if (fv) { trocaFav(fv.dataset.fav); fv.classList.toggle('on', eFav(fv.dataset.fav)); fv.textContent = eFav(fv.dataset.fav) ? '★ A seguir' : '☆ Seguir'; RENDER[EST.vista](); return; }
   var sm = e.target.closest('[data-sim]');
