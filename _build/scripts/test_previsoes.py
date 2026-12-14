@@ -216,7 +216,7 @@ def main():
                         erro(f'{nome}: «muitos jogos de odd baixa?» sem barras')
                     if nome == 'tel':
                         pg.locator('.mult').screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-multipla.png'))
-                    for odd in (500, 1000):
+                    for odd in (100, 200, 500, 1000):
                         pg.locator(f'[data-rodd="{odd}"]').click()
                         pg.wait_for_timeout(400)
                         if not pg.locator('#r-box .r-capa').count():
