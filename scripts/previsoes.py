@@ -62,6 +62,8 @@ SIMS_EVOL = 1000     # simulações por semana na «corrida» refeita para trás
 DIAS_PROX = 9        # previsões dos jogos dos próximos N dias (a Champions: até à próxima jornada)
 SIMS = 3000          # simulações das classificações
 SIGMA_SIM = 0.10     # incerteza na força de cada equipa nas simulações
+LIMIAR_PALPITE = 0.5  # palpite «Ganha X» só com 50% ou mais; abaixo, «X ou empate» (teste ago. 2025–dez. 2026, 3178 jogos:
+                      # 68% de palpites certos; o 1X2 simples acerta 53% e dar mais empates só piora: 52-50%)
 
 
 def agora():
@@ -483,6 +485,12 @@ def pontuar(p, gc, gf):
     return esc == real, real, brier
 
 
+def palpite(p):
+    """O palpite da app: os resultados (0 casa, 1 empate, 2 fora) que cobre. Igual a palpite() no index.html."""
+    f = 0 if p[0] >= p[2] else 2
+    return (f,) if p[f] >= LIMIAR_PALPITE else (f, 1)
+
+
 def teste_historico(jogos, desde, ep=None, evol=None):
     """Para cada semana desde `desde`, ajusta só com o que havia antes e prevê os jogos dessa semana.
     Com `evol`, também simula as classificações como estavam nessa semana (para a «corrida»)."""
@@ -562,12 +570,13 @@ def resumo_acerto(registo, jogos_id):
         ok, real, brier = pontuar(r['p'], m['gc'], m['gf'])
         exato = r['top'][0] == m['gc'] and r['top'][1] == m['gf']
         for chave in ('todos', m['comp']):
-            a = por.setdefault(chave, {'n': 0, 'ok': 0, 'exato': 0, 'brier': 0.0, 'casa': 0, 'nt': 0, 'okt': 0,
+            okp = real in palpite(r['p'])
+            a = por.setdefault(chave, {'n': 0, 'ok': 0, 'okp': 0, 'okpt': 0, 'exato': 0, 'brier': 0.0, 'casa': 0, 'nt': 0, 'okt': 0,
                                        'gn': 0, 'o25': 0, 'btts': 0, 'o25r': 0, 'bttsr': 0, 'gp': 0.0, 'gr': 0})
-            a['n'] += 1; a['ok'] += ok; a['exato'] += exato; a['brier'] += brier
+            a['n'] += 1; a['ok'] += ok; a['okp'] += okp; a['exato'] += exato; a['brier'] += brier
             a['casa'] += (real == 0)
             if not r.get('teste'):
-                a['nt'] += 1; a['okt'] += ok
+                a['nt'] += 1; a['okt'] += ok; a['okpt'] += okp
             if 'o25' in r and 'btts' in r:
                 tot = m['gc'] + m['gf']
                 mais, ambas = tot >= 3, m['gc'] > 0 and m['gf'] > 0
@@ -591,11 +600,11 @@ def resumo_acerto(registo, jogos_id):
             b = bins[min(9, int(r['p'][i] * 10))]
             b[0] += 1; b[1] += r['p'][i]; b[2] += (i == real)
         k = segunda(pdata(m['data']))
-        w = sem.setdefault(k, [0, 0])
-        w[0] += 1; w[1] += ok
+        w = sem.setdefault(k, [0, 0, 0])
+        w[0] += 1; w[1] += ok; w[2] += real in palpite(r['p'])
     if por:
         por['todos']['calib'] = [[b[0], round(b[1] / b[0], 3), round(b[2] / b[0], 3)] for b in bins if b[0] >= 8]
-        por['todos']['semanas'] = [[k, v[0], v[1]] for k, v in sorted(sem.items())]
+        por['todos']['semanas'] = [[k, v[0], v[1], v[2]] for k, v in sorted(sem.items())]
     return por
 
 
@@ -760,7 +769,7 @@ def main():
         'gerado': hoje.strftime('%Y-%m-%dT%H:%MZ'),
         'comps': {c: {**{k: v for k, v in COMPS[c].items() if k in ('nome', 'curto', 'pais', 'europa', 'mostra')},
                       'logo': LOGOS.get(c, '')} for c in COMPS},
-        'modelo': {'jogos': mod['n'], 'rho': mod['rho'],
+        'modelo': {'jogos': mod['n'], 'rho': mod['rho'], 'limiar': LIMIAR_PALPITE,
                    'casa': {c: round(math.exp(mod['home'][c]), 3) for c in mod['home'] if COMPS[c]['mostra']},
                    'golos': {c: round(math.exp(mod['mu'][c]) * (1 + math.exp(mod['home'][c])), 2)
                              for c in mod['mu'] if COMPS[c]['mostra']}},

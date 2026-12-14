@@ -43,6 +43,9 @@ body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple
 h1,h2,h3,.num{font-family:Sora,Inter,system-ui,sans-serif}
 button{font:inherit;color:inherit}
 img{max-width:none}
+/* palpite */
+.pp-p{font-size:.92em;font-weight:600;color:var(--muted)}
+.hero .pp-p{color:inherit;opacity:.8}
 /* topo */
 .top{background:linear-gradient(135deg,var(--top1),var(--top2));color:var(--top-ink);padding:calc(16px + env(safe-area-inset-top)) 16px 18px;position:relative;overflow:hidden}
 .top::after{content:"";position:absolute;right:-60px;top:-40px;width:220px;height:220px;border:2px solid rgba(255,255,255,.08);border-radius:50%;
@@ -505,11 +508,18 @@ function passaFiltro(j, comp) {
 }
 
 // ---------------- Jogos
-function palpiteTxt(j) {
-  var p = j.p, i = p[0] >= p[1] && p[0] >= p[2] ? 0 : (p[2] >= p[1] ? 2 : 1);
-  if (i === 1) return 'Empate';
-  return 'Ganha o ' + nome(i === 0 ? j.casa : j.fora);
+// O palpite: «Ganha X» quando uma equipa tem 50% ou mais; senão «X ou empate» (o favorito não perde).
+// Num jogo equilibrado o empate quase nunca é o resultado mais provável sozinho (cada equipa ~36%, empate ~27%),
+// mas junto com o favorito acerta muito mais: no teste (3178 jogos) 68% contra 53% do «quem ganha». Igual a palpite() no previsoes.py.
+function limiar() { return (D && D.modelo && D.modelo.limiar) || 0.5; }
+function palpite(p) { var f = p[0] >= p[2] ? 0 : 2; return p[f] >= limiar() ? [f] : [f, 1]; }
+function probPalpite(p) { return palpite(p).reduce(function (a, i) { return a + p[i]; }, 0); }
+function palpiteNome(p, casa, fora) {
+  var c = palpite(p), n = nome(c[0] === 0 ? casa : fora);
+  return c.length === 1 ? 'Ganha o ' + n : n + ' ou empate';
 }
+function palpiteTxt(j) { return palpiteNome(j.p, j.casa, j.fora); }
+function palpiteHtml(j) { return 'Palpite: <b>' + esc(palpiteTxt(j)) + '</b> <span class="pp-p">' + pcs(probPalpite(j.p)) + '</span>'; }
 function estadoJogo(j) {
   // o que se sabe agora: ESPN ao vivo (no browser) > dados.json > hora do jogo
   var v = VIVO[j.id];
@@ -539,7 +549,7 @@ function cartaoJogo(j) {
     var c = certo({gc: v.gc, gf: v.gf, prev: {p: j.p, top: t}});
     marca = c.exato ? '<span class="exato">★ Exato</span> ' : (c.ok ? '<span class="ok">✓ Certo</span> ' : '<span class="nok">✗ Errado</span> ');
   }
-  h += '<div class="palpite"><span>' + marca + 'Palpite: <b>' + esc(palpiteTxt(j)) + '</b></span><span>Resultado mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span> ' + pcs(t[2]) + '</span></div>';
+  h += '<div class="palpite"><span>' + marca + palpiteHtml(j) + '</span><span>Resultado mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span> ' + pcs(t[2]) + '</span></div>';
   h += '<div class="golos-linha"><span>⚽ <b>' + dec(j.xg[0] + j.xg[1], 1) + '</b> golos esperados</span><span>+2,5 <b>' + pcs(j.o25) + '</b></span><span>Ambas marcam <b>' + pcs(j.btts) + '</b></span></div>';
   h += '<div class="mais">' + (ab ? painel(j) : '') + '</div><div class="abre">Tocar para ver golos, equipas, intervalo e forma</div></div>';
   return h;
@@ -714,7 +724,7 @@ function heroi(js) {
     '<div class="mid">' + esc(nomeDia(d)) + '<b>' + fHora.format(d) + '</b>Empate ' + pcs(p[1]) + '</div>' +
     '<div class="eqh">' + crest(j.fora) + '<b>' + esc(nome(j.fora)) + '</b><span class="pp">' + pcs(p[2]) + '</span></div></div>' +
     '<div class="bar"><i class="b1" style="width:' + (p[0] * 100) + '%"></i><i class="bx" style="width:' + (p[1] * 100) + '%"></i><i class="b2" style="width:' + (p[2] * 100) + '%"></i></div>' +
-    '<div class="hp"><span>Palpite: <b>' + esc(palpiteTxt(j)) + '</b></span><span>Mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span></span><span>⚽ <b>' + dec(j.xg[0] + j.xg[1]) + '</b> golos</span></div></div>';
+    '<div class="hp"><span>' + palpiteHtml(j) + '</span><span>Mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span></span><span>⚽ <b>' + dec(j.xg[0] + j.xg[1]) + '</b> golos</span></div></div>';
 }
 function destaques(js) {
   var pre = js.filter(function (j) { return estadoJogo(j).st === 'MARCADO' && j.g; });
@@ -829,7 +839,7 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
 function certo(r) {
   var p = r.prev.p, real = r.gc > r.gf ? 0 : (r.gc === r.gf ? 1 : 2);
   var esc_ = p[0] >= p[1] && p[0] >= p[2] ? 0 : (p[2] >= p[1] ? 2 : 1);
-  return {ok: esc_ === real, exato: r.prev.top[0] === r.gc && r.prev.top[1] === r.gf, esc: esc_};
+  return {ok: palpite(p).indexOf(real) >= 0, ok1: esc_ === real, exato: r.prev.top[0] === r.gc && r.prev.top[1] === r.gf, esc: esc_};
 }
 function renderResultados() {
   var el = document.getElementById('v-resultados');
@@ -840,8 +850,8 @@ function renderResultados() {
   var ok7 = sem.filter(function (r) { return certo(r).ok; }).length;
   var ex7 = sem.filter(function (r) { return certo(r).exato; }).length;
   if (sem.length) {
-    h += '<div class="card resumo"><div><div class="n">' + ok7 + '/' + sem.length + '</div><div class="l">vencedor certo<br>(últimos 7 dias)</div></div>' +
-      '<div><div class="n">' + pcs(ok7 / sem.length) + '</div><div class="l">de acerto<br>no 1X2</div></div>' +
+    h += '<div class="card resumo"><div><div class="n">' + ok7 + '/' + sem.length + '</div><div class="l">palpites certos<br>(últimos 7 dias)</div></div>' +
+      '<div><div class="n">' + pcs(ok7 / sem.length) + '</div><div class="l">de acerto<br>nos palpites</div></div>' +
       '<div><div class="n">' + ex7 + '</div><div class="l">resultados<br>exatos</div></div></div>';
   }
   if (!rs.length) h += '<div class="card vazio">Sem jogos terminados nas últimas 3 semanas' + (EST.comp === 'fav' ? ' das tuas equipas' : '') + '.</div>';
@@ -854,9 +864,9 @@ function renderResultados() {
     h += '<div class="eq" data-eq="' + r.fora + '">' + crest(r.fora) + '<span class="nm">' + esc(nome(r.fora)) + '</span><span class="gl">' + r.gf + '</span></div>';
     if (r.prev) {
       var c = certo(r), p = r.prev.p;
-      var lbl = c.esc === 0 ? nome(r.casa) : (c.esc === 2 ? nome(r.fora) : 'Empate');
+      var lbl = palpiteNome(p, r.casa, r.fora);
       h += '<div class="prev">' + (c.exato ? '<span class="exato">★ Resultado exato</span>' : (c.ok ? '<span class="ok">✓ Certo</span>' : '<span class="nok">✗ Errado</span>')) +
-        '<span>A app dava: <b>' + esc(lbl) + '</b> ' + pcs(p[c.esc]) + ' · ' + r.prev.top[0] + '-' + r.prev.top[1] + '</span>' +
+        '<span>Palpite: <b>' + esc(lbl) + '</b> ' + pcs(probPalpite(p)) + ' · ' + r.prev.top[0] + '-' + r.prev.top[1] + '</span>' +
         (r.prev.teste ? '<span title="Calculado depois, só com os jogos anteriores">(teste)</span>' : '') + '</div>';
       if (r.prev.o25 != null && r.prev.xg) {
         var tg = r.gc + r.gf, mais = tg >= 3, ambas = r.gc > 0 && r.gf > 0;
@@ -1018,7 +1028,7 @@ function frenteHtml() {
       '<div class="eq">' + crest(j.fora) + '<span class="nm">' + esc(nome(j.fora)) + '</span><span class="pc" style="color:var(--c2)">' + pcs(j.p[2]) + '</span></div>' +
       '<div class="bar"><i class="b1" style="width:' + j.p[0] * 100 + '%"></i><i class="bx" style="width:' + j.p[1] * 100 + '%"></i><i class="b2" style="width:' + j.p[2] * 100 + '%"></i></div>' +
       '<div class="leg"><span>Casa <b>' + pcs(j.p[0]) + '</b></span><span>Empate <b>' + pcs(j.p[1]) + '</b></span><span>Fora <b>' + pcs(j.p[2]) + '</b></span></div>' +
-      '<div class="palpite"><span>Palpite: <b>' + esc(palpiteTxt(j)) + '</b></span><span>Mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span> ' + pcs(t[2]) + '</span></div>' +
+      '<div class="palpite"><span>' + palpiteHtml(j) + '</span><span>Mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span> ' + pcs(t[2]) + '</span></div>' +
       '<div class="golos-linha"><span>⚽ <b>' + dec(j.xg[0] + j.xg[1]) + '</b> golos esperados</span><span>+2,5 <b>' + pcs(j.o25) + '</b></span><span>Ambas marcam <b>' + pcs(j.btts) + '</b></span></div>' +
       '<div class="jogo aberto" data-j="sim" style="padding:0;cursor:default"><div class="mais" style="display:block">' + painel(j) + '</div></div></div>';
     SIM = j;
@@ -1202,8 +1212,11 @@ function renderAcerto() {
   if (!t || !t.n) {
     h += '<div class="card vazio">Ainda não há jogos terminados com previsão.</div>';
   } else {
+    if (t.okp != null) h += '<div class="card big"><h2>Acerta no palpite</h2><div class="n">' + pcs(t.okp / t.n) + ' <small>dos jogos</small></div>' +
+      '<p>' + t.okp + ' em ' + t.n + ' jogos. O palpite é «Ganha X» quando uma equipa tem ' + pcs(limiar()) + ' ou mais de hipóteses; nos jogos mais equilibrados é «X ou empate» (o favorito não perde). ' +
+      'Dar o empate sozinho mais vezes faria acertar menos: mesmo num jogo equilibrado, cada equipa costuma ter mais hipóteses do que o empate.</p></div>';
     h += '<div class="duo"><div class="card big"><h2>Acerta no vencedor (1X2)</h2><div class="n">' + pcs(t.ok / t.n) + ' <small>dos jogos</small></div>' +
-      '<p>' + t.ok + ' em ' + t.n + ' jogos. Se escolhesse sempre a equipa da casa acertava em ' + pcs(t.casa / t.n) + '; ao calhas, em 33%.</p></div>';
+      '<p>' + t.ok + ' em ' + t.n + ' jogos, a escolher só um resultado (o mais provável). Se escolhesse sempre a equipa da casa acertava em ' + pcs(t.casa / t.n) + '; ao calhas, em 33%.</p></div>';
     h += '<div class="card big"><h2>Resultado exato</h2><div class="n">' + pcs(t.exato / t.n) + ' <small>dos jogos</small></div>' +
       '<p>' + t.exato + ' em ' + t.n + '. Acertar no resultado exato é difícil: o mais provável costuma ter só 10% a 15%.</p></div></div>';
     if (t.calib && t.calib.length >= 3) {
@@ -1223,18 +1236,19 @@ function renderAcerto() {
     h += '<div class="card barras"><h3>Por competição</h3>';
     ORDEM.forEach(function (c) {
       var a = A[c]; if (!a || !a.n) return;
-      h += '<div class="br"><span style="display:flex;align-items:center;gap:6px">' + logoComp(c) + esc(compNome(c)) + '</span><span class="t"><i style="width:' + (a.ok / a.n * 100) + '%"></i><u style="left:' + (a.casa / a.n * 100) + '%" title="Sempre a casa"></u></span><span class="v">' + pcs(a.ok / a.n) + ' <small>' + a.ok + '/' + a.n + '</small></span></div>';
+      var k = a.okp != null ? a.okp : a.ok;
+      h += '<div class="br"><span style="display:flex;align-items:center;gap:6px">' + logoComp(c) + esc(compNome(c)) + '</span><span class="t"><i style="width:' + (k / a.n * 100) + '%"></i><u style="left:' + (a.ok / a.n * 100) + '%" title="Vencedor (1X2)"></u></span><span class="v">' + pcs(k / a.n) + ' <small>' + k + '/' + a.n + '</small></span></div>';
     });
-    h += '<div class="nota" style="padding:6px 0 0">Barra = vencedor certo. Risco escuro = quanto acertaria se escolhesse sempre a equipa da casa.</div></div>';
+    h += '<div class="nota" style="padding:6px 0 0">Barra = palpites certos. Risco escuro = vencedor certo no 1X2 (só um resultado).</div></div>';
     var reais = t.nt || 0;
-    h += '<div class="nota">Conta os jogos desta época. ' + (reais ? reais + ' foram previstos antes de começarem (' + pcs((t.okt || 0) / reais) + ' certos); os outros ' : 'Os ') +
+    h += '<div class="nota">Conta os jogos desta época. ' + (reais ? reais + ' foram previstos antes de começarem (' + pcs((t.okpt != null ? t.okpt : t.okt || 0) / reais) + ' palpites certos); os outros ' : 'Os ') +
       (t.n - reais) + ' são um <b>teste</b>: a previsão foi calculada depois, mas só com os jogos que havia antes de cada semana — como se a app já existisse.</div>';
   }
   var M = D.modelo || {};
   h += '<div class="card como"><h3>Como a app prevê</h3>' +
     '<p>Cada equipa tem uma força de <b>ataque</b> e de <b>defesa</b>, calculada com os resultados dos últimos 2 anos (os jogos recentes contam mais). Os jogos europeus servem para comparar as ligas entre si.</p>' +
     '<ul><li>Com isso a app calcula os golos esperados de cada equipa (a jogar em casa ajuda) e a probabilidade de cada resultado (0-0, 1-0, 2-1…).</li>' +
-    '<li>Somando os resultados dá a % de vitória, empate e derrota. O «palpite» é o mais provável dos três; «Muito provável» = 65% ou mais, «Provável» = 50% a 65%, «Equilibrado» = menos de 50%.</li>' +
+    '<li>Somando os resultados dá a % de vitória, empate e derrota. O «palpite» é «Ganha X» quando uma equipa tem 50% ou mais; nos jogos equilibrados é «X ou empate» (num teste com 3178 jogos acertou 68% das vezes; escolher só quem ganha acertava 53%). «Muito provável» = 65% ou mais, «Provável» = 50% a 65%, «Equilibrado» = menos de 50%.</li>' +
     '<li>Os golos totais, os golos de cada equipa, a margem de vitória, a dupla hipótese, «ambas marcam» e quem marca primeiro saem da mesma tabela de resultados. O intervalo é aproximado: em média 43% dos golos são marcados na 1.ª parte.</li>' +
     '<li>As tabelas simulam o resto da época 3000 vezes; a «corrida» repete isso para cada semana desde o início da época, só com o que se sabia nessa altura.</li>' +
     '<li>Não sabe de lesões, castigos nem de quem joga: só olha para os resultados.</li></ul>' +
@@ -1327,7 +1341,7 @@ function arranca(d) {
   var quando = mins < 60 ? 'há ' + Math.max(1, mins) + ' min' : (mins < 48 * 60 ? 'há ' + Math.round(mins / 60) + ' h' : 'em ' + fDia.format(g));
   document.getElementById('sub').textContent = 'Atualizado ' + quando + ' · ' + d.jogos.length + ' jogos previstos';
   var t = (d.acerto || {}).todos;
-  if (t && t.n) { var pl = document.getElementById('pill'); pl.hidden = false; pl.innerHTML = '🎯 <b>' + pcs(t.ok / t.n) + '</b> de acerto'; }
+  if (t && t.n) { var pl = document.getElementById('pill'); pl.hidden = false; pl.innerHTML = '🎯 <b>' + pcs((t.okp != null ? t.okp : t.ok) / t.n) + '</b> de acerto'; }
   if (!RENDER[EST.vista]) EST.vista = 'jogos';
   if (EST.comp !== 'todas' && EST.comp !== 'fav' && !mostrada(EST.comp)) EST.comp = 'todas';
   if (EST.comp === 'fav' && !FAV.length) EST.comp = 'todas';

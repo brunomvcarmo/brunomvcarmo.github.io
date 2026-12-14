@@ -135,6 +135,16 @@ def main():
                     if any(abs(x - 1) > 0.01 for x in sm[:6]) or sm[6] > 0.01:
                         erro(f'{nome}: jogo {D["jogos"][i]["id"]}: contas dos mercados não batem {sm}')
                         break
+                # palpite: «Ganha X» com 50% ou mais; senão «X ou empate» (igual ao palpite() do previsoes.py)
+                pals = pg.evaluate('D.jogos.map(j => palpiteTxt(j))')
+                for j, t in zip(D['jogos'], pals):
+                    f = 0 if j['p'][0] >= j['p'][2] else 2
+                    nm = D['equipas'][j['casa' if f == 0 else 'fora']]
+                    nm = (nm.get('c') or nm.get('n')).strip()
+                    esp = ('Ganha o ' + nm) if j['p'][f] >= D['modelo'].get('limiar', 0.5) else (nm + ' ou empate')
+                    if t != esp:
+                        erro(f'{nome}: palpite do jogo {j["id"]}: «{t}», esperava «{esp}»')
+                        break
                 # o modelo no browser (frente a frente) dá o mesmo que o Python para um jogo da mesma liga
                 j0 = next((j for j in D['jogos'] if j['comp'] != 'uefa.champions' and D['params']['liga'].get(j['casa']) == j['comp']
                            and D['params']['liga'].get(j['fora']) == j['comp']), None)
