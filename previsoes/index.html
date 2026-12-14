@@ -91,13 +91,69 @@ nav.tabs .ic{border-radius:99px;padding:2px 14px;display:grid;place-items:center
 .mais{display:none;border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
 .jogo.aberto .mais{display:block}
 .scores{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.scores div{background:var(--bg);border-radius:10px;padding:6px;text-align:center}
+.scores>div{background:var(--bg);border-radius:10px;padding:6px;text-align:center}
 .scores .s{font:700 16px Sora,sans-serif}
 .scores .q{font-size:12px;color:var(--muted)}
 .kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13.5px}
 .kv span:nth-child(odd){color:var(--muted)}
 .kv span:nth-child(even){font-weight:600;text-align:right}
 .abre{font-size:12px;color:var(--faint);text-align:center;margin-top:6px}
+/* V2: mais previsões dentro do cartão */
+.golos-linha{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.golos-linha b{color:var(--ink)}
+.seg{display:flex;gap:4px;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:7px 2px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+.sub-t{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 8px}
+.sub-t:first-child{margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tiles.t4{grid-template-columns:repeat(4,1fr)}
+.tiles>div{background:var(--bg);border-radius:10px;padding:7px 4px;text-align:center}
+.tiles .k{font-size:11.5px;color:var(--muted);line-height:1.25}
+.tiles .x{font:700 15px Sora,sans-serif;margin-top:2px}
+.tiles>.on{background:var(--accent-weak)}
+.tiles .on .x{color:var(--accent)}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) 92px 42px;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}
+.hb .k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t{height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
+.hb .t i{display:block;height:100%;border-radius:99px;background:var(--c1)}
+.hb .t i.f{background:var(--c2)} .hb .t i.e{background:var(--cx)}
+.hb .v{text-align:right;font-weight:700}
+.vb{display:flex;align-items:flex-end;gap:5px;height:104px;padding-top:16px}
+.vb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--muted)}
+.vb i{display:block;width:100%;background:var(--c1);border-radius:6px 6px 2px 2px;min-height:2px;opacity:.85}
+.vb i.max{opacity:1;background:var(--accent)}
+.vb b{font:700 11px Inter,sans-serif;color:var(--ink);margin-bottom:3px}
+.vb span{margin-top:4px;font-weight:600}
+table.ou{width:100%;border-collapse:collapse;font-size:13px}
+table.ou th{font-size:11px;color:var(--muted);font-weight:600;text-align:right;padding:4px 6px}
+table.ou th:first-child,table.ou td:first-child{text-align:left}
+table.ou td{padding:5px 6px;text-align:right;border-top:1px solid var(--line)}
+table.ou td.on{color:var(--accent);font-weight:700}
+.mat{display:grid;gap:2px;font-size:11px;margin-top:4px}
+.mat div{text-align:center;padding:5px 0;border-radius:4px;font-weight:600}
+.mat .h{color:var(--muted);font-weight:700;background:none}
+.eqbloco{background:var(--bg);border-radius:12px;padding:10px;margin-bottom:8px}
+.eqbloco .cab{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
+.eqbloco .cab .crest,.eqbloco .cab .crest-f{width:20px;height:20px;font-size:8px}
+.eqbloco .tiles>div{background:var(--card)}
+.nota-c{font-size:11.5px;color:var(--faint);margin-top:8px;line-height:1.4}
+/* destaques */
+.dest{padding:4px 14px;margin-top:4px}
+.dest .l{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:13px}
+.dest .l:first-of-type{border-top:0}
+.dest .l .k{color:var(--muted);font-size:12px;min-width:118px}
+.dest .l .j{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dest .l .x{font:700 13.5px Sora,sans-serif;color:var(--accent)}
+.dest summary{list-style:none;cursor:pointer;padding:10px 0;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.dest summary::-webkit-details-marker{display:none}
+.dest summary::after{content:"▾";color:var(--faint)}
+.dest[open] summary::after{content:"▴"}
+.res .extra{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted);align-items:center}
+.mini{font-weight:600;border-radius:99px;padding:0 7px;font-size:11.5px}
+.mini.ok{background:color-mix(in srgb,var(--good) 12%,transparent);color:var(--good)}
+.mini.nok{background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad)}
 .jogo.aberto .abre{display:none}
 /* resultados */
 .res{padding:10px 14px;margin-bottom:8px}
@@ -194,7 +250,7 @@ table.cl td.pts{font-weight:700}
 <script>
 // ============ App de previsões · lê dados.json (escrito pela GitHub Action, scripts/previsoes.py)
 var D = null;
-var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', abertos: {}};
+var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', abertos: {}, secao: {}, dest: false};
 try { var g = JSON.parse(localStorage.getItem('prev-estado') || '{}'); if (g.comp) EST.comp = g.comp; if (g.tab) EST.tab = g.tab; if (g.vista) EST.vista = g.vista; } catch (e) {}
 function guarda() { try { localStorage.setItem('prev-estado', JSON.stringify({comp: EST.comp, tab: EST.tab, vista: EST.vista})); } catch (e) {} }
 
@@ -272,16 +328,160 @@ function cartaoJogo(j) {
     marca = c.exato ? '<span class="exato">★ Exato</span> ' : (c.ok ? '<span class="ok">✓ Certo</span> ' : '<span class="nok">✗ Errado</span> ');
   }
   h += '<div class="palpite"><span>' + marca + 'Palpite: <b>' + esc(palpiteTxt(j)) + '</b></span><span>Resultado mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span> ' + pcs(t[2]) + '</span></div>';
-  h += '<div class="mais"><div class="scores">';
-  j.top.slice(0, 6).forEach(function (s) { h += '<div><div class="s">' + s[0] + '-' + s[1] + '</div><div class="q">' + pc(s[2]) + '</div></div>'; });
-  h += '</div><div class="kv">';
-  h += '<span>Golos esperados</span><span>' + String(j.xg[0]).replace('.', ',') + ' – ' + String(j.xg[1]).replace('.', ',') + '</span>';
-  h += '<span>Mais de 2,5 golos</span><span>' + pcs(j.o25) + '</span>';
-  h += '<span>Ambas marcam</span><span>' + pcs(j.btts) + '</span>';
-  h += '<span>' + esc(nome(j.casa)) + ' sem sofrer</span><span>' + pcs(j.cs[0]) + '</span>';
-  h += '<span>' + esc(nome(j.fora)) + ' sem sofrer</span><span>' + pcs(j.cs[1]) + '</span>';
-  h += '</div></div><div class="abre">Tocar para ver mais</div></div>';
+  h += '<div class="golos-linha"><span>⚽ <b>' + dec(j.xg[0] + j.xg[1], 1) + '</b> golos esperados</span><span>+2,5 <b>' + pcs(j.o25) + '</b></span><span>Ambas marcam <b>' + pcs(j.btts) + '</b></span></div>';
+  h += '<div class="mais">' + (ab ? painel(j) : '') + '</div><div class="abre">Tocar para ver golos, equipas e intervalo</div></div>';
   return h;
+}
+
+// ---------------- V2: todos os mercados a partir da grelha de resultados (j.g, 0-7 × 0-7)
+function dec(x, n) { return (+x).toFixed(n == null ? 1 : n).replace('.', ','); }
+function poisV(l, n) { var o = [], p = Math.exp(-l); for (var k = 0; k <= n; k++) { o.push(p); p = p * l / (k + 1); } return o; }
+var PARTE1 = 0.434;  // parte dos golos marcados na 1.ª parte (2216 jogos das 6 ligas, 2025-27)
+function mercados(j) {
+  if (j._m) return j._m;
+  var G = j.g, K = G.length, M = {};
+  M.hd = []; M.ad = []; M.tot = [];
+  for (var i = 0; i < K; i++) { M.hd.push(0); M.ad.push(0); }
+  for (var t = 0; t <= 2 * (K - 1); t++) M.tot.push(0);
+  M.marg = {c3: 0, c2: 0, c1: 0, x: 0, f1: 0, f2: 0, f3: 0};
+  M.impar = 0; M.bttsO25 = 0; M.wnC = 0; M.wnF = 0; M.bttsC = 0; M.bttsF = 0;
+  for (i = 0; i < K; i++) for (var k = 0; k < K; k++) {
+    var q = G[i][k];
+    M.hd[i] += q; M.ad[k] += q; M.tot[i + k] += q;
+    var d = i - k;
+    M.marg[d >= 3 ? 'c3' : d === 2 ? 'c2' : d === 1 ? 'c1' : d === 0 ? 'x' : d === -1 ? 'f1' : d === -2 ? 'f2' : 'f3'] += q;
+    if ((i + k) % 2) M.impar += q;
+    if (i > 0 && k > 0 && i + k >= 3) M.bttsO25 += q;
+    if (i > 0 && k === 0) M.wnC += q;
+    if (k > 0 && i === 0) M.wnF += q;
+    if (i > 0 && k > 0 && i > k) M.bttsC += q;
+    if (i > 0 && k > 0 && k > i) M.bttsF += q;
+  }
+  M.over = function (x) { var s = 0; for (var t = 0; t < M.tot.length; t++) if (t > x) s += M.tot[t]; return s; };
+  M.teamOver = function (dist, x) { var s = 0; for (var t = 0; t < dist.length; t++) if (t > x) s += dist[t]; return s; };
+  var lc = (j.l || j.xg)[0], lf = (j.l || j.xg)[1];
+  // quem marca primeiro (golos como um processo de Poisson: a hipótese é proporcional aos golos esperados)
+  M.nada = G[0][0];
+  M.primC = (1 - M.nada) * lc / (lc + lf); M.primF = (1 - M.nada) * lf / (lc + lf);
+  // intervalo: 1.ª parte com 43% dos golos esperados, 2.ª com o resto (aproximação; sem a correção de empates)
+  var N = 7, a1 = poisV(lc * PARTE1, N), b1 = poisV(lf * PARTE1, N), a2 = poisV(lc * (1 - PARTE1), N), b2 = poisV(lf * (1 - PARTE1), N);
+  var ht = [0, 0, 0], htft = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], h1 = [], g1 = 0, g2 = 0, iguais = 0;
+  var t1 = poisV((lc + lf) * PARTE1, 12), t2 = poisV((lc + lf) * (1 - PARTE1), 12);
+  for (var x = 0; x <= 12; x++) for (var y = 0; y <= 12; y++) { var pq = t1[x] * t2[y]; if (x > y) g1 += pq; else if (y > x) g2 += pq; else iguais += pq; }
+  for (var a = 0; a <= N; a++) for (var b = 0; b <= N; b++) {
+    var pab = a1[a] * b1[b]; if (pab < 1e-7) continue;
+    var r1 = a > b ? 0 : (a === b ? 1 : 2); ht[r1] += pab;
+    h1[a + b] = (h1[a + b] || 0) + pab;
+    for (var c = 0; c <= N; c++) for (var e = 0; e <= N; e++) {
+      var pp = pab * a2[c] * b2[e]; if (pp < 1e-8) continue;
+      var A = a + c, B = b + e; htft[r1][A > B ? 0 : (A === B ? 1 : 2)] += pp;
+    }
+  }
+  M.ht = ht; M.htft = htft; M.ht05 = 1 - (h1[0] || 0); M.ht15 = 1 - (h1[0] || 0) - (h1[1] || 0);
+  M.parte = [g1, iguais, g2];
+  j._m = M;
+  return M;
+}
+function tile(k, x, on) { return '<div' + (on ? ' class="on"' : '') + '><div class="k">' + k + '</div><div class="x">' + x + '</div></div>'; }
+function hb(k, x, cls, max) { return '<div class="hb"><span class="k">' + k + '</span><span class="t"><i class="' + (cls || '') + '" style="width:' + Math.min(100, x / (max || 1) * 100) + '%"></i></span><span class="v">' + pcs(x) + '</span></div>'; }
+function painel(j) {
+  var sec = EST.secao[j.id] || 'resultado', M = mercados(j), p = j.p, C = esc(nome(j.casa)), F = esc(nome(j.fora));
+  var h = '<div class="seg" role="tablist">';
+  [['resultado', 'Resultado'], ['golos', 'Golos'], ['equipas', 'Equipas'], ['intervalo', 'Intervalo']].forEach(function (s) {
+    h += '<button data-sec="' + s[0] + '" data-jid="' + j.id + '"' + (sec === s[0] ? ' class="on"' : '') + '>' + s[1] + '</button>';
+  });
+  h += '</div>';
+  if (sec === 'resultado') {
+    h += '<div class="sub-t">Resultados mais prováveis</div><div class="scores">';
+    j.top.slice(0, 6).forEach(function (s) { h += '<div><div class="s">' + s[0] + '-' + s[1] + '</div><div class="q">' + pc(s[2]) + '</div></div>'; });
+    h += '</div>';
+    h += '<div class="sub-t">Dupla hipótese</div><div class="tiles">' +
+      tile('Casa ou empate<br>(1X)', pcs(p[0] + p[1]), p[0] + p[1] >= Math.max(p[0] + p[2], p[1] + p[2])) +
+      tile('Casa ou fora<br>(12)', pcs(p[0] + p[2]), p[0] + p[2] > Math.max(p[0] + p[1], p[1] + p[2])) +
+      tile('Empate ou fora<br>(X2)', pcs(p[1] + p[2]), p[1] + p[2] > Math.max(p[0] + p[1], p[0] + p[2])) + '</div>';
+    var dn = p[0] / (p[0] + p[2]);
+    h += '<div class="sub-t">Sem contar o empate</div><div class="tiles t2">' + tile(C + ' ganha', pcs(dn), dn >= 0.5) + tile(F + ' ganha', pcs(1 - dn), dn < 0.5) + '</div>';
+    var mg = M.marg, mx = Math.max(mg.c3, mg.c2, mg.c1, mg.x, mg.f1, mg.f2, mg.f3);
+    h += '<div class="sub-t">Margem de vitória</div>' +
+      hb(C + ' por 3 ou mais', mg.c3, '', mx) + hb(C + ' por 2', mg.c2, '', mx) + hb(C + ' por 1', mg.c1, '', mx) +
+      hb('Empate', mg.x, 'e', mx) +
+      hb(F + ' por 1', mg.f1, 'f', mx) + hb(F + ' por 2', mg.f2, 'f', mx) + hb(F + ' por 3 ou mais', mg.f3, 'f', mx);
+    h += '<div class="sub-t">Todos os resultados</div>' + matriz(j);
+  } else if (sec === 'golos') {
+    var tot = M.tot, barras = [], mxt = 0;
+    for (var t = 0; t <= 6; t++) { var v = t < 6 ? tot[t] : M.over(5.5); barras.push(v); mxt = Math.max(mxt, v); }
+    h += '<div class="sub-t">Golos no jogo</div><div class="tiles">' + tile('Esperados', dec(j.xg[0] + j.xg[1])) + tile(C, dec(j.xg[0])) + tile(F, dec(j.xg[1])) + '</div>';
+    h += '<div class="vb">' + barras.map(function (v, i) {
+      return '<div><b>' + pcs(v) + '</b><i' + (v === mxt ? ' class="max"' : '') + ' style="height:' + Math.max(2, v / mxt * 70) + 'px"></i><span>' + (i < 6 ? i : '6+') + '</span></div>';
+    }).join('') + '</div>';
+    h += '<div class="sub-t">Mais ou menos golos</div><table class="ou"><tr><th>Linha</th><th>Mais</th><th>Menos</th></tr>';
+    [0.5, 1.5, 2.5, 3.5, 4.5].forEach(function (x) {
+      var o = M.over(x);
+      h += '<tr><td>' + dec(x) + ' golos</td><td' + (o >= 0.5 ? ' class="on"' : '') + '>' + pcs(o) + '</td><td' + (o < 0.5 ? ' class="on"' : '') + '>' + pcs(1 - o) + '</td></tr>';
+    });
+    h += '</table>';
+    h += '<div class="sub-t">Ambas marcam</div><div class="tiles">' + tile('Sim', pcs(j.btts), j.btts >= 0.5) + tile('Não', pcs(1 - j.btts), j.btts < 0.5) + tile('Sim e +2,5', pcs(M.bttsO25)) + '</div>';
+    h += '<div class="sub-t">Outros</div><div class="tiles t2">' + tile('Total par<br>(0, 2, 4…)', pcs(1 - M.impar), M.impar < 0.5) + tile('Total ímpar<br>(1, 3, 5…)', pcs(M.impar), M.impar >= 0.5) +
+      tile('Ambas marcam e ' + C + ' ganha', pcs(M.bttsC)) + tile('Ambas marcam e ' + F + ' ganha', pcs(M.bttsF)) + '</div>';
+  } else if (sec === 'equipas') {
+    [[j.casa, M.hd, j.xg[0], j.cs[0], M.wnC, 'casa'], [j.fora, M.ad, j.xg[1], j.cs[1], M.wnF, 'fora']].forEach(function (e) {
+      var dist = e[1];
+      h += '<div class="eqbloco"><div class="cab">' + crest(e[0]) + '<span>' + esc(nome(e[0])) + '</span><span style="margin-left:auto;font-weight:600;color:var(--muted);font-size:12.5px">' + dec(e[2]) + ' golos esperados</span></div>';
+      h += '<div class="tiles t4">' + tile('0 golos', pcs(dist[0])) + tile('1 golo', pcs(dist[1])) + tile('2 golos', pcs(dist[2])) + tile('3 ou mais', pcs(M.teamOver(dist, 2.5))) + '</div>';
+      h += '<div class="tiles" style="margin-top:6px">' + tile('Marca', pcs(1 - dist[0]), 1 - dist[0] >= 0.5) + tile('2 ou mais', pcs(M.teamOver(dist, 1.5)), M.teamOver(dist, 1.5) >= 0.5) + tile('Não sofre', pcs(e[3]), e[3] >= 0.5) + '</div>';
+      h += '<div class="tiles t2" style="margin-top:6px">' + tile('Ganha sem sofrer', pcs(e[4])) + tile('Marca primeiro', pcs(e[5] === 'casa' ? M.primC : M.primF)) + '</div></div>';
+    });
+    h += '<div class="nota-c">Ninguém marca (0-0): ' + pcs(M.nada) + '. «Marca primeiro» conta com a hipótese de 0-0.</div>';
+  } else {
+    var ht = M.ht;
+    h += '<div class="sub-t">Ao intervalo</div><div class="bar" aria-hidden="true"><i class="b1" style="width:' + (ht[0] * 100) + '%"></i><i class="bx" style="width:' + (ht[1] * 100) + '%"></i><i class="b2" style="width:' + (ht[2] * 100) + '%"></i></div>' +
+      '<div class="leg"><span>' + C + ' <b>' + pcs(ht[0]) + '</b></span><span>Empate <b>' + pcs(ht[1]) + '</b></span><span>' + F + ' <b>' + pcs(ht[2]) + '</b></span></div>';
+    h += '<div class="sub-t">Golos na 1.ª parte</div><div class="tiles">' + tile('Pelo menos 1', pcs(M.ht05), M.ht05 >= 0.5) + tile('2 ou mais', pcs(M.ht15), M.ht15 >= 0.5) + tile('Nenhum', pcs(1 - M.ht05), M.ht05 < 0.5) + '</div>';
+    h += '<div class="sub-t">Parte com mais golos</div><div class="tiles">' + tile('1.ª parte', pcs(M.parte[0])) + tile('Iguais', pcs(M.parte[1])) + tile('2.ª parte', pcs(M.parte[2]), M.parte[2] > M.parte[0] && M.parte[2] > M.parte[1]) + '</div>';
+    var nomes = [C, 'Empate', F], comb = [];
+    for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) comb.push([M.htft[a][b], a, b]);
+    comb.sort(function (x, y) { return y[0] - x[0]; });
+    h += '<div class="sub-t">Intervalo / final</div>';
+    comb.forEach(function (c) { h += hb(nomes[c[1]] + ' → ' + nomes[c[2]], c[0], c[2] === 0 ? '' : (c[2] === 1 ? 'e' : 'f'), comb[0][0]); });
+    h += '<div class="nota-c">Aproximado: em média 43% dos golos são marcados na 1.ª parte.</div>';
+  }
+  return h;
+}
+function matriz(j) {
+  var G = j.g, n = 6, mx = 0;
+  for (var i = 0; i < n; i++) for (var k = 0; k < n; k++) mx = Math.max(mx, G[i][k]);
+  var h = '<div class="mat" style="grid-template-columns:28px repeat(' + n + ',1fr)"><div class="h" title="' + esc(nome(j.casa)) + ' ↓ / ' + esc(nome(j.fora)) + ' →">⚽</div>';
+  for (k = 0; k < n; k++) h += '<div class="h">' + k + '</div>';
+  for (i = 0; i < n; i++) {
+    h += '<div class="h">' + i + '</div>';
+    for (k = 0; k < n; k++) {
+      var q = G[i][k], a = q / mx;
+      var base = i > k ? '14,138,100' : (i === k ? '120,130,126' : '49,85,200');
+      h += '<div style="background:rgba(' + base + ',' + (0.08 + a * 0.8).toFixed(2) + ');color:' + (a > 0.55 ? '#fff' : 'inherit') + '">' + (q >= 0.005 ? Math.round(q * 100) : '·') + '</div>';
+    }
+  }
+  return h + '</div><div class="nota-c">Linhas: golos do ' + esc(nome(j.casa)) + '; colunas: golos do ' + esc(nome(j.fora)) + '. Números em %.</div>';
+}
+function destaques(js) {
+  var pre = js.filter(function (j) { return estadoJogo(j).st === 'MARCADO' && j.g; });
+  if (pre.length < 3) return '';
+  function melhor(f) { return pre.reduce(function (a, b) { return f(b) > f(a) ? b : a; }); }
+  function par(j) { return esc(nome(j.casa)) + ' – ' + esc(nome(j.fora)); }
+  var L = [];
+  var a = melhor(function (j) { return j.xg[0] + j.xg[1]; }); L.push(['Mais golos', a, dec(a.xg[0] + a.xg[1]) + ' golos']);
+  var b = melhor(function (j) { return -(j.xg[0] + j.xg[1]); }); L.push(['Menos golos', b, dec(b.xg[0] + b.xg[1]) + ' golos']);
+  var c = melhor(function (j) { return Math.max(j.p[0], j.p[2]); }); L.push(['Maior favorito', c, (c.p[0] >= c.p[2] ? esc(nome(c.casa)) : esc(nome(c.fora))) + ' ' + pcs(Math.max(c.p[0], c.p[2]))]);
+  var d = melhor(function (j) { return -Math.abs(j.p[0] - j.p[2]); }); L.push(['Mais equilibrado', d, pcs(d.p[0]) + ' · ' + pcs(d.p[2])]);
+  var e = melhor(function (j) { return j.btts; }); L.push(['Ambas marcam', e, pcs(e.btts)]);
+  var f = melhor(function (j) { return j.g[0][0]; }); L.push(['0-0 mais provável', f, pc(f.g[0][0])]);
+  var h = '<details class="card dest"' + (EST.dest ? ' open' : '') + '><summary>Destaques dos próximos jogos</summary>';
+  L.forEach(function (l) { h += '<div class="l" data-ir="' + l[1].id + '"><span class="k">' + l[0] + '</span><span class="j">' + par(l[1]) + '</span><span class="x">' + l[2] + '</span></div>'; });
+  return h + '</details>';
+}
+function refazCartao(id) {
+  var el = document.querySelector('.jogo[data-j="' + id + '"]'), j = D.jogos.filter(function (x) { return x.id === id; })[0];
+  if (!el || !j) return;
+  var tmp = document.createElement('div'); tmp.innerHTML = cartaoJogo(j); el.replaceWith(tmp.firstChild);
 }
 function renderJogos() {
   var el = document.getElementById('v-jogos');
@@ -290,6 +490,7 @@ function renderJogos() {
   if (!js.length) {
     h += '<div class="card vazio">Não há jogos marcados nos próximos dias' + (EST.comp !== 'todas' ? ' na ' + esc(compNome(EST.comp)) : '') + '.</div>';
   }
+  h += destaques(js);
   var dia = null, grid = false;
   js.forEach(function (j) {
     var d = dt(j.data), k = chaveDia(d);
@@ -339,6 +540,7 @@ function aoVivo() {
     vivoTimer = setTimeout(aoVivo, 60e3);
   });
 }
+document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('dest')) EST.dest = e.target.open; }, true);
 document.addEventListener('visibilitychange', function () { if (!document.hidden && D) aoVivo(); });
 
 // ---------------- Resultados
@@ -374,6 +576,13 @@ function renderResultados() {
       h += '<div class="prev">' + (c.exato ? '<span class="exato">★ Resultado exato</span>' : (c.ok ? '<span class="ok">✓ Certo</span>' : '<span class="nok">✗ Errado</span>')) +
         '<span>A app dava: <b>' + esc(lbl) + '</b> ' + pcs(p[c.esc]) + ' · ' + r.prev.top[0] + '-' + r.prev.top[1] + '</span>' +
         (r.prev.teste ? '<span title="Calculado depois, só com os jogos anteriores">(teste)</span>' : '') + '</div>';
+      if (r.prev.o25 != null && r.prev.xg) {
+        var tg = r.gc + r.gf, mais = tg >= 3, ambas = r.gc > 0 && r.gf > 0;
+        var okO = (r.prev.o25 >= 0.5) === mais, okB = (r.prev.btts >= 0.5) === ambas;
+        h += '<div class="extra"><span>Golos: esperava <b>' + dec(r.prev.xg[0] + r.prev.xg[1]) + '</b>, foram <b>' + tg + '</b></span>' +
+          '<span class="mini ' + (okO ? 'ok' : 'nok') + '">' + (okO ? '✓' : '✗') + ' ' + (r.prev.o25 >= 0.5 ? 'Mais' : 'Menos') + ' de 2,5</span>' +
+          '<span class="mini ' + (okB ? 'ok' : 'nok') + '">' + (okB ? '✓' : '✗') + ' Ambas marcam: ' + (r.prev.btts >= 0.5 ? 'sim' : 'não') + '</span></div>';
+      }
     } else {
       h += '<div class="prev">Sem previsão guardada para este jogo.</div>';
     }
@@ -449,6 +658,15 @@ function renderAcerto() {
       '<p>' + t.ok + ' em ' + t.n + ' jogos. Se escolhesse sempre a equipa da casa acertava em ' + pcs(t.casa / t.n) + '; ao calhas, em 33%.</p></div>';
     h += '<div class="card big"><h2>Resultado exato</h2><div class="n">' + pcs(t.exato / t.n) + ' <small>dos jogos</small></div>' +
       '<p>' + t.exato + ' em ' + t.n + '. Acertar no resultado exato é difícil: o mais provável costuma ter só 10% a 15%.</p></div>';
+    if (t.gn) {
+      var semp = Math.max(t.o25r, t.gn - t.o25r) / t.gn, sempB = Math.max(t.bttsr, t.gn - t.bttsr) / t.gn;
+      h += '<div class="card big"><h2>Golos</h2><div class="tiles" style="margin-top:10px">' +
+        tile('Mais/menos de 2,5', pcs(t.o25 / t.gn), true) + tile('Ambas marcam (sim/não)', pcs(t.btts / t.gn), true) +
+        tile('Golos por jogo', dec(t.gr / t.gn, 2)) + '</div>' +
+        '<p>Acertou no «mais ou menos de 2,5 golos» em ' + t.o25 + ' de ' + t.gn + ' jogos e no «ambas marcam» em ' + t.btts + '. ' +
+        'Dizer sempre o mesmo (o que aconteceu mais vezes) dava ' + pcs(semp) + ' e ' + pcs(sempB) + '. ' +
+        'A app esperava ' + dec(t.gp / t.gn, 2) + ' golos por jogo; houve ' + dec(t.gr / t.gn, 2) + '.</p></div>';
+    }
     h += '<div class="card barras"><h3>Por competição</h3>';
     ORDEM.forEach(function (c) {
       var a = A[c]; if (!a || !a.n) return;
@@ -464,6 +682,7 @@ function renderAcerto() {
     '<p>Cada equipa tem uma força de <b>ataque</b> e de <b>defesa</b>, calculada com os resultados dos últimos 2 anos (os jogos recentes contam mais). Os jogos europeus servem para comparar as ligas entre si.</p>' +
     '<ul><li>Com isso a app calcula os golos esperados de cada equipa (a jogar em casa ajuda) e a probabilidade de cada resultado (0-0, 1-0, 2-1…).</li>' +
     '<li>Somando os resultados dá a % de vitória, empate e derrota. O «palpite» é o mais provável dos três.</li>' +
+    '<li>Os golos totais, os golos de cada equipa, a margem de vitória, a dupla hipótese, «ambas marcam» e quem marca primeiro saem da mesma tabela de resultados. O intervalo é aproximado: em média 43% dos golos são marcados na 1.ª parte.</li>' +
     '<li>As tabelas simulam o resto da época 3000 vezes.</li>' +
     '<li>Não sabe de lesões, castigos nem de quem joga: só olha para os resultados.</li></ul>' +
     '<p>Dados: jogos e resultados da ESPN, atualizados sozinhos várias vezes por dia. Modelo com ' + (M.jogos || '?') + ' jogos.</p></div>';
@@ -487,8 +706,17 @@ document.querySelector('main').addEventListener('click', function (e) {
   if (c) { EST.comp = c.dataset.comp; guarda(); RENDER[EST.vista](); return; }
   var t = e.target.closest('[data-tab]');
   if (t) { EST.tab = t.dataset.tab; guarda(); renderTabelas(); return; }
+  var sb = e.target.closest('[data-sec]');
+  if (sb) { EST.secao[sb.dataset.jid] = sb.dataset.sec; refazCartao(sb.dataset.jid); return; }
+  var ir = e.target.closest('[data-ir]');
+  if (ir) {
+    var alvo = ir.dataset.ir; EST.abertos[alvo] = true; refazCartao(alvo);
+    var cj = document.querySelector('.jogo[data-j="' + alvo + '"]'); if (cj) cj.scrollIntoView({behavior: 'smooth', block: 'start'});
+    return;
+  }
+  if (e.target.closest('.mais')) return;  // tocar dentro do painel aberto não fecha o cartão
   var j = e.target.closest('.jogo[data-j]');
-  if (j) { var id = j.dataset.j; EST.abertos[id] = !EST.abertos[id]; j.classList.toggle('aberto', !!EST.abertos[id]); }
+  if (j) { var id = j.dataset.j; EST.abertos[id] = !EST.abertos[id]; refazCartao(id); }
 });
 
 function arranca(d) {

@@ -51,6 +51,7 @@ LIGAS = [c for c in COMPS if not COMPS[c].get('europa')]
 # log-loss 0,979, RPS 0,200, vencedor certo 53%)
 XI = 0.0015          # peso de um jogo = exp(-XI * dias); meia-vida ≈ 460 dias
 JANELA = 800         # dias de histórico usados
+XI_MU = 0.0015       # o mesmo para os golos médios e a vantagem de casa (testado 0,004-0,015: pior, dez. 2026)
 K_EQUIPA = 3.0       # quanto cada equipa é puxada para a média da sua liga
 K_LIGA = 0.5         # quanto a média de cada liga é puxada para zero
 NOVA = -0.15         # equipas que não estavam na liga na época anterior (promovidas) começam abaixo da média
@@ -189,7 +190,7 @@ def liga_de_equipas(jogos, ate):
     return ult, nova
 
 
-def ajustar(jogos, ate, xi=XI, k_eq=K_EQUIPA, k_liga=K_LIGA, nova_pen=NOVA, iters=120):
+def ajustar(jogos, ate, xi=XI, k_eq=K_EQUIPA, k_liga=K_LIGA, nova_pen=NOVA, iters=120, xi_mu=None):
     """Ajusta o modelo com os jogos terminados antes de `ate`."""
     dados = []
     for m in jogos:
@@ -202,7 +203,8 @@ def ajustar(jogos, ate, xi=XI, k_eq=K_EQUIPA, k_liga=K_LIGA, nova_pen=NOVA, iter
         if idade > JANELA:
             continue
         w = math.exp(-xi * idade)
-        dados.append((m['casa'], m['fora'], m['comp'], m['gc'], m['gf'], w, 0 if m['neutro'] else 1))
+        wm = math.exp(-(XI_MU if xi_mu is None else xi_mu) * idade)
+        dados.append((m['casa'], m['fora'], m['comp'], m['gc'], m['gf'], w, 0 if m['neutro'] else 1, wm))
     liga, nova = liga_de_equipas(jogos, ate)
     equipas = sorted({x[0] for x in dados} | {x[1] for x in dados})
     grupo = {t: liga.get(t, 'outros') for t in equipas}
@@ -219,7 +221,7 @@ def ajustar(jogos, ate, xi=XI, k_eq=K_EQUIPA, k_liga=K_LIGA, nova_pen=NOVA, iter
         # ataque
         g1 = {t: 0.0 for t in equipas}
         h1 = {t: 0.0 for t in equipas}
-        for (c, f, comp, gc, gf, w, hm) in dados:
+        for (c, f, comp, gc, gf, w, hm, wm) in dados:
             lc = math.exp(mu[comp] + hm * home[comp] + att[c] - dfn[f])
             lf = math.exp(mu[comp] + att[f] - dfn[c])
             g1[c] += w * (gc - lc); h1[c] += w * lc
@@ -235,7 +237,7 @@ def ajustar(jogos, ate, xi=XI, k_eq=K_EQUIPA, k_liga=K_LIGA, nova_pen=NOVA, iter
         # defesa
         g1 = {t: 0.0 for t in equipas}
         h1 = {t: 0.0 for t in equipas}
-        for (c, f, comp, gc, gf, w, hm) in dados:
+        for (c, f, comp, gc, gf, w, hm, wm) in dados:
             lc = math.exp(mu[comp] + hm * home[comp] + att[c] - dfn[f])
             lf = math.exp(mu[comp] + att[f] - dfn[c])
             # d/d dfn[f] de (gc*log lc - lc) = -(gc - lc)
@@ -256,14 +258,15 @@ def ajustar(jogos, ate, xi=XI, k_eq=K_EQUIPA, k_liga=K_LIGA, nova_pen=NOVA, iter
         # golos médios e vantagem de jogar em casa de cada competição
         for comp in comps:
             sg = sl = sgh = slh = 0.0
-            for (c, f, cp, gc, gf, w, hm) in dados:
+            for (c, f, cp, gc, gf, w, hm, wm) in dados:
                 if cp != comp:
                     continue
+                # golos médios e vantagem de casa com peso que esquece mais depressa (XI_MU): há épocas com mais golos
                 lc = math.exp(mu[comp] + hm * home[comp] + att[c] - dfn[f])
                 lf = math.exp(mu[comp] + att[f] - dfn[c])
-                sg += w * (gc + gf); sl += w * (lc + lf)
+                sg += wm * (gc + gf); sl += wm * (lc + lf)
                 if hm:
-                    sgh += w * gc; slh += w * lc
+                    sgh += wm * gc; slh += wm * lc
             if sl > 0:
                 mu[comp] += math.log(sg / sl) * 0.9
             if slh > 0:
@@ -275,7 +278,7 @@ def ajustar(jogos, ate, xi=XI, k_eq=K_EQUIPA, k_liga=K_LIGA, nova_pen=NOVA, iter
     melhor = (None, 0.0)
     for rho in [x / 100 for x in range(-20, 6)]:
         ll = 0.0
-        for (c, f, comp, gc, gf, w, hm) in dados:
+        for (c, f, comp, gc, gf, w, hm, wm) in dados:
             if gc > 1 or gf > 1:
                 continue
             lc = math.exp(mu[comp] + hm * home[comp] + att[c] - dfn[f])
@@ -350,7 +353,31 @@ def prever(mod, m):
         'top': [[i, j, r(p)] for p, i, j in res[:6]],
         'o25': r(o25), 'btts': r(btts),
         'cs': [r(sum(g[i][0] for i in range(n))), r(sum(g[0][j] for j in range(n)))],
+        # grelha completa 0-7 × 0-7 (linhas = golos da casa): a app calcula daqui os outros mercados
+        # (golos totais, golos de cada equipa, margem, dupla hipótese…); a última linha/coluna junta 7 ou mais
+        'l': [round(lc, 3), round(lf, 3)],
+        'g': grelha_curta(g),
     }
+
+
+def grelha_curta(g, k=7):
+    n = len(g)
+    out = []
+    for i in range(k + 1):
+        linha = []
+        for j in range(k + 1):
+            ii = range(i, n) if i == k else [i]
+            jj = range(j, n) if j == k else [j]
+            linha.append(round(sum(g[a][b] for a in ii for b in jj), 4))
+        out.append(linha)
+    return out
+
+
+def para_registo(pv, quando, teste=False):
+    r = {'p': pv['p'], 'top': pv['top'][0], 'xg': pv['xg'], 'o25': pv['o25'], 'btts': pv['btts'], 'quando': quando}
+    if teste:
+        r['teste'] = 1
+    return r
 
 
 # ---------------------------------------------------------------- classificações
@@ -462,7 +489,7 @@ def teste_historico(jogos, desde):
             mod = ajustar(jogos, d)
             for m in alvo:
                 pv = prever(mod, m)
-                out[m['id']] = {'p': pv['p'], 'top': pv['top'][:1][0], 'xg': pv['xg'], 'quando': d.strftime('%Y-%m-%d'), 'teste': 1}
+                out[m['id']] = para_registo(pv, d.strftime('%Y-%m-%d'), teste=True)
             print(f'  teste {d:%Y-%m-%d}: {len(alvo)} jogos', file=sys.stderr)
         d = prox
     return out
@@ -477,13 +504,23 @@ def resumo_acerto(registo, jogos_id):
         ok, real, brier = pontuar(r['p'], m['gc'], m['gf'])
         exato = r['top'][0] == m['gc'] and r['top'][1] == m['gf']
         for chave in ('todos', m['comp']):
-            a = por.setdefault(chave, {'n': 0, 'ok': 0, 'exato': 0, 'brier': 0.0, 'casa': 0, 'nt': 0, 'okt': 0})
+            a = por.setdefault(chave, {'n': 0, 'ok': 0, 'exato': 0, 'brier': 0.0, 'casa': 0, 'nt': 0, 'okt': 0,
+                                       'gn': 0, 'o25': 0, 'btts': 0, 'o25r': 0, 'bttsr': 0, 'gp': 0.0, 'gr': 0})
             a['n'] += 1; a['ok'] += ok; a['exato'] += exato; a['brier'] += brier
             a['casa'] += (real == 0)
             if not r.get('teste'):
                 a['nt'] += 1; a['okt'] += ok
+            if 'o25' in r and 'btts' in r:
+                tot = m['gc'] + m['gf']
+                mais, ambas = tot >= 3, m['gc'] > 0 and m['gf'] > 0
+                a['gn'] += 1
+                a['o25'] += (r['o25'] >= 0.5) == mais          # acertou no «mais/menos de 2,5»
+                a['btts'] += (r['btts'] >= 0.5) == ambas       # acertou no «ambas marcam: sim/não»
+                a['o25r'] += mais; a['bttsr'] += ambas         # quantos jogos tiveram mesmo +2,5 / ambas marcaram
+                a['gp'] += r['xg'][0] + r['xg'][1]; a['gr'] += tot
     for a in por.values():
         a['brier'] = round(a['brier'] / a['n'], 4)
+        a['gp'] = round(a['gp'], 1)
     return por
 
 
@@ -543,10 +580,10 @@ def main():
             j['gc'], j['gf'], j['min'] = m.get('gc'), m.get('gf'), m.get('min', '')
         saida_jogos.append(j)
         if m['st'] == 'MARCADO':
-            registo[m['id']] = {'p': pv['p'], 'top': pv['top'][0], 'xg': pv['xg'], 'quando': hoje.strftime('%Y-%m-%d %H:%M')}
+            registo[m['id']] = para_registo(pv, hoje.strftime('%Y-%m-%d %H:%M'))
         elif m['st'] == 'LIVE' and m['id'] not in registo:
             # já tinha começado na 1.ª vez que a app o viu: o modelo não usa o próprio jogo, mas fica marcado como teste
-            registo[m['id']] = {'p': pv['p'], 'top': pv['top'][0], 'xg': pv['xg'], 'quando': hoje.strftime('%Y-%m-%d %H:%M'), 'teste': 1}
+            registo[m['id']] = para_registo(pv, hoje.strftime('%Y-%m-%d %H:%M'), teste=True)
 
     jogos_id = {m['id']: m for m in jogos}
     # resultados recentes (com a previsão do registo)
@@ -559,7 +596,8 @@ def main():
         r = registo.get(m['id'])
         recentes.append({'id': m['id'], 'comp': m['comp'], 'data': m['data'], 'casa': m['casa'], 'fora': m['fora'],
                          'gc': m['gc'], 'gf': m['gf'], 'st': m['st'],
-                         'prev': ({'p': r['p'], 'top': r['top'], 'teste': r.get('teste', 0)} if r else None)})
+                         'prev': ({'p': r['p'], 'top': r['top'], 'teste': r.get('teste', 0), 'xg': r.get('xg'),
+                                   'o25': r.get('o25'), 'btts': r.get('btts')} if r else None)})
 
     # classificações simuladas
     tabelas = {}

@@ -79,6 +79,40 @@ def main():
                 pg.locator('#v-jogos .jogo').first.click()
                 if not pg.locator('#v-jogos .jogo.aberto .scores div').count():
                     erro(f'{nome}: o cartão não abre')
+                # as 4 partes do cartão aberto (V2: mais previsões)
+                cart = '#v-jogos .jogo.aberto'
+                for sec, texto in (('golos', 'Mais ou menos golos'), ('equipas', 'Marca primeiro'), ('intervalo', 'Intervalo / final'), ('resultado', 'Margem de vitória')):
+                    pg.locator(f'{cart} [data-sec="{sec}"]').click()
+                    if not pg.locator(cart).count():
+                        erro(f'{nome}: o cartão fechou ao mudar para {sec}')
+                        break
+                    t = pg.locator(cart).text_content()
+                    if texto not in t:
+                        erro(f'{nome}: parte {sec} sem «{texto}»')
+                    if sec == 'golos':
+                        pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-golos.png'))
+                    if sec == 'intervalo' and nome == 'tel':
+                        pg.locator(cart).screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-intervalo.png'))
+                    if sec == 'equipas' and nome == 'tel':
+                        pg.locator(cart).screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-equipas.png'))
+                # contas do browser: distribuições a somar 100%
+                somas = pg.evaluate('''() => D.jogos.map(j => { var M = mercados(j);
+                    return [M.tot.reduce((a, b) => a + b, 0), M.hd.reduce((a, b) => a + b, 0), M.ht[0] + M.ht[1] + M.ht[2],
+                            M.htft.flat().reduce((a, b) => a + b, 0), M.parte[0] + M.parte[1] + M.parte[2],
+                            M.primC + M.primF + M.nada, Math.abs(M.over(2.5) - j.o25)]; })''')
+                for i, sm in enumerate(somas):
+                    if any(abs(x - 1) > 0.01 for x in sm[:6]) or sm[6] > 0.01:
+                        erro(f'{nome}: jogo {D["jogos"][i]["id"]}: contas dos mercados não batem {sm}')
+                        break
+                # destaques: tocar num abre esse jogo
+                if pg.locator('#v-jogos details.dest').count():
+                    pg.locator('#v-jogos details.dest summary').click()
+                    alvo = pg.locator('#v-jogos details.dest [data-ir]').first.get_attribute('data-ir')
+                    pg.locator('#v-jogos details.dest [data-ir]').first.click()
+                    if not pg.locator(f'#v-jogos .jogo.aberto[data-j="{alvo}"]').count():
+                        erro(f'{nome}: o destaque não abre o jogo')
+                # fechar: tocar no topo do cartão
+                pg.locator(f'{cart} .meta').first.click()
             pg.screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-jogos.png'))
             # filtros
             for c in ['todas'] + [k for k in D['comps']]:
@@ -91,6 +125,8 @@ def main():
             # resultados
             pg.locator('#tabs [data-v="resultados"]').click()
             nr = pg.locator('#v-resultados .res').count()
+            if any(r.get('prev') and r['prev'].get('o25') is not None for r in D['recentes']) and not pg.locator('#v-resultados .res .extra').count():
+                erro(f'{nome}: resultados sem a linha dos golos')
             print(f'  resultados: {nr}')
             if nr != len(D['recentes']):
                 erro(f'{nome}: {nr} resultados, esperava {len(D["recentes"])}')
