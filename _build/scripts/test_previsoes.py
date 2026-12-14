@@ -156,6 +156,47 @@ def main():
                     pg.locator(f'{c2} [data-sec="resultado"]').click()
                     pg.locator(f'{c2} .meta').first.click()
                     pg.locator('#v-jogos .jogo').first.click()
+                # aposta múltipla: a melhor combinação (comparada com todas as combinações em 6 jogos) e a barra
+                if any(j.get('od') for j in D['jogos']):
+                    mc = pg.evaluate("""() => {
+                      var js = D.jogos.filter(j => j.od && estadoJogo(j).st === 'MARCADO').slice(0, 6), out = [];
+                      [[1.8, 2], [3, 3], [15, 3], [40, 3], [40, 6]].forEach(function (c) {
+                        [false, true].forEach(function (casa) {
+                          var r = multCalc(js, c[0], c[1], false, casa), k = casa ? 'q' : 'p';
+                          var P = r.legs.reduce((a, l) => a * l[k], 1), O = r.legs.reduce((a, l) => a * l.o, 1), best = 0;
+                          var ls = js.map(j => mercadosOddsJ(j).filter(m => m[1] > 1.01 && m[1] <= 10 && m[2] - m[3] <= 0.10));
+                          (function rec(i, o, pp, n) {
+                            if (i === ls.length) { if (n > 0 && o >= c[0] - 1e-9 && pp > best) best = pp; return; }
+                            rec(i + 1, o, pp, n);
+                            if (n < c[1]) ls[i].forEach(m => rec(i + 1, o * m[1], pp * m[casa ? 3 : 2], n + 1));
+                          })(0, 1, 1, 0);
+                          out.push([c[0], c[1], casa, r.legs.length, O, P, best]);
+                        });
+                      });
+                      return out; }""")
+                    for alvo, mx, casa, n, O, P, best in mc:
+                        if n and (O < alvo - 1e-6 or n > mx):
+                            erro(f'{nome}: múltipla odd {alvo} até {mx}: odd {O:.2f} com {n} jogos')
+                        if best and P < best * 0.999:
+                            erro(f'{nome}: múltipla odd {alvo} até {mx} ({"casa" if casa else "app"}): {P:.4f}, mas havia {best:.4f}')
+                    pg.locator('details.mult summary').click()
+                    for v, nn in (('0', None), ('130', None)):
+                        pg.locator('#m-odd').fill(v)
+                        pg.wait_for_timeout(150)
+                        alvo = float(pg.locator('#m-odd-v').inner_text().replace(',', '.'))
+                        tot = pg.locator('#m-res .m-tot .x').first.inner_text() if pg.locator('#m-res .m-tot').count() else None
+                        if tot is None or float(tot.replace(',', '.')) < alvo - 0.01:
+                            erro(f'{nome}: barra da múltipla: odd {alvo}, total {tot}')
+                    n0 = pg.locator('#m-res .m-leg').count()
+                    pg.locator('#m-res [data-mx]').first.click()
+                    if 'Repor' not in pg.locator('#m-res').inner_text():
+                        erro(f'{nome}: tirar um jogo da múltipla não funciona')
+                    pg.locator('#m-res [data-mrep]').click()
+                    pg.locator('[data-mpor="casa"]').click()
+                    pg.locator('[data-mpor="app"]').click()
+                    if nome == 'tel':
+                        pg.locator('details.mult').screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-multipla.png'))
+                    pg.locator('details.mult summary').click()
                 # «ganhou?» igual no Python e na app
                 sys.path.insert(0, os.path.join(RAIZ, 'scripts'))
                 import previsoes as PV

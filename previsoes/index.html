@@ -234,6 +234,39 @@ table.ou td.on{color:var(--accent);font-weight:700}
 .btn svg{width:15px;height:15px}
 /* destaques */
 .dest{padding:2px 14px;margin:12px 0 4px}
+/* aposta múltipla (V5) */
+.mult{padding:2px 14px 4px;margin:8px 0 4px}
+.mult summary{list-style:none;cursor:pointer;padding:11px 0;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.mult summary::-webkit-details-marker{display:none}
+.mult summary::after{content:"▾";color:var(--faint)}
+.mult[open] summary::after{content:"▴"}
+.mult summary small{font-weight:500;color:var(--faint);font-size:12px;margin-left:auto;margin-right:8px}
+.m-alvo{display:flex;align-items:baseline;justify-content:space-between;margin-top:4px}
+.m-alvo span{font-size:13px;color:var(--muted);font-weight:600}
+.m-alvo b{font:800 30px Sora,sans-serif;color:var(--accent)}
+input.m-range{width:100%;margin:8px 0 2px;accent-color:var(--accent);height:28px;cursor:pointer}
+.m-esc{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-bottom:8px}
+.m-op{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.m-op .k{font-size:12.5px;color:var(--muted);font-weight:600;margin-right:2px}
+.m-op button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.m-op button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.m-op button.on{color:#0D1210}}
+.m-leg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.m-leg .q{font-size:11.5px;color:var(--faint)}
+.m-leg .j{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.m-leg .a{font-size:13.5px;font-weight:700}
+.m-leg .a small{font-weight:500;color:var(--muted)}
+.m-leg .o{font:800 16px Sora,sans-serif;text-align:right}
+.m-leg .o small{display:block;font:600 11px Inter,sans-serif;color:var(--muted)}
+.m-leg button{border:0;background:var(--soft);color:var(--muted);border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:13px}
+.m-tot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
+.m-tot>div{background:var(--soft);border-radius:12px;padding:8px 10px}
+.m-tot .k{font-size:11.5px;color:var(--muted);font-weight:600}
+.m-tot .x{font:800 18px Sora,sans-serif}
+.m-tot .on{background:var(--accent-weak)}
+.m-tot .on .x{color:var(--accent)}
+.m-nota{font-size:12px;color:var(--muted);margin:8px 0}
+.m-acoes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
 .dest .l{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:13px}
 .dest .l .k{color:var(--muted);font-size:12px;min-width:118px}
 .dest .l .j{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -445,13 +478,14 @@ table.cl tr.zfim td{border-bottom:2px solid var(--zf,var(--line))}
 <script>
 // ============ App de previsões V3 · lê dados.json e evolucao.json (escritos pela GitHub Action, scripts/previsoes.py)
 var D = null, EVOL = null;
-var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false};
+var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false, mult: false, mOdd: 5, mMax: 5, mVal: false, mPor: 'app', mFora: {}};
 try {
   var g = JSON.parse(localStorage.getItem('prev-estado') || '{}');
-  ['comp', 'tab', 'vista', 'simC', 'simF', 'corr'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; });
+  ['comp', 'tab', 'vista', 'simC', 'simF', 'corr', 'mOdd', 'mMax', 'mPor'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; });
+  if (g.mVal != null) EST.mVal = !!g.mVal;
   if (g.simN != null) EST.simN = !!g.simN;
 } catch (e) {}
-function guarda() { try { localStorage.setItem('prev-estado', JSON.stringify({comp: EST.comp, tab: EST.tab, vista: EST.vista, simC: EST.simC, simF: EST.simF, simN: EST.simN, corr: EST.corr})); } catch (e) {} }
+function guarda() { try { localStorage.setItem('prev-estado', JSON.stringify({comp: EST.comp, tab: EST.tab, vista: EST.vista, simC: EST.simC, simF: EST.simF, simN: EST.simN, corr: EST.corr, mOdd: EST.mOdd, mMax: EST.mMax, mVal: EST.mVal, mPor: EST.mPor})); } catch (e) {} }
 var FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('prev-fav') || '[]') || []; } catch (e) { FAV = []; }
 function eFav(t) { return FAV.indexOf(String(t)) >= 0; }
@@ -843,6 +877,107 @@ function refazCartao(id) {
   if (!el || !j) return;
   var tmp = document.createElement('div'); tmp.innerHTML = cartaoJogo(j); el.replaceWith(tmp.firstChild);
 }
+// ---------------- Aposta múltipla (V5): escolhe a combinação com mais hipóteses de acertar (pela app) que chega à odd pedida
+var MULT_MIN = 1.5, MULT_MAX = 100, MULT_PASSOS = 200, MULT_MAXJ = [2, 3, 4, 5, 6, 8, 10];
+function mOddDe(v) { var o = Math.exp(Math.log(MULT_MIN) + (Math.log(MULT_MAX) - Math.log(MULT_MIN)) * v / MULT_PASSOS); return o < 3 ? Math.round(o * 20) / 20 : (o < 10 ? Math.round(o * 10) / 10 : (o < 30 ? Math.round(o) : Math.round(o / 5) * 5)); }
+function mPosDe(o) { return Math.round((Math.log(o) - Math.log(MULT_MIN)) / (Math.log(MULT_MAX) - Math.log(MULT_MIN)) * MULT_PASSOS); }
+function mercadosOddsJ(j) {
+  // igual a mercados_odds() no previsoes.py: [código, odd, a nossa prob., prob. da casa sem margem]
+  var o = j.od; if (!o) return [];
+  var g = j.g, n = g.length, p = j.p, out;
+  function par(a, b) { var s2 = 1 / a + 1 / b; return [(1 / a) / s2, (1 / b) / s2]; }
+  function soma(f) { var t = 0; for (var i = 0; i < n; i++) for (var k = 0; k < n; k++) if (f(i, k)) t += g[i][k]; return t; }
+  var inv = [1 / o.h, 1 / o.d, 1 / o.a], s = inv[0] + inv[1] + inv[2];
+  out = [['1', o.h, p[0], inv[0] / s], ['X', o.d, p[1], inv[1] / s], ['2', o.a, p[2], inv[2] / s]];
+  if (o.tl) { var L = o.tl, pm = soma(function (i, k) { return i + k > L; }), q = par(o.to, o.tu); out.push(['O' + L, o.to, pm, q[0]], ['U' + L, o.tu, 1 - pm, q[1]]); }
+  if (o.sl != null) { var S = o.sl, ph = soma(function (i, k) { return i + S > k; }), qh = par(o.sh, o.sa); out.push(['H' + (S > 0 ? '+' : '') + S, o.sh, ph, qh[0]], ['A' + (-S > 0 ? '+' : '') + (-S), o.sa, 1 - ph, qh[1]]); }
+  return out;
+}
+function multCalc(js, alvo, maxJ, soValor, porCasa) {
+  // Cada jogo dá no máximo uma aposta. Minimiza −Σ log(prob.) com Σ log(odd) ≥ log(alvo) e no máximo maxJ jogos
+  // (mochila com escolha múltipla, em 1/500 de log). 1.ª volta com folga (cada odd arredondada para baixo perde
+  // menos de 1/500): se a melhor combinação chega mesmo à odd pedida, é a melhor de todas; senão, 2.ª volta
+  // sem folga (a odd nunca fica abaixo da pedida).
+  var U = 500, G0 = Math.ceil(Math.log(alvo) * U - 1e-9), K = maxJ, INF = 1e18;
+  var jogos = [];
+  js.forEach(function (j) {
+    if (!j.od || estadoJogo(j).st !== 'MARCADO' || EST.mFora[j.id]) return;
+    var ls = mercadosOddsJ(j).filter(function (m) { return m[1] > 1.01 && m[1] <= 10 && m[2] - m[3] <= 0.10 && (!soValor || m[2] * m[1] > 1); });
+    if (ls.length) jogos.push({j: j, ls: ls});
+  });
+  function volta(G) {
+    G = Math.max(0, G); var W = G + 1;
+    var dp = new Float64Array((K + 1) * W).fill(INF); dp[0] = 0;
+    var hist = [];
+    jogos.forEach(function (x) {
+      var nd = dp.slice(), ch = new Int16Array((K + 1) * W).fill(-1), pg = new Int16Array((K + 1) * W);
+      x.ls.forEach(function (m, li) {
+        var ga = Math.floor(Math.log(m[1]) * U + 1e-9), co = -Math.log(porCasa ? m[3] : m[2]);
+        for (var k = 0; k < K; k++) for (var gg = 0; gg < W; gg++) {
+          var v = dp[k * W + gg]; if (v >= INF) continue;
+          var ng = Math.min(G, gg + ga), idx = (k + 1) * W + ng;
+          if (v + co < nd[idx] - 1e-12) { nd[idx] = v + co; ch[idx] = li; pg[idx] = gg; }
+        }
+      });
+      hist.push({ch: ch, pg: pg}); dp = nd;
+    });
+    var best = -1, bv = INF;
+    for (var k = 1; k <= K; k++) if (dp[k * W + G] < bv - 1e-12) { bv = dp[k * W + G]; best = k; }
+    if (best < 0) return [];
+    var legs = [], k2 = best, g2 = G;
+    for (var i = jogos.length - 1; i >= 0 && k2 > 0; i--) {
+      var idx = k2 * W + g2, c = hist[i].ch[idx];
+      if (c >= 0) { var m = jogos[i].ls[c]; legs.push({j: jogos[i].j, m: m[0], o: m[1], p: m[2], q: m[3]}); g2 = hist[i].pg[idx]; k2--; }
+    }
+    return legs;
+  }
+  function chega(ls) { return ls.length && ls.reduce(function (a, l) { return a * l.o; }, 1) >= alvo - 1e-9; }
+  var legs = volta(G0 - K - 1);
+  if (!chega(legs)) legs = volta(G0);
+  legs.sort(function (a, b) { return dt(a.j.data) - dt(b.j.data); });
+  return {legs: legs, n: jogos.length};
+}
+function multJogos() {
+  return D.jogos.filter(function (j) { return passaFiltro(j) && (EST.dia === 'todos' || chaveDia(dt(j.data)) === EST.dia); });
+}
+function multHtml() {
+  var n = multJogos().filter(function (j) { return j.od && estadoJogo(j).st === 'MARCADO'; }).length;
+  if (!n) return '';
+  var h = '<details class="card mult"' + (EST.mult ? ' open' : '') + '><summary>🧮 Aposta múltipla<small>' + n + ' jogos com odds</small></summary>';
+  h += '<div class="m-alvo"><span>Odd mínima que queres</span><b id="m-odd-v">' + oddTxt(EST.mOdd) + '</b></div>' +
+    '<input type="range" class="m-range" id="m-odd" min="0" max="' + MULT_PASSOS + '" step="1" value="' + mPosDe(EST.mOdd) + '" aria-label="Odd mínima">' +
+    '<div class="m-esc"><span>' + oddTxt(MULT_MIN) + '</span><span>5</span><span>20</span><span>' + MULT_MAX + '</span></div>';
+  h += '<div class="m-op"><span class="k">Até</span>' + MULT_MAXJ.map(function (k) { return '<button data-mmax="' + k + '"' + (EST.mMax === k ? ' class="on"' : '') + '>' + k + '</button>'; }).join('') + '<span class="k">jogos</span></div>';
+  h += '<div class="m-op"><span class="k">Contar com a % da</span><button data-mpor="app"' + (EST.mPor !== 'casa' ? ' class="on"' : '') + '>App</button><button data-mpor="casa"' + (EST.mPor === 'casa' ? ' class="on"' : '') + '>Casa de apostas</button></div>';
+  h += '<div class="m-op"><button data-mval="1"' + (EST.mVal ? ' class="on"' : '') + '>' + (EST.mVal ? '✓ ' : '') + 'Só apostas com boa relação</button></div>';
+  h += '<div id="m-res">' + multRes() + '</div></details>';
+  return h;
+}
+function multRes() {
+  var r = multCalc(multJogos(), EST.mOdd, EST.mMax, EST.mVal, EST.mPor === 'casa'), L = r.legs, nf = Object.keys(EST.mFora).length;
+  var h = '<div class="m-nota">Usa os ' + r.n + ' jogos que ainda não começaram dos filtros de cima (competição e dia).' + (nf ? ' <a href="#" data-mrep="1">Repor ' + nf + (nf === 1 ? ' jogo tirado' : ' jogos tirados') + '</a>' : '') + '</div>';
+  if (!L.length) return h + '<div class="m-nota"><b>Não dá para chegar a ' + oddTxt(EST.mOdd) + ' com até ' + EST.mMax + ' jogos.</b> Aumenta o número de jogos, baixa a odd ou tira o filtro «Só apostas com boa relação».</div>';
+  var O = 1, P = 1, Q = 1;
+  L.forEach(function (l) { O *= l.o; P *= l.p; Q *= l.q; });
+  L.forEach(function (l) {
+    h += '<div class="m-leg"><div><div class="q">' + esc(nomeDia(dt(l.j.data))) + ' ' + fHora.format(dt(l.j.data)) + ' · ' + esc(compNome(l.j.comp)) + '</div>' +
+      '<div class="j" data-ir="' + l.j.id + '">' + esc(nome(l.j.casa)) + ' – ' + esc(nome(l.j.fora)) + '</div>' +
+      '<div class="a">' + esc(apostaTxt(l.m, l.j.casa, l.j.fora)) + ' <small>' + pcs(l.p) + '</small></div></div>' +
+      '<div class="o">' + oddTxt(l.o) + '</div><button data-mx="' + l.j.id + '" title="Tirar este jogo" aria-label="Tirar este jogo">✕</button></div>';
+  });
+  h += '<div class="m-tot"><div class="on"><div class="k">Odd total</div><div class="x">' + oddTxt(O) + '</div></div>' +
+    '<div><div class="k">Hipótese (app)</div><div class="x">' + pc(P, P < 0.1 ? 1 : 0) + '</div></div>' +
+    '<div><div class="k">Hipótese (casa)</div><div class="x">' + pc(Q, Q < 0.1 ? 1 : 0) + '</div></div></div>';
+  h += '<div class="m-nota">' + L.length + (L.length === 1 ? ' jogo' : ' jogos') + ' · com 10 € recebes <b>' + dec(10 * O, 2) + ' €</b> se acertares em todos. ' +
+    'Entre todas as combinações, esta é a que tem mais hipóteses de acertar (pela % da ' + (EST.mPor === 'casa' ? 'casa de apostas' : 'app') + ') com pelo menos esta odd; toca em ✕ para tirar um jogo. ' +
+    'No teste com 2298 jogos a % da casa acertou mais do que a da app, por isso a hipótese da casa é a mais realista. ' +
+    'Cada jogo a mais junta a margem da casa (cerca de 6% por jogo), por isso as múltiplas grandes perdem mais. Aposta só o que podes perder.</div>';
+  h += '<div class="m-acoes"><button class="btn" data-mshare="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>Partilhar</button></div>';
+  MULT_ULT = {legs: L, O: O, P: P};
+  return h;
+}
+var MULT_ULT = null;
+function multAtualiza() { var el = document.getElementById('m-res'); if (el) el.innerHTML = multRes(); }
 function renderJogos() {
   var el = document.getElementById('v-jogos');
   var porComp = D.jogos.filter(function (j) { return passaFiltro(j); });
@@ -864,7 +999,7 @@ function renderJogos() {
   if (!js.length) {
     h += '<div class="card vazio">' + (EST.comp === 'fav' ? 'As tuas equipas não jogam nos próximos dias.' : 'Não há jogos marcados nos próximos dias' + (EST.comp !== 'todas' ? ' na ' + esc(compNome(EST.comp)) : '') + '.') + '</div>';
   } else {
-    h += heroi(js) + destaques(js);
+    h += heroi(js) + destaques(js) + multHtml();
   }
   var dia = null, comp = null, grid = false;
   js.forEach(function (j) {
@@ -928,7 +1063,11 @@ function aoVivo() {
     vivoTimer = setTimeout(aoVivo, 60e3);
   });
 }
-document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('dest')) EST.dest = e.target.open; }, true);
+document.addEventListener('toggle', function (e) {
+  if (!e.target.classList) return;
+  if (e.target.classList.contains('dest')) EST.dest = e.target.open;
+  if (e.target.classList.contains('mult')) EST.mult = e.target.open;
+}, true);
 document.addEventListener('visibilitychange', function () { if (!document.hidden && D) aoVivo(); });
 
 // ---------------- Resultados
@@ -1472,6 +1611,25 @@ function irPara(alvo) {
 }
 function cliques(e) {
   var fe = e.target.closest('[data-fechar]'); if (fe) { fechaEquipa(); return; }
+  var mm = e.target.closest('[data-mmax]');
+  if (mm) { EST.mMax = +mm.dataset.mmax; guarda(); mm.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === mm); }); multAtualiza(); return; }
+  var mp = e.target.closest('[data-mpor]');
+  if (mp) { EST.mPor = mp.dataset.mpor; guarda(); mp.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === mp); }); multAtualiza(); return; }
+  var mv = e.target.closest('[data-mval]');
+  if (mv) { EST.mVal = !EST.mVal; guarda(); mv.classList.toggle('on', EST.mVal); mv.textContent = (EST.mVal ? '✓ ' : '') + 'Só apostas com boa relação'; multAtualiza(); return; }
+  var mx = e.target.closest('[data-mx]');
+  if (mx) { EST.mFora[mx.dataset.mx] = 1; multAtualiza(); return; }
+  var mr = e.target.closest('[data-mrep]');
+  if (mr) { e.preventDefault(); EST.mFora = {}; multAtualiza(); return; }
+  var ms = e.target.closest('[data-mshare]');
+  if (ms && MULT_ULT) {
+    var tx = 'Aposta múltipla (odd ' + oddTxt(MULT_ULT.O) + ', a app dá ' + pc(MULT_ULT.P, 1) + '):\n' + MULT_ULT.legs.map(function (l) {
+      return '• ' + nome(l.j.casa) + ' – ' + nome(l.j.fora) + ': ' + apostaTxt(l.m, l.j.casa, l.j.fora) + ' @ ' + oddTxt(l.o);
+    }).join('\n') + '\n' + URL_APP;
+    if (navigator.share) navigator.share({text: tx}).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(tx).then(function () { aviso('Múltipla copiada'); }, function () { aviso('Não deu para copiar'); });
+    return;
+  }
   var fv = e.target.closest('[data-fav]');
   if (fv) { trocaFav(fv.dataset.fav); fv.classList.toggle('on', eFav(fv.dataset.fav)); fv.textContent = eFav(fv.dataset.fav) ? '★ A seguir' : '☆ Seguir'; RENDER[EST.vista](); return; }
   var sm = e.target.closest('[data-sim]');
@@ -1501,7 +1659,13 @@ function cliques(e) {
 }
 document.querySelector('main').addEventListener('click', cliques);
 document.getElementById('folha').addEventListener('click', cliques);
-document.querySelector('main').addEventListener('input', function (e) { if (e.target.id === 'busca') procura(e.target.value); });
+document.querySelector('main').addEventListener('input', function (e) {
+  if (e.target.id === 'busca') procura(e.target.value);
+  if (e.target.id === 'm-odd') {
+    EST.mOdd = mOddDe(+e.target.value); document.getElementById('m-odd-v').textContent = oddTxt(EST.mOdd);
+    clearTimeout(multAtualiza._t); multAtualiza._t = setTimeout(function () { guarda(); multAtualiza(); }, 40);
+  }
+});
 document.querySelector('main').addEventListener('change', function (e) {
   if (e.target.id === 'ff-c' || e.target.id === 'ff-f') {
     EST[e.target.id === 'ff-c' ? 'simC' : 'simF'] = e.target.value;

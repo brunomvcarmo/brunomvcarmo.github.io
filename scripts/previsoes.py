@@ -881,6 +881,7 @@ def main():
         if ap:
             j['ap'] = ap
             j['casa_ap'] = m['odds']['casa']
+            j['od'] = {k: v for k, v in m['odds'].items() if k != 'casa'}   # todas as odds (para a aposta múltipla)
         elif m['st'] == 'LIVE' and registo.get(m['id'], {}).get('ap'):
             j['ap'] = registo[m['id']]['ap']   # já começou: ficam as apostas de antes do jogo
         if m['st'] == 'LIVE':
