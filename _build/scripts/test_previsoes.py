@@ -198,7 +198,7 @@ def main():
                     pg.locator('[data-mmax="20"]').click()
                     pg.locator('[data-momax="1.5"]').click()
                     pg.wait_for_timeout(300)
-                    os_ = [float(x.replace(',', '.')) for x in pg.locator('#m-res .m-leg .o').all_inner_texts()]
+                    os_ = [float(x.replace('≈', '').replace(',', '.')) for x in pg.locator('#m-res .m-leg .o').all_inner_texts()]
                     if any(o > 1.5 for o in os_) or len(os_) > 20:
                         erro(f'{nome}: «odd de cada jogo até 1,50» não respeitado: {os_}')
                     pg.locator('[data-momax="0"]').click()
@@ -222,9 +222,14 @@ def main():
                         if not pg.locator('#r-box .r-capa').count():
                             erro(f'{nome}: raspadinha {odd} sem camada para raspar'); continue
                         o = float(pg.locator('#r-box .r-topo b').inner_text().replace('.', '').replace(',', '.'))
-                        nl = pg.locator('#r-box .m-leg').count()
-                        if o < odd or nl > 20:
-                            erro(f'{nome}: raspadinha {odd}: odd {o} com {nl} jogos')
+                        if pg.locator('#r-box .r-leg').count():
+                            erro(f'{nome}: raspadinha {odd}: as apostas aparecem antes de raspar')
+                        pg.locator('#r-box [data-rrev]').click(); pg.wait_for_timeout(600)
+                        nl = pg.locator('#r-box .r-leg').count()
+                        om = max(float(x.replace('≈', '').replace(',', '.')) for x in pg.locator('#r-box .r-leg em').all_inner_texts()) if nl else 99
+                        if o < odd or nl < 3 or nl > 40 or om > 2:
+                            erro(f'{nome}: raspadinha {odd}: odd {o} com {nl} jogos (odd máxima de cada {om})')
+                    pg.locator('[data-rnova]').click(); pg.wait_for_timeout(400)
                     pg.locator('.raspa').scroll_into_view_if_needed()
                     bx = pg.locator('#r-box .r-capa').bounding_box()
                     pg.mouse.move(bx['x'] + 10, bx['y'] + 10); pg.mouse.down()
@@ -232,7 +237,7 @@ def main():
                         pg.mouse.move(bx['x'] + 10, bx['y'] + yy, steps=2)
                         pg.mouse.move(bx['x'] + bx['width'] - 10, bx['y'] + yy, steps=4)
                     pg.mouse.up(); pg.wait_for_timeout(600)
-                    if pg.locator('#r-box .r-capa').count():
+                    if pg.locator('#r-box .r-capa').count() or not pg.locator('#r-box .r-leg').count():
                         erro(f'{nome}: raspar a raspadinha não a revela')
                     if nome == 'tel':
                         pg.locator('.raspa').screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-raspadinha.png'))
@@ -244,7 +249,7 @@ def main():
                 # «ganhou?» igual no Python e na app
                 sys.path.insert(0, os.path.join(RAIZ, 'scripts'))
                 import previsoes as PV
-                casos = [(c, gc, gf) for c in ('1', 'X', '2', 'O2.5', 'U2.5', 'O3.5', 'H+0.5', 'H-1.5', 'A+0.5', 'A-0.5', 'A+1.5', 'H-2.5')
+                casos = [(c, gc, gf) for c in ('1', 'X', '2', '1X', 'X2', '12', 'O2.5', 'U2.5', 'O3.5', 'H+0.5', 'H-1.5', 'A+0.5', 'A-0.5', 'A+1.5', 'H-2.5')
                          for gc in range(4) for gf in range(4)]
                 js = pg.evaluate('cs => cs.map(c => apostaGanha(c[0], c[1], c[2]))', casos)
                 if js != [bool(PV.aposta_ganha(*c)) for c in casos]:

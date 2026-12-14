@@ -260,7 +260,9 @@ def ler_odds(od):
 
 
 def aposta_ganha(cod, gc, gf):
-    """Ganhou? Códigos: 1 · X · 2 · O2.5 / U2.5 (mais/menos golos) · H-1.5 / A+0.5 (handicap da casa / de fora)."""
+    """Ganhou? Códigos: 1 · X · 2 · 1X / X2 / 12 (dupla hipótese) · O2.5 / U2.5 (mais/menos golos) · H-1.5 / A+0.5 (handicap)."""
+    if cod in ('1X', 'X2', '12'):
+        return any(aposta_ganha(c, gc, gf) for c in cod)
     if cod == '1':
         return gc > gf
     if cod == 'X':

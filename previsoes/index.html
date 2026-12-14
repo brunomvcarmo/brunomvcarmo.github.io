@@ -245,7 +245,14 @@ table.ou td.on{color:var(--accent);font-weight:700}
 .m-bar em{font-style:normal;font-weight:700;text-align:right}
 .r-vazio{background:var(--soft);border-radius:14px;padding:22px 12px;text-align:center;color:var(--muted);font-size:13px;margin:8px 0}
 .r-card{position:relative;border-radius:16px;overflow:hidden;margin:8px 0;border:2px dashed var(--line)}
-.r-in{padding:4px 12px 2px}
+.r-in{padding:4px 12px 10px;min-height:130px}
+.r-pre{font-size:13px;color:var(--muted);line-height:1.45}
+.r-pre b{color:var(--ink)}
+.r-lista{margin:4px 0}
+.r-leg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.r-leg small{color:var(--muted);font-weight:600}
+.r-leg span{display:block;font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.r-leg em{font:800 14px Sora,sans-serif;font-style:normal}
 .r-topo{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0 4px}
 .r-topo span{font-size:13px;color:var(--muted);font-weight:600}
 .r-topo b{font:800 30px Sora,sans-serif;color:var(--accent)}
@@ -698,6 +705,9 @@ var SECOES = [['resultado', 'Resultado'], ['apostas', 'Apostas'], ['golos', 'Gol
 var ESC_AP = [['Segura', '#0E8A64'], ['Média', '#D9A21B'], ['Arriscada', '#D2443B']];
 function linhaTxt(x) { return String(x).replace('.', ','); }
 function apostaTxt(cod, casa, fora) {
+  if (cod === '1X') return nome(casa) + ' ou empate';
+  if (cod === 'X2') return nome(fora) + ' ou empate';
+  if (cod === '12') return 'Não há empate';
   if (cod === '1') return 'Ganha o ' + nome(casa);
   if (cod === 'X') return 'Empate';
   if (cod === '2') return 'Ganha o ' + nome(fora);
@@ -709,6 +719,7 @@ function apostaTxt(cod, casa, fora) {
   return n === 1 ? eq + ' ou empate' : eq + ' não perde por ' + n + ' ou mais';
 }
 function apostaGanha(cod, gc, gf) {
+  if (cod === '1X' || cod === 'X2' || cod === '12') return cod.split('').some(function (c) { return apostaGanha(c, gc, gf); });
   if (cod === '1') return gc > gf;
   if (cod === 'X') return gc === gf;
   if (cod === '2') return gf > gc;
@@ -897,7 +908,7 @@ function refazCartao(id) {
 // com cada odd: as odds baixas perdem ~1% por euro, as altas ~12%) com 20% da % da app (desempata entre odds iguais).
 // Cada jogo a mais de uma múltipla junta a sua margem: para a mesma odd total, mais jogos = menos hipóteses.
 var MULT_MIN = 1.5, MULT_MAX = 100, MULT_PASSOS = 200, MULT_MAXJ = [3, 5, 8, 10, 15, 20], MULT_OMAX = [0, 2, 1.5, 1.3];
-var RASPA_ODDS = [100, 200, 500, 1000], RASPA_MAXJ = 20, RASPA = null;
+var RASPA_ODDS = [100, 200, 500, 1000], RASPA_MAXJ = 40, RASPA_TETOS = [1.25, 1.3, 1.35, 1.4, 1.5, 1.6, 1.7, 2, 10], RASPA = null;
 function mOddDe(v) { var o = Math.exp(Math.log(MULT_MIN) + (Math.log(MULT_MAX) - Math.log(MULT_MIN)) * v / MULT_PASSOS); return o < 3 ? Math.round(o * 20) / 20 : (o < 10 ? Math.round(o * 10) / 10 : (o < 30 ? Math.round(o) : Math.round(o / 5) * 5)); }
 function mPosDe(o) { return Math.round((Math.log(o) - Math.log(MULT_MIN)) / (Math.log(MULT_MAX) - Math.log(MULT_MIN)) * MULT_PASSOS); }
 function curva() { var t = (D && D.apostas_teste) || {}; return t.curva || [-0.1271, 0.9834]; }
@@ -915,10 +926,21 @@ function mercadosOddsJ(j) {
   if (o.sl != null) { var S = o.sl, ph = soma(function (i, k) { return i + S > k; }), qh = par(o.sh, o.sa); out.push(['H' + (S > 0 ? '+' : '') + S, o.sh, ph, qh[0]], ['A' + (-S > 0 ? '+' : '') + (-S), o.sa, 1 - ph, qh[1]]); }
   return out;
 }
+function mercadosMult(j) {
+  // os de mercadosOddsJ + dupla hipótese (1X, X2, 12), que a ESPN não traz: odd estimada a partir das odds 1X2
+  // (1 / (1/a + 1/b), com a mesma margem; na casa de apostas pode ser um pouco diferente) — 5.º elemento = true
+  var out = mercadosOddsJ(j); if (!out.length) return out;
+  var u = out.slice(0, 3);
+  [[0, 1, '1X'], [1, 2, 'X2'], [0, 2, '12']].forEach(function (c) {
+    var a = u[c[0]], b = u[c[1]];
+    out.push([c[2], Math.floor(100 / (1 / a[1] + 1 / b[1])) / 100, a[2] + b[2], a[3] + b[3], true]);
+  });
+  return out;
+}
 function multPernas(j, op) {
   // as apostas possíveis de um jogo: odd 1,01-10 (ou até à odd máxima escolhida), sem as que a app dá 10 pontos acima da casa
   var om = op.oMax || 10;
-  return mercadosOddsJ(j).filter(function (m) { return m[1] > 1.01 && m[1] <= om && m[2] - m[3] <= 0.10 && (!op.soValor || m[2] * m[1] > 1); });
+  return mercadosMult(j).filter(function (m) { return m[1] > 1.01 && m[1] <= om && m[2] - m[3] <= 0.10 && (!op.soValor || m[2] * m[1] > 1); });
 }
 function multCalc(js, alvo, op) {
   // op = {maxJ, por: 'real'|'app', oMax, soValor, sorte}. Cada jogo dá no máximo uma aposta. Minimiza −Σ log(prob.) com
@@ -959,7 +981,7 @@ function multCalc(js, alvo, op) {
     var legs = [], k2 = best, g2 = G;
     for (var i = jogos.length - 1; i >= 0 && k2 > 0; i--) {
       var idx = k2 * W + g2, c = hist[i].ch[idx];
-      if (c >= 0) { var m = jogos[i].ls[c]; legs.push({j: jogos[i].j, m: m[0], o: m[1], p: m[2], q: m[3], r: probReal(m)}); g2 = hist[i].pg[idx]; k2--; }
+      if (c >= 0) { var m = jogos[i].ls[c]; legs.push({j: jogos[i].j, m: m[0], o: m[1], p: m[2], q: m[3], r: probReal(m), est: !!m[4]}); g2 = hist[i].pg[idx]; k2--; }
     }
     return legs;
   }
@@ -979,7 +1001,7 @@ function pernaHtml(l, x) {
   return '<div class="m-leg"><div><div class="q">' + esc(nomeDia(dt(l.j.data))) + ' ' + fHora.format(dt(l.j.data)) + ' · ' + esc(compNome(l.j.comp)) + '</div>' +
     '<div class="j" data-ir="' + l.j.id + '">' + esc(nome(l.j.casa)) + ' – ' + esc(nome(l.j.fora)) + '</div>' +
     '<div class="a">' + esc(apostaTxt(l.m, l.j.casa, l.j.fora)) + ' <small>' + pcs(l.r) + '</small></div></div>' +
-    '<div class="o">' + oddTxt(l.o) + '</div>' + (x ? '<button data-mx="' + l.j.id + '" title="Tirar este jogo" aria-label="Tirar este jogo">✕</button>' : '<span></span>') + '</div>';
+    '<div class="o">' + (l.est ? '<span title="Odd estimada a partir das odds 1X2">≈</span>' : '') + oddTxt(l.o) + '</div>' + (x ? '<button data-mx="' + l.j.id + '" title="Tirar este jogo" aria-label="Tirar este jogo">✕</button>' : '<span></span>') + '</div>';
 }
 function multHtml() {
   var h = '<div class="card mult"><div class="m-tit">🧮 Aposta múltipla</div>';
@@ -1025,9 +1047,9 @@ function maisJogosHtml(T) {
 }
 var MULT_ULT = null;
 function multAtualiza() { var el = document.getElementById('m-res'); if (el) el.innerHTML = multRes(); }
-// ---------------- Raspadinha: uma múltipla de odd 500 ou 1000 escondida por baixo de uma camada para raspar
+// ---------------- Raspadinha: muitos acontecimentos muito prováveis numa múltipla de odd 100-1000, escondida por baixo de uma camada para raspar
 function raspaHtml() {
-  var h = '<div class="card raspa"><div class="m-tit">🎟️ Raspadinha</div><div class="m-nota">Uma múltipla à sorte, entre as que a app acha melhores, com odd de pelo menos:</div>';
+  var h = '<div class="card raspa"><div class="m-tit">🎟️ Raspadinha</div><div class="m-nota">Muitos acontecimentos muito prováveis juntos numa múltipla, até chegar à odd:</div>';
   h += '<div class="m-op">' + RASPA_ODDS.map(function (o) { return '<button data-rodd="' + o + '"' + (EST.rOdd === o ? ' class="on"' : '') + '>' + o + '</button>'; }).join('') +
     '<button class="btn pri" data-rnova="1">🎟️ Nova raspadinha</button></div><div id="r-box">' + raspaBox() + '</div></div>';
   return h;
@@ -1035,16 +1057,41 @@ function raspaHtml() {
 function raspaBox() {
   if (!RASPA) return '<div class="r-vazio">Toca em «Nova raspadinha» e raspa com o dedo.</div>';
   if (!RASPA.legs.length) return '<div class="m-nota"><b>Não há jogos suficientes para chegar a ' + RASPA.alvo + '.</b> Escolhe mais competições ou dias.</div>';
-  var t = multTot(RASPA.legs), h = '<div class="r-card"><div class="r-in"><div class="r-topo"><span>Odd</span><b>' + oddTxt(t.O) + '</b></div>';
-  RASPA.legs.forEach(function (l) { h += pernaHtml(l, false); });
-  h += '<div class="m-nota">' + RASPA.legs.length + ' jogos · com 1 € recebes <b>' + inteiro(t.O) + ' €</b> se acertares em todos · hipótese real <b>' + hipTxt(t.R) + '</b>.</div>' +
-    '<div class="m-acoes"><button class="btn" data-rshare="1">Partilhar</button></div></div>' +
+  // por baixo da camada só fica o «prémio» (odd, quantas apostas, quanto recebes); a lista aparece depois de raspar
+  var t = multTot(RASPA.legs), n = RASPA.legs.length;
+  var h = '<div class="r-card"><div class="r-in"><div class="r-topo"><span>Odd</span><b>' + oddTxt(t.O) + '</b></div>' +
+    '<div class="r-pre">' + n + ' apostas muito prováveis · com 1 € recebes <b>' + inteiro(t.O) + ' €</b> · hipótese real <b>' + hipTxt(t.R) + '</b></div></div>' +
     (RASPA.raspado ? '' : '<canvas class="r-capa" aria-label="Raspa para ver a aposta"></canvas><button class="r-rev" data-rrev="1">Revelar</button>') + '</div>';
-  return h + '<div class="m-nota">É uma brincadeira: acerta muito raramente e, pelas contas do teste, cada euro apostado nela devolve em média ' + dec(multTot(RASPA.legs).R * multTot(RASPA.legs).O, 2) + ' €. Aposta só o que podes perder.</div>';
+  if (!RASPA.raspado) return h + '<div class="m-nota">Raspa para ver as ' + n + ' apostas.</div>';
+  h += '<div class="r-lista">';
+  RASPA.legs.forEach(function (l) {
+    h += '<div class="r-leg"><div><b>' + esc(apostaTxt(l.m, l.j.casa, l.j.fora)) + '</b> <small>' + pcs(l.r) + '</small><span data-ir="' + l.j.id + '">' + esc(nome(l.j.casa)) + ' – ' + esc(nome(l.j.fora)) + ' · ' + esc(nomeDia(dt(l.j.data))) + '</span></div><em>' + (l.est ? '≈' : '') + oddTxt(l.o) + '</em></div>';
+  });
+  h += '</div><div class="m-nota">Cada aposta com odd até ' + oddTxt(Math.max.apply(null, RASPA.legs.map(function (l) { return l.o; }))) + ' (a hipótese real de cada uma está ao lado)' + (RASPA.legs.some(function (l) { return l.est; }) ? '; ≈ = dupla hipótese, odd calculada a partir das odds 1X2 (na casa pode ser um pouco diferente)' : '') + '.</div>' +
+    '<div class="m-acoes"><button class="btn" data-rshare="1">Partilhar</button></div>';
+  if (RASPA.alt) h += '<div class="m-nota">Para comparar: a mesma odd com só ' + RASPA.nAlt + (RASPA.nAlt === 1 ? ' jogo' : ' jogos') + ' de odd maior acerta cerca de <b>' + hipTxt(RASPA.alt.R) + '</b> — cada jogo a mais junta a margem da casa, por isso muitos acontecimentos prováveis acertam menos vezes do que poucos com a mesma odd total.</div>';
+  return h + '<div class="m-nota">É uma brincadeira: cada aposta sozinha é muito provável, mas juntas acertam muito raramente e, pelas contas do teste, cada euro apostado nela devolve em média ' + dec(t.R * t.O, 2) + ' €. Aposta só o que podes perder.</div>';
+}
+function raspaChega(js, teto, alvo) {
+  // dá para chegar à odd com até RASPA_MAXJ jogos de odd até «teto»? (a melhor odd de cada jogo, dos maiores para os menores)
+  var lo = js.map(function (j) { var ls = multPernas(j, {oMax: teto}); return ls.length ? Math.max.apply(null, ls.map(function (m) { return Math.log(m[1]); })) : 0; })
+    .sort(function (a, b) { return b - a; }).slice(0, RASPA_MAXJ).reduce(function (a, b) { return a + b; }, 0);
+  return lo >= Math.log(alvo);
 }
 function raspaNova() {
-  var r = multCalc(multJogos(), EST.rOdd, {maxJ: RASPA_MAXJ, por: 'app', sorte: 0.4});
-  RASPA = {alvo: EST.rOdd, legs: r.legs, raspado: false};
+  // a odd mais baixa possível em cada aposta (o teto mais baixo que ainda chega à odd pedida) e, entre essas, a combinação
+  // que a app acha mais provável; deixa de fora 25% dos jogos à sorte para cada raspadinha sair diferente (se ainda chegar)
+  var js = multJogos(), r = {legs: []}, teto = 0;
+  for (var i = 0; i < RASPA_TETOS.length && !r.legs.length; i++) {
+    teto = RASPA_TETOS[i];
+    if (!raspaChega(js, teto, EST.rOdd)) continue;
+    var op = {maxJ: RASPA_MAXJ, por: 'app', oMax: teto};
+    r = multCalc(js.filter(function () { return Math.random() >= 0.25; }), EST.rOdd, op);
+    if (!r.legs.length) r = multCalc(js, EST.rOdd, op);
+  }
+  // para comparar: a mesma odd com poucos jogos (a combinação que mais vezes acertou no teste, só pelas odds)
+  var alt = r.legs.length ? multCalc(js, EST.rOdd, {maxJ: 20, por: 'real'}).legs : [];
+  RASPA = {alvo: EST.rOdd, legs: r.legs, teto: teto, alt: alt.length ? multTot(alt) : null, nAlt: alt.length, raspado: false};
   var b = document.getElementById('r-box'); if (b) { b.innerHTML = raspaBox(); raspaCapa(); }
 }
 function raspaCapa() {
@@ -1080,7 +1127,8 @@ function raspaRevela() {
   RASPA.raspado = true;
   var cv = document.querySelector('#r-box .r-capa'), bt = document.querySelector('#r-box .r-rev');
   if (bt) bt.remove();
-  if (cv) { cv.style.opacity = 0; setTimeout(function () { cv.remove(); }, 400); }
+  if (cv) cv.style.opacity = 0;
+  setTimeout(function () { var bx = document.getElementById('r-box'); if (bx) bx.innerHTML = raspaBox(); }, cv ? 400 : 0);
 }
 function partilhaMult(tit, L) {
   var t = multTot(L);
