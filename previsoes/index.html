@@ -496,6 +496,7 @@ try {
   ['comp', 'tab', 'vista', 'simC', 'simF', 'corr', 'mOdd', 'aComp', 'rOdd'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; });
   if (g.mOMax != null) { ['mMax', 'mOMax'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; }); }   // as da V5 (até 10 jogos, % da casa) não passam
   if (g.mPor2) EST.mPor = g.mPor2;   // desde a V6.1 a app escolhe pela sua opinião (antes guardava-se «real» em mPor)
+  if (EST.mMax > 20) EST.mMax = 20;   // a opção «30 jogos» saiu
   if (g.mVal != null) EST.mVal = !!g.mVal;
   if (g.simN != null) EST.simN = !!g.simN;
 } catch (e) {}
@@ -895,7 +896,7 @@ function refazCartao(id) {
 // Hipótese «real» de cada aposta: a curva medida nos 2298 jogos do teste (que hipótese tiveram de facto as apostas
 // com cada odd: as odds baixas perdem ~1% por euro, as altas ~12%) com 20% da % da app (desempata entre odds iguais).
 // Cada jogo a mais de uma múltipla junta a sua margem: para a mesma odd total, mais jogos = menos hipóteses.
-var MULT_MIN = 1.5, MULT_MAX = 100, MULT_PASSOS = 200, MULT_MAXJ = [3, 5, 8, 10, 15, 20, 30], MULT_OMAX = [0, 2, 1.5, 1.3];
+var MULT_MIN = 1.5, MULT_MAX = 100, MULT_PASSOS = 200, MULT_MAXJ = [3, 5, 8, 10, 15, 20], MULT_OMAX = [0, 2, 1.5, 1.3];
 var RASPA_ODDS = [100, 200, 500, 1000], RASPA_MAXJ = 20, RASPA = null;
 function mOddDe(v) { var o = Math.exp(Math.log(MULT_MIN) + (Math.log(MULT_MAX) - Math.log(MULT_MIN)) * v / MULT_PASSOS); return o < 3 ? Math.round(o * 20) / 20 : (o < 10 ? Math.round(o * 10) / 10 : (o < 30 ? Math.round(o) : Math.round(o / 5) * 5)); }
 function mPosDe(o) { return Math.round((Math.log(o) - Math.log(MULT_MIN)) / (Math.log(MULT_MAX) - Math.log(MULT_MIN)) * MULT_PASSOS); }
@@ -985,7 +986,7 @@ function multHtml() {
   h += '<div class="m-alvo"><span>Odd mínima que queres</span><b id="m-odd-v">' + oddTxt(EST.mOdd) + '</b></div>' +
     '<input type="range" class="m-range" id="m-odd" min="0" max="' + MULT_PASSOS + '" step="1" value="' + mPosDe(EST.mOdd) + '" aria-label="Odd mínima">' +
     '<div class="m-esc"><span>' + oddTxt(MULT_MIN) + '</span><span>5</span><span>20</span><span>' + MULT_MAX + '</span></div>';
-  h += '<div class="m-op"><span class="k">Máximo de jogos</span>' + MULT_MAXJ.map(function (k) { return '<button data-mmax="' + k + '"' + (EST.mMax === k ? ' class="on"' : '') + '>' + k + '</button>'; }).join('') + '</div>';
+  h += '<div class="m-op"><span class="k">Até quantos jogos</span>' + MULT_MAXJ.map(function (k) { return '<button data-mmax="' + k + '"' + (EST.mMax === k ? ' class="on"' : '') + '>até ' + k + '</button>'; }).join('') + '</div>';
   h += '<div class="m-op"><span class="k">Odd de cada jogo</span>' + MULT_OMAX.map(function (o) { return '<button data-momax="' + o + '"' + (EST.mOMax === o ? ' class="on"' : '') + '>' + (o ? 'até ' + oddTxt(o) : 'qualquer') + '</button>'; }).join('') + '</div>';
   h += '<div class="m-op"><span class="k">Escolher pela</span><button data-mpor="app"' + (EST.mPor !== 'real' ? ' class="on"' : '') + '>Opinião da app</button><button data-mpor="real"' + (EST.mPor === 'real' ? ' class="on"' : '') + '>Só pelas odds</button></div>';
   h += '<div class="m-op"><button data-mval="1"' + (EST.mVal ? ' class="on"' : '') + '>' + (EST.mVal ? '✓ ' : '') + 'Só apostas com boa relação</button></div>';

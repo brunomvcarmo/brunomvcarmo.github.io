@@ -195,11 +195,11 @@ def main():
                         tot = pg.locator('#m-res .m-tot .x').first.inner_text() if pg.locator('#m-res .m-tot').count() else None
                         if tot is None or float(tot.replace(',', '.')) < alvo - 0.01:
                             erro(f'{nome}: barra da múltipla: odd {alvo}, total {tot}')
-                    pg.locator('[data-mmax="30"]').click()
+                    pg.locator('[data-mmax="20"]').click()
                     pg.locator('[data-momax="1.5"]').click()
                     pg.wait_for_timeout(300)
                     os_ = [float(x.replace(',', '.')) for x in pg.locator('#m-res .m-leg .o').all_inner_texts()]
-                    if any(o > 1.5 for o in os_) or len(os_) > 30:
+                    if any(o > 1.5 for o in os_) or len(os_) > 20:
                         erro(f'{nome}: «odd de cada jogo até 1,50» não respeitado: {os_}')
                     pg.locator('[data-momax="0"]').click()
                     pg.locator('[data-mmax="8"]').click()
