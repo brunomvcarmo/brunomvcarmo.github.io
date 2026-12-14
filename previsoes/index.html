@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Previsões</title>
+<meta name="theme-color" content="#0B5D45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Previsões">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5F4; --card:#FFFFFF; --ink:#111816; --muted:#5F6B67; --faint:#8A9590; --line:#E2E7E5;
+  --accent:#0B5D45; --accent-2:#0E8A64; --accent-weak:#E3F2EC;
+  --c1:#0E8A64; --cx:#A3ADA9; --c2:#3155C8;
+  --good:#0E8A64; --bad:#C2413B; --star:#C88A04;
+  --top:#0B5D45; --top-ink:#FFFFFF;
+  --shadow:0 1px 2px rgba(16,24,20,.06),0 2px 8px rgba(16,24,20,.04);
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E1311; --card:#171E1B; --ink:#E9EFEC; --muted:#A2B0AA; --faint:#7C8984; --line:#26312D;
+    --accent:#3FC79A; --accent-2:#3FC79A; --accent-weak:#1C2F28;
+    --c1:#34B98B; --cx:#6E7A75; --c2:#7B97F2;
+    --good:#3FC79A; --bad:#F0736C; --star:#F2C14E;
+    --top:#0F2A21; --top-ink:#E9EFEC;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3,.num{font-family:Sora,Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+.top{background:var(--top);color:var(--top-ink);padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+.top-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.top h1{font-size:19px;margin:0;line-height:1.1}
+.top .sub{font-size:12.5px;opacity:.78}
+.wrap{max-width:880px;margin:0 auto;padding:0 12px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
+nav.tabs button{flex:1;max-width:180px;background:none;border:0;padding:6px 4px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--accent)}
+nav.tabs button.on .ic{background:var(--accent-weak)}
+nav.tabs .ic{border-radius:99px;padding:2px 14px;display:grid;place-items:center}
+@media (min-width:900px){
+  body{padding-bottom:24px}
+  nav.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding:6px}
+  nav.tabs button{flex-direction:row;gap:8px;font-size:14px;max-width:200px}
+  nav.tabs .ic{padding:2px 6px}
+}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--muted)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.chip.on{color:#0E1311}}
+.dia{font:600 13px Inter,sans-serif;color:var(--muted);text-transform:capitalize;margin:16px 4px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.dia small{font-weight:500;color:var(--faint);text-transform:none}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
+.jogo{padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.jogo .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;gap:8px}
+.jogo .meta b{color:var(--ink);font-weight:600}
+.live{color:var(--bad);font-weight:700}
+.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bad);margin-right:5px;animation:pul 1.4s infinite}
+@keyframes pul{50%{opacity:.25}}
+.eq{display:flex;align-items:center;gap:10px;padding:3px 0}
+.eq .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.eq .nm.fav{color:var(--ink)}
+.eq .pc{font:700 15px Sora,sans-serif;min-width:44px;text-align:right}
+.eq .gl{font:700 17px Sora,sans-serif;min-width:22px;text-align:right}
+.crest{width:26px;height:26px;flex:none;object-fit:contain}
+.crest-f{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 10px Inter,sans-serif;color:#fff;background:#7A8580}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:10px 0 8px;gap:2px}
+.bar i{display:block;height:100%}
+.bar .b1{background:var(--c1)} .bar .bx{background:var(--cx)} .bar .b2{background:var(--c2)}
+.leg{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.leg b{font-weight:700;color:var(--ink)}
+.palpite{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--muted)}
+.palpite b{color:var(--ink)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--accent-weak);color:var(--accent);font-weight:700;font-size:12.5px}
+.mais{display:none;border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.jogo.aberto .mais{display:block}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.scores div{background:var(--bg);border-radius:10px;padding:6px;text-align:center}
+.scores .s{font:700 16px Sora,sans-serif}
+.scores .q{font-size:12px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13.5px}
+.kv span:nth-child(odd){color:var(--muted)}
+.kv span:nth-child(even){font-weight:600;text-align:right}
+.abre{font-size:12px;color:var(--faint);text-align:center;margin-top:6px}
+.jogo.aberto .abre{display:none}
+/* resultados */
+.res{padding:10px 14px;margin-bottom:8px}
+.res .linha{display:flex;align-items:center;gap:10px}
+.res .prev{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.ok,.nok,.exato{font-weight:700;border-radius:99px;padding:1px 8px;font-size:12px}
+.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.nok{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.exato{background:color-mix(in srgb,var(--star) 18%,transparent);color:var(--star)}
+.resumo{padding:14px;margin-top:12px;display:flex;gap:10px;justify-content:space-around;text-align:center}
+.resumo .n{font:700 24px Sora,sans-serif;line-height:1.1}
+.resumo .l{font-size:12px;color:var(--muted)}
+/* tabelas */
+.tab-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.cl{width:100%;border-collapse:collapse;font-size:13px}
+table.cl th{font-size:11px;font-weight:600;color:var(--muted);text-align:right;padding:8px 5px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--card)}
+table.cl th.l,table.cl td.l{text-align:left}
+table.cl td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.cl tr:last-child td{border-bottom:0}
+table.cl td.pos{color:var(--muted);width:22px;text-align:center;font-weight:600}
+table.cl td.l .eqc{display:flex;align-items:center;gap:7px;max-width:150px}
+table.cl td.l .eqc span{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+table.cl .crest,table.cl .crest-f{width:20px;height:20px;font-size:8px}
+table.cl td.pts{font-weight:700}
+.pcell{display:inline-block;min-width:40px;padding:2px 4px;border-radius:6px;font-weight:600;font-size:12.5px;text-align:center}
+.zona-top td.pos{box-shadow:inset 3px 0 0 var(--c1)}
+.zona-desce td.pos{box-shadow:inset 3px 0 0 var(--bad)}
+.zona-po td.pos{box-shadow:inset 3px 0 0 #E59B2B}
+.forma{display:inline-flex;gap:2px}
+.forma i{width:7px;height:7px;border-radius:50%;display:block}
+.forma .V{background:var(--good)} .forma .E{background:var(--cx)} .forma .D{background:var(--bad)}
+@media (max-width:600px){
+  table.cl .c-j,table.cl .c-dg,table.cl .c-forma{display:none}
+  table.cl td.l .eqc{max-width:96px}
+  table.cl td,table.cl th{padding:7px 2px}
+  table.cl td.pos{width:18px}
+  table.cl th{font-size:10.5px}
+  .pcell{min-width:33px;font-size:11.5px;padding:2px 2px}
+}
+.nota{font-size:12.5px;color:var(--muted);padding:10px 4px;line-height:1.5}
+/* acerto */
+.big{padding:18px 16px;margin-top:12px}
+.big h2{font-size:15px;margin:0 0 4px;color:var(--muted);font-weight:600;font-family:Inter,sans-serif}
+.big .n{font:700 40px Sora,sans-serif;line-height:1;color:var(--accent)}
+.big .n small{font-size:16px;color:var(--muted);font-weight:600}
+.big p{margin:8px 0 0;color:var(--muted);font-size:13.5px}
+.barras{padding:14px;margin-top:12px}
+.barras h3,.card h3{font-size:14px;margin:0 0 10px}
+.br{display:grid;grid-template-columns:110px 1fr 74px;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.br .t{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;position:relative}
+.br .t i{position:absolute;left:0;top:0;bottom:0;background:var(--c1);border-radius:99px}
+.br .t u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.45}
+.br .v{text-align:right;font-weight:600}
+.br .v small{color:var(--muted);font-weight:500}
+.como{padding:14px 16px;margin:12px 0}
+.como p,.como li{font-size:13.5px;color:var(--muted)}
+.como ul{padding-left:18px;margin:6px 0}
+.vazio{padding:30px 16px;text-align:center;color:var(--muted)}
+.forca .eqc{max-width:170px}
+.atual{font-size:12px;color:var(--faint);text-align:center;padding:16px 0 4px}
+.erro{margin:20px 0;padding:16px;border-left:4px solid var(--bad)}
+@media (min-width:700px){
+  #v-jogos .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M15 6h3v3"/><circle cx="5" cy="20" r="1.2" fill="currentColor"/></svg>
+    </div>
+    <div>
+      <h1>Previsões</h1>
+      <div class="sub" id="sub">A carregar…</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-v="jogos" class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>Jogos</button>
+  <button data-v="resultados"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Resultados</button>
+  <button data-v="tabelas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>Tabelas</button>
+  <button data-v="acerto"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>Acerto</button>
+</nav>
+
+<main class="wrap">
+  <section id="v-jogos" class="vista"></section>
+  <section id="v-resultados" class="vista" hidden></section>
+  <section id="v-tabelas" class="vista" hidden></section>
+  <section id="v-acerto" class="vista" hidden></section>
+</main>
+
+<script>
+// ============ App de previsões · lê dados.json (escrito pela GitHub Action, scripts/previsoes.py)
+var D = null;
+var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', abertos: {}};
+try { var g = JSON.parse(localStorage.getItem('prev-estado') || '{}'); if (g.comp) EST.comp = g.comp; if (g.tab) EST.tab = g.tab; if (g.vista) EST.vista = g.vista; } catch (e) {}
+function guarda() { try { localStorage.setItem('prev-estado', JSON.stringify({comp: EST.comp, tab: EST.tab, vista: EST.vista})); } catch (e) {} }
+
+var ORDEM = ['por.1', 'uefa.champions', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1'];
+var TZ = 'Europe/Lisbon';
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+function pc(x, d) { return (x * 100).toFixed(d || 0).replace('.', ',') + '%'; }
+function pcs(x) { var v = x * 100; return v < 1 && v > 0 ? '<1%' : (v > 99 && v < 100 ? '>99%' : Math.round(v) + '%'); }
+function nome(id) { var e = D.equipas[id]; return e ? (e.c || e.n).trim() : '?'; }
+function dt(s) { return new Date(s); }
+var fDia = new Intl.DateTimeFormat('pt-PT', {timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long'});
+var fHora = new Intl.DateTimeFormat('pt-PT', {timeZone: TZ, hour: '2-digit', minute: '2-digit'});
+var fChave = new Intl.DateTimeFormat('en-CA', {timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit'});
+function chaveDia(d) { return fChave.format(d); }
+function nomeDia(d) {
+  var hoje = chaveDia(new Date()), k = chaveDia(d);
+  var am = chaveDia(new Date(Date.now() + 864e5)), on = chaveDia(new Date(Date.now() - 864e5));
+  if (k === hoje) return 'Hoje';
+  if (k === am) return 'Amanhã';
+  if (k === on) return 'Ontem';
+  return fDia.format(d);
+}
+function crest(id, cls) {
+  var e = D.equipas[id] || {};
+  var ini = (e.a || nome(id).slice(0, 3)).slice(0, 3);
+  var cor = '#7A8580';
+  if (e.cor && /^[0-9a-f]{6}$/i.test(e.cor)) {
+    var r = parseInt(e.cor.slice(0, 2), 16), g = parseInt(e.cor.slice(2, 4), 16), b = parseInt(e.cor.slice(4, 6), 16);
+    if (0.299 * r + 0.587 * g + 0.114 * b < 185) cor = '#' + e.cor;  // cores muito claras (branco, amarelo) ficam cinzentas
+  }
+  return '<img class="crest ' + (cls || '') + '" loading="lazy" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/' + encodeURIComponent(id) + '.png&w=64&h=64" ' +
+    'onerror="this.outerHTML=\'<span class=&quot;crest-f&quot; style=&quot;background:' + cor + '&quot;>' + esc(ini) + '</span>\'">';
+}
+function compNome(c) { return (D.comps[c] || {}).curto || c; }
+
+function chipsComp(todas, atual, attr) {
+  var cs = ORDEM.filter(function (c) { return D.comps[c]; });
+  var h = '<div class="chips" role="tablist">';
+  if (todas) h += '<button class="chip' + (atual === 'todas' ? ' on' : '') + '" ' + attr + '="todas">Todas</button>';
+  cs.forEach(function (c) { h += '<button class="chip' + (atual === c ? ' on' : '') + '" ' + attr + '="' + c + '">' + esc(compNome(c)) + '</button>'; });
+  return h;
+}
+
+// ---------------- Jogos
+function palpiteTxt(j) {
+  var p = j.p, i = p[0] >= p[1] && p[0] >= p[2] ? 0 : (p[2] >= p[1] ? 2 : 1);
+  if (i === 1) return 'Empate';
+  return 'Ganha o ' + nome(i === 0 ? j.casa : j.fora);
+}
+function estadoJogo(j) {
+  // o que se sabe agora: ESPN ao vivo (no browser) > dados.json > hora do jogo
+  var v = VIVO[j.id];
+  if (v) return v;
+  if (j.st === 'LIVE') return {st: 'LIVE', gc: j.gc, gf: j.gf, min: ''};
+  if (agoraMs() > +dt(j.data)) return {st: 'COMECOU'};
+  return {st: 'MARCADO'};
+}
+function cartaoJogo(j) {
+  var d = dt(j.data), p = j.p, ab = EST.abertos[j.id], v = estadoJogo(j);
+  var meta = '<b>' + fHora.format(d) + '</b>';
+  if (v.st === 'LIVE') meta = '<span class="live">Ao vivo' + (v.min ? ' ' + esc(v.min) : '') + '</span>';
+  else if (v.st === 'FIM') meta = '<b>Terminado</b>';
+  else if (v.st === 'COMECOU') meta = '<b>A decorrer</b>';
+  var t = j.top[0];
+  var h = '<div class="card jogo' + (ab ? ' aberto' : '') + '" data-j="' + j.id + '">';
+  h += '<div class="meta"><span>' + esc(compNome(j.comp)) + '</span>' + meta + '</div>';
+  var live = (v.st === 'LIVE' || v.st === 'FIM') && v.gc != null;
+  h += '<div class="eq">' + crest(j.casa) + '<span class="nm">' + esc(nome(j.casa)) + '</span>' + (live ? '<span class="gl">' + v.gc + '</span>' : '') + '<span class="pc" style="color:var(--c1)">' + pcs(p[0]) + '</span></div>';
+  h += '<div class="eq">' + crest(j.fora) + '<span class="nm">' + esc(nome(j.fora)) + '</span>' + (live ? '<span class="gl">' + v.gf + '</span>' : '') + '<span class="pc" style="color:var(--c2)">' + pcs(p[2]) + '</span></div>';
+  h += '<div class="bar" aria-hidden="true"><i class="b1" style="width:' + (p[0] * 100) + '%"></i><i class="bx" style="width:' + (p[1] * 100) + '%"></i><i class="b2" style="width:' + (p[2] * 100) + '%"></i></div>';
+  h += '<div class="leg"><span>Casa <b>' + pcs(p[0]) + '</b></span><span>Empate <b>' + pcs(p[1]) + '</b></span><span>Fora <b>' + pcs(p[2]) + '</b></span></div>';
+  var marca = '';
+  if (v.st === 'FIM' && v.gc != null) {
+    var c = certo({gc: v.gc, gf: v.gf, prev: {p: j.p, top: t}});
+    marca = c.exato ? '<span class="exato">★ Exato</span> ' : (c.ok ? '<span class="ok">✓ Certo</span> ' : '<span class="nok">✗ Errado</span> ');
+  }
+  h += '<div class="palpite"><span>' + marca + 'Palpite: <b>' + esc(palpiteTxt(j)) + '</b></span><span>Resultado mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span> ' + pcs(t[2]) + '</span></div>';
+  h += '<div class="mais"><div class="scores">';
+  j.top.slice(0, 6).forEach(function (s) { h += '<div><div class="s">' + s[0] + '-' + s[1] + '</div><div class="q">' + pc(s[2]) + '</div></div>'; });
+  h += '</div><div class="kv">';
+  h += '<span>Golos esperados</span><span>' + String(j.xg[0]).replace('.', ',') + ' – ' + String(j.xg[1]).replace('.', ',') + '</span>';
+  h += '<span>Mais de 2,5 golos</span><span>' + pcs(j.o25) + '</span>';
+  h += '<span>Ambas marcam</span><span>' + pcs(j.btts) + '</span>';
+  h += '<span>' + esc(nome(j.casa)) + ' sem sofrer</span><span>' + pcs(j.cs[0]) + '</span>';
+  h += '<span>' + esc(nome(j.fora)) + ' sem sofrer</span><span>' + pcs(j.cs[1]) + '</span>';
+  h += '</div></div><div class="abre">Tocar para ver mais</div></div>';
+  return h;
+}
+function renderJogos() {
+  var el = document.getElementById('v-jogos');
+  var js = D.jogos.filter(function (j) { return EST.comp === 'todas' || j.comp === EST.comp; });
+  var h = chipsComp(true, EST.comp, 'data-comp') + '</div>';
+  if (!js.length) {
+    h += '<div class="card vazio">Não há jogos marcados nos próximos dias' + (EST.comp !== 'todas' ? ' na ' + esc(compNome(EST.comp)) : '') + '.</div>';
+  }
+  var dia = null, grid = false;
+  js.forEach(function (j) {
+    var d = dt(j.data), k = chaveDia(d);
+    if (k !== dia) {
+      if (grid) h += '</div>';
+      var n = js.filter(function (x) { return chaveDia(dt(x.data)) === k; }).length;
+      h += '<div class="dia"><span>' + esc(nomeDia(d)) + '</span><small>' + n + (n === 1 ? ' jogo' : ' jogos') + '</small></div><div class="grid">';
+      dia = k; grid = true;
+    }
+    h += cartaoJogo(j);
+  });
+  if (grid) h += '</div>';
+  el.innerHTML = h;
+}
+
+// ---------------- ao vivo: a ESPN deixa o browser pedir o marcador (de minuto a minuto com jogos a decorrer)
+var VIVO = {}, vivoTimer = null;
+function agoraMs() { return window.__PREV_AGORA || Date.now(); }
+var fUTC = new Intl.DateTimeFormat('en-CA', {timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit'});
+function aoVivo() {
+  clearTimeout(vivoTimer);
+  if (document.hidden) return;  // volta a pedir quando a app voltar ao ecrã
+  var now = agoraMs();
+  var js = D.jogos.filter(function (j) { var t = +dt(j.data); return now > t - 5 * 60e3 && now < t + 3 * 3600e3 && !(VIVO[j.id] && VIVO[j.id].st === 'FIM'); });
+  if (!js.length) return;
+  var pedidos = {};
+  js.forEach(function (j) { pedidos[j.comp + '|' + fUTC.format(dt(j.data)).replace(/-/g, '')] = 1; });
+  Promise.all(Object.keys(pedidos).map(function (k) {
+    var c = k.split('|')[0], d = k.split('|')[1];
+    return fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/' + c + '/scoreboard?dates=' + d).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  })).then(function (rs) {
+    var mudou = false;
+    rs.forEach(function (r) {
+      ((r && r.events) || []).forEach(function (e) {
+        var c = (e.competitions || [])[0] || {}, cs = c.competitors || [];
+        var ca = cs.filter(function (x) { return x.homeAway === 'home'; })[0], fo = cs.filter(function (x) { return x.homeAway === 'away'; })[0];
+        var tp = (e.status || {}).type || {};
+        if (!ca || !fo || tp.state === 'pre') return;
+        var st = tp.completed ? 'FIM' : (tp.state === 'in' ? 'LIVE' : null);
+        if (!st) return;
+        var min = tp.name === 'STATUS_HALFTIME' ? 'Intervalo' : ((e.status || {}).displayClock || '');
+        VIVO[String(e.id)] = {st: st, gc: parseInt(ca.score, 10), gf: parseInt(fo.score, 10), min: min};
+        mudou = true;
+      });
+    });
+    if (mudou && EST.vista === 'jogos') renderJogos();
+    vivoTimer = setTimeout(aoVivo, 60e3);
+  });
+}
+document.addEventListener('visibilitychange', function () { if (!document.hidden && D) aoVivo(); });
+
+// ---------------- Resultados
+function certo(r) {
+  var p = r.prev.p, real = r.gc > r.gf ? 0 : (r.gc === r.gf ? 1 : 2);
+  var esc_ = p[0] >= p[1] && p[0] >= p[2] ? 0 : (p[2] >= p[1] ? 2 : 1);
+  return {ok: esc_ === real, exato: r.prev.top[0] === r.gc && r.prev.top[1] === r.gf, esc: esc_};
+}
+function renderResultados() {
+  var el = document.getElementById('v-resultados');
+  var rs = D.recentes.filter(function (r) { return EST.comp === 'todas' || r.comp === EST.comp; });
+  var h = chipsComp(true, EST.comp, 'data-comp') + '</div>';
+  var com = rs.filter(function (r) { return r.prev; });
+  var sem = com.filter(function (r) { return Date.now() - dt(r.data) < 7 * 864e5; });
+  var ok7 = sem.filter(function (r) { return certo(r).ok; }).length;
+  var ex7 = sem.filter(function (r) { return certo(r).exato; }).length;
+  if (sem.length) {
+    h += '<div class="card resumo"><div><div class="n">' + ok7 + '/' + sem.length + '</div><div class="l">vencedor certo<br>(últimos 7 dias)</div></div>' +
+      '<div><div class="n">' + pcs(ok7 / sem.length) + '</div><div class="l">de acerto<br>no 1X2</div></div>' +
+      '<div><div class="n">' + ex7 + '</div><div class="l">resultados<br>exatos</div></div></div>';
+  }
+  if (!rs.length) h += '<div class="card vazio">Sem jogos terminados nas últimas 3 semanas.</div>';
+  var dia = null;
+  rs.forEach(function (r) {
+    var d = dt(r.data), k = chaveDia(d);
+    if (k !== dia) { h += '<div class="dia"><span>' + esc(nomeDia(d)) + '</span></div>'; dia = k; }
+    h += '<div class="card res"><div class="meta" style="font-size:12px;color:var(--muted);margin-bottom:6px">' + esc(compNome(r.comp)) + (r.st !== 'FT' ? ' · ' + (r.st === 'PEN' ? 'nos penáltis' : 'após prolongamento') : '') + '</div>';
+    h += '<div class="eq">' + crest(r.casa) + '<span class="nm">' + esc(nome(r.casa)) + '</span><span class="gl">' + r.gc + '</span></div>';
+    h += '<div class="eq">' + crest(r.fora) + '<span class="nm">' + esc(nome(r.fora)) + '</span><span class="gl">' + r.gf + '</span></div>';
+    if (r.prev) {
+      var c = certo(r), p = r.prev.p;
+      var lbl = c.esc === 0 ? nome(r.casa) : (c.esc === 2 ? nome(r.fora) : 'Empate');
+      h += '<div class="prev">' + (c.exato ? '<span class="exato">★ Resultado exato</span>' : (c.ok ? '<span class="ok">✓ Certo</span>' : '<span class="nok">✗ Errado</span>')) +
+        '<span>A app dava: <b>' + esc(lbl) + '</b> ' + pcs(p[c.esc]) + ' · ' + r.prev.top[0] + '-' + r.prev.top[1] + '</span>' +
+        (r.prev.teste ? '<span title="Calculado depois, só com os jogos anteriores">(teste)</span>' : '') + '</div>';
+    } else {
+      h += '<div class="prev">Sem previsão guardada para este jogo.</div>';
+    }
+    h += '</div>';
+  });
+  el.innerHTML = h;
+}
+
+// ---------------- Tabelas
+function pcz(x) { return x === 0 ? '–' : pcs(x); }
+function cor(x, tipo) {
+  if (x <= 0.005) return 'color:var(--faint)';
+  var a = Math.min(1, 0.12 + x * 0.88);
+  var base = tipo === 'mau' ? '194,65,59' : '14,138,100';
+  return 'background:rgba(' + base + ',' + (a * 0.85).toFixed(2) + ');color:' + (x > 0.45 ? '#fff' : 'inherit');
+}
+function renderTabelas() {
+  var el = document.getElementById('v-tabelas');
+  var cs = ORDEM.filter(function (c) { return D.tabelas[c]; });
+  if (EST.tab !== 'forca' && !D.tabelas[EST.tab]) EST.tab = cs[0] || 'forca';
+  var h = '<div class="chips">';
+  cs.forEach(function (c) { h += '<button class="chip' + (EST.tab === c ? ' on' : '') + '" data-tab="' + c + '">' + esc(compNome(c)) + '</button>'; });
+  h += '<button class="chip' + (EST.tab === 'forca' ? ' on' : '') + '" data-tab="forca">Força das equipas</button></div>';
+  if (EST.tab === 'forca') { el.innerHTML = h + forcaHtml(); return; }
+  var T = D.tabelas[EST.tab], n = T.linhas.length, eur = D.comps[EST.tab].europa;
+  h += '<div class="card tab-wrap"><table class="cl"><thead><tr><th class="l" colspan="2">' + esc(D.comps[EST.tab].nome) + '</th><th class="c-j">J</th><th class="c-dg">DG</th><th>Pts</th><th title="Pontos previstos no fim">Prev.</th>';
+  T.zonas.forEach(function (z) { h += '<th>' + esc(z) + '</th>'; });
+  if (T.desce) h += '<th>Desce</th>';
+  if (eur) h += '<th>Fora</th>';
+  h += '<th class="l c-forma">Forma</th></tr></thead><tbody>';
+  var zTop = eur ? 8 : (T.zonas[1] ? parseInt(T.zonas[1].replace(/\D/g, ''), 10) || 0 : 0);
+  T.linhas.forEach(function (l, i) {
+    var pos = i + 1, cls = '';
+    if (pos <= zTop) cls = 'zona-top';
+    else if (eur && pos <= 24) cls = 'zona-po';
+    else if (eur) cls = 'zona-desce';
+    else if (T.desce && pos > n - T.desce) cls = 'zona-desce';
+    else if (T.playoff && pos === T.playoff) cls = 'zona-po';
+    var dg = l.gm - l.gs;
+    h += '<tr class="' + cls + '"><td class="pos">' + pos + '</td><td class="l"><span class="eqc">' + crest(l.t) + '<span>' + esc(nome(l.t)) + '</span></span></td>' +
+      '<td class="c-j">' + l.j + '</td><td class="c-dg">' + (dg > 0 ? '+' : '') + dg + '</td><td class="pts">' + l.pts + '</td><td>' + String(Math.round(l.ptsp)) + '</td>';
+    l.z.forEach(function (x) { h += '<td><span class="pcell" style="' + cor(x) + '">' + pcz(x) + '</span></td>'; });
+    if (T.desce) h += '<td><span class="pcell" style="' + cor(l.desce, 'mau') + '">' + pcz(l.desce) + '</span></td>';
+    if (eur) h += '<td><span class="pcell" style="' + cor(l.fora, 'mau') + '">' + pcz(l.fora) + '</span></td>';
+    h += '<td class="l c-forma"><span class="forma">' + l.forma.split('').map(function (f) { return '<i class="' + f + '" title="' + f + '"></i>'; }).join('') + '</span></td></tr>';
+  });
+  h += '</tbody></table></div>';
+  h += '<div class="nota">' + (T.falta ? 'Faltam <b>' + T.falta + '</b> jogos. ' : '') +
+    'As percentagens vêm de ' + '3000' + ' simulações do resto ' + (eur ? 'da fase de liga' : 'da época') + ' com o modelo. «Prev.» = pontos previstos no fim. ' +
+    (eur ? 'Top 8 passa direto aos oitavos; 9.º a 24.º vai ao play-off; «Fora» = 25.º ou pior.' :
+      'Desempates por diferença de golos e golos marcados (algumas ligas usam o confronto direto, por isso é aproximado).' + (T.playoff ? ' O ' + T.playoff + '.º joga o play-off de descida.' : '')) + '</div>';
+  el.innerHTML = h;
+}
+function forcaHtml() {
+  var h = '<div class="card tab-wrap forca"><table class="cl"><thead><tr><th class="l" colspan="2">Equipa</th><th class="l">Liga</th><th title="Golos marcados por jogo contra uma equipa média">Ataque</th><th title="Golos sofridos por jogo contra uma equipa média">Defesa</th></tr></thead><tbody>';
+  D.forcas.slice(0, 60).forEach(function (f, i) {
+    h += '<tr><td class="pos">' + (i + 1) + '</td><td class="l"><span class="eqc">' + crest(f.t) + '<span>' + esc(nome(f.t)) + '</span></span></td><td class="l" style="color:var(--muted)">' + esc(D.comps[f.liga] ? compNome(f.liga) : '—') + '</td>' +
+      '<td>' + String(f.att.toFixed(2)).replace('.', ',') + '</td><td>' + String(f.def.toFixed(2)).replace('.', ',') + '</td></tr>';
+  });
+  h += '</tbody></table></div><div class="nota">As 60 equipas mais fortes das 6 ligas e da Champions, segundo o modelo. «Ataque» = golos que marcaria por jogo contra uma equipa média (das 6 ligas) em campo neutro; «Defesa» = golos que sofreria (menos é melhor).</div>';
+  return h;
+}
+
+// ---------------- Acerto
+function renderAcerto() {
+  var el = document.getElementById('v-acerto');
+  var A = D.acerto || {}, t = A.todos;
+  var h = '';
+  if (!t || !t.n) {
+    h += '<div class="card vazio">Ainda não há jogos terminados com previsão.</div>';
+  } else {
+    h += '<div class="card big"><h2>Acerta no vencedor (1X2)</h2><div class="n">' + pcs(t.ok / t.n) + ' <small>dos jogos</small></div>' +
+      '<p>' + t.ok + ' em ' + t.n + ' jogos. Se escolhesse sempre a equipa da casa acertava em ' + pcs(t.casa / t.n) + '; ao calhas, em 33%.</p></div>';
+    h += '<div class="card big"><h2>Resultado exato</h2><div class="n">' + pcs(t.exato / t.n) + ' <small>dos jogos</small></div>' +
+      '<p>' + t.exato + ' em ' + t.n + '. Acertar no resultado exato é difícil: o mais provável costuma ter só 10% a 15%.</p></div>';
+    h += '<div class="card barras"><h3>Por competição</h3>';
+    ORDEM.forEach(function (c) {
+      var a = A[c]; if (!a || !a.n) return;
+      h += '<div class="br"><span>' + esc(compNome(c)) + '</span><span class="t"><i style="width:' + (a.ok / a.n * 100) + '%"></i><u style="left:' + (a.casa / a.n * 100) + '%" title="Sempre a casa"></u></span><span class="v">' + pcs(a.ok / a.n) + ' <small>' + a.ok + '/' + a.n + '</small></span></div>';
+    });
+    h += '<div class="nota" style="padding:6px 0 0">Barra = vencedor certo. Risco escuro = quanto acertaria se escolhesse sempre a equipa da casa.</div></div>';
+    var reais = t.nt || 0;
+    h += '<div class="nota">Conta os jogos desta época. ' + (reais ? reais + ' foram previstos antes de começarem (' + pcs((t.okt || 0) / reais) + ' certos); os outros ' : 'Os ') +
+      (t.n - reais) + ' são um <b>teste</b>: a previsão foi calculada depois, mas só com os jogos que havia antes de cada semana — como se a app já existisse.</div>';
+  }
+  var M = D.modelo || {};
+  h += '<div class="card como"><h3>Como a app prevê</h3>' +
+    '<p>Cada equipa tem uma força de <b>ataque</b> e de <b>defesa</b>, calculada com os resultados dos últimos 2 anos (os jogos recentes contam mais). Os jogos europeus servem para comparar as ligas entre si.</p>' +
+    '<ul><li>Com isso a app calcula os golos esperados de cada equipa (a jogar em casa ajuda) e a probabilidade de cada resultado (0-0, 1-0, 2-1…).</li>' +
+    '<li>Somando os resultados dá a % de vitória, empate e derrota. O «palpite» é o mais provável dos três.</li>' +
+    '<li>As tabelas simulam o resto da época 3000 vezes.</li>' +
+    '<li>Não sabe de lesões, castigos nem de quem joga: só olha para os resultados.</li></ul>' +
+    '<p>Dados: jogos e resultados da ESPN, atualizados sozinhos várias vezes por dia. Modelo com ' + (M.jogos || '?') + ' jogos.</p></div>';
+  el.innerHTML = h;
+}
+
+// ---------------- navegação
+var RENDER = {jogos: renderJogos, resultados: renderResultados, tabelas: renderTabelas, acerto: renderAcerto};
+function mostra(v) {
+  EST.vista = v; guarda();
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
+  document.querySelectorAll('.vista').forEach(function (s) { s.hidden = s.id !== 'v-' + v; });
+  RENDER[v]();
+  window.scrollTo(0, 0);
+}
+document.getElementById('tabs').addEventListener('click', function (e) {
+  var b = e.target.closest('button[data-v]'); if (b && D) mostra(b.dataset.v);
+});
+document.querySelector('main').addEventListener('click', function (e) {
+  var c = e.target.closest('[data-comp]');
+  if (c) { EST.comp = c.dataset.comp; guarda(); RENDER[EST.vista](); return; }
+  var t = e.target.closest('[data-tab]');
+  if (t) { EST.tab = t.dataset.tab; guarda(); renderTabelas(); return; }
+  var j = e.target.closest('.jogo[data-j]');
+  if (j) { var id = j.dataset.j; EST.abertos[id] = !EST.abertos[id]; j.classList.toggle('aberto', !!EST.abertos[id]); }
+});
+
+function arranca(d) {
+  D = d;
+  var g = new Date(d.gerado);
+  var mins = Math.round((Date.now() - g) / 60000);
+  var quando = mins < 60 ? 'há ' + Math.max(1, mins) + ' min' : (mins < 48 * 60 ? 'há ' + Math.round(mins / 60) + ' h' : 'em ' + fDia.format(g));
+  document.getElementById('sub').textContent = 'Atualizado ' + quando + ' · ' + d.jogos.length + ' jogos previstos';
+  if (!RENDER[EST.vista]) EST.vista = 'jogos';
+  if (EST.comp !== 'todas' && !d.comps[EST.comp]) EST.comp = 'todas';
+  mostra(EST.vista);
+  aoVivo();
+}
+if (window.__PREV_DATA) arranca(window.__PREV_DATA);
+else fetch('dados.json?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(arranca).catch(function (e) {
+  document.getElementById('sub').textContent = 'Sem dados';
+  document.getElementById('v-jogos').innerHTML = '<div class="card erro">Não consegui ler as previsões (' + esc(e.message) + '). Tenta outra vez daqui a pouco.</div>';
+});
+</script>
+</body>
+</html>

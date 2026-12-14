@@ -1,0 +1,41 @@
+# App de previsões (pasta previsoes/): vai buscar jogos e resultados à ESPN,
+# refaz o modelo e as previsões e guarda previsoes/dados.json + previsoes/registo.json.
+name: Previsões de resultados
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # de 3 em 3 horas
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: previsoes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Previsões
+        run: python scripts/previsoes.py
+      - name: Guardar no repositório
+        run: |
+          git config user.name "previsoes-bot"
+          git config user.email "previsoes-bot@users.noreply.github.com"
+          git add previsoes/dados.json previsoes/registo.json
+          if git diff --staged --quiet; then
+            echo "Sem alterações."
+          else
+            git commit -m "Previsões $(date -u +'%Y-%m-%d %H:%M') UTC"
+            for i in 1 2 3 4; do
+              git pull --rebase && git push && break
+              sleep $((i * 5))
+            done
+          fi

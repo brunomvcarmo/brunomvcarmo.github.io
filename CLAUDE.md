@@ -1,6 +1,7 @@
 # App FPL — Brunorussia FC (Bruno) e Xarola Team (Marco)
 
 Este repositório é o site **https://brunomvcarmo.github.io** (GitHub Pages). A app inteira é um único ficheiro: **`index.html`**.
+Há uma segunda app, separada e sem nada a ver com a FPL: **Previsões** em `previsoes/` (https://brunomvcarmo.github.io/previsoes/) — ver a secção «App de previsões» no fim.
 Fala sempre em **português de Portugal** com o utilizador. Explica as coisas de forma simples: não é programador.
 
 ## Onde estás a trabalhar (ver primeiro)
@@ -151,3 +152,11 @@ Uma rotina agendada em claude.ai/code acorda todos os dias às 08:00 e às 09:00
 
 ## Pedidos pequenos (mudar um texto, uma cor, uma área)
 Editar o `index.html`, correr os testes, mostrar o resultado e, com a confirmação do utilizador, fazer commit e push.
+
+## App de previsões (`previsoes/`, só para o Bruno, sem nada a ver com a FPL)
+- **https://brunomvcarmo.github.io/previsoes/** — a app prevê o resultado dos jogos da Liga Portugal, Premier League, La Liga, Serie A, Bundesliga, Ligue 1 e Liga dos Campeões: % de vitória/empate/derrota (1X2), resultado exato mais provável (e os 6 mais prováveis), golos esperados, +2,5 golos, ambas marcam. Só a app prevê (o utilizador não mete palpites). 4 separadores: Jogos (próximos 9 dias + a próxima jornada da Champions; marcador ao vivo pedido à ESPN pelo browser, de minuto a minuto), Resultados (últimas 3 semanas com o que a app dava ✓/✗/★), Tabelas (classificação + 3000 simulações: campeão, top N, descida; Champions: top 8/top 24; «Força das equipas»), Acerto.
+- **Ficheiros:** `previsoes/index.html` (a app, um só ficheiro, lê o `dados.json`; `window.__PREV_DATA` para testes sem servidor, `window.__PREV_AGORA` para fingir a hora), `previsoes/dados.json` e `previsoes/registo.json` (gerados; não editar à mão), `previsoes/manifest.webmanifest` + `previsoes/icones/`.
+- **Dados e modelo:** `scripts/previsoes.py` (só biblioteca padrão) — ESPN `site.api.espn.com/apis/site/v2/sports/soccer/<liga>/scoreboard?dates=<ano>&limit=1000` (ligas `por.1 eng.1 esp.1 ita.1 ger.1 fra.1 uefa.champions`; `uefa.europa` e `uefa.europa.conf` só entram no modelo, para comparar ligas). Modelo de Poisson (Dixon-Coles) com ataque/defesa de cada equipa, golos médios e vantagem de casa por competição, jogos dos últimos 800 dias com peso `exp(-XI·dias)`, cada equipa puxada para a média da sua liga (promovidas começam abaixo). Parâmetros afinados com um teste semana a semana (set. 2025–dez. 2026, 3016 jogos: vencedor certo 53%, bem calibrado); para voltar a afinar, mudar `XI`/`K_EQUIPA`/`NOVA` e comparar log-loss/RPS.
+- **Atualização sozinha:** `.github/workflows/previsoes.yml` de 3 em 3 horas (e «Run workflow» no GitHub) corre `python scripts/previsoes.py` e faz commit do `dados.json` e do `registo.json`. O `registo.json` guarda a previsão de cada jogo **antes** de começar (para o Acerto ser honesto); as dos jogos que já tinham acontecido quando a app nasceu estão marcadas `teste` (calculadas depois, só com os jogos anteriores a cada semana). Refazer esse teste: `python3 scripts/previsoes.py --teste-historico`. Para desenvolver sem pedir tudo de novo à ESPN: `--cache <pasta>`.
+- **Testes:** `python3 _build/scripts/test_previsoes.py` (servidor local, computador 1280 e telemóvel 390, todos os filtros e tabelas, marcador ao vivo com uma resposta de imitação) → tem de dar `ERRORS 0`. Fotografias em `_build/shots/previsoes-*.png`.
+
