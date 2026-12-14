@@ -39,6 +39,17 @@ class Silencioso(http.server.SimpleHTTPRequestHandler):
 
 def verifica_dados(D, E):
     for j in D['jogos']:
+        if not j.get('ap'):
+            continue
+        if len(j['ap']) != 3:
+            erro(f'jogo {j["id"]}: apostas sem 3 escalões')
+        for k, a in enumerate(j['ap']):
+            if not a:
+                continue
+            lo, hi = ((0.6, 1.01), (0.38, 0.6), (0, 0.38))[k]
+            if not lo <= a['p'] < hi or a['v'] != int(a['p'] * a['o'] > 1) or not 1 < a['o'] <= 10:
+                erro(f'jogo {j["id"]}: aposta {k} fora das regras: {a}')
+    for j in D['jogos']:
         if abs(sum(j['p']) - 1) > 0.002:
             erro(f'jogo {j["id"]}: 1X2 soma {sum(j["p"])}')
         if abs(sum(map(sum, j['g'])) - 1) > 0.003:
@@ -129,6 +140,30 @@ def main():
                     if nome == 'tel' and sec in ('golos', 'forma', 'resultado'):
                         pg.locator(cart).screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-cartao-{sec}.png'))
                 largura('cartão aberto')
+                # apostas (segura · média · arriscada) num jogo com odds
+                ja = next((j for j in D['jogos'] if j.get('ap')), None)
+                if ja:
+                    pg.locator('#v-jogos .jogo.aberto .meta').first.click()
+                    pg.locator(f'#v-jogos .jogo[data-j="{ja["id"]}"]').click()
+                    c2 = f'#v-jogos .jogo.aberto[data-j="{ja["id"]}"]'
+                    if pg.locator(f'{c2} .ap-linha .apc').count() != sum(1 for a in ja['ap'] if a):
+                        erro(f'{nome}: o cartão não mostra as apostas')
+                    pg.locator(f'{c2} [data-sec="apostas"]').click()
+                    if pg.locator(f'{c2} .ap').count() != 3 or 'odd justa' not in pg.locator(c2).text_content():
+                        erro(f'{nome}: a parte «Apostas» não mostra as 3 apostas')
+                    if nome == 'tel':
+                        pg.locator(c2).screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-cartao-apostas.png'))
+                    pg.locator(f'{c2} [data-sec="resultado"]').click()
+                    pg.locator(f'{c2} .meta').first.click()
+                    pg.locator('#v-jogos .jogo').first.click()
+                # «ganhou?» igual no Python e na app
+                sys.path.insert(0, os.path.join(RAIZ, 'scripts'))
+                import previsoes as PV
+                casos = [(c, gc, gf) for c in ('1', 'X', '2', 'O2.5', 'U2.5', 'O3.5', 'H+0.5', 'H-1.5', 'A+0.5', 'A-0.5', 'A+1.5', 'H-2.5')
+                         for gc in range(4) for gf in range(4)]
+                js = pg.evaluate('cs => cs.map(c => apostaGanha(c[0], c[1], c[2]))', casos)
+                if js != [bool(PV.aposta_ganha(*c)) for c in casos]:
+                    erro(f'{nome}: apostaGanha (app) ≠ aposta_ganha (previsoes.py)')
                 somas = pg.evaluate('''() => D.jogos.map(j => { var M = mercados(j);
                     return [M.tot.reduce((a, b) => a + b, 0), M.hd.reduce((a, b) => a + b, 0), M.ht[0] + M.ht[1] + M.ht[2],
                             M.htft.flat().reduce((a, b) => a + b, 0), M.parte[0] + M.parte[1] + M.parte[2],

@@ -189,6 +189,127 @@ def estado(st):
     return 'MARCADO'
 
 
+# ---------------------------------------------------------------- odds e apostas
+# A ESPN mostra as odds da DraftKings (só dos jogos dos próximos dias). A Betclic não tem odds públicas para ler.
+# Teste (ago. 2025–dez. 2026, 2298 jogos com odds de antes do jogo, tiradas da página de cada jogo na ESPN):
+# as odds preveem melhor do que o modelo (log-loss 0,964 contra 0,981; margem da casa ≈ 6%) e seguir as apostas
+# com «boa relação» (probabilidade do modelo × odd > 1) perdeu dinheiro em todas as categorias.
+APOSTAS_TESTE = {'jogos': 2298, 'de': '2025-08', 'ate': '2026-12',
+                 'segura': [675, 0.61, -0.018], 'media': [1319, 0.47, -0.011], 'arriscada': [1120, 0.19, -0.156],
+                 'favorito': -0.043}   # [apostas, % ganhas, lucro por euro]; «favorito» = apostar sempre no favorito das odds
+ESCALOES = [('segura', 0.60, 1.01), ('media', 0.38, 0.60), ('arriscada', 0.0, 0.38)]  # pela nossa probabilidade
+ODD_MAX = 10.0       # odds maiores não entram (a «arriscada» fica nas que ainda são razoáveis)
+DISCORDA_MAX = 0.10  # se a app dá mais 10 pontos do que a casa, não aposta: é quase sempre algo que a casa sabe
+                     # (lesões, castigos) ou uma odd mal registada
+
+
+def odd_dec(x):
+    """Odd americana (+150, -200) → decimal (2,50 · 1,50)."""
+    try:
+        x = float(str(x).replace('+', ''))
+    except (TypeError, ValueError):
+        return None
+    if x == 0:
+        return None
+    return round(1 + x / 100, 3) if x > 0 else round(1 + 100 / abs(x), 3)
+
+
+def ler_odds(od):
+    """As odds de um jogo (o bloco «odds» da ESPN) → {h, d, a, tl, to, tu, sl, sh, sa, casa} (decimais)."""
+    if not isinstance(od, dict):
+        return None
+    def pega(d, *ks):  # noqa: E306
+        for k in ks:
+            if not isinstance(d, dict):
+                return None
+            d = d.get(k)
+        return d
+    def ult(bloco, lado, campo='odds'):  # noqa: E306
+        return pega(bloco, lado, 'close', campo) or pega(bloco, lado, 'open', campo)
+    ml = od.get('moneyline') or {}
+    o = {'h': odd_dec(ult(ml, 'home')) or odd_dec(pega(od, 'homeTeamOdds', 'moneyLine')),
+         'd': odd_dec(ult(ml, 'draw')) or odd_dec(pega(od, 'drawOdds', 'moneyLine')),
+         'a': odd_dec(ult(ml, 'away')) or odd_dec(pega(od, 'awayTeamOdds', 'moneyLine'))}
+    if not (o['h'] and o['d'] and o['a']):
+        return None
+    tt = od.get('total') or {}
+    ln = str(ult(tt, 'over', 'line') or '')
+    try:
+        tl = float(ln[1:])
+        to, tu = odd_dec(ult(tt, 'over')), odd_dec(ult(tt, 'under'))
+        if to and tu and (tl * 2) % 2 == 1:   # só linhas x,5 (sem empate de aposta)
+            o.update(tl=tl, to=to, tu=tu)
+    except ValueError:
+        pass
+    sp = od.get('pointSpread') or {}
+    try:
+        sl = float(ult(sp, 'home', 'line'))
+        sh, sa = odd_dec(ult(sp, 'home')), odd_dec(ult(sp, 'away'))
+        if sh and sa and (abs(sl) * 2) % 2 == 1:
+            o.update(sl=sl, sh=sh, sa=sa)
+    except (TypeError, ValueError):
+        pass
+    o['casa'] = pega(od, 'provider', 'displayName') or pega(od, 'provider', 'name') or 'casa de apostas'
+    return o
+
+
+def aposta_ganha(cod, gc, gf):
+    """Ganhou? Códigos: 1 · X · 2 · O2.5 / U2.5 (mais/menos golos) · H-1.5 / A+0.5 (handicap da casa / de fora)."""
+    if cod == '1':
+        return gc > gf
+    if cod == 'X':
+        return gc == gf
+    if cod == '2':
+        return gf > gc
+    lin = float(cod[1:])
+    if cod[0] == 'O':
+        return gc + gf > lin
+    if cod[0] == 'U':
+        return gc + gf < lin
+    if cod[0] == 'H':
+        return gc + lin > gf
+    return gf + lin > gc   # 'A'
+
+
+def mercados_odds(g, p, o):
+    """[(código, odd, a nossa prob., prob. da casa sem margem)] para cada aposta com odds."""
+    def par(a, b):  # noqa: E306
+        s2 = 1 / a + 1 / b
+        return (1 / a) / s2, (1 / b) / s2
+    inv = [1 / o['h'], 1 / o['d'], 1 / o['a']]
+    s = sum(inv)
+    out = [('1', o['h'], p[0], inv[0] / s), ('X', o['d'], p[1], inv[1] / s), ('2', o['a'], p[2], inv[2] / s)]
+    n = len(g)
+    if o.get('tl'):
+        L = o['tl']
+        pm = sum(g[i][j] for i in range(n) for j in range(n) if i + j > L)
+        qo, qu = par(o['to'], o['tu'])
+        out += [('O%g' % L, o['to'], pm, qo), ('U%g' % L, o['tu'], 1 - pm, qu)]
+    if o.get('sl') is not None:
+        L = o['sl']
+        pm = sum(g[i][j] for i in range(n) for j in range(n) if i + L > j)
+        qh, qa = par(o['sh'], o['sa'])
+        out += [('H%+g' % L, o['sh'], pm, qh), ('A%+g' % -L, o['sa'], 1 - pm, qa)]
+    return out
+
+
+def escolher_apostas(g, p, o):
+    """Uma aposta por escalão (segura ≥60% · média 38-60% · arriscada <38%, pela nossa probabilidade): a de melhor
+    relação odd/probabilidade. «v» = boa relação (prob. × odd > 1). None no escalão sem nenhuma aposta possível."""
+    if not o:
+        return None
+    ms = [m for m in mercados_odds(g, p, o) if m[1] <= ODD_MAX and m[2] - m[3] <= DISCORDA_MAX]
+    out = []
+    for nome, lo, hi in ESCALOES:
+        c = [m for m in ms if lo <= m[2] < hi]
+        if not c:
+            out.append(None)
+            continue
+        m = max(c, key=lambda m: m[2] * m[1])
+        out.append({'m': m[0], 'o': round(m[1], 2), 'p': round(m[2], 4), 'q': round(m[3], 4), 'v': int(m[2] * m[1] > 1)})
+    return out
+
+
 def ler_tudo(cache=None):
     ano = agora().year
     anos = [ano - 2, ano - 1, ano, ano + 1]
@@ -236,6 +357,9 @@ def ler_tudo(cache=None):
                             continue
                 if st == 'LIVE':
                     m['min'] = (e.get('status') or {}).get('displayClock', '')
+                od = ler_odds((c.get('odds') or [None])[0])
+                if od:
+                    m['odds'] = od
                 jogos[m['id']] = m
     return sorted(jogos.values(), key=lambda m: m['data']), equipas
 
@@ -452,8 +576,10 @@ def grelha_curta(g, k=7):
     return out
 
 
-def para_registo(pv, quando, teste=False):
+def para_registo(pv, quando, teste=False, ap=None):
     r = {'p': pv['p'], 'top': pv['top'][0], 'xg': pv['xg'], 'o25': pv['o25'], 'btts': pv['btts'], 'quando': quando}
+    if ap:
+        r['ap'] = ap
     if teste:
         r['teste'] = 1
     return r
@@ -655,6 +781,19 @@ def resumo_acerto(registo, jogos_id):
                 a['btts'] += (r['btts'] >= 0.5) == ambas       # acertou no «ambas marcam: sim/não»
                 a['o25r'] += mais; a['bttsr'] += ambas         # quantos jogos tiveram mesmo +2,5 / ambas marcaram
                 a['gp'] += r['xg'][0] + r['xg'][1]; a['gr'] += tot
+    # apostas com «boa relação» guardadas antes do jogo: [apostas, ganhas, lucro em euros a 1 € cada] por escalão
+    ap = {e[0]: [0, 0, 0.0] for e in ESCALOES}
+    for mid, r in registo.items():
+        m = jogos_id.get(mid)
+        if not m or m['st'] not in ('FT', 'AET', 'PEN') or r.get('teste') or not r.get('ap'):
+            continue
+        for (nome, _, _), b in zip(ESCALOES, r['ap']):
+            if b and b.get('v'):
+                g = aposta_ganha(b['m'], m['gc'], m['gf'])
+                x = ap[nome]
+                x[0] += 1; x[1] += g; x[2] = round(x[2] + (b['o'] - 1 if g else -1), 2)
+    if por:
+        por['todos']['apostas'] = ap
     for a in por.values():
         a['brier'] = round(a['brier'] / a['n'], 4)
         a['gp'] = round(a['gp'], 1)
@@ -738,11 +877,17 @@ def main():
         pv = prever(mod, m)
         j = {'id': m['id'], 'comp': m['comp'], 'data': m['data'], 'casa': m['casa'], 'fora': m['fora'], 'st': m['st'],
              'fase': m['fase'], **pv}
+        ap = escolher_apostas(pv['g'], pv['p'], m.get('odds'))
+        if ap:
+            j['ap'] = ap
+            j['casa_ap'] = m['odds']['casa']
+        elif m['st'] == 'LIVE' and registo.get(m['id'], {}).get('ap'):
+            j['ap'] = registo[m['id']]['ap']   # já começou: ficam as apostas de antes do jogo
         if m['st'] == 'LIVE':
             j['gc'], j['gf'], j['min'] = m.get('gc'), m.get('gf'), m.get('min', '')
         saida_jogos.append(j)
         if m['st'] == 'MARCADO':
-            registo[m['id']] = para_registo(pv, hoje.strftime('%Y-%m-%d %H:%M'))
+            registo[m['id']] = para_registo(pv, hoje.strftime('%Y-%m-%d %H:%M'), ap=ap)
         elif m['st'] == 'LIVE' and m['id'] not in registo:
             # já tinha começado na 1.ª vez que a app o viu: o modelo não usa o próprio jogo, mas fica marcado como teste
             registo[m['id']] = para_registo(pv, hoje.strftime('%Y-%m-%d %H:%M'), teste=True)
@@ -759,7 +904,7 @@ def main():
         recentes.append({'id': m['id'], 'comp': m['comp'], 'data': m['data'], 'casa': m['casa'], 'fora': m['fora'],
                          'gc': m['gc'], 'gf': m['gf'], 'st': m['st'],
                          'prev': ({'p': r['p'], 'top': r['top'], 'teste': r.get('teste', 0), 'xg': r.get('xg'),
-                                   'o25': r.get('o25'), 'btts': r.get('btts')} if r else None)})
+                                   'o25': r.get('o25'), 'btts': r.get('btts'), **({'ap': r['ap']} if r.get('ap') else {})} if r else None)})
 
     # classificações simuladas
     tabelas = {}
@@ -848,6 +993,7 @@ def main():
         'gerado': hoje.strftime('%Y-%m-%dT%H:%MZ'),
         'comps': {c: {**{k: v for k, v in COMPS[c].items() if k in ('nome', 'curto', 'pais', 'europa', 'mostra')},
                       'logo': LOGOS.get(c, '')} for c in COMPS},
+        'apostas_teste': APOSTAS_TESTE,
         'modelo': {'jogos': mod['n'], 'rho': mod['rho'], 'limiar': LIMIAR_PALPITE,
                    'casa': {c: round(math.exp(mod['home'][c]), 3) for c in mod['home'] if COMPS[c]['mostra']},
                    'golos': {c: round(math.exp(mod['mu'][c]) * (1 + math.exp(mod['home'][c])), 2)

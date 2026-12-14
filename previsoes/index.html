@@ -153,6 +153,29 @@ nav.tabs button.on .ic{background:var(--accent-weak)}
 .palpite{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--muted)}
 .palpite b{color:var(--ink)}
 .tag{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--accent-weak);color:var(--accent);font-weight:700;font-size:12.5px}
+.ap-linha{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.apc{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:99px;padding:3px 9px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.apc b{font-family:Sora,sans-serif;color:var(--ink)}
+.apc i{width:7px;height:7px;border-radius:50%;flex:none}
+.apc.v{background:color-mix(in srgb,var(--good) 10%,var(--card));border-color:color-mix(in srgb,var(--good) 35%,transparent);color:var(--good)}
+.ap{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;background:var(--card)}
+.ap.v{border-color:color-mix(in srgb,var(--good) 45%,transparent);background:color-mix(in srgb,var(--good) 6%,var(--card))}
+.ap .t{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ap .t i{width:8px;height:8px;border-radius:50%}
+.ap .t .bd{margin-left:auto;text-transform:none;letter-spacing:0;border-radius:99px;padding:1px 8px;font-size:11.5px}
+.ap .t .bd.v{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.ap .t .bd.f{background:var(--soft);color:var(--faint)}
+.ap .m{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:5px}
+.ap .m span{font-weight:700;font-size:15px}
+.ap .m b{font:800 20px Sora,sans-serif}
+.ap .d{font-size:12px;color:var(--muted);margin-top:3px}
+.ap.vazio{color:var(--faint);font-size:13px}
+.ap-nota{font-size:11.5px;color:var(--faint);margin-top:10px;line-height:1.45}
+.ap-tab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.ap-tab th{font-size:11px;color:var(--muted);font-weight:600;text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}
+.ap-tab td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line)}
+.ap-tab th:first-child,.ap-tab td:first-child{text-align:left}
+.ap-tab .pos{color:var(--good);font-weight:700}.ap-tab .neg{color:var(--bad);font-weight:700}
 .golos-linha{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12.5px;color:var(--muted)}
 .golos-linha b{color:var(--ink)}
 .mais{display:none;border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;cursor:default}
@@ -168,6 +191,7 @@ nav.tabs button.on .ic{background:var(--accent-weak)}
 .seg::-webkit-scrollbar{display:none}
 .seg button{flex:1;border:0;background:none;border-radius:9px;padding:7px 4px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
 .seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+@media (max-width:520px){.seg{display:grid;grid-template-columns:repeat(3,1fr)}}
 .sub-t{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 8px}
 .sub-t:first-child{margin-top:2px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -565,7 +589,8 @@ function cartaoJogo(j) {
   }
   h += '<div class="palpite"><span>' + marca + palpiteHtml(j) + '</span><span>Resultado mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span> ' + pcs(t[2]) + '</span></div>';
   h += '<div class="golos-linha"><span>⚽ <b>' + dec(j.xg[0] + j.xg[1], 1) + '</b> golos esperados</span><span>+2,5 <b>' + pcs(j.o25) + '</b></span><span>Ambas marcam <b>' + pcs(j.btts) + '</b></span></div>';
-  h += '<div class="mais">' + (ab ? painel(j) : '') + '</div><div class="abre">Tocar para ver golos, equipas, intervalo e forma</div></div>';
+  h += apLinha(j);
+  h += '<div class="mais">' + (ab ? painel(j) : '') + '</div><div class="abre">Tocar para ver ' + (j.ap ? 'as apostas, ' : '') + 'golos, equipas, intervalo e forma</div></div>';
   return h;
 }
 
@@ -619,15 +644,69 @@ function mercados(j) {
 }
 function tile(k, x, on) { return '<div' + (on ? ' class="on"' : '') + '><div class="k">' + k + '</div><div class="x">' + x + '</div></div>'; }
 function hb(k, x, cls, max) { return '<div class="hb"><span class="k">' + k + '</span><span class="t"><i class="' + (cls || '') + '" style="width:' + Math.min(100, x / (max || 1) * 100) + '%"></i></span><span class="v">' + pcs(x) + '</span></div>'; }
-var SECOES = [['resultado', 'Resultado'], ['golos', 'Golos'], ['equipas', 'Equipas'], ['intervalo', 'Intervalo'], ['forma', 'Forma']];
+var SECOES = [['resultado', 'Resultado'], ['apostas', 'Apostas'], ['golos', 'Golos'], ['equipas', 'Equipas'], ['intervalo', 'Intervalo'], ['forma', 'Forma']];
+// ---------------- Apostas (odds da DraftKings, pela ESPN): uma por escalão — segura ≥60% · média 38-60% · arriscada <38%
+var ESC_AP = [['Segura', '#0E8A64'], ['Média', '#D9A21B'], ['Arriscada', '#D2443B']];
+function linhaTxt(x) { return String(x).replace('.', ','); }
+function apostaTxt(cod, casa, fora) {
+  if (cod === '1') return 'Ganha o ' + nome(casa);
+  if (cod === 'X') return 'Empate';
+  if (cod === '2') return 'Ganha o ' + nome(fora);
+  var L = parseFloat(cod.slice(1));
+  if (cod[0] === 'O') return 'Mais de ' + linhaTxt(L) + ' golos';
+  if (cod[0] === 'U') return 'Menos de ' + linhaTxt(L) + ' golos';
+  var eq = nome(cod[0] === 'H' ? casa : fora), n = Math.ceil(Math.abs(L));
+  if (L < 0) return n === 1 ? 'Ganha o ' + eq : eq + ' ganha por ' + n + ' ou mais';
+  return n === 1 ? eq + ' ou empate' : eq + ' não perde por ' + n + ' ou mais';
+}
+function apostaGanha(cod, gc, gf) {
+  if (cod === '1') return gc > gf;
+  if (cod === 'X') return gc === gf;
+  if (cod === '2') return gf > gc;
+  var L = parseFloat(cod.slice(1));
+  if (cod[0] === 'O') return gc + gf > L;
+  if (cod[0] === 'U') return gc + gf < L;
+  if (cod[0] === 'H') return gc + L > gf;
+  return gf + L > gc;
+}
+function oddTxt(o) { return o.toFixed(2).replace('.', ','); }
+function apLinha(j) {
+  if (!j.ap) return '';
+  return '<div class="ap-linha">' + j.ap.map(function (a, k) {
+    if (!a) return '';
+    return '<span class="apc' + (a.v ? ' v' : '') + '" title="' + esc(apostaTxt(a.m, j.casa, j.fora)) + '"><i style="background:' + ESC_AP[k][1] + '"></i>' + ESC_AP[k][0] + ' <b>' + oddTxt(a.o) + '</b>' + (a.v ? ' ✓' : '') + '</span>';
+  }).join('') + '</div>';
+}
+function painelApostas(j) {
+  var h = '<div class="sub-t">Três apostas para este jogo</div>';
+  j.ap.forEach(function (a, k) {
+    if (!a) { h += '<div class="ap vazio">' + ESC_AP[k][0] + ': nenhuma aposta deste tipo com odds para este jogo.</div>'; return; }
+    var ev = a.p * a.o - 1;
+    h += '<div class="ap' + (a.v ? ' v' : '') + '"><div class="t"><i style="background:' + ESC_AP[k][1] + '"></i>' + ESC_AP[k][0] +
+      '<span class="bd ' + (a.v ? 'v">✓ Boa relação' : 'f">Relação fraca') + '</span></div>' +
+      '<div class="m"><span>' + esc(apostaTxt(a.m, j.casa, j.fora)) + '</span><b>' + oddTxt(a.o) + '</b></div>' +
+      '<div class="d">A app dá <b>' + pcs(a.p) + '</b> · a casa dá ' + pcs(a.q) + ' · vale a pena com odd de <b>' + oddTxt(1 / a.p) + '</b> ou mais' +
+      (a.v ? ' · por cada 10 €, a app espera ' + (ev >= 0 ? '+' : '') + dec(ev * 10, 2) + ' €' : '') + '</div></div>';
+  });
+  var T = D.apostas_teste;
+  h += '<div class="ap-nota">Odds da ' + esc(j.casa_ap || 'casa de apostas') + ' (pela ESPN), atualizadas de 3 em 3 horas. Na Betclic são parecidas: compara com a «odd justa» — se a Betclic pagar pelo menos isso, a relação é boa. ' +
+    (T ? 'Atenção: no teste com ' + T.jogos + ' jogos, as casas acertaram mais do que a app e seguir as apostas com boa relação <b>perdeu dinheiro</b> (segura ' + pcSinal(T.segura[2]) + ', média ' + pcSinal(T.media[2]) + ', arriscada ' + pcSinal(T.arriscada[2]) + ' por euro). ' : '') +
+    'É para te divertires: aposta só o que podes perder.</div>';
+  return h;
+}
+function pcSinal(x) { return (x > 0 ? '+' : '−') + dec(Math.abs(x) * 100, 1) + '%'; }
 function painel(j) {
   var sec = EST.secao[j.id] || 'resultado', M = mercados(j), p = j.p, C = esc(nome(j.casa)), F = esc(nome(j.fora));
+  if (sec === 'apostas' && !j.ap) sec = 'resultado';
   var h = '<div class="seg" role="tablist">';
   SECOES.forEach(function (s) {
+    if (s[0] === 'apostas' && !j.ap) return;
     h += '<button data-sec="' + s[0] + '" data-jid="' + j.id + '"' + (sec === s[0] ? ' class="on"' : '') + '>' + s[1] + '</button>';
   });
   h += '</div>';
-  if (sec === 'resultado') {
+  if (sec === 'apostas') {
+    h += painelApostas(j);
+  } else if (sec === 'resultado') {
     h += '<div class="sub-t">Resultados mais prováveis</div><div class="scores">';
     j.top.slice(0, 6).forEach(function (s) { h += '<div><div class="s">' + s[0] + '-' + s[1] + '</div><div class="q">' + pc(s[2]) + '</div></div>'; });
     h += '</div>';
@@ -752,6 +831,9 @@ function destaques(js) {
   var d = melhor(function (j) { return -Math.abs(j.p[0] - j.p[2]); }); L.push(['Mais equilibrado', d, pcs(d.p[0]) + ' · ' + pcs(d.p[2])]);
   var e = melhor(function (j) { return j.btts; }); L.push(['Ambas marcam', e, pcs(e.btts)]);
   var f = melhor(function (j) { return j.g[0][0]; }); L.push(['0-0 mais provável', f, pc(f.g[0][0])]);
+  var bv = null;
+  pre.forEach(function (j) { (j.ap || []).forEach(function (a, k) { if (a && a.v && k < 2 && (!bv || a.p * a.o > bv[1].p * bv[1].o)) bv = [j, a]; }); });
+  if (bv) L.push(['💰 Melhor relação (segura/média)', bv[0], esc(apostaTxt(bv[1].m, bv[0].casa, bv[0].fora)) + ' a ' + oddTxt(bv[1].o)]);
   var h = '<details class="card dest"' + (EST.dest ? ' open' : '') + '><summary>✨ Destaques dos próximos jogos</summary>';
   L.forEach(function (l) { h += '<div class="l" data-ir="' + l[1].id + '"><span class="k">' + l[0] + '</span><span class="j">' + par(l[1]) + '</span><span class="x">' + l[2] + '</span></div>'; });
   return h + '</details>';
@@ -888,6 +970,13 @@ function renderResultados() {
         h += '<div class="extra"><span>Golos: esperava <b>' + dec(r.prev.xg[0] + r.prev.xg[1]) + '</b>, foram <b>' + tg + '</b></span>' +
           '<span class="mini ' + (okO ? 'ok' : 'nok') + '">' + (okO ? '✓' : '✗') + ' ' + (r.prev.o25 >= 0.5 ? 'Mais' : 'Menos') + ' de 2,5</span>' +
           '<span class="mini ' + (okB ? 'ok' : 'nok') + '">' + (okB ? '✓' : '✗') + ' Ambas marcam: ' + (r.prev.btts >= 0.5 ? 'sim' : 'não') + '</span></div>';
+      }
+      var apv = (r.prev.ap || []).map(function (a, k) { return a && a.v ? [a, k] : null; }).filter(Boolean);
+      if (apv.length) {
+        h += '<div class="extra"><span>Apostas:</span>' + apv.map(function (x) {
+          var a = x[0], g = apostaGanha(a.m, r.gc, r.gf);
+          return '<span class="mini ' + (g ? 'ok' : 'nok') + '" title="' + esc(apostaTxt(a.m, r.casa, r.fora)) + ' a ' + oddTxt(a.o) + '">' + (g ? '✓' : '✗') + ' ' + ESC_AP[x[1]][0] + ' ' + esc(apostaTxt(a.m, r.casa, r.fora)) + ' ' + (g ? '+' + dec(a.o - 1, 2) : '−1') + ' €</span>';
+        }).join('') + '</div>';
       }
     } else {
       h += '<div class="prev">Sem previsão guardada para este jogo.</div>';
@@ -1236,6 +1325,34 @@ function graficoSemanas(sem) {
   s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(1 / 3) + '" y2="' + Y(1 / 3) + '" stroke="var(--bad)" stroke-dasharray="3 3" opacity=".7"/>';
   return s + '</svg>';
 }
+function cartaoApostas(ap) {
+  var T = D.apostas_teste;
+  if (!T && !ap) return '';
+  var nomes = [['segura', 'Segura'], ['media', 'Média'], ['arriscada', 'Arriscada']];
+  var h = '<div class="card big"><h2>Apostas com boa relação</h2>';
+  var reais = ap ? nomes.reduce(function (a, k) { return a + ((ap[k[0]] || [0])[0]); }, 0) : 0;
+  if (reais) {
+    h += '<p>Desde que a app dá apostas, a apostar <b>1 €</b> em cada uma com «✓ boa relação»:</p><table class="ap-tab"><tr><th>Tipo</th><th>Apostas</th><th>Ganhas</th><th>Lucro</th></tr>';
+    nomes.forEach(function (k, i) {
+      var x = ap[k[0]] || [0, 0, 0];
+      h += '<tr><td><span class="apc" style="border:0;background:none;padding:0"><i style="background:' + ESC_AP[i][1] + '"></i>' + k[1] + '</span></td><td>' + x[0] + '</td><td>' + x[1] + '</td><td class="' + (x[2] >= 0 ? 'pos' : 'neg') + '">' + (x[2] >= 0 ? '+' : '−') + dec(Math.abs(x[2]), 2) + ' €</td></tr>';
+    });
+    h += '</table>';
+  } else {
+    h += '<p>Ainda não há jogos terminados com apostas guardadas antes do jogo: a conta começa agora.</p>';
+  }
+  if (T) {
+    h += '<p style="margin-top:12px">No teste com <b>' + T.jogos + ' jogos</b> (com as odds que havia antes de cada jogo), por cada euro apostado:</p><table class="ap-tab"><tr><th>Tipo</th><th>Apostas</th><th>Ganhas</th><th>Lucro por €</th></tr>';
+    nomes.forEach(function (k, i) {
+      var x = T[k[0]];
+      h += '<tr><td><span class="apc" style="border:0;background:none;padding:0"><i style="background:' + ESC_AP[i][1] + '"></i>' + k[1] + '</span></td><td>' + x[0] + '</td><td>' + pcs(x[1]) + '</td><td class="' + (x[2] >= 0 ? 'pos' : 'neg') + '">' + pcSinal(x[2]) + '</td></tr>';
+    });
+    h += '<tr><td>Sempre no favorito</td><td>' + T.jogos + '</td><td></td><td class="' + (T.favorito >= 0 ? 'pos' : 'neg') + '">' + pcSinal(T.favorito) + '</td></tr></table>';
+    h += '<p>As casas de apostas preveem um pouco melhor do que a app e ficam com cerca de 6% de margem. As apostas «segura» e «média» perderam menos do que apostar sempre no favorito, mas nenhum tipo deu lucro; as «arriscadas» foram as piores. ' +
+      'Usa-as para te divertires, não para ganhar dinheiro: aposta só o que podes perder. Se o jogo deixar de ser diversão, a Linha Vida (1414) ajuda.</p>';
+  }
+  return h + '</div>';
+}
 function renderAcerto() {
   var el = document.getElementById('v-acerto');
   var A = D.acerto || {}, t = A.todos;
@@ -1264,6 +1381,7 @@ function renderAcerto() {
         'Dizer sempre o mesmo (o que aconteceu mais vezes) dava ' + pcs(semp) + ' e ' + pcs(sempB) + '. ' +
         'A app esperava ' + dec(t.gp / t.gn, 2) + ' golos por jogo; houve ' + dec(t.gr / t.gn, 2) + '.</p></div>';
     }
+    h += cartaoApostas(t.apostas);
     h += '<div class="card barras"><h3>Por competição</h3>';
     ORDEM.forEach(function (c) {
       var a = A[c]; if (!a || !a.n) return;
