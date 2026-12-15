@@ -327,6 +327,7 @@ SRC_LABEL = {'ffhub_guide': 'Fantasy Football Hub', 'rotowire_rankings': 'RotoWi
              'fplpage_buy': 'fpl.page', 'statszone_captain': 'The Stats Zone', 'fplcopilot_tc': 'FPL Copilot', 'false9_captain': 'The False 9',
              'false9_chips': 'The False 9', 'false9_transfers': 'The False 9', 'false9_defenders': 'The False 9',
              'onefpl_targets': 'OneFPL', 'onefpl_injuries': 'OneFPL', 'fantasytool_captain': 'The Fantasy Tool', 'ffs_teamnews': 'Fantasy Football Scout', 'thefalse9_captain': 'The False 9', 'ffhub_captain': 'Fantasy Football Hub', 'sixpack_gw13': 'Fantasy Six Pack', 'statszone_captain': 'The Stats Zone', 'ffhub_guide': 'Fantasy Football Hub', 'ffhub_captain15': 'Fantasy Football Hub', 'fpldave_gw15': 'FPL Dave', 'fplpilot_captain': 'fplpilot', 'ffs_bks15': 'Fantasy Football Scout', 'allaboutfpl_gw15': 'AllAboutFPL', 'fffix_gw15': 'Fantasy Football Fix', 'sixpack_gw15': 'Fantasy Six Pack', 'plscout_gw15': 'The Scout (premierleague.com)'}
+SRC_LABEL.update({'copilot_captain16': 'FPL Copilot', 'onefpl_gw16': 'OneFPL', 'fpldave_gw16': 'FPL Dave', 'ffs_bks16': 'Fantasy Football Scout', 'rotowire_gw16': 'RotoWire', 'fplinfive_gw16': 'FPL in Five', 'ffs_planning': 'Fantasy Football Scout'})
 EXPERT = dict(players={str(k): v for k, v in agg.items()},
               captains=EX['captain_rankings'],
               sources=[dict(key=s['key'], label=SRC_LABEL.get(s['key'], s['key']), url=s['url'], date=s.get('page_date')) for s in EX['sources']],

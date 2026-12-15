@@ -1,147 +1,193 @@
 {
  "sources": [
   {
-   "key": "ffhub_captain15",
-   "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-15-article-26-27",
-   "page_date": "2026-12-10"
+   "key": "copilot_captain16",
+   "url": "https://fplcopilot.com/blog/fpl-captain-gw16",
+   "page_date": "2026-12-15"
   },
   {
-   "key": "fpldave_gw15",
-   "url": "https://www.fpldave.com/gameweek/15",
-   "page_date": "2026-12-10"
+   "key": "onefpl_gw16",
+   "url": "https://onefpl.com/blog/fpl-gameweek-16-guide-2026",
+   "page_date": "2026-12-14"
   },
   {
-   "key": "fplpilot_captain",
-   "url": "https://www.fplpilot.com/captain-picks",
-   "page_date": "2026-12-10"
+   "key": "fpldave_gw16",
+   "url": "https://www.fpldave.com/gameweek/16",
+   "page_date": "2026-12-15"
   },
   {
-   "key": "ffs_bks15",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/08/jackson-dcl-rogers-bruno-buy-keep-or-sell-in-gameweek-15",
-   "page_date": "2026-12-08"
+   "key": "ffs_bks16",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/isak-jackson-odegaard-barnes-buy-keep-or-sell-in-gameweek-16",
+   "page_date": "2026-12-15"
   },
   {
-   "key": "allaboutfpl_gw15",
-   "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-15-transfer-tips-players-to-buy-avoid-sell-hold/",
-   "page_date": "2026-12-10"
+   "key": "rotowire_gw16",
+   "url": "https://www.rotowire.com/soccer/article/fpl-gw16-transfer-tips-best-players-to-buy-sell-and-hold-151528",
+   "page_date": "2026-12-15"
   },
   {
-   "key": "fffix_gw15",
-   "url": "https://www.fantasyfootballfix.com/blog-index/fpl-gw15-transfer-tips-2026-27/",
-   "page_date": "2026-12-10"
+   "key": "fplinfive_gw16",
+   "url": "https://www.fplinfive.com/fpl-transfers/gw16",
+   "page_date": "2026-12-15"
   },
   {
-   "key": "sixpack_gw15",
-   "url": "https://fantasysixpack.net/2026-27-fpl-gameweek-15-tips-transfers-strategy-chip-watch/",
-   "page_date": "2026-12-10"
-  },
-  {
-   "key": "plscout_gw15",
-   "url": "https://www.premierleague.com/en/news/4790034/the-scouts-fpl-gameweek-15-transfer-radar",
-   "page_date": "2026-12-09"
+   "key": "ffs_planning",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/11/planning-ahead-week-by-week-fpl-transfer-targets",
+   "page_date": "2026-12-11"
   }
  ],
  "captain_rankings": [
   {
-   "source": "ffhub_captain15",
+   "source": "copilot_captain16",
    "order": [
-    "Erling Haaland"
+    "Erling Haaland",
+    "Pascal Groß",
+    "Maxim De Cuyper",
+    "Cole Palmer"
    ]
   },
   {
-   "source": "fplpilot_captain",
+   "source": "onefpl_gw16",
    "order": [
-    "Harvey Barnes",
     "Erling Haaland"
    ]
   }
  ],
  "mentions": [
   {
-   "source": "ffhub_captain15",
+   "source": "copilot_captain16",
    "id": 411,
    "name": "Erling Haaland",
    "stance": "captain",
-   "note": "Safe captain: 6.7 predicted points v Chelsea at home; penalties"
+   "note": "Best captain for GW16: 8.4 xPts v Hull at home"
   },
   {
-   "source": "fpldave_gw15",
+   "source": "onefpl_gw16",
    "id": 411,
    "name": "Erling Haaland",
    "stance": "captain",
-   "note": "Captain pick, 6.7 xPts"
+   "note": "Early captain v Hull, subject to fitness; Triple Captain option"
   },
   {
-   "source": "fpldave_gw15",
-   "id": 426,
-   "name": "Bruno Borges Fernandes",
+   "source": "fpldave_gw16",
+   "id": 411,
+   "name": "Erling Haaland",
+   "stance": "captain",
+   "note": "Captain pick, 6.4 projected points"
+  },
+  {
+   "source": "copilot_captain16",
+   "id": 124,
+   "name": "Pascal Groß",
    "stance": "start",
-   "note": "Second captain option, 5.7 xPts"
+   "note": "Second captain option: 6.5 xPts"
   },
   {
-   "source": "fplpilot_captain",
-   "id": 453,
-   "name": "Harvey Barnes",
+   "source": "copilot_captain16",
+   "id": 566,
+   "name": "António João Pereira de Albuquerque Tavares da Silva",
    "stance": "captain",
-   "note": "Top captain by predicted points: 6.9 v Ipswich"
+   "note": "Differential captain, 5.5 xPts, 6.3% owned"
   },
   {
-   "source": "fffix_gw15",
-   "id": 453,
-   "name": "Harvey Barnes",
-   "stance": "buy",
-   "note": "37 pts in last 6 GWs, third-best midfielder"
+   "source": "ffs_bks16",
+   "id": 379,
+   "name": "Alexander Isak",
+   "stance": "start",
+   "note": "Keep for GW16, maybe sell soon; may be rested in the cup"
   },
   {
-   "source": "allaboutfpl_gw15",
-   "id": 504,
-   "name": "Luka Vušković",
-   "stance": "buy",
-   "note": "The defender to invest in this week"
-  },
-  {
-   "source": "fffix_gw15",
-   "id": 504,
-   "name": "Luka Vušković",
-   "stance": "buy",
-   "note": "Defensive target"
-  },
-  {
-   "source": "ffs_bks15",
-   "id": 346,
-   "name": "Dominic Calvert-Lewin",
-   "stance": "buy",
-   "note": "Buy if you need a forward, or wait until GW16; penalties, few cup games"
-  },
-  {
-   "source": "ffs_bks15",
-   "id": 627,
-   "name": "Bradley Barcola",
-   "stance": "avoid",
-   "note": "Sent off in GW14: misses only GW15"
-  },
-  {
-   "source": "sixpack_gw15",
-   "id": 223,
-   "name": "Jean-Philippe Mateta",
-   "stance": "buy",
-   "note": "Two goals, 13 pts v Aston Villa"
-  },
-  {
-   "source": "sixpack_gw15",
+   "source": "ffs_bks16",
    "id": 166,
    "name": "Nicolas Jackson",
    "stance": "start",
-   "note": "Keep, despite the goal drought and fewer minutes"
+   "note": "Keep; GW17 may be the time to sell"
   },
   {
-   "source": "plscout_gw15",
-   "id": 106,
-   "name": "Igor Thiago Nascimento Rodrigues",
+   "source": "ffs_bks16",
+   "id": 453,
+   "name": "Harvey Barnes",
+   "stance": "avoid",
+   "note": "Consider selling if you can pivot easily"
+  },
+  {
+   "source": "ffs_bks16",
+   "id": 31,
+   "name": "Ezri Konsa Ngoyo",
+   "stance": "avoid",
+   "note": "Minutes risk: easy sell"
+  },
+  {
+   "source": "ffs_bks16",
+   "id": 399,
+   "name": "Rayan Cherki",
+   "stance": "avoid",
+   "note": "Minutes risk: easy sell"
+  },
+  {
+   "source": "ffs_bks16",
+   "id": 94,
+   "name": "Kevin Schade",
+   "stance": "avoid",
+   "note": "Minutes risk: easy sell"
+  },
+  {
+   "source": "fpldave_gw16",
+   "id": 346,
+   "name": "Dominic Calvert-Lewin",
    "stance": "buy",
-   "note": "Medium-term investment if your squad can cover a one-match absence"
+   "note": "Most transferred-in player of the week"
+  },
+  {
+   "source": "rotowire_gw16",
+   "id": 346,
+   "name": "Dominic Calvert-Lewin",
+   "stance": "buy",
+   "note": "Buy over Evanilson"
+  },
+  {
+   "source": "rotowire_gw16",
+   "id": 15,
+   "name": "Martin Ødegaard",
+   "stance": "buy",
+   "note": "Preferred over Rogers (£1.4m cheaper)"
+  },
+  {
+   "source": "rotowire_gw16",
+   "id": 334,
+   "name": "Tarik Muharemović",
+   "stance": "buy",
+   "note": "Value defender, Fulham at home"
+  },
+  {
+   "source": "fplinfive_gw16",
+   "id": 385,
+   "name": "James Trafford",
+   "stance": "buy",
+   "note": "Top buy for GW16-20"
+  },
+  {
+   "source": "fplinfive_gw16",
+   "id": 4,
+   "name": "Gabriel dos Santos Magalhães",
+   "stance": "buy",
+   "note": "Top buy for GW16-20"
+  },
+  {
+   "source": "fplinfive_gw16",
+   "id": 124,
+   "name": "Pascal Groß",
+   "stance": "buy",
+   "note": "Top buy for GW16-20"
+  },
+  {
+   "source": "ffs_planning",
+   "id": 346,
+   "name": "Dominic Calvert-Lewin",
+   "stance": "buy",
+   "note": "Good run over Christmas"
   }
  ],
  "team_notes": [],
- "notes": "J15 (10 dez 2026): Fantasy Football Hub, FPL Dave, fplpilot, FFS (buy/keep/sell), AllAboutFPL, FF Fix e Fantasy Six Pack — lidos pelos resumos da pesquisa (os sites recusam leitura direta daqui)."
+ "notes": "J16 (15 dez 2026): FPL Copilot, OneFPL, FPL Dave, FFS (buy/keep/sell e planeamento), RotoWire e FPL in Five — lidos pelos resumos da pesquisa (os sites recusam leitura direta daqui)."
 }

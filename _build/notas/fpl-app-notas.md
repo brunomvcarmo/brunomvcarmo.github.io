@@ -585,3 +585,9 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - A app fazia as substituições automáticas logo que o jogo de um titular acabava sem ele jogar (Ajer → Bogle no Filipe: 33 em vez de 27; Dan Robinson 32 em vez de 24). A FPL só as faz no fim da jornada. Agora igual à FPL; as previstas aparecem à parte.
 - Miguel Bengalinha e Renato Pinela: 1 ponto a menos na app — a própria FPL dava o total da equipa com +1 de bónus do Neto e os pontos ao vivo do Neto sem ele. Fica como aviso (não é erro da app).
 - Lição: conferir SEMPRE os números ao vivo de todos os 20 com a API oficial (`check_jornada.py` faz isso agora).
+
+## J16 (15 dez 2026) — atualização da semana (J15 fechada nos jogos; a FPL ainda não a marcou como final)
+- Dados: espelho com a J15 validado (0 diferenças). Pesquisa: FPL Copilot, OneFPL, FPL Dave, FFS (comprar/manter/vender da J16), RotoWire, FPL in Five; lesões (Saka 27 dez, Van Dijk dúvida, Emegha, Talbi, Isidor, Lindelöf, Goretzka); 11 notícias. READING: dos Santos e Calafiori (minutos).
+- Bruno (1 grátis): guardar (Calafiori → Hill só +1,75 em 5); capitão Haaland (Hull em casa); Free Hit passa da J19 para a J18 (≈+5,2, a que mais rende).
+- Marco (1 grátis; WC, BB e FH por usar até à J19): Wildcard J16 (≈+10,2 em 5), Bench Boost J17 (≈13), Free Hit J18. Alternativa igual (≈+24): FH J16 → WC J17 → BB J18. Na J15 não usou o Wildcard sugerido (fez Egan → Jair e Jackson → Mateta).
+- `patch_j16.py`; nomes das fontes novas no `SRC_LABEL` do gen25.py (sem eles a app mostrava a chave, ex.: «copilot_captain16»).

@@ -141,12 +141,11 @@ def external(pid, g, X):
 # J15 (10 dez 2026; deadline sáb 12 dez 13:30): fontes = API oficial (estado, minutos J12-J14), Sports Mole/This is
 # Anfield (Van Dijk, Iraola 9 dez), FF Scout (castigos, 8 dez). Estados de lesão ficam com a FPL (Van Dijk 75%).
 READING = {
-    'Jérémy Doku': (0.75, '66, 81 e 24 minutos nas J12-J14 (API oficial): tem jogado cada vez menos.'),
-    'Bryan Mbeumo': (0.75, '45, 45 e 75 minutos nas J12-J14 (API oficial): tem saído cedo nos últimos jogos.'),
-    'Riccardo Calafiori': (0.7, '45, 0 e 60 minutos nas J12-J14 (API oficial): o Arsenal tem rodado a defesa.'),
+    'Alysson Edward Franco da Rocha dos Santos': (0.7, '45, 45 e 15 minutos nas J13-J15 (API oficial): tem saído cedo ou entrado do banco.'),
+    'Riccardo Calafiori': (0.8, '0, 60 e 70 minutos nas J13-J15 (API oficial): o Arsenal tem rodado a defesa.'),
     'Martin Dubravka': (0.05, '2.º guarda-redes: só joga se o titular falhar.'),
 }
-READ_KIND = {'Martin Dubravka': 'role', 'Jérémy Doku': 'role', 'Bryan Mbeumo': 'role', 'Riccardo Calafiori': 'role'}
+READ_KIND = {'Martin Dubravka': 'role', 'Alysson Edward Franco da Rocha dos Santos': 'role', 'Riccardo Calafiori': 'role'}
 # ---- V27 (15 out): descanso depois de jogos a meio da semana (Europa e Taça da Liga), para todas as jornadas ----
 # Substitui o antigo EURO_THU (só Palace/Sunderland/Bournemouth na J7). Fator por jogo da PL, conforme as horas
 # desde o jogo a meio da semana anterior da equipa: Europa <72 h ×0.95, 72-96 h ×0.98; Taça da Liga metade do
