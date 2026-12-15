@@ -207,8 +207,13 @@ def main():
                         if pg.evaluate('EST.aDias') != [k2]:
                             erro(f'{nome}: tirar um dia nas Apostas não funciona')
                         pg.locator('#v-apostas [data-adia="todos"]').click(); pg.wait_for_timeout(200)
+                    if pg.locator('#v-apostas .m-opc[open]').count():
+                        erro(f'{nome}: «Mais opções» da múltipla devia começar fechado')
+                    pg.locator('#v-apostas .m-opc summary').click()
                     pg.locator('[data-mmax="20"]').click()
                     pg.locator('[data-momax="1.5"]').click()
+                    if 'até 1,50' not in pg.locator('#m-opc-r').inner_text():
+                        erro(f'{nome}: o resumo de «Mais opções» não muda')
                     pg.wait_for_timeout(300)
                     os_ = [float(x.replace('≈', '').replace(',', '.')) for x in pg.locator('#m-res .m-leg .o').all_inner_texts()]
                     if any(o > 1.5 for o in os_) or len(os_) > 20:
@@ -228,6 +233,9 @@ def main():
                         erro(f'{nome}: «muitos jogos de odd baixa?» sem barras')
                     if nome == 'tel':
                         pg.locator('.mult').screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-multipla.png'))
+                    pg.locator('[data-asec="raspa"]').click(); pg.wait_for_timeout(200)
+                    if pg.locator('#v-apostas .mult').count() or not pg.locator('#v-apostas .raspa').count():
+                        erro(f'{nome}: o botão «Raspadinha» não mostra só a raspadinha')
                     for odd in (100, 200, 500, 1000):
                         pg.locator(f'[data-rodd="{odd}"]').click()
                         pg.wait_for_timeout(400)
@@ -259,12 +267,16 @@ def main():
                         erro(f'{nome}: «Revelar» não revela a raspadinha')
                     # as minhas apostas: guardar a múltipla e a raspadinha, resultados (ganhou / ao vivo / perdeu), valor, guardar depois de recarregar
                     pg.evaluate("() => { GUARD = []; guardGrava(); renderApostas(); }")
-                    pg.wait_for_timeout(200)
+                    pg.locator('[data-asec="guard"]').click(); pg.wait_for_timeout(200)
+                    if pg.locator('#v-apostas .filtros').count():
+                        erro(f'{nome}: «Guardadas» não precisa dos filtros')
                     if 'Ainda não guardaste' not in pg.locator('#g-box').inner_text():
                         erro(f'{nome}: «As minhas apostas» sem a explicação quando está vazia')
+                    pg.locator('[data-asec="raspa"]').click(); pg.wait_for_timeout(200)
                     pg.locator('[data-rnova]').click(); pg.wait_for_timeout(300)
                     pg.locator('#r-box [data-rrev]').click(); pg.wait_for_timeout(600)
                     pg.locator('[data-gsave="raspa"]').click(); pg.wait_for_timeout(300)
+                    pg.locator('[data-asec="mult"]').click(); pg.wait_for_timeout(300)
                     pg.locator('[data-gsave="mult"]').click(); pg.wait_for_timeout(300)
                     pg.locator('[data-gsave="mult"]').click(); pg.wait_for_timeout(300)
                     if pg.evaluate('GUARD.length') != 2:
@@ -277,8 +289,10 @@ def main():
                       VIVO[ra.legs[1].id] = {st: 'LIVE', gc: 1, gf: 0, min: "60'"};
                       out.push(guardEstado(ra).est);
                       var s3 = sc(ra.legs[2].m, false); D.recentes.push({id: ra.legs[2].id, st: 'FT', gc: s3[0], gf: s3[1]});
-                      renderApostas();
+                      EST.aSec = 'guard'; renderApostas();
                       return out.concat(GUARD.map(a => guardEstado(a).est)); }''')
+                    if pg.locator('[data-asec="guard"] .n').inner_text() != '2':
+                        erro(f'{nome}: o botão «Guardadas» não mostra quantas há')
                     if ge != ['decorre', 'ganhou', 'perdeu']:
                         erro(f'{nome}: estado das apostas guardadas: {ge}')
                     if pg.locator('#g-box .g-ganhou').count() != 1 or pg.locator('#g-box .g-perdeu').count() != 1:
@@ -454,8 +468,20 @@ def main():
                 if pg.locator('#v-jogos .jogo').count() != esp:
                     erro(f'{nome}: filtro «Minhas»: {pg.locator("#v-jogos .jogo").count()} jogos, esperava {esp}')
                 pg.locator('#v-jogos [data-comp="todas"]').click()
-            # acerto
-            pg.locator('#tabs [data-v="acerto"]').click()
+            # acerto: já não está na barra de baixo (5 botões); abre-se pelos Resultados ou pelo selo do topo
+            if pg.locator('#tabs button').count() != 5:
+                erro(f'{nome}: a barra de baixo devia ter 5 botões')
+            pg.locator('#tabs [data-v="resultados"]').click()
+            if pg.locator('#v-resultados [data-vista="acerto"]').count():
+                pg.locator('#v-resultados [data-vista="acerto"]').click()
+            else:
+                pg.locator('#pill').click()
+            if pg.locator('#titulo').inner_text() != 'Acerto' or pg.locator('#tabs button.on').get_attribute('data-v') != 'resultados':
+                erro(f'{nome}: não chega ao Acerto pelos Resultados')
+            pg.locator('#v-acerto [data-vista="resultados"]').click()
+            if pg.locator('#titulo').inner_text() != 'Resultados':
+                erro(f'{nome}: «‹ Resultados» no Acerto não volta')
+            pg.locator('#pill').click()
             txt = pg.locator('#v-acerto').inner_text()
             if D['acerto'].get('todos'):
                 if 'Acerta no vencedor' not in txt:

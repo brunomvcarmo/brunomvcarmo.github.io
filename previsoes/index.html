@@ -480,6 +480,81 @@ table.cl tr.zfim td{border-bottom:2px solid var(--zf,var(--line))}
 @media (min-width:700px){
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
 }
+/* ======================= V8: interface mais simples e mais bonita */
+:root{--r:18px;--line:#E5EAE8;--shadow:0 1px 2px rgba(16,24,20,.04),0 6px 22px rgba(16,24,20,.06)}
+@media (prefers-color-scheme: dark){:root{--line:#24302B;--shadow:none}}
+body{background:radial-gradient(1200px 420px at 50% -160px,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%) no-repeat,var(--bg)}
+.top{background:transparent}
+.logo{background:linear-gradient(140deg,var(--accent-2),var(--accent));box-shadow:0 3px 10px -3px color-mix(in srgb,var(--accent) 60%,transparent)}
+.top h1{font-size:28px;margin-top:12px}
+.card{border-color:var(--line)}
+@media (prefers-color-scheme: light){.card{border-color:transparent}}
+/* barra de baixo: 5 botões numa «ilha» */
+@media (max-width:899px){
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  nav.tabs{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px 4px;border:1px solid var(--line);border-radius:24px;
+    background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 10px 30px -8px rgba(10,30,22,.28)}
+  nav.tabs button{font-size:11.5px;gap:3px}
+  nav.tabs .ic{padding:3px 16px}
+  .toast{bottom:calc(98px + env(safe-area-inset-bottom))}
+}
+nav.tabs button{transition:color .15s}
+nav.tabs button:active .ic{transform:scale(.92)}
+nav.tabs button.on{font-weight:700}
+/* filtros mais baixos: dia da semana e número numa linha curta */
+.chips{padding:10px 2px 8px}
+.chip{padding:6px 13px}
+.dias{gap:4px;padding-bottom:8px}
+.dias button{min-width:48px;padding:5px 8px;border-radius:12px}
+.dias button i{display:none}
+.dias button small{font-size:10.5px}
+.dias button b{font-size:15px;line-height:1.2}
+.dias button.on{background:var(--accent);box-shadow:none}
+.dias button.on b,.dias button.on small{color:#fff}
+@media (prefers-color-scheme: dark){.dias button.on b,.dias button.on small{color:#0D1210}}
+.dia{margin:20px 4px 8px;font-size:15px}
+.grupo{margin:8px 4px 6px;font-size:11.5px}
+/* cartão de jogo curto */
+.jogo{padding:12px 14px 10px;margin-bottom:8px}
+.jogo .meta{margin-bottom:6px}
+.jogo .meta .mc{margin-left:auto;margin-right:6px}
+.jogo .eq{padding:2px 0}
+.jogo .eq .nm{font-size:15px}
+.jogo .eq .pc{font-size:14.5px;border-radius:8px;padding:1px 6px;min-width:46px;color:var(--pcc)}
+.jogo .eq .pc.on{background:color-mix(in srgb,var(--pcc) 13%,transparent)}
+.barra{display:flex;align-items:center;gap:10px;margin:8px 0 6px}
+.barra .bar{flex:1;margin:0;height:6px}
+.barra small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.barra small b{color:var(--ink)}
+.jogo .palpite{margin-top:2px;align-items:center;flex-wrap:nowrap;gap:8px}
+.jogo .palpite .pt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jogo .palpite .rx{flex:none}
+.seta{flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:transform .2s}
+.seta::before{content:"";width:6px;height:6px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:translateY(-1px) rotate(45deg)}
+.jogo.aberto .seta{transform:rotate(180deg)}
+.jogo .mais .golos-linha{margin:0 0 6px}
+.jogo .mais .ap-linha{margin:0 0 10px}
+.hero{border-radius:22px;box-shadow:0 12px 30px -14px color-mix(in srgb,var(--hero1) 80%,transparent)}
+/* Apostas: três partes */
+.ap-seg{margin:10px 0 2px;display:flex}
+.ap-seg button{padding:9px 4px;font-size:13px}
+.ap-seg .n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--accent);color:#fff;font-size:11px;margin-left:2px}
+@media (prefers-color-scheme: dark){.ap-seg .n{color:#0D1210}}
+.m-nota.dica{margin:-2px 4px 4px;font-size:11.5px;color:var(--faint)}
+.m-opc{border-top:1px solid var(--line);margin-top:6px}
+.m-opc summary{list-style:none;cursor:pointer;padding:10px 0;font-weight:700;font-size:13px;color:var(--accent);display:flex;gap:8px;align-items:baseline}
+.m-opc summary::-webkit-details-marker{display:none}
+.m-opc summary::after{content:"▾";margin-left:auto;color:var(--faint)}
+.m-opc[open] summary::after{content:"▴"}
+.m-opc summary span{white-space:nowrap;flex:none}
+.m-opc summary small{font-weight:500;color:var(--faint);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.m-opc .m-op:last-child{margin-bottom:12px}
+/* Resultados → Acerto */
+.resumo{flex-wrap:wrap}
+.resumo>div{flex:1}
+.resumo-ir{flex-basis:100%;margin-top:6px;border:0;border-top:1px solid var(--line);background:none;padding:10px 0 0;font-weight:700;font-size:13px;color:var(--accent);cursor:pointer}
+.voltar{margin:12px 0 0;border:0;background:var(--card);box-shadow:var(--shadow);border-radius:99px;padding:7px 14px 7px 10px;font-weight:700;font-size:13px;color:var(--accent);cursor:pointer}
+.voltar span{font-size:17px;line-height:0;margin-right:2px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -499,10 +574,9 @@ table.cl tr.zfim td{border-bottom:2px solid var(--zf,var(--line))}
 <nav class="tabs" id="tabs">
   <button data-v="jogos" class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>Jogos</button>
   <button data-v="resultados"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Resultados</button>
+  <button data-v="apostas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg></span>Apostas</button>
   <button data-v="tabelas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>Tabelas</button>
   <button data-v="equipas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span>Equipas</button>
-  <button data-v="apostas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg></span>Apostas</button>
-  <button data-v="acerto"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>Acerto</button>
 </nav>
 
 <main class="wrap">
@@ -520,17 +594,17 @@ table.cl tr.zfim td{border-bottom:2px solid var(--zf,var(--line))}
 <script>
 // ============ App de previsões V3 · lê dados.json e evolucao.json (escritos pela GitHub Action, scripts/previsoes.py)
 var D = null, EVOL = null;
-var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false, mult: false, mOdd: 5, mMax: 8, mVal: false, mPor: 'real', mOMax: 0, mFora: {}, aComp: 'todas', aDias: [], rOdd: 100};
+var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false, mult: false, mOdd: 5, mMax: 8, mVal: false, mPor: 'real', mOMax: 0, mFora: {}, aComp: 'todas', aDias: [], rOdd: 100, aSec: 'mult', mOpc: false};
 try {
   var g = JSON.parse(localStorage.getItem('prev-estado') || '{}');
-  ['comp', 'tab', 'vista', 'simC', 'simF', 'corr', 'mOdd', 'aComp', 'rOdd'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; });
+  ['comp', 'tab', 'vista', 'simC', 'simF', 'corr', 'mOdd', 'aComp', 'rOdd', 'aSec'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; });
   if (g.mOMax != null) { ['mMax', 'mOMax'].forEach(function (k) { if (g[k] != null) EST[k] = g[k]; }); }   // as da V5 (até 10 jogos, % da casa) não passam
   if (g.mPor3) EST.mPor = g.mPor3;   // V6.3: por defeito escolhe pelo «mais provável» (casas + teste); a opinião da app é opção
   if (EST.mMax > 20) EST.mMax = 20;   // a opção «30 jogos» saiu
   if (g.mVal != null) EST.mVal = !!g.mVal;
   if (g.simN != null) EST.simN = !!g.simN;
 } catch (e) {}
-function guarda() { try { localStorage.setItem('prev-estado', JSON.stringify({comp: EST.comp, tab: EST.tab, vista: EST.vista, simC: EST.simC, simF: EST.simF, simN: EST.simN, corr: EST.corr, mOdd: EST.mOdd, mMax: EST.mMax, mVal: EST.mVal, mPor3: EST.mPor, mOMax: EST.mOMax, aComp: EST.aComp, rOdd: EST.rOdd})); } catch (e) {} }
+function guarda() { try { localStorage.setItem('prev-estado', JSON.stringify({comp: EST.comp, tab: EST.tab, vista: EST.vista, simC: EST.simC, simF: EST.simF, simN: EST.simN, corr: EST.corr, mOdd: EST.mOdd, mMax: EST.mMax, mVal: EST.mVal, mPor3: EST.mPor, mOMax: EST.mOMax, aComp: EST.aComp, rOdd: EST.rOdd, aSec: EST.aSec})); } catch (e) {} }
 var FAV = [];
 try { FAV = JSON.parse(localStorage.getItem('prev-fav') || '[]') || []; } catch (e) { FAV = []; }
 function eFav(t) { return FAV.indexOf(String(t)) >= 0; }
@@ -646,30 +720,29 @@ function estadoJogo(j) {
   return {st: 'MARCADO'};
 }
 function cartaoJogo(j) {
-  var d = dt(j.data), p = j.p, ab = EST.abertos[j.id], v = estadoJogo(j);
+  // V8: cartão curto — equipas com a %, barra com o empate, palpite e resultado mais provável; o resto abre ao tocar
+  var d = dt(j.data), p = j.p, ab = EST.abertos[j.id], v = estadoJogo(j), pal = palpite(p);
   var meta = '<b>' + fHora.format(d) + '</b>';
   if (v.st === 'LIVE') meta = '<span class="live">Ao vivo' + (v.min ? ' ' + esc(v.min) : '') + '</span>';
   else if (v.st === 'FIM') meta = '<b>Terminado</b>';
   else if (v.st === 'COMECOU') meta = '<b>A decorrer</b>';
   var t = j.top[0];
   var h = '<div class="card jogo' + (ab ? ' aberto' : '') + '" data-j="' + j.id + '">';
-  h += '<div class="meta">' + meta + (EST.comp === j.comp ? '' : '<span style="margin-left:auto;margin-right:6px">' + esc(compNome(j.comp)) + '</span>') + confianca(p) + '</div>';
+  h += '<div class="meta">' + meta + (EST.comp === j.comp ? '' : '<span class="mc">' + esc(compNome(j.comp)) + '</span>') + confianca(p) + '</div>';
   var live = (v.st === 'LIVE' || v.st === 'FIM') && v.gc != null;
   [[j.casa, 0, 'c1', 'gc'], [j.fora, 2, 'c2', 'gf']].forEach(function (x) {
     h += '<div class="eq">' + crest(x[0]) + '<span class="nm">' + esc(nome(x[0])) + (eFav(x[0]) ? ' <span class="fav">★</span>' : '') + '</span>' + formaDots(x[0]) +
-      (live ? '<span class="gl">' + v[x[3]] + '</span>' : '') + '<span class="pc" style="color:var(--' + x[2] + ')">' + pcs(p[x[1]]) + '</span></div>';
+      (live ? '<span class="gl">' + v[x[3]] + '</span>' : '') + '<span class="pc' + (pal.indexOf(x[1]) >= 0 ? ' on' : '') + '" style="--pcc:var(--' + x[2] + ')">' + pcs(p[x[1]]) + '</span></div>';
   });
-  h += '<div class="bar" aria-hidden="true"><i class="b1" style="width:' + (p[0] * 100) + '%"></i><i class="bx" style="width:' + (p[1] * 100) + '%"></i><i class="b2" style="width:' + (p[2] * 100) + '%"></i></div>';
-  h += '<div class="leg"><span>Casa <b>' + pcs(p[0]) + '</b></span><span>Empate <b>' + pcs(p[1]) + '</b></span><span>Fora <b>' + pcs(p[2]) + '</b></span></div>';
+  h += '<div class="barra"><div class="bar" aria-hidden="true"><i class="b1" style="width:' + (p[0] * 100) + '%"></i><i class="bx" style="width:' + (p[1] * 100) + '%"></i><i class="b2" style="width:' + (p[2] * 100) + '%"></i></div><small>Empate <b>' + pcs(p[1]) + '</b></small></div>';
   var marca = '';
   if (v.st === 'FIM' && v.gc != null) {
     var c = certo({gc: v.gc, gf: v.gf, prev: {p: j.p, top: t}});
     marca = c.exato ? '<span class="exato">★ Exato</span> ' : (c.ok ? '<span class="ok">✓ Certo</span> ' : '<span class="nok">✗ Errado</span> ');
   }
-  h += '<div class="palpite"><span>' + marca + palpiteHtml(j) + '</span><span>Resultado mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span> ' + pcs(t[2]) + '</span></div>';
-  h += '<div class="golos-linha"><span>⚽ <b>' + dec(j.xg[0] + j.xg[1], 1) + '</b> golos esperados</span><span>+2,5 <b>' + pcs(j.o25) + '</b></span><span>Ambas marcam <b>' + pcs(j.btts) + '</b></span></div>';
-  h += apLinha(j);
-  h += '<div class="mais">' + (ab ? painel(j) : '') + '</div><div class="abre">Tocar para ver ' + (j.ap ? 'as apostas, ' : '') + 'golos, equipas, intervalo e forma</div></div>';
+  h += '<div class="palpite"><span class="pt">' + marca + palpiteHtml(j) + '</span><span class="rx" title="Resultado mais provável"><span class="tag">' + t[0] + '-' + t[1] + '</span></span><i class="seta" aria-hidden="true"></i></div>';
+  var extra = '<div class="golos-linha"><span>Resultado mais provável <b>' + t[0] + '-' + t[1] + '</b> ' + pcs(t[2]) + '</span><span>⚽ <b>' + dec(j.xg[0] + j.xg[1], 1) + '</b> golos esperados</span><span>+2,5 <b>' + pcs(j.o25) + '</b></span><span>Ambas marcam <b>' + pcs(j.btts) + '</b></span></div>' + apLinha(j);
+  h += '<div class="mais">' + (ab ? extra + painel(j) : '') + '</div></div>';
   return h;
 }
 
@@ -1055,9 +1128,10 @@ function multHtml() {
     '<input type="range" class="m-range" id="m-odd" min="0" max="' + MULT_PASSOS + '" step="1" value="' + mPosDe(EST.mOdd) + '" aria-label="Odd mínima">' +
     '<div class="m-esc"><span>' + oddTxt(MULT_MIN) + '</span><span>5</span><span>20</span><span>' + MULT_MAX + '</span></div>';
   h += '<div class="m-op"><span class="k">Até quantos jogos</span>' + MULT_MAXJ.map(function (k) { return '<button data-mmax="' + k + '"' + (EST.mMax === k ? ' class="on"' : '') + '>até ' + k + '</button>'; }).join('') + '</div>';
+  h += '<details class="m-opc"' + (EST.mOpc ? ' open' : '') + '><summary><span>Mais opções</span><small id="m-opc-r">' + mOpcResumo() + '</small></summary>';
   h += '<div class="m-op"><span class="k">Odd de cada jogo</span>' + MULT_OMAX.map(function (o) { return '<button data-momax="' + o + '"' + (EST.mOMax === o ? ' class="on"' : '') + '>' + (o ? 'até ' + oddTxt(o) : 'qualquer') + '</button>'; }).join('') + '</div>';
   h += '<div class="m-op"><span class="k">Escolher pelo</span><button data-mpor="real"' + (EST.mPor !== 'app' ? ' class="on"' : '') + '>Mais provável</button><button data-mpor="app"' + (EST.mPor === 'app' ? ' class="on"' : '') + '>Opinião da app</button></div>';
-  h += '<div class="m-op"><button data-mval="1"' + (EST.mVal ? ' class="on"' : '') + '>' + (EST.mVal ? '✓ ' : '') + 'Só apostas com boa relação</button></div>';
+  h += '<div class="m-op"><button data-mval="1"' + (EST.mVal ? ' class="on"' : '') + '>' + (EST.mVal ? '✓ ' : '') + 'Só apostas com boa relação</button></div></details>';
   h += '<div id="m-res">' + multRes() + '</div></div>';
   return h;
 }
@@ -1092,7 +1166,8 @@ function maisJogosHtml(T) {
   return h;
 }
 var MULT_ULT = null;
-function multAtualiza() { var el = document.getElementById('m-res'); if (el) el.innerHTML = multRes(); }
+function multAtualiza() { var el = document.getElementById('m-res'); if (el) el.innerHTML = multRes(); var r = document.getElementById('m-opc-r'); if (r) r.textContent = mOpcResumo(); }
+function mOpcResumo() { return 'odd de cada jogo: ' + (EST.mOMax ? 'até ' + oddTxt(EST.mOMax) : 'qualquer') + ' · ' + (EST.mPor === 'app' ? 'opinião da app' : 'mais provável') + (EST.mVal ? ' · só boa relação' : ''); }
 // ---------------- Raspadinha: muitos acontecimentos muito prováveis numa múltipla de odd 100-1000, escondida por baixo de uma camada para raspar
 function raspaHtml() {
   var h = '<div class="card raspa"><div class="m-tit">🎟️ Raspadinha</div><div class="m-nota">Muitos acontecimentos muito prováveis juntos numa múltipla (os que mais vezes acertaram nos jogos antigos), até chegar à odd:</div>';
@@ -1200,8 +1275,8 @@ function guardarAposta(tipo, legs) {
     legs: legs.map(function (l) {
       return {id: l.j.id, comp: l.j.comp, data: l.j.data, jogo: nome(l.j.casa) + ' – ' + nome(l.j.fora), m: l.m, txt: apostaTxt(l.m, l.j.casa, l.j.fora), o: l.o, r: l.r, est: !!l.est};
     })});
-  guardGrava(); aviso('Guardada em «As minhas apostas»');
-  guardAtualiza();
+  guardGrava(); aviso('Guardada · vê em «📌 Guardadas»');
+  guardAtualiza(); apSegConta();
 }
 function guardResolve() {
   // preenche os resultados que já se sabem; devolve true se mudou alguma coisa
@@ -1293,28 +1368,37 @@ function guardAtualiza() {
   var t = document.createElement('div'); t.innerHTML = guardHtml(); el.replaceWith(t.firstChild);
   guardPedeESPN();
 }
+function apSeg() {
+  var n = GUARD.length, S = [['mult', '🧮 Múltipla'], ['raspa', '🎟️ Raspadinha'], ['guard', '📌 Guardadas' + (n ? ' <span class="n">' + n + '</span>' : '')]];
+  return '<div class="seg ap-seg" role="tablist">' + S.map(function (x) { return '<button data-asec="' + x[0] + '"' + (EST.aSec === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>';
+}
+function apSegConta() { var b = document.querySelector('#v-apostas [data-asec="guard"]'); if (b) b.innerHTML = '📌 Guardadas' + (GUARD.length ? ' <span class="n">' + GUARD.length + '</span>' : ''); }
 function renderApostas() {
   var el = document.getElementById('v-apostas');
-  var porComp = apJogosComp(), dias = [];
+  if (['mult', 'raspa', 'guard'].indexOf(EST.aSec) < 0) EST.aSec = 'mult';
+  var sec = EST.aSec, porComp = apJogosComp(), dias = [];
   porComp.forEach(function (j) { var k = chaveDia(dt(j.data)); if (dias.indexOf(k) < 0) dias.push(k); });
   dias.sort();
   EST.aDias = EST.aDias.filter(function (k) { return dias.indexOf(k) >= 0; });
   if (EST.aDias.length === dias.length) EST.aDias = [];
-  var h = '<div class="filtros">' + chipsComp('data-acomp', EST.aComp);
-  if (dias.length > 1) {
-    h += '<div class="m-nota">Toca em vários dias para os juntar.</div><div class="dias"><button data-adia="todos"' + (!EST.aDias.length ? ' class="on"' : '') + '><small>Todos</small><b>' + porComp.length + '</b><i>jogos</i></button>';
-    dias.forEach(function (k) {
-      var d = new Date(k + 'T12:00:00Z'), n = porComp.filter(function (j) { return chaveDia(dt(j.data)) === k; }).length;
-      var nm = nomeDia(d); nm = nm === 'Hoje' || nm === 'Amanhã' ? nm : fDiaC.format(d).replace('.', '');
-      h += '<button data-adia="' + k + '"' + (EST.aDias.indexOf(k) >= 0 ? ' class="on"' : '') + '><small>' + esc(nm) + '</small><b>' + fNum.format(d) + '</b><i>' + n + (n === 1 ? ' jogo' : ' jogos') + '</i></button>';
-    });
+  var h = apSeg();
+  if (sec !== 'guard') {
+    h += '<div class="filtros">' + chipsComp('data-acomp', EST.aComp);
+    if (dias.length > 1) {
+      h += '<div class="dias"><button data-adia="todos"' + (!EST.aDias.length ? ' class="on"' : '') + '><small>Todos</small><b>' + porComp.length + '</b><i>jogos</i></button>';
+      dias.forEach(function (k) {
+        var d = new Date(k + 'T12:00:00Z'), n = porComp.filter(function (j) { return chaveDia(dt(j.data)) === k; }).length;
+        var nm = nomeDia(d); nm = nm === 'Hoje' || nm === 'Amanhã' ? nm : fDiaC.format(d).replace('.', '');
+        h += '<button data-adia="' + k + '"' + (EST.aDias.indexOf(k) >= 0 ? ' class="on"' : '') + '><small>' + esc(nm) + '</small><b>' + fNum.format(d) + '</b><i>' + n + (n === 1 ? ' jogo' : ' jogos') + '</i></button>';
+      });
+      h += '</div>';
+    }
     h += '</div>';
+    if (dias.length > 1) h += '<div class="m-nota dica">Podes tocar em vários dias para os juntar.</div>';
   }
-  h += '</div>';
-  if (GUARD.length) h += guardHtml();
-  if (!porComp.length) h += '<div class="card vazio">Ainda não há odds para os próximos jogos' + (EST.aComp !== 'todas' ? ' desta competição' : '') + '. As casas de apostas só as põem uns dias antes.</div>';
-  else h += multHtml() + raspaHtml();
-  if (!GUARD.length) h += guardHtml();
+  if (sec === 'guard') h += guardHtml();
+  else if (!porComp.length) h += '<div class="card vazio">Ainda não há odds para os próximos jogos' + (EST.aComp !== 'todas' ? ' desta competição' : '') + '. As casas de apostas só as põem uns dias antes.</div>';
+  else h += sec === 'raspa' ? raspaHtml() : multHtml();
   el.innerHTML = h;
   raspaCapa();
   guardPedeESPN();
@@ -1409,6 +1493,7 @@ function aoVivo() {
 document.addEventListener('toggle', function (e) {
   if (!e.target.classList) return;
   if (e.target.classList.contains('dest')) EST.dest = e.target.open;
+  if (e.target.classList.contains('m-opc')) EST.mOpc = e.target.open;
   if (e.target.classList.contains('g-ap')) { if (e.target.open) EST.gAberta = e.target.dataset.gid; else if (EST.gAberta === e.target.dataset.gid) EST.gAberta = null; }
 }, true);
 document.addEventListener('visibilitychange', function () { if (!document.hidden && D) aoVivo(); });
@@ -1430,7 +1515,7 @@ function renderResultados() {
   if (sem.length) {
     h += '<div class="card resumo"><div><div class="n">' + ok7 + '/' + sem.length + '</div><div class="l">palpites certos<br>(últimos 7 dias)</div></div>' +
       '<div><div class="n">' + pcs(ok7 / sem.length) + '</div><div class="l">de acerto<br>nos palpites</div></div>' +
-      '<div><div class="n">' + ex7 + '</div><div class="l">resultados<br>exatos</div></div></div>';
+      '<div><div class="n">' + ex7 + '</div><div class="l">resultados<br>exatos</div></div><button class="resumo-ir" data-vista="acerto">Ver o acerto da app <span aria-hidden="true">›</span></button></div>';
   }
   if (!rs.length) h += '<div class="card vazio">Sem jogos terminados nas últimas 3 semanas' + (EST.comp === 'fav' ? ' das tuas equipas' : '') + '.</div>';
   var dia = null, grid = false;
@@ -1521,7 +1606,6 @@ function renderTabelas() {
   var h = '<div class="filtros">' + chipsComp('data-tab', EST.tab, false) + '</div>';
   if (!EST.tab) { el.innerHTML = h + '<div class="card vazio">Sem classificações.</div>'; return; }
   var T = D.tabelas[EST.tab], n = T.linhas.length, eur = D.comps[EST.tab].europa;
-  h += corrida(EST.tab);
   h += '<div class="card tab-wrap"><table class="cl"><thead><tr><th class="l" colspan="2">' + esc(D.comps[EST.tab].nome) + '</th><th class="c-j">J</th><th class="c-dg">DG</th><th>Pts</th><th title="Pontos previstos no fim">Prev.</th>';
   T.zonas.forEach(function (z) { h += '<th>' + esc(z) + '</th>'; });
   if (T.desce) h += '<th>Desce</th>';
@@ -1559,6 +1643,7 @@ function renderTabelas() {
     'As percentagens vêm de 3000 simulações do resto ' + (eur ? 'da fase de liga' : 'da época') + ' com o modelo. «Prev.» = pontos previstos no fim. Toca numa equipa para ver a página dela. ' +
     (eur ? 'Top 8 passa direto aos oitavos; 9.º a 24.º vai ao play-off; «Fora» = 25.º ou pior.' :
       'Desempates por diferença de golos e golos marcados (algumas ligas usam o confronto direto, por isso é aproximado).' + (T.playoff ? ' O ' + T.playoff + '.º joga o play-off de descida.' : '')) + '</div>';
+  h += corrida(EST.tab);
   el.innerHTML = h;
   colar();
 }
@@ -1838,7 +1923,7 @@ function cartaoApostas(ap) {
 function renderAcerto() {
   var el = document.getElementById('v-acerto');
   var A = D.acerto || {}, t = A.todos;
-  var h = '';
+  var h = '<button class="voltar" data-vista="resultados"><span aria-hidden="true">‹</span> Resultados</button>';
   if (!t || !t.n) {
     h += '<div class="card vazio">Ainda não há jogos terminados com previsão.</div>';
   } else {
@@ -1932,7 +2017,7 @@ function topo() {
 }
 function mostra(v) {
   EST.vista = v; guarda();
-  document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === (v === 'acerto' ? 'resultados' : v)); });
   document.querySelectorAll('.vista').forEach(function (s) { s.hidden = s.id !== 'v-' + v; });
   RENDER[v]();
   topo();
@@ -1973,9 +2058,12 @@ function cliques(e) {
   if (e.target.closest('[data-rrev]')) { raspaRevela(); return; }
   if (e.target.closest('[data-rshare]') && RASPA) { partilhaMult('Raspadinha', RASPA.legs); return; }
   var gs = e.target.closest('[data-gsave]');
-  if (gs) { var gl = gs.dataset.gsave === 'raspa' ? (RASPA && RASPA.legs) : (MULT_ULT && MULT_ULT.legs); guardarAposta(gs.dataset.gsave, gl); if (!document.getElementById('g-box') || GUARD.length === 1) renderApostas(); return; }
+  if (gs) { var gl = gs.dataset.gsave === 'raspa' ? (RASPA && RASPA.legs) : (MULT_ULT && MULT_ULT.legs); guardarAposta(gs.dataset.gsave, gl); return; }
   var gd = e.target.closest('[data-gdel]');
   if (gd) { if (confirm('Apagar esta aposta guardada?')) { GUARD = GUARD.filter(function (a) { return a.id !== gd.dataset.gdel; }); guardGrava(); renderApostas(); } return; }
+  var as_ = e.target.closest('[data-asec]');
+  if (as_) { EST.aSec = as_.dataset.asec; guarda(); renderApostas(); var vt = document.getElementById('v-apostas').getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 900 ? 60 : 8); if (window.scrollY > vt) window.scrollTo(0, vt); return; }
+  var vv_ = e.target.closest('[data-vista]'); if (vv_) { mostra(vv_.dataset.vista); return; }
   if (e.target.closest('[data-gstake]')) return;
   var ac = e.target.closest('[data-acomp]');
   if (ac) { EST.aComp = ac.dataset.acomp; EST.aDias = []; RASPA = null; guarda(); renderApostas(); return; }
