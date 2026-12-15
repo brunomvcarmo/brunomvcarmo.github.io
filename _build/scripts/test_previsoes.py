@@ -257,6 +257,49 @@ def main():
                     pg.locator('#r-box [data-rrev]').click(); pg.wait_for_timeout(600)
                     if pg.locator('#r-box .r-capa').count():
                         erro(f'{nome}: «Revelar» não revela a raspadinha')
+                    # as minhas apostas: guardar a múltipla e a raspadinha, resultados (ganhou / ao vivo / perdeu), valor, guardar depois de recarregar
+                    pg.evaluate("() => { GUARD = []; guardGrava(); renderApostas(); }")
+                    pg.wait_for_timeout(200)
+                    if 'Ainda não guardaste' not in pg.locator('#g-box').inner_text():
+                        erro(f'{nome}: «As minhas apostas» sem a explicação quando está vazia')
+                    pg.locator('[data-rnova]').click(); pg.wait_for_timeout(300)
+                    pg.locator('#r-box [data-rrev]').click(); pg.wait_for_timeout(600)
+                    pg.locator('[data-gsave="raspa"]').click(); pg.wait_for_timeout(300)
+                    pg.locator('[data-gsave="mult"]').click(); pg.wait_for_timeout(300)
+                    pg.locator('[data-gsave="mult"]').click(); pg.wait_for_timeout(300)
+                    if pg.evaluate('GUARD.length') != 2:
+                        erro(f'{nome}: guardar apostas: {pg.evaluate("GUARD.length")} guardadas (esperava 2, sem repetir)')
+                    ge = pg.evaluate('''() => {
+                      function sc(m, w) { for (var a = 0; a < 6; a++) for (var c = 0; c < 6; c++) if (apostaGanha(m, a, c) === w) return [a, c]; }
+                      var mu = GUARD[0], ra = GUARD[1], out = [];
+                      mu.legs.forEach(l => { var s = sc(l.m, true); D.recentes.push({id: l.id, st: 'FT', gc: s[0], gf: s[1]}); });
+                      var s1 = sc(ra.legs[0].m, true); D.recentes.push({id: ra.legs[0].id, st: 'FT', gc: s1[0], gf: s1[1]});
+                      VIVO[ra.legs[1].id] = {st: 'LIVE', gc: 1, gf: 0, min: "60'"};
+                      out.push(guardEstado(ra).est);
+                      var s3 = sc(ra.legs[2].m, false); D.recentes.push({id: ra.legs[2].id, st: 'FT', gc: s3[0], gf: s3[1]});
+                      renderApostas();
+                      return out.concat(GUARD.map(a => guardEstado(a).est)); }''')
+                    if ge != ['decorre', 'ganhou', 'perdeu']:
+                        erro(f'{nome}: estado das apostas guardadas: {ge}')
+                    if pg.locator('#g-box .g-ganhou').count() != 1 or pg.locator('#g-box .g-perdeu').count() != 1:
+                        erro(f'{nome}: «As minhas apostas» não mostra ganhou/perdeu')
+                    pg.locator('#g-box .g-ganhou summary').click()
+                    pg.locator('#g-box .g-ganhou [data-gstake]').fill('10'); pg.wait_for_timeout(900)
+                    if 'Recebeste' not in pg.locator('#g-box .g-ganhou').inner_text():
+                        erro(f'{nome}: o valor apostado não conta')
+                    if nome == 'tel':
+                        pg.locator('#g-box').screenshot(path=os.path.join(SHOTS, f'previsoes-{nome}-guardadas.png'))
+                    # o que fica no aparelho (resultados incluídos, mesmo quando saírem dos resultados recentes)
+                    gg = pg.evaluate('''() => { var n = D.recentes.length; D.recentes = D.recentes.filter(r => r.gc != null && r.prev);
+                      GUARD = JSON.parse(localStorage.getItem('prev-apostas')); var r = GUARD.map(a => [guardEstado(a).est, a.stake]); renderApostas(); return r; }''')
+                    if gg != [['ganhou', 10], ['perdeu', None]]:
+                        erro(f'{nome}: as apostas guardadas não ficam no aparelho: {gg}')
+                    pg.once('dialog', lambda d: d.accept())
+                    pg.evaluate("document.querySelector('#g-box .g-ap').open = true"); pg.wait_for_timeout(200)
+                    pg.locator('#g-box .g-ap[open] [data-gdel]').first.click(); pg.wait_for_timeout(300)
+                    if pg.evaluate('GUARD.length') != 1:
+                        erro(f'{nome}: apagar uma aposta guardada não funciona')
+                    pg.evaluate("() => { GUARD = []; guardGrava(); }")
                     pg.locator('#tabs [data-v="jogos"]').click()
                 # «ganhou?» igual no Python e na app
                 sys.path.insert(0, os.path.join(RAIZ, 'scripts'))
