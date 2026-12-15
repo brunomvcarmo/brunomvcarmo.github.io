@@ -591,3 +591,6 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Bruno (1 grátis): guardar (Calafiori → Hill só +1,75 em 5); capitão Haaland (Hull em casa); Free Hit passa da J19 para a J18 (≈+5,2, a que mais rende).
 - Marco (1 grátis; WC, BB e FH por usar até à J19): Wildcard J16 (≈+10,2 em 5), Bench Boost J17 (≈13), Free Hit J18. Alternativa igual (≈+24): FH J16 → WC J17 → BB J18. Na J15 não usou o Wildcard sugerido (fez Egan → Jair e Jackson → Mateta).
 - `patch_j16.py`; nomes das fontes novas no `SRC_LABEL` do gen25.py (sem eles a app mostrava a chave, ex.: «copilot_captain16»).
+
+## V85 (15 dez 2026) — campo sempre
+- «Quero que haja sempre o campo com os jogadores para mostrar graficamente o que é feito, por exemplo não está no Equipa para ganhar a…». Campos novos: Equipa para ganhar a… (o teu onze proposto ao lado do do rival), Capitão para o H2H (os dois onzes), Wildcard/Free Hit no cartão da jornada. Listas de jogadores soltos (pesquisa, lesões, preços, forma) ficam em cartões: não são equipas.
