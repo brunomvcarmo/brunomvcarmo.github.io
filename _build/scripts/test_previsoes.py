@@ -239,7 +239,7 @@ def main():
                         pg.locator('#r-box [data-rrev]').click(); pg.wait_for_timeout(600)
                         nl = pg.locator('#r-box .r-leg').count()
                         om = max(float(x.replace('≈', '').replace(',', '.')) for x in pg.locator('#r-box .r-leg em').all_inner_texts()) if nl else 99
-                        if o < odd or nl < 3 or nl > 40 or om > 2:
+                        if o < odd or nl < 3 or nl > 20 or om > 2:
                             erro(f'{nome}: raspadinha {odd}: odd {o} com {nl} jogos (odd máxima de cada {om})')
                     pg.locator('[data-rnova]').click(); pg.wait_for_timeout(400)
                     pg.locator('.raspa').scroll_into_view_if_needed()
