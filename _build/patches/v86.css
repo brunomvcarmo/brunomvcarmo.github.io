@@ -1,0 +1,72 @@
+  /* ===== V86: microinterações (squash, segurar para confirmar, magnético, pílula que desliza, esqueleto,
+     botão que vira progresso, menus a partir de quem os abre, pesquisa que se expande, inclinação) ===== */
+  :root { --v86-ease: cubic-bezier(.2, .8, .2, 1); --v86-spring: cubic-bezier(.34, 1.56, .64, 1); }
+  .btn, .theme-btn, .seg-btn, .subtab, .mswitch-btn, .mnav-btn, .nav-item, .fav-star, .v78-open { --v86-mx: 0px; --v86-my: 0px; --v86-s: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* 1. compressão ao carregar (e 3. o deslocamento magnético, nas mesmas variáveis) */
+    .btn, .theme-btn, .seg-btn, .subtab, .mswitch-btn, .mnav-btn, .nav-item, .fav-star, .v78-open {
+      transform: translate(var(--v86-mx), var(--v86-my)) scale(var(--v86-s));
+      transition: transform .34s var(--v86-spring), background-color .2s, color .2s, box-shadow .2s, border-color .2s;
+    }
+    .btn:active, .theme-btn:active, .seg-btn:active, .subtab:active, .mswitch-btn:active, .mnav-btn:active, .nav-item:active, .fav-star:active, .v78-open:active,
+    .v86-press { --v86-s: .94; transition-duration: .09s; }
+  }
+  /* 2. segurar para confirmar */
+  .v86-hold { position: relative; overflow: hidden; }
+  .v86-hold::after { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .16; transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+  .v86-hold.v86-holding::after { transform: scaleX(1); transition: transform var(--v86-hold-ms, 900ms) linear; }
+  .v86-hold.v86-held { box-shadow: 0 0 0 3px rgba(18, 128, 92, .35) !important; }
+  .v86-hold .v86-hk { font-size: .78em; opacity: .7; margin-left: 6px; font-weight: 500; white-space: nowrap; }
+  /* 4. pílula que desliza nos separadores e nos botões de escolha */
+  .v86-g { position: relative; isolation: isolate; }
+  .v86-g::before { content: ""; position: absolute; left: 0; top: 0; width: var(--v86-pw, 0); height: var(--v86-ph, 0); transform: translate(var(--v86-px, 0), var(--v86-py, 0));
+    background: var(--v86-pbg, var(--accent)); border-radius: var(--v86-pr, 8px); box-shadow: var(--v86-psh, none); z-index: 0; pointer-events: none; }
+  .v86-g.v86-noact::before { opacity: 0; }
+  .v86-g > .subtab, .v86-g > .seg-btn, .v86-g > .mswitch-btn { position: relative; z-index: 1; }
+  .v86-g > [aria-selected="true"], .v86-g > [aria-pressed="true"], .v86-g > .mswitch-btn.active { background: transparent !important; box-shadow: none !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    .v86-g.v86-anim::before { transition: transform .34s var(--v86-ease), width .34s var(--v86-ease), height .34s var(--v86-ease); }
+  }
+  /* 5. esqueleto enquanto carrega */
+  .v86-sk { display: grid; gap: 12px; padding: 6px 0; }
+  .v86-sk i { display: block; height: 14px; border-radius: 8px; background: linear-gradient(90deg, var(--surface-2) 0%, var(--line) 50%, var(--surface-2) 100%); background-size: 200% 100%; }
+  .v86-sk i.h { height: 22px; width: 52%; } .v86-sk i.s { width: 78%; } .v86-sk i.b { height: 118px; border-radius: 12px; } .v86-sk i.r { height: 46px; border-radius: 10px; }
+  .v86-in { animation: v86fade .3s ease both; }
+  @media (prefers-reduced-motion: no-preference) {
+    .v86-sk i { animation: v86sh 1.25s ease-in-out infinite; }
+    .v86-in { animation: v86in .38s var(--v86-ease) both; }
+  }
+  @keyframes v86sh { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+  @keyframes v86in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes v86fade { from { opacity: 0; } to { opacity: 1; } }
+  /* 6. botão que vira progresso */
+  .v86-prog { position: relative; overflow: hidden; pointer-events: none; cursor: progress; }
+  .v86-prog::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 38%; background: currentColor; opacity: .6; border-radius: 3px; animation: v86bar 1.1s ease-in-out infinite; }
+  .v86-prog.v86-pct::after { animation: none; width: var(--v86-p, 0%); transition: width .3s ease; }
+  @keyframes v86bar { 0% { transform: translateX(-110%); } 100% { transform: translateX(280%); } }
+  .v86-done { box-shadow: 0 0 0 3px rgba(18, 128, 92, .38) !important; }
+  .v86-done .v86-ok { color: #12805C; font-weight: 700; margin-right: 4px; }
+  .btn.primary.v86-done .v86-ok { color: #fff; }
+  .v86-err { box-shadow: 0 0 0 3px rgba(194, 65, 45, .4) !important; }
+  /* 7. menus que abrem a partir de quem os abriu */
+  .v86-pop-in { animation: v86fade .16s ease both; }
+  @media (prefers-reduced-motion: no-preference) { .v86-pop-in { animation: v86pop .22s var(--v86-ease) both; } }
+  @keyframes v86pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+  /* 8. pesquisa que se expande (computador) */
+  @media (min-width: 961px) {
+    .srch { flex: 0 0 auto; width: 44px; max-width: none; }
+    .srch::before { content: ""; position: absolute; left: 13px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: var(--ink-2); -webkit-mask: var(--ic-srch) center / contain no-repeat; mask: var(--ic-srch) center / contain no-repeat; pointer-events: none; z-index: 1; }
+    .srch input { padding-left: 36px; cursor: pointer; border-radius: 22px; }
+    .srch:not(.v86-open) input { color: transparent; }
+    .srch:not(.v86-open) input::placeholder { color: transparent; }
+    .srch.v86-open { width: min(380px, 38vw); }
+    .srch.v86-open input { cursor: text; border-radius: 8px; }
+  }
+  @media (min-width: 961px) and (prefers-reduced-motion: no-preference) { .srch { transition: width .32s var(--v86-ease); } .srch input { transition: border-radius .32s var(--v86-ease); } }
+  @media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+    .srch.open { animation: v86grow .26s var(--v86-ease) both; transform-origin: right center; }
+  }
+  @keyframes v86grow { from { opacity: 0; transform: scaleX(.55); } to { opacity: 1; transform: none; } }
+  /* 9. inclinação dos cartões principais */
+  .v86-tilt { transition: transform .55s var(--v86-ease); will-change: transform; }
+  .v86-tilt.v86-tilting { transition: transform .12s ease-out; }

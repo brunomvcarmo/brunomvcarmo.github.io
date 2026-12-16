@@ -2431,6 +2431,78 @@
   .v85-hero .note { margin: 6px 2px 0; }
   .v85-hero .dp-pitch { border-radius: 12px; }
   .v85-cap .note, .v85-card .note { margin-top: 8px; }
+  /* ===== V86: microinterações (squash, segurar para confirmar, magnético, pílula que desliza, esqueleto,
+     botão que vira progresso, menus a partir de quem os abre, pesquisa que se expande, inclinação) ===== */
+  :root { --v86-ease: cubic-bezier(.2, .8, .2, 1); --v86-spring: cubic-bezier(.34, 1.56, .64, 1); }
+  .btn, .theme-btn, .seg-btn, .subtab, .mswitch-btn, .mnav-btn, .nav-item, .fav-star, .v78-open { --v86-mx: 0px; --v86-my: 0px; --v86-s: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* 1. compressão ao carregar (e 3. o deslocamento magnético, nas mesmas variáveis) */
+    .btn, .theme-btn, .seg-btn, .subtab, .mswitch-btn, .mnav-btn, .nav-item, .fav-star, .v78-open {
+      transform: translate(var(--v86-mx), var(--v86-my)) scale(var(--v86-s));
+      transition: transform .34s var(--v86-spring), background-color .2s, color .2s, box-shadow .2s, border-color .2s;
+    }
+    .btn:active, .theme-btn:active, .seg-btn:active, .subtab:active, .mswitch-btn:active, .mnav-btn:active, .nav-item:active, .fav-star:active, .v78-open:active,
+    .v86-press { --v86-s: .94; transition-duration: .09s; }
+  }
+  /* 2. segurar para confirmar */
+  .v86-hold { position: relative; overflow: hidden; }
+  .v86-hold::after { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .16; transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+  .v86-hold.v86-holding::after { transform: scaleX(1); transition: transform var(--v86-hold-ms, 900ms) linear; }
+  .v86-hold.v86-held { box-shadow: 0 0 0 3px rgba(18, 128, 92, .35) !important; }
+  .v86-hold .v86-hk { font-size: .78em; opacity: .7; margin-left: 6px; font-weight: 500; white-space: nowrap; }
+  /* 4. pílula que desliza nos separadores e nos botões de escolha */
+  .v86-g { position: relative; isolation: isolate; }
+  .v86-g::before { content: ""; position: absolute; left: 0; top: 0; width: var(--v86-pw, 0); height: var(--v86-ph, 0); transform: translate(var(--v86-px, 0), var(--v86-py, 0));
+    background: var(--v86-pbg, var(--accent)); border-radius: var(--v86-pr, 8px); box-shadow: var(--v86-psh, none); z-index: 0; pointer-events: none; }
+  .v86-g.v86-noact::before { opacity: 0; }
+  .v86-g > .subtab, .v86-g > .seg-btn, .v86-g > .mswitch-btn { position: relative; z-index: 1; }
+  .v86-g > [aria-selected="true"], .v86-g > [aria-pressed="true"], .v86-g > .mswitch-btn.active { background: transparent !important; box-shadow: none !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    .v86-g.v86-anim::before { transition: transform .34s var(--v86-ease), width .34s var(--v86-ease), height .34s var(--v86-ease); }
+  }
+  /* 5. esqueleto enquanto carrega */
+  .v86-sk { display: grid; gap: 12px; padding: 6px 0; }
+  .v86-sk i { display: block; height: 14px; border-radius: 8px; background: linear-gradient(90deg, var(--surface-2) 0%, var(--line) 50%, var(--surface-2) 100%); background-size: 200% 100%; }
+  .v86-sk i.h { height: 22px; width: 52%; } .v86-sk i.s { width: 78%; } .v86-sk i.b { height: 118px; border-radius: 12px; } .v86-sk i.r { height: 46px; border-radius: 10px; }
+  .v86-in { animation: v86fade .3s ease both; }
+  @media (prefers-reduced-motion: no-preference) {
+    .v86-sk i { animation: v86sh 1.25s ease-in-out infinite; }
+    .v86-in { animation: v86in .38s var(--v86-ease) both; }
+  }
+  @keyframes v86sh { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+  @keyframes v86in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes v86fade { from { opacity: 0; } to { opacity: 1; } }
+  /* 6. botão que vira progresso */
+  .v86-prog { position: relative; overflow: hidden; pointer-events: none; cursor: progress; }
+  .v86-prog::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 38%; background: currentColor; opacity: .6; border-radius: 3px; animation: v86bar 1.1s ease-in-out infinite; }
+  .v86-prog.v86-pct::after { animation: none; width: var(--v86-p, 0%); transition: width .3s ease; }
+  @keyframes v86bar { 0% { transform: translateX(-110%); } 100% { transform: translateX(280%); } }
+  .v86-done { box-shadow: 0 0 0 3px rgba(18, 128, 92, .38) !important; }
+  .v86-done .v86-ok { color: #12805C; font-weight: 700; margin-right: 4px; }
+  .btn.primary.v86-done .v86-ok { color: #fff; }
+  .v86-err { box-shadow: 0 0 0 3px rgba(194, 65, 45, .4) !important; }
+  /* 7. menus que abrem a partir de quem os abriu */
+  .v86-pop-in { animation: v86fade .16s ease both; }
+  @media (prefers-reduced-motion: no-preference) { .v86-pop-in { animation: v86pop .22s var(--v86-ease) both; } }
+  @keyframes v86pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+  /* 8. pesquisa que se expande (computador) */
+  @media (min-width: 961px) {
+    .srch { flex: 0 0 auto; width: 44px; max-width: none; }
+    .srch::before { content: ""; position: absolute; left: 13px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: var(--ink-2); -webkit-mask: var(--ic-srch) center / contain no-repeat; mask: var(--ic-srch) center / contain no-repeat; pointer-events: none; z-index: 1; }
+    .srch input { padding-left: 36px; cursor: pointer; border-radius: 22px; }
+    .srch:not(.v86-open) input { color: transparent; }
+    .srch:not(.v86-open) input::placeholder { color: transparent; }
+    .srch.v86-open { width: min(380px, 38vw); }
+    .srch.v86-open input { cursor: text; border-radius: 8px; }
+  }
+  @media (min-width: 961px) and (prefers-reduced-motion: no-preference) { .srch { transition: width .32s var(--v86-ease); } .srch input { transition: border-radius .32s var(--v86-ease); } }
+  @media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+    .srch.open { animation: v86grow .26s var(--v86-ease) both; transform-origin: right center; }
+  }
+  @keyframes v86grow { from { opacity: 0; transform: scaleX(.55); } to { opacity: 1; transform: none; } }
+  /* 9. inclinação dos cartões principais */
+  .v86-tilt { transition: transform .55s var(--v86-ease); will-change: transform; }
+  .v86-tilt.v86-tilting { transition: transform .12s ease-out; }
 </style>
 </head>
 <body>
@@ -11993,7 +12065,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     } catch (e) { console.error(e); }
   }
   v53Texts();
-  var APP_VERSION = 'V85';
+  var APP_VERSION = 'V86';
   var TUT = {list: [], i: 0, mode: 'full', active: false, miss: []};
   const tutN = v => +(String(v || '').replace(/\D/g, '')) || 0;
   const tutSleep = ms => new Promise(r => setTimeout(r, ms));
@@ -12023,6 +12095,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     ]},
     {id: 'semana', t: 'Esta jornada', steps: [
       {id: 'simples72', ix: 'semana/resumo', since: 'V72', sel: '#ask-row', t: 'Mais simples', d: () => 'A app ficou mais arrumada: menos separadores, e dentro de cada um uma fila de botões que mostra uma coisa de cada vez. O que é comprido (tabelas jogador a jogador, opiniões dos sites, jornadas antigas) fica fechado, a um toque. Aqui em cima, quatro perguntas levam-te direto ao sítio certo.'},
+      {id: 'toque86', ix: 'semana/resumo', since: 'V86', sel: '#srch-q, #srch-btn', t: 'Mais fácil de tocar', d: () => 'Os botões respondem ao toque e os separadores deslizam. O que apaga ou muda coisas (apagar uma experiência, limpar o plano, repor o onze, «Já ativei o chip») pede para manteres o botão carregado cerca de 1 segundo, para não acontecer sem querer. Os botões «Calcular» mostram o progresso e um ✓ no fim. No computador, a pesquisa é uma lupa que se abre quando lhe tocas (ou com a tecla /).'},
       {id: 'campo85', ix: 'competicao/ganhar', since: 'V85', sel: '#win-root', t: 'Sempre com o campo', d: () => 'Onde a app te propõe uma equipa, mostra-a num campo: aqui (o teu onze ao lado do do rival, com quem entra marcado a amarelo), no Capitão para o H2H (os dois onzes e os capitães) e no cartão da jornada quando a sugestão é um Wildcard ou um Free Hit.'},
       {id: 'escolheu81', ix: 'competicao/classificacao', since: 'V81', sel: '#liga-standings-body', t: 'Depois do deadline', d: () => 'Assim que passa o deadline, a app mostra o que cada gestor escolheu mesmo: toca num gestor e vês a equipa dele para esta jornada (onze, capitão, chip e trocas, com os pontos esperados ou ao vivo) e, no outro separador, a jornada anterior. Os capitães da liga e o teu adversário H2H também passam para as escolhas reais.'},
       {id: 'jesp80', ix: 'competicao/jornadaesp', since: 'V80', sel: '#jesp-root', t: 'Classificação esperada da jornada', d: () => 'Quem deve fazer mais pontos nesta jornada e como fica a classificação no fim dela, com as equipas reais de cada gestor (onze, capitão e chip) depois do deadline. Durante os jogos junta os pontos ao vivo com os pontos esperados de quem ainda não jogou. Toca num gestor para veres a equipa dele.'},
@@ -14747,6 +14820,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     try { if (typeof V81_READY !== 'undefined' && V81_READY) v81Refresh(); } catch (e) { console.error(e); }   // V81
     try { if (typeof V82_READY !== 'undefined' && V82_READY) v82Refresh(); } catch (e) { console.error(e); }   // V82
     try { if (typeof V85_READY !== 'undefined' && V85_READY) v85Refresh(); } catch (e) { console.error(e); }   // V85
+    try { if (typeof V86_READY !== 'undefined' && V86_READY) v86Refresh(); } catch (e) { console.error(e); }   // V86
   }
   // gravar os palpites (sem botão: guarda à medida que se escolhe)
   document.addEventListener('click', ev => {
@@ -16270,6 +16344,224 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
   }
   var V85_READY = true;
   v85Refresh();
+  // ===================================================================
+  // V86 (16 dez 2026): microinterações (pedido do Bruno, «atualização premium de UI/UX», 1-9):
+  //  1 compressão ao carregar (CSS) · 2 segurar para confirmar (apagar, limpar, repor, «já ativei», bloquear)
+  //  3 botões magnéticos (só rato) · 4 pílula que desliza nos separadores, botões de escolha e troca de equipa
+  //  5 esqueleto enquanto carregam as partes pesadas · 6 botões «Calcular» e «Atualizar agora» que viram progresso
+  //  7 menus (Definições, resultados da pesquisa) a abrir de quem os abriu, sem sair do ecrã
+  //  8 pesquisa compacta que se expande (computador) · 9 inclinação dos cartões principais (só rato)
+  // Respeita prefers-reduced-motion (sem movimento: só opacidade) e o toque (sem magnético nem inclinação).
+  // ===================================================================
+  var V86 = {fine: false, rm: false, busy: new Map(), mem: new Map(), raf: 0, hb: null, ht: 0, done: 0};
+  try { V86.fine = matchMedia('(hover: hover) and (pointer: fine)').matches; V86.rm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  // ---------- 2. segurar para confirmar ----------
+  var V86_HOLD = '[data-lab="del"], #plan-clear, [data-v74chip], [data-v74reset], [data-nuvem^="sai:"], #sim-clear, #fsim-clear';
+  var V86_HOLD_MS = 900;
+  function v86HoldDecorate() {
+    document.querySelectorAll(V86_HOLD).forEach(b => {
+      if (b.classList.contains('v86-hold')) return;
+      b.classList.add('v86-hold'); b.style.setProperty('--v86-hold-ms', V86_HOLD_MS + 'ms');
+      b.title = 'Mantém carregado para confirmar'; b.setAttribute('aria-description', 'Mantém carregado (cerca de 1 segundo) para confirmar');
+    });
+  }
+  function v86Hint() { try { v74Toast('✋ <b>Mantém carregado</b> cerca de 1 segundo para confirmar (assim não acontece sem querer).', 2600); } catch (e) {} }
+  function v86HoldStart(b) {
+    v86HoldStop(); V86.hb = b;
+    b.classList.remove('v86-holding', 'v86-held'); void b.offsetWidth; b.classList.add('v86-holding');
+    V86.ht = setTimeout(() => {
+      const x = V86.hb; V86.hb = null; if (!x || !x.isConnected) return;
+      x.classList.remove('v86-holding'); x.classList.add('v86-held'); V86.done = Date.now();
+      try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
+      x.dataset.v86ok = '1'; try { x.click(); } finally { delete x.dataset.v86ok; setTimeout(() => x.classList.remove('v86-held'), 700); }
+    }, V86_HOLD_MS);
+  }
+  function v86HoldStop() { clearTimeout(V86.ht); const b = V86.hb; V86.hb = null; if (b) b.classList.remove('v86-holding'); }
+  window.addEventListener('click', ev => {
+    const b = ev.target && ev.target.closest && ev.target.closest(V86_HOLD); if (!b || b.dataset.v86ok === '1') return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    if (Date.now() - V86.done > 1200) v86Hint();
+  }, true);
+  window.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; const b = ev.target && ev.target.closest && ev.target.closest(V86_HOLD); if (b && !b.disabled) v86HoldStart(b); }, true);
+  ['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, () => { if (V86.hb) v86HoldStop(); }, true));
+  window.addEventListener('pointerout', ev => { if (V86.hb && ev.target === V86.hb && !V86.hb.contains(ev.relatedTarget)) v86HoldStop(); }, true);
+  window.addEventListener('keydown', ev => {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return; const b = ev.target && ev.target.closest && ev.target.closest(V86_HOLD); if (!b) return;
+    ev.preventDefault(); if (!ev.repeat && !V86.hb) v86HoldStart(b);
+  }, true);
+  window.addEventListener('keyup', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && V86.hb) { ev.preventDefault(); v86HoldStop(); } }, true);
+  document.addEventListener('contextmenu', ev => { if (ev.target && ev.target.closest && ev.target.closest('.v86-hold')) ev.preventDefault(); });
+
+  // ---------- 4. pílula que desliza ----------
+  var V86_GSEL = '.subtabs, .seg, .manager-switch';
+  function v86Act(c) {
+    for (const ch of c.children) if (ch.getAttribute('aria-selected') === 'true' || ch.getAttribute('aria-pressed') === 'true' || (ch.classList.contains('mswitch-btn') && ch.classList.contains('active'))) return ch;
+    return null;
+  }
+  function v86GlideOne(c) {
+    if (!c.offsetWidth) return;   // escondido
+    const a = v86Act(c);
+    if (!c.classList.contains('v86-g')) {
+      if (!a) return;
+      const tr0 = a.style.transition; a.style.transition = 'none';   // ler a cor final, não a meio de uma transição
+      const cs = getComputedStyle(a), bg = cs.backgroundImage && cs.backgroundImage !== 'none' ? cs.backgroundImage : cs.backgroundColor;
+      if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') { a.style.transition = tr0; return; }   // sem fundo próprio: não é uma pílula
+      c.style.setProperty('--v86-pbg', bg); c.style.setProperty('--v86-pr', cs.borderRadius);
+      if (cs.boxShadow && cs.boxShadow !== 'none') c.style.setProperty('--v86-psh', cs.boxShadow);
+      a.style.transition = tr0;
+      c.classList.add('v86-g');
+    }
+    c.classList.toggle('v86-noact', !a); if (!a) return;
+    const pos = {x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight};
+    const key = ((c.closest('[data-part]') || {}).dataset || {}).part + '|' + (c.getAttribute('aria-label') || c.className.replace(/\bv86-\S+/g, '')) + '|' + (c.id || '');
+    const set = p => { c.style.setProperty('--v86-px', p.x + 'px'); c.style.setProperty('--v86-py', p.y + 'px'); c.style.setProperty('--v86-pw', p.w + 'px'); c.style.setProperty('--v86-ph', p.h + 'px'); };
+    const cur = c.style.getPropertyValue('--v86-pw');
+    if (!cur) {
+      const old = V86.mem.get(key);
+      c.classList.remove('v86-anim');
+      if (old && !V86.rm && (old.x !== pos.x || old.w !== pos.w)) { set(old); void c.offsetWidth; c.classList.add('v86-anim'); }
+      set(pos);
+      if (!c.classList.contains('v86-anim')) requestAnimationFrame(() => c.classList.add('v86-anim'));
+    } else if (cur !== pos.w + 'px' || c.style.getPropertyValue('--v86-px') !== pos.x + 'px' || c.style.getPropertyValue('--v86-py') !== pos.y + 'px') set(pos);
+    V86.mem.set(key, pos);
+  }
+  function v86GlideReset() {
+    document.querySelectorAll('.v86-g').forEach(c => { c.classList.remove('v86-g', 'v86-anim', 'v86-noact'); ['--v86-pbg', '--v86-pr', '--v86-psh', '--v86-px', '--v86-py', '--v86-pw', '--v86-ph'].forEach(k => c.style.removeProperty(k)); });
+    v86Schedule();
+  }
+
+  // ---------- 6. botões que viram progresso ----------
+  var V86_PROG = ['ap-go', 'idl-go', 'fsim-auto'];
+  function v86Done(b, ok) {
+    if (!b || b.querySelector('.v86-ok')) return;
+    b.classList.remove('v86-prog'); b.classList.add(ok === false ? 'v86-err' : 'v86-done');
+    if (ok !== false) b.insertAdjacentHTML('afterbegin', '<span class="v86-ok" aria-hidden="true">✓</span>');
+    setTimeout(() => { b.classList.remove('v86-done', 'v86-err'); const o = b.querySelector('.v86-ok'); if (o) o.remove(); }, 1600);
+  }
+  function v86ProgScan() {
+    V86_PROG.forEach(id => {
+      const b = document.getElementById(id); if (!b) return;
+      const busy = /^(✓\s*)?A calcular/.test(b.textContent.trim());
+      if (busy !== b.classList.contains('v86-prog')) b.classList.toggle('v86-prog', busy);
+      if (busy) { if (b.getAttribute('aria-busy') !== 'true') b.setAttribute('aria-busy', 'true'); V86.busy.set(id, true); }
+      else { if (b.hasAttribute('aria-busy')) b.removeAttribute('aria-busy'); if (V86.busy.get(id)) { V86.busy.set(id, false); v86Done(b, true); } }
+    });
+  }
+  (function v86Nuvem() {
+    if (typeof NUVEM === 'undefined' || !NUVEM || typeof NUVEM.puxa !== 'function' || NUVEM.__v86) return;
+    const o = NUVEM.puxa; NUVEM.__v86 = true;
+    const btn = () => document.querySelector('[data-nuvem="puxa:"]');
+    NUVEM.puxa = function () {
+      const manual = !arguments.length, b0 = manual ? btn() : null;
+      if (b0) { b0.classList.add('v86-prog'); b0.setAttribute('aria-busy', 'true'); }
+      return Promise.resolve(o.apply(this, arguments)).then(r => { if (manual) setTimeout(() => v86Done(btn(), r !== false), 40); return r; },
+        err => { if (manual) setTimeout(() => { const b = btn(); if (b) { v86Done(b, false); b.textContent = 'Falhou — tentar de novo'; } }, 40); throw err; });
+    };
+  })();
+
+  // ---------- 7. menus a partir de quem os abriu ----------
+  var V86_POP = {'set-pop': 'set-btn', 'srch-res': 'srch-q'};
+  function v86PopOpen(pop) {
+    const trig = document.getElementById(V86_POP[pop.id]); if (!trig || pop.hidden) return;
+    ['top', 'bottom', 'margin-left'].forEach(k => pop.style.removeProperty(k));
+    const fixed = getComputedStyle(pop).position === 'fixed', vw = innerWidth, vh = innerHeight, t = trig.getBoundingClientRect();
+    let r = pop.getBoundingClientRect();
+    if (!fixed) {
+      if (r.bottom > vh - 8 && t.top > vh - t.bottom && t.top - 12 > r.height * .6) { pop.style.top = 'auto'; pop.style.bottom = 'calc(100% + 6px)'; r = pop.getBoundingClientRect(); }
+      let dx = 0; if (r.right > vw - 8) dx = vw - 8 - r.right; if (r.left + dx < 8) dx = 8 - r.left;
+      if (dx) { pop.style.marginLeft = Math.round(dx) + 'px'; r = pop.getBoundingClientRect(); }
+    }
+    const ox = Math.max(0, Math.min(r.width, t.left + t.width / 2 - r.left)), oy = Math.max(0, Math.min(r.height, t.top + t.height / 2 - r.top));
+    pop.style.transformOrigin = `${Math.round(ox)}px ${Math.round(oy)}px`;
+    pop.classList.remove('v86-pop-in'); void pop.offsetWidth; pop.classList.add('v86-pop-in');
+  }
+
+  // ---------- 8. pesquisa que se expande ----------
+  (function v86Search() {
+    const box = document.getElementById('srch'), q = document.getElementById('srch-q'); if (!box || !q) return;
+    const open = () => box.classList.add('v86-open');
+    q.addEventListener('focus', open);
+    q.addEventListener('input', open);
+    q.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== q && !q.value.trim()) box.classList.remove('v86-open'); }, 160));
+    q.addEventListener('keydown', ev => { if (ev.key === 'Escape') { q.value = ''; box.classList.remove('v86-open'); } });
+    if (document.activeElement === q) open();
+  })();
+
+  // ---------- 3. magnético e 9. inclinação (só com rato) ----------
+  var V86_TILT = '.sug-hero, .v74-placar, .jesp-me > div, .ept-b1, .duel-card, .kpi';
+  (function v86Pointer() {
+    if (!V86.fine || V86.rm) return;
+    let mb = null, tl = null, last = null, raf = 0, px = 0, pt = 0, vx = 0;
+    const MSEL = '.btn, .theme-btn';
+    const resetM = () => { if (mb) { mb.style.removeProperty('--v86-mx'); mb.style.removeProperty('--v86-my'); mb = null; } };
+    const resetT = () => { if (tl) { const e = tl; e.classList.remove('v86-tilting'); e.style.transform = ''; setTimeout(() => { if (e !== tl) e.classList.remove('v86-tilt'); }, 600); tl = null; } };
+    const step = () => {
+      raf = 0; const ev = last; if (!ev) return;
+      const tg = ev.target && ev.target.closest ? ev.target : null;
+      // 3. magnético
+      const b = tg && tg.closest(MSEL);
+      if (b !== mb) resetM();
+      if (b && !b.disabled && !b.classList.contains('v86-prog') && !b.closest('.v86-g') && !b.closest('.dp')) {
+        const r = b.getBoundingClientRect(), dx = (ev.clientX - (r.left + r.width / 2)) / Math.max(20, r.width / 2), dy = (ev.clientY - (r.top + r.height / 2)) / Math.max(12, r.height / 2);
+        const k = b.classList.contains('primary') ? 4 : 2.5;
+        b.style.setProperty('--v86-mx', (Math.max(-1, Math.min(1, dx)) * k).toFixed(2) + 'px'); b.style.setProperty('--v86-my', (Math.max(-1, Math.min(1, dy)) * k * .7).toFixed(2) + 'px'); mb = b;
+      }
+      // 9. inclinação, mais forte quando o rato anda depressa
+      const c = tg && tg.closest(V86_TILT);
+      if (c !== tl) resetT();
+      if (c && !c.closest('.tsheet, .v74-ps')) {
+        const r = c.getBoundingClientRect(), rx = (ev.clientX - r.left) / r.width - .5, ry = (ev.clientY - r.top) / r.height - .5;
+        const now = performance.now(); if (pt) vx = .8 * vx + .2 * ((ev.clientX - px) / Math.max(8, now - pt)); px = ev.clientX; pt = now;
+        const k = Math.min(1, 460 / r.width), rotY = (rx * 3.2 + Math.max(-1.4, Math.min(1.4, vx * 1.6))) * k, rotX = -ry * 2.6 * k;
+        c.classList.add('v86-tilt', 'v86-tilting'); c.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`; tl = c;
+      }
+    };
+    document.addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse') return; last = ev; if (!raf) raf = requestAnimationFrame(step); }, {passive: true});
+    document.addEventListener('mouseout', ev => { if (!ev.relatedTarget) { last = null; resetM(); resetT(); } });
+    window.addEventListener('blur', () => { resetM(); resetT(); });
+  })();
+
+  // ---------- 5. esqueleto nas partes pesadas ----------
+  var V86_SK = {renderJesp: 'jesp-root', renderCapH2H: 'caph2h-main', renderEpTab: 'ept-root'};
+  var V86F = new WeakMap(), v86LR = lazyRender;
+  function v86SkHtml() { return '<div class="v86-sk" aria-busy="true" aria-label="A carregar"><i class="h"></i><i class="s"></i><i class="b"></i><i class="r"></i><i class="r"></i><i class="s"></i></div>'; }
+  lazyRender = function (view, fn) {
+    const id = fn && V86_SK[fn.name]; if (!id) return v86LR(view, fn);
+    let w = V86F.get(fn);
+    if (!w) {
+      w = function () {
+        const el = document.getElementById(id);
+        if (!el || el.textContent.trim() || el.children.length) { fn(); return; }
+        el.innerHTML = v86SkHtml();
+        requestAnimationFrame(() => setTimeout(() => {
+          try { fn(); } finally { const e2 = document.getElementById(id); if (e2) { e2.classList.remove('v86-in'); void e2.offsetWidth; e2.classList.add('v86-in'); } }
+        }, 0));
+      };
+      V86F.set(fn, w);
+    }
+    try { if (window.__LAZY && window.__LAZY[view]) window.__LAZY[view].delete(fn); } catch (e) {}
+    return v86LR(view, w);
+  };
+
+  // o que já estava à espera de ser aberto (registado antes da V86) passa também a ter o esqueleto
+  try { Object.keys(window.__LAZY || {}).forEach(v => { [...window.__LAZY[v]].forEach(fn => { if (fn && V86_SK[fn.name]) lazyRender(v, fn); }); }); } catch (e) { console.error(e); }
+  // ---------- observar a página (sem trabalho a mais: uma vez por fotograma) ----------
+  function v86Scan() {
+    V86.raf = 0;
+    try { document.querySelectorAll(V86_GSEL).forEach(v86GlideOne); } catch (e) { console.error(e); }
+    try { v86HoldDecorate(); v86ProgScan(); } catch (e) { console.error(e); }
+  }
+  function v86Schedule() { if (!V86.raf) V86.raf = requestAnimationFrame(v86Scan); }
+  new MutationObserver(ms => {
+    for (const m of ms) if (m.type === 'attributes' && m.attributeName === 'hidden' && V86_POP[m.target.id] && !m.target.hidden) { try { v86PopOpen(m.target); } catch (e) { console.error(e); } }
+    v86Schedule();
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-pressed', 'class', 'hidden']});
+  new MutationObserver(() => v86GlideReset()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  window.addEventListener('resize', () => { document.querySelectorAll('.v86-g').forEach(c => c.classList.remove('v86-anim')); v86Schedule(); });
+  function v86Refresh() { v86Schedule(); }
+  var V86_READY = true;
+  v86Scan();
   // ===== Navegação: menu lateral (áreas) + sub-abas (temas dentro de cada área) =====
   const views = [...document.querySelectorAll('.view[data-view]')];
   const viewNames = views.map(v => v.dataset.view);
