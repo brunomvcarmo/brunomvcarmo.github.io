@@ -598,3 +598,8 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 ## V86 (16 dez 2026) — 9 microinterações («prompt mestre» colado pelo Bruno; a 10.ª, Liquid Heart, ficou de fora como pedido)
 - Feitas na app da FPL (não na de Previsões). Ver a secção «Microinterações (V86)» do CLAUDE.md.
 - Limitações: o progresso dos botões «Calcular» não é em % (as contas correm de uma vez, sem passos); a pílula só se vê a deslizar nos grupos de botões sem fundo próprio (nas filas da V72 cada botão tem o seu fundo, por isso a pílula «aparece» no novo botão); fechar os menus não tem animação (o código antigo esconde-os de imediato).
+
+## V87 (16 dez 2026) — acabamento de todas as páginas (`/impeccable polish`)
+- Ver a secção «Acabamento (V87)» do CLAUDE.md e `_build/patches/patch87.py`.
+- Lição: o topo dizia «Pts esp. ≈ 61» (modelo antigo, V53) enquanto o Onze, o Duelo e o placar diziam ≈48.9. Um número que aparece em vários sítios tem de vir da mesma conta (`pickXi` da equipa sugerida).
+- Regras novas: decimais com ponto em todo o lado (também nos textos escritos à mão de cada semana); ícones `ic87` em vez de emojis; nomes de jogadores sempre com `shortName`.
