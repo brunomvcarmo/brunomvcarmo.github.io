@@ -4,7 +4,12 @@ _build/shots/
 _build/redesign/
 __pycache__/
 *.pyc
-.claude/
+# .claude: só o Impeccable (skill, agentes e verificações) vai para o GitHub
+.claude/*
+!.claude/skills/
+!.claude/agents/
+!.claude/settings.json
+.impeccable/config.local.json
 # cópias de segurança antigas de uma atualização (ficam só no computador)
 _build/data_j7/
 _build/research_j7/
