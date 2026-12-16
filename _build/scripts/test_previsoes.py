@@ -310,9 +310,18 @@ def main():
                       GUARD = JSON.parse(localStorage.getItem('prev-apostas')); var r = GUARD.map(a => [guardEstado(a).est, a.stake]); renderApostas(); return r; }''')
                     if gg != [['ganhou', 10], ['perdeu', None]]:
                         erro(f'{nome}: as apostas guardadas não ficam no aparelho: {gg}')
-                    pg.once('dialog', lambda d: d.accept())
                     pg.evaluate("document.querySelector('#g-box .g-ap').open = true"); pg.wait_for_timeout(200)
-                    pg.locator('#g-box .g-ap[open] [data-gdel]').first.click(); pg.wait_for_timeout(300)
+                    # V10: apagar é «manter premido»: um toque curto não apaga
+                    pg.locator('#g-box .g-ap[open] [data-gdel]').first.click(); pg.wait_for_timeout(500)
+                    if pg.evaluate('GUARD.length') != 2:
+                        erro(f'{nome}: um toque curto em «Apagar» apagou a aposta')
+                    bd = pg.locator('#g-box .g-ap[open] [data-gdel]').first.bounding_box()
+                    pg.mouse.move(bd['x'] + bd['width'] / 2, bd['y'] + bd['height'] / 2); pg.mouse.down()
+                    pg.wait_for_timeout(450)
+                    hp = pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#g-box [data-gdel].hold-on')||document.body).getPropertyValue('--hp'))||0")
+                    if not (0.1 < hp < 0.9):
+                        erro(f'{nome}: «manter premido» sem barra a encher ({hp})')
+                    pg.wait_for_timeout(700); pg.mouse.up(); pg.wait_for_timeout(500)
                     if pg.evaluate('GUARD.length') != 1:
                         erro(f'{nome}: apagar uma aposta guardada não funciona')
                     pg.evaluate("() => { GUARD = []; guardGrava(); }")

@@ -1,0 +1,121 @@
+/* ======================= V10: microinterações */
+:root{--mola:cubic-bezier(.34,1.56,.64,1);--suave:cubic-bezier(.2,.8,.2,1)}
+/* 1. compressão ao carregar (e a base comum dos efeitos: íman --mx/--my, inclinação --rx/--ry, compressão --sq) */
+button,.chip,.jogo,.hero,.favc,.le,.dest .l,.big,.resumo,.r-card{
+  --sq:1;--mx:0px;--my:0px;--rx:0deg;--ry:0deg;
+  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(var(--mx),var(--my),0) scale(var(--sq));
+  transition:transform .42s var(--mola),background-color .2s,color .2s,box-shadow .25s,border-color .2s,opacity .2s}
+button:active:not(:disabled),.chip:active{--sq:.94;transition-duration:.12s,.2s,.2s,.25s,.2s,.2s;transition-timing-function:ease-out}
+.btn:active:not(:disabled){--sq:.96}
+nav.tabs button:active .ic{transform:none}
+nav.tabs button:active{--sq:.9}
+@media (hover:hover){.jogo:active,.hero:active,.favc:active,.le:active,.dest .l:active{--sq:.985;transition-duration:.12s}}
+.fx-live{transition:transform .12s linear,background-color .2s,color .2s,box-shadow .25s,border-color .2s,opacity .2s;will-change:transform}
+.hero.fx-live,.jogo.fx-live,.favc.fx-live,.big.fx-live,.resumo.fx-live{box-shadow:0 10px 30px -12px rgba(10,30,22,.28)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.jogo:focus-visible,.hero:focus-visible{outline-offset:3px;border-radius:var(--r)}
+/* 2. manter premido para confirmar */
+.btn.hold{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;--hp:0}
+.btn.hold::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bad) 22%,transparent);transform-origin:left;transform:scaleX(var(--hp));transition:transform .25s ease-out}
+.btn.hold.hold-on::before{transition:none}
+.btn.hold.hold-on{border-color:var(--bad);color:var(--bad)}
+.btn.hold.hold-ok{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.hold>*{position:relative}
+.g-ap.g-sai{animation:gsai .26s var(--suave) forwards}
+@keyframes gsai{to{opacity:0;transform:translateX(30px)}}
+/* 4. pílula que desliza */
+.chips,.seg,.toggle,.dias,.m-op{position:relative}
+.glide{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:99px;
+  transition:transform .36s cubic-bezier(.3,1.25,.5,1),width .36s cubic-bezier(.3,1.25,.5,1),height .36s cubic-bezier(.3,1.25,.5,1)}
+.gl>button{position:relative;z-index:1}
+.chips.gl>.glide,.m-op.gl>.glide{z-index:2}
+.chips.gl>button.on,.m-op.gl>button.on{z-index:3}
+.chips>.glide{background:var(--accent)}
+.chips.gl>.chip.on{background:transparent;border-color:transparent}
+.seg>.glide{background:var(--card);box-shadow:var(--shadow);border-radius:9px}
+.seg.gl>button.on{background:transparent;box-shadow:none}
+.toggle>.glide{background:var(--card);box-shadow:var(--shadow);border-radius:8px}
+.toggle.gl>button.on{background:transparent;box-shadow:none}
+#tabs>.glide{background:var(--accent-weak)}
+#tabs.gl button.on .ic{background:transparent}
+.dias>.glide{background:var(--accent);border-radius:12px}
+.dias.gl>button.on{background:transparent}
+.m-op>.glide{background:var(--accent)}
+.m-op.gl>button.on{background:transparent;border-color:transparent}
+@media (prefers-color-scheme: dark){.seg>.glide,.toggle>.glide{box-shadow:none;background:var(--card)}}
+/* 5. esqueleto com a forma dos cartões + entrada do conteúdo */
+.sk{position:relative;overflow:hidden;background:var(--soft);border-radius:8px}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--card) 70%,transparent),transparent);animation:brilho 1.3s infinite}
+@keyframes brilho{to{transform:translateX(100%)}}
+.sk-chips{display:flex;gap:8px;padding:10px 2px 8px;overflow:hidden}
+.sk-chips .sk{height:32px;width:78px;border-radius:99px;flex:none}
+.sk-hero{height:226px;border-radius:22px;margin-top:6px}
+.sk-dia{height:16px;width:180px;margin:20px 4px 10px}
+.sk-jogo{padding:12px 14px 10px;margin-bottom:8px;height:auto}
+.sk-jogo .l1{display:flex;justify-content:space-between;margin-bottom:10px}
+.sk-jogo .l1 .sk{height:12px;width:46px}.sk-jogo .l1 .sk+.sk{width:84px;border-radius:99px}
+.sk-jogo .eq{gap:10px}
+.sk-jogo .c{width:26px;height:26px;border-radius:50%}
+.sk-jogo .n{height:14px;flex:1;max-width:150px}
+.sk-jogo .p{height:16px;width:40px;margin-left:auto}
+.sk-jogo .b{height:6px;border-radius:99px;margin:10px 0 8px}
+.sk-jogo .pl{height:12px;width:62%}
+.sk-graf{height:230px;margin-top:12px;border-radius:var(--r)}
+.vista.entra{animation:entra .34s var(--suave)}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 6. botão que vira progresso */
+.bp-load,.bp-ok,.bp-err{position:relative;overflow:hidden}
+.bp-load{cursor:progress;--bp:0}
+.bp-load::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,#fff 26%,transparent);transform-origin:left;transform:scaleX(var(--bp));transition:transform .25s ease-out}
+.btn:not(.pri).bp-load::before,#quando.bp-load::before{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.bp-t{position:relative;white-space:nowrap}
+.btn.bp-ok,#quando.bp-ok{background:var(--good);border-color:var(--good);color:#fff;animation:bpok .45s var(--mola)}
+@keyframes bpok{40%{transform:scale(1.06)}}
+.btn.bp-err,#quando.bp-err{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:var(--bad);color:var(--bad)}
+@media (prefers-color-scheme: dark){.btn.bp-ok,#quando.bp-ok{color:#0D1210}}
+#quando{border:0;background:none;font:inherit;font-size:12px;color:var(--faint);padding:3px 8px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#quando:hover{background:var(--soft);color:var(--muted)}
+#quando svg{width:12px;height:12px;flex:none}
+/* 7. menus */
+.mais-b{border:0;background:none;color:var(--faint);width:30px;height:24px;border-radius:8px;font-size:16px;line-height:1;cursor:pointer;margin-left:4px;flex:none;display:grid;place-items:center}
+.mais-b:hover,.mais-b[aria-expanded="true"]{background:var(--soft);color:var(--ink)}
+.menu{position:fixed;z-index:90;min-width:220px;max-width:min(320px,calc(100vw - 16px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;
+  box-shadow:0 18px 40px -12px rgba(5,20,14,.35),0 2px 6px rgba(5,20,14,.08);opacity:0;transform:scale(.9) translateY(-4px);transition:opacity .16s ease-out,transform .22s var(--mola)}
+.menu.cima{transform:scale(.9) translateY(4px)}
+.menu.on{opacity:1;transform:none}
+.menu.sai{opacity:0;transform:scale(.95);transition:opacity .14s ease-in,transform .16s ease-in}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:9px 10px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.menu button:hover,.menu button:focus-visible{background:var(--soft);outline:none}
+.menu .mi-ic{width:20px;text-align:center;flex:none}
+.menu-sep{height:1px;background:var(--line);margin:4px 6px}
+/* 8. pesquisa que se expande */
+.srch{display:flex;align-items:center;margin-left:auto;flex:none;height:32px;border-radius:99px;background:transparent;transition:flex-grow .32s var(--suave),background-color .25s;min-width:32px}
+.srch-b{border:0;background:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--muted);cursor:pointer;flex:none}
+.srch-b:hover{background:var(--soft)}
+.srch-b svg{width:18px;height:18px}
+.srch input{width:0;min-width:0;flex:1;border:0;background:none;outline:none;font:inherit;font-size:14px;color:var(--ink);padding:0;opacity:0;transition:opacity .2s}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch-x{border:0;background:none;width:0;height:28px;padding:0;overflow:hidden;color:var(--faint);cursor:pointer;opacity:0;transition:opacity .2s,width .2s;border-radius:50%;flex:none}
+.top .lin .pill{margin-left:6px}
+.top .lin>.marca,.top .lin>.quando-w,.top .lin>.pill{transition:opacity .2s,max-width .32s var(--suave);max-width:220px}
+.top.srch-on .lin>.marca,.top.srch-on .lin>.quando-w,.top.srch-on .lin>.pill{opacity:0;max-width:0;overflow:hidden;pointer-events:none;margin:0;padding-left:0;padding-right:0}
+.top.srch-on .srch{flex:1 1 auto;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
+.top.srch-on .srch input{opacity:1;padding:0 4px}
+.top.srch-on .srch-x{width:28px;opacity:1}
+@media (min-width:900px){.top.srch-on .srch{flex:0 1 440px;margin-left:auto}}
+.quando-w{display:inline-flex;min-width:0}
+.srch-r{position:fixed;z-index:85;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;max-height:60vh;overflow-y:auto;box-shadow:0 18px 40px -12px rgba(5,20,14,.35);opacity:0;transform:scale(.96) translateY(-4px);pointer-events:none;transition:opacity .16s,transform .22s var(--mola)}
+.srch-r.on{opacity:1;transform:none;pointer-events:auto}
+.sr-l{border-top:1px solid var(--line)}.sr-l:first-child{border-top:0}
+.sr-eq{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.sr-eq b{display:block;font-size:14px}.sr-eq small{font-size:11.5px;color:var(--muted)}
+.sr-eq:hover,.sr-eq.sel{background:var(--soft)}
+.sr-j{display:block;width:calc(100% - 44px);margin:-4px 0 6px 44px;border:0;background:none;text-align:left;font-size:12px;color:var(--muted);padding:3px 8px;border-radius:8px;cursor:pointer}
+.sr-j:hover{background:var(--soft);color:var(--ink)}
+.sr-j b{color:var(--accent)}
+.sr-vazio{padding:14px 10px;font-size:13px;color:var(--muted)}
+/* menos movimento: sem íman, sem inclinação, sem deslizar nem saltar */
+@media (prefers-reduced-motion: reduce){
+  button,.chip,.jogo,.hero,.favc,.le,.dest .l,.big,.resumo,.r-card{transform:none!important}
+  .sk::after{display:none}
+}

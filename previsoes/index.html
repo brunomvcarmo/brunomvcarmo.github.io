@@ -45,6 +45,7 @@ h1,h2,h3,.num{font-family:Sora,Inter,system-ui,sans-serif}
 button{font:inherit;color:inherit}
 img{max-width:none}
 /* palpite */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pp-p{font-size:.92em;font-weight:600;color:var(--muted)}
 .hero .pp-p{color:inherit;opacity:.8}
 /* topo (V4, «Limpo»): linha discreta com a marca e o acerto + título grande do separador */
@@ -555,6 +556,127 @@ nav.tabs button.on{font-weight:700}
 .resumo-ir{flex-basis:100%;margin-top:6px;border:0;border-top:1px solid var(--line);background:none;padding:10px 0 0;font-weight:700;font-size:13px;color:var(--accent);cursor:pointer}
 .voltar{margin:12px 0 0;border:0;background:var(--card);box-shadow:var(--shadow);border-radius:99px;padding:7px 14px 7px 10px;font-weight:700;font-size:13px;color:var(--accent);cursor:pointer}
 .voltar span{font-size:17px;line-height:0;margin-right:2px}
+/* ======================= V10: microinterações */
+:root{--mola:cubic-bezier(.34,1.56,.64,1);--suave:cubic-bezier(.2,.8,.2,1)}
+/* 1. compressão ao carregar (e a base comum dos efeitos: íman --mx/--my, inclinação --rx/--ry, compressão --sq) */
+button,.chip,.jogo,.hero,.favc,.le,.dest .l,.big,.resumo,.r-card{
+  --sq:1;--mx:0px;--my:0px;--rx:0deg;--ry:0deg;
+  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(var(--mx),var(--my),0) scale(var(--sq));
+  transition:transform .42s var(--mola),background-color .2s,color .2s,box-shadow .25s,border-color .2s,opacity .2s}
+button:active:not(:disabled),.chip:active{--sq:.94;transition-duration:.12s,.2s,.2s,.25s,.2s,.2s;transition-timing-function:ease-out}
+.btn:active:not(:disabled){--sq:.96}
+nav.tabs button:active .ic{transform:none}
+nav.tabs button:active{--sq:.9}
+@media (hover:hover){.jogo:active,.hero:active,.favc:active,.le:active,.dest .l:active{--sq:.985;transition-duration:.12s}}
+.fx-live{transition:transform .12s linear,background-color .2s,color .2s,box-shadow .25s,border-color .2s,opacity .2s;will-change:transform}
+.hero.fx-live,.jogo.fx-live,.favc.fx-live,.big.fx-live,.resumo.fx-live{box-shadow:0 10px 30px -12px rgba(10,30,22,.28)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.jogo:focus-visible,.hero:focus-visible{outline-offset:3px;border-radius:var(--r)}
+/* 2. manter premido para confirmar */
+.btn.hold{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;--hp:0}
+.btn.hold::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bad) 22%,transparent);transform-origin:left;transform:scaleX(var(--hp));transition:transform .25s ease-out}
+.btn.hold.hold-on::before{transition:none}
+.btn.hold.hold-on{border-color:var(--bad);color:var(--bad)}
+.btn.hold.hold-ok{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.hold>*{position:relative}
+.g-ap.g-sai{animation:gsai .26s var(--suave) forwards}
+@keyframes gsai{to{opacity:0;transform:translateX(30px)}}
+/* 4. pílula que desliza */
+.chips,.seg,.toggle,.dias,.m-op{position:relative}
+.glide{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:99px;
+  transition:transform .36s cubic-bezier(.3,1.25,.5,1),width .36s cubic-bezier(.3,1.25,.5,1),height .36s cubic-bezier(.3,1.25,.5,1)}
+.gl>button{position:relative;z-index:1}
+.chips.gl>.glide,.m-op.gl>.glide{z-index:2}
+.chips.gl>button.on,.m-op.gl>button.on{z-index:3}
+.chips>.glide{background:var(--accent)}
+.chips.gl>.chip.on{background:transparent;border-color:transparent}
+.seg>.glide{background:var(--card);box-shadow:var(--shadow);border-radius:9px}
+.seg.gl>button.on{background:transparent;box-shadow:none}
+.toggle>.glide{background:var(--card);box-shadow:var(--shadow);border-radius:8px}
+.toggle.gl>button.on{background:transparent;box-shadow:none}
+#tabs>.glide{background:var(--accent-weak)}
+#tabs.gl button.on .ic{background:transparent}
+.dias>.glide{background:var(--accent);border-radius:12px}
+.dias.gl>button.on{background:transparent}
+.m-op>.glide{background:var(--accent)}
+.m-op.gl>button.on{background:transparent;border-color:transparent}
+@media (prefers-color-scheme: dark){.seg>.glide,.toggle>.glide{box-shadow:none;background:var(--card)}}
+/* 5. esqueleto com a forma dos cartões + entrada do conteúdo */
+.sk{position:relative;overflow:hidden;background:var(--soft);border-radius:8px}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--card) 70%,transparent),transparent);animation:brilho 1.3s infinite}
+@keyframes brilho{to{transform:translateX(100%)}}
+.sk-chips{display:flex;gap:8px;padding:10px 2px 8px;overflow:hidden}
+.sk-chips .sk{height:32px;width:78px;border-radius:99px;flex:none}
+.sk-hero{height:226px;border-radius:22px;margin-top:6px}
+.sk-dia{height:16px;width:180px;margin:20px 4px 10px}
+.sk-jogo{padding:12px 14px 10px;margin-bottom:8px;height:auto}
+.sk-jogo .l1{display:flex;justify-content:space-between;margin-bottom:10px}
+.sk-jogo .l1 .sk{height:12px;width:46px}.sk-jogo .l1 .sk+.sk{width:84px;border-radius:99px}
+.sk-jogo .eq{gap:10px}
+.sk-jogo .c{width:26px;height:26px;border-radius:50%}
+.sk-jogo .n{height:14px;flex:1;max-width:150px}
+.sk-jogo .p{height:16px;width:40px;margin-left:auto}
+.sk-jogo .b{height:6px;border-radius:99px;margin:10px 0 8px}
+.sk-jogo .pl{height:12px;width:62%}
+.sk-graf{height:230px;margin-top:12px;border-radius:var(--r)}
+.vista.entra{animation:entra .34s var(--suave)}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 6. botão que vira progresso */
+.bp-load,.bp-ok,.bp-err{position:relative;overflow:hidden}
+.bp-load{cursor:progress;--bp:0}
+.bp-load::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,#fff 26%,transparent);transform-origin:left;transform:scaleX(var(--bp));transition:transform .25s ease-out}
+.btn:not(.pri).bp-load::before,#quando.bp-load::before{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.bp-t{position:relative;white-space:nowrap}
+.btn.bp-ok,#quando.bp-ok{background:var(--good);border-color:var(--good);color:#fff;animation:bpok .45s var(--mola)}
+@keyframes bpok{40%{transform:scale(1.06)}}
+.btn.bp-err,#quando.bp-err{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:var(--bad);color:var(--bad)}
+@media (prefers-color-scheme: dark){.btn.bp-ok,#quando.bp-ok{color:#0D1210}}
+#quando{border:0;background:none;font:inherit;font-size:12px;color:var(--faint);padding:3px 8px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#quando:hover{background:var(--soft);color:var(--muted)}
+#quando svg{width:12px;height:12px;flex:none}
+/* 7. menus */
+.mais-b{border:0;background:none;color:var(--faint);width:30px;height:24px;border-radius:8px;font-size:16px;line-height:1;cursor:pointer;margin-left:4px;flex:none;display:grid;place-items:center}
+.mais-b:hover,.mais-b[aria-expanded="true"]{background:var(--soft);color:var(--ink)}
+.menu{position:fixed;z-index:90;min-width:220px;max-width:min(320px,calc(100vw - 16px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;
+  box-shadow:0 18px 40px -12px rgba(5,20,14,.35),0 2px 6px rgba(5,20,14,.08);opacity:0;transform:scale(.9) translateY(-4px);transition:opacity .16s ease-out,transform .22s var(--mola)}
+.menu.cima{transform:scale(.9) translateY(4px)}
+.menu.on{opacity:1;transform:none}
+.menu.sai{opacity:0;transform:scale(.95);transition:opacity .14s ease-in,transform .16s ease-in}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:9px 10px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.menu button:hover,.menu button:focus-visible{background:var(--soft);outline:none}
+.menu .mi-ic{width:20px;text-align:center;flex:none}
+.menu-sep{height:1px;background:var(--line);margin:4px 6px}
+/* 8. pesquisa que se expande */
+.srch{display:flex;align-items:center;margin-left:auto;flex:none;height:32px;border-radius:99px;background:transparent;transition:flex-grow .32s var(--suave),background-color .25s;min-width:32px}
+.srch-b{border:0;background:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--muted);cursor:pointer;flex:none}
+.srch-b:hover{background:var(--soft)}
+.srch-b svg{width:18px;height:18px}
+.srch input{width:0;min-width:0;flex:1;border:0;background:none;outline:none;font:inherit;font-size:14px;color:var(--ink);padding:0;opacity:0;transition:opacity .2s}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch-x{border:0;background:none;width:0;height:28px;padding:0;overflow:hidden;color:var(--faint);cursor:pointer;opacity:0;transition:opacity .2s,width .2s;border-radius:50%;flex:none}
+.top .lin .pill{margin-left:6px}
+.top .lin>.marca,.top .lin>.quando-w,.top .lin>.pill{transition:opacity .2s,max-width .32s var(--suave);max-width:220px}
+.top.srch-on .lin>.marca,.top.srch-on .lin>.quando-w,.top.srch-on .lin>.pill{opacity:0;max-width:0;overflow:hidden;pointer-events:none;margin:0;padding-left:0;padding-right:0}
+.top.srch-on .srch{flex:1 1 auto;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
+.top.srch-on .srch input{opacity:1;padding:0 4px}
+.top.srch-on .srch-x{width:28px;opacity:1}
+@media (min-width:900px){.top.srch-on .srch{flex:0 1 440px;margin-left:auto}}
+.quando-w{display:inline-flex;min-width:0}
+.srch-r{position:fixed;z-index:85;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;max-height:60vh;overflow-y:auto;box-shadow:0 18px 40px -12px rgba(5,20,14,.35);opacity:0;transform:scale(.96) translateY(-4px);pointer-events:none;transition:opacity .16s,transform .22s var(--mola)}
+.srch-r.on{opacity:1;transform:none;pointer-events:auto}
+.sr-l{border-top:1px solid var(--line)}.sr-l:first-child{border-top:0}
+.sr-eq{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.sr-eq b{display:block;font-size:14px}.sr-eq small{font-size:11.5px;color:var(--muted)}
+.sr-eq:hover,.sr-eq.sel{background:var(--soft)}
+.sr-j{display:block;width:calc(100% - 44px);margin:-4px 0 6px 44px;border:0;background:none;text-align:left;font-size:12px;color:var(--muted);padding:3px 8px;border-radius:8px;cursor:pointer}
+.sr-j:hover{background:var(--soft);color:var(--ink)}
+.sr-j b{color:var(--accent)}
+.sr-vazio{padding:14px 10px;font-size:13px;color:var(--muted)}
+/* menos movimento: sem íman, sem inclinação, sem deslizar nem saltar */
+@media (prefers-reduced-motion: reduce){
+  button,.chip,.jogo,.hero,.favc,.le,.dest .l,.big,.resumo,.r-card{transform:none!important}
+  .sk::after{display:none}
+}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -563,7 +685,8 @@ nav.tabs button.on{font-weight:700}
   <div class="top-in">
     <div class="lin">
       <span class="logo" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M15 6h3v3"/></svg></span>
-      <span class="marca">Previsões</span><span class="quando" id="quando"></span>
+      <span class="marca">Previsões</span><span class="quando-w"><button class="quando" id="quando" title="Atualizar as previsões"></button></span>
+      <div class="srch" id="srch"><button class="srch-b" id="srch-b" aria-label="Procurar equipa" aria-expanded="false" aria-controls="srch-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><input id="srch-i" type="search" placeholder="Procurar equipa…" aria-label="Procurar equipa" autocomplete="off" tabindex="-1" role="combobox" aria-controls="srch-r" aria-autocomplete="list"><button class="srch-x" id="srch-x" aria-label="Fechar a pesquisa">✕</button></div>
       <button class="pill" id="pill" hidden></button>
     </div>
     <h1 id="titulo">Jogos</h1>
@@ -580,7 +703,7 @@ nav.tabs button.on{font-weight:700}
 </nav>
 
 <main class="wrap">
-  <section id="v-jogos" class="vista"><div class="esq"></div><div class="esq"></div><div class="esq"></div></section>
+  <section id="v-jogos" class="vista" aria-busy="true"><div class="sk-chips" aria-hidden="true"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div><div class="sk sk-hero" aria-hidden="true"></div><div class="sk sk-dia" aria-hidden="true"></div><div class="grid"><div class="card sk-jogo" aria-hidden="true"><div class="l1"><i class="sk"></i><i class="sk"></i></div><div class="eq"><i class="sk c"></i><i class="sk n"></i><i class="sk p"></i></div><div class="eq"><i class="sk c"></i><i class="sk n"></i><i class="sk p"></i></div><div class="sk b"></div><div class="sk pl"></div></div><div class="card sk-jogo" aria-hidden="true"><div class="l1"><i class="sk"></i><i class="sk"></i></div><div class="eq"><i class="sk c"></i><i class="sk n"></i><i class="sk p"></i></div><div class="eq"><i class="sk c"></i><i class="sk n"></i><i class="sk p"></i></div><div class="sk b"></div><div class="sk pl"></div></div><div class="card sk-jogo" aria-hidden="true"><div class="l1"><i class="sk"></i><i class="sk"></i></div><div class="eq"><i class="sk c"></i><i class="sk n"></i><i class="sk p"></i></div><div class="eq"><i class="sk c"></i><i class="sk n"></i><i class="sk p"></i></div><div class="sk b"></div><div class="sk pl"></div></div><div class="card sk-jogo" aria-hidden="true"><div class="l1"><i class="sk"></i><i class="sk"></i></div><div class="eq"><i class="sk c"></i><i class="sk n"></i><i class="sk p"></i></div><div class="eq"><i class="sk c"></i><i class="sk n"></i><i class="sk p"></i></div><div class="sk b"></div><div class="sk pl"></div></div></div><span class="sr-only">A carregar as previsões…</span></section>
   <section id="v-resultados" class="vista" hidden></section>
   <section id="v-tabelas" class="vista" hidden></section>
   <section id="v-equipas" class="vista" hidden></section>
@@ -589,11 +712,12 @@ nav.tabs button.on{font-weight:700}
 </main>
 <div class="veu" id="veu"></div>
 <aside class="folha" id="folha" aria-modal="true" role="dialog"></aside>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="srch-r" id="srch-r"></div>
 
 <script>
 // ============ App de previsões V3 · lê dados.json e evolucao.json (escritos pela GitHub Action, scripts/previsoes.py)
-var D = null, EVOL = null;
+var D = null, EVOL = null, EVOL_OK = false;
 var EST = {vista: 'jogos', comp: 'todas', tab: 'por.1', dia: 'todos', abertos: {}, secao: {}, corr: 'z', simC: null, simF: null, simN: false, q: '', dest: false, mult: false, mOdd: 5, mMax: 8, mVal: false, mPor: 'real', mOMax: 0, mFora: {}, aComp: 'todas', aDias: [], rOdd: 100, aSec: 'mult', mOpc: false};
 try {
   var g = JSON.parse(localStorage.getItem('prev-estado') || '{}');
@@ -729,8 +853,9 @@ function cartaoJogo(j) {
   else if (v.st === 'FIM') meta = '<b>Terminado</b>';
   else if (v.st === 'COMECOU') meta = '<b>A decorrer</b>';
   var t = j.top[0];
-  var h = '<div class="card jogo' + (ab ? ' aberto' : '') + '" data-j="' + j.id + '">';
-  h += '<div class="meta">' + meta + (EST.comp === j.comp ? '' : '<span class="mc">' + esc(compNome(j.comp)) + '</span>') + confianca(p) + '</div>';
+  var h = '<div class="card jogo' + (ab ? ' aberto' : '') + '" data-j="' + j.id + '" tabindex="0" aria-expanded="' + (ab ? 'true' : 'false') + '">';
+  h += '<div class="meta">' + meta + (EST.comp === j.comp ? '' : '<span class="mc">' + esc(compNome(j.comp)) + '</span>') + confianca(p) +
+    '<button class="mais-b" data-menu="' + j.id + '" aria-label="Mais opções: ' + esc(nome(j.casa)) + ' – ' + esc(nome(j.fora)) + '" aria-haspopup="menu" aria-expanded="false">⋯</button></div>';
   var live = (v.st === 'LIVE' || v.st === 'FIM') && v.gc != null;
   [[j.casa, 0, 'c1', 'gc'], [j.fora, 2, 'c2', 'gf']].forEach(function (x) {
     h += '<div class="eq">' + crest(x[0]) + '<span class="nm">' + esc(nome(x[0])) + (eFav(x[0]) ? ' <span class="fav">★</span>' : '') + '</span>' + formaDots(x[0]) +
@@ -972,7 +1097,7 @@ function heroi(js) {
     return fb > fa ? b : a;
   });
   var p = j.p, t = j.top[0], d = dt(j.data);
-  return '<div class="hero" data-ir="' + j.id + '"><div class="ht"><span>' + logoComp(j.comp) + esc((D.comps[j.comp] || {}).nome || '') + '</span><span>' + (fav.length ? '⭐ A tua equipa' : 'Jogo em destaque') + '</span></div>' +
+  return '<div class="hero" data-ir="' + j.id + '" tabindex="0" role="button" aria-label="Jogo em destaque: ' + esc(nome(j.casa)) + ' – ' + esc(nome(j.fora)) + '"><div class="ht"><span>' + logoComp(j.comp) + esc((D.comps[j.comp] || {}).nome || '') + '</span><span>' + (fav.length ? '⭐ A tua equipa' : 'Jogo em destaque') + '</span></div>' +
     '<div class="vs"><div class="eqh">' + crest(j.casa) + '<b>' + esc(nome(j.casa)) + '</b><span class="pp">' + pcs(p[0]) + '</span></div>' +
     '<div class="mid">' + esc(nomeDia(d)) + '<b>' + fHora.format(d) + '</b>Empate ' + pcs(p[1]) + '</div>' +
     '<div class="eqh">' + crest(j.fora) + '<b>' + esc(nome(j.fora)) + '</b><span class="pp">' + pcs(p[2]) + '</span></div></div>' +
@@ -1363,7 +1488,7 @@ function guardHtml() {
     if (e.est === 'perdeu') h += '<div class="m-nota">Falhou: ' + esc(e.falhou.join(' · ')) + '.</div>';
     h += '<div class="g-pe"><label>Apostei <input type="number" inputmode="decimal" min="0" step="0.5" data-gstake="' + a.id + '" value="' + (a.stake > 0 ? a.stake : '') + '" placeholder="0"> €</label>' +
       (a.stake > 0 ? '<span>' + (e.est === 'ganhou' ? 'Recebeste <b>' + dec(a.stake * e.Opago, 2) + ' €</b>' : (e.est === 'perdeu' ? 'Perdeste <b>' + dec(a.stake, 2) + ' €</b>' : 'Se acertar recebes <b>' + dec(a.stake * a.O, 2) + ' €</b>')) + '</span>' : '') +
-      '<button class="btn" data-gdel="' + a.id + '">Apagar</button></div></details>';
+      '<button class="btn hold" data-hold="900" data-gdel="' + a.id + '" aria-label="Apagar esta aposta (manter premido)"><span>Manter premido para apagar</span></button></div></details>';
   });
   return h + '<div class="m-nota">Ficam guardadas só neste aparelho. Aposta só o que podes perder.</div></div>';
 }
@@ -1569,6 +1694,7 @@ function cor(x, tipo) {
 }
 var PALETA = ['#0E8A64', '#3155C8', '#D9822B', '#B83280', '#6B7A75'];
 function corrida(c) {
+  if (!EVOL_OK) return '<div class="sk sk-graf" aria-hidden="true"></div>';
   var E = EVOL && EVOL[c];
   if (!E || !E.datas || E.datas.length < 2) return '';
   var T = D.tabelas[c], eur = D.comps[c].europa, tipo = (EST.corr === 'desce' && !eur) ? 'desce' : 'z';
@@ -1784,7 +1910,7 @@ function procura(q) {
   box.innerHTML = ids.length ? '<div class="card lista-eq" style="margin-top:8px">' + ids.slice(0, 12).map(function (t) {
     var l = D.params.liga[t];
     return '<div class="le" data-eq="' + t + '">' + crest(t) + '<span class="nm">' + esc(nomeLongo(t)) + '</span><small>' + esc(D.comps[l] ? compNome(l) : 'Champions') + '</small></div>';
-  }).join('') + '</div>' : '<div class="nota">Nenhuma equipa com esse nome nas 6 ligas e na Champions.</div>';
+  }).join('') + '</div>' : '<div class="nota">Nenhuma equipa com esse nome nas ligas da app.</div>';
 }
 
 // ---------------- Página da equipa (folha)
@@ -2025,6 +2151,8 @@ function mostra(v) {
   document.querySelectorAll('.vista').forEach(function (s) { s.hidden = s.id !== 'v-' + v; });
   RENDER[v]();
   topo();
+  document.getElementById('v-' + v).removeAttribute('aria-busy');
+  entra(v);
   window.scrollTo(0, 0);
 }
 document.getElementById('tabs').addEventListener('click', function (e) {
@@ -2043,6 +2171,7 @@ function irPara(alvo) {
 }
 function cliques(e) {
   var fe = e.target.closest('[data-fechar]'); if (fe) { fechaEquipa(); return; }
+  var mb = e.target.closest('[data-menu]'); if (mb) { menuJogo(mb); return; }
   var mm = e.target.closest('[data-mmax]');
   if (mm) { EST.mMax = +mm.dataset.mmax; guarda(); mm.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === mm); }); multAtualiza(); return; }
   var mp = e.target.closest('[data-mpor]');
@@ -2062,9 +2191,13 @@ function cliques(e) {
   if (e.target.closest('[data-rrev]')) { raspaRevela(); return; }
   if (e.target.closest('[data-rshare]') && RASPA) { partilhaMult('Raspadinha', RASPA.legs); return; }
   var gs = e.target.closest('[data-gsave]');
-  if (gs) { var gl = gs.dataset.gsave === 'raspa' ? (RASPA && RASPA.legs) : (MULT_ULT && MULT_ULT.legs); guardarAposta(gs.dataset.gsave, gl); return; }
+  if (gs) {
+    var gl = gs.dataset.gsave === 'raspa' ? (RASPA && RASPA.legs) : (MULT_ULT && MULT_ULT.legs), n0 = GUARD.length;
+    btnProg(gs, function () { guardarAposta(gs.dataset.gsave, gl); }, {load: 'A guardar', err: 'Não guardou', get ok() { return GUARD.length > n0 ? 'Guardada' : 'Já estava guardada'; }});
+    return;
+  }
   var gd = e.target.closest('[data-gdel]');
-  if (gd) { if (confirm('Apagar esta aposta guardada?')) { GUARD = GUARD.filter(function (a) { return a.id !== gd.dataset.gdel; }); guardGrava(); renderApostas(); } return; }
+  if (gd) return;   // apaga-se ao manter premido (V10, «holdok»)
   var as_ = e.target.closest('[data-asec]');
   if (as_) { EST.aSec = as_.dataset.asec; guarda(); renderApostas(); var vt = document.getElementById('v-apostas').getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 900 ? 60 : 8); if (window.scrollY > vt) window.scrollTo(0, vt); return; }
   var vv_ = e.target.closest('[data-vista]'); if (vv_) { mostra(vv_.dataset.vista); return; }
@@ -2105,6 +2238,9 @@ function cliques(e) {
   if (j && j.dataset.j !== 'sim') { var id = j.dataset.j; EST.abertos[id] = !EST.abertos[id]; refazCartao(id); }
 }
 document.querySelector('main').addEventListener('click', cliques);
+document.querySelector('main').addEventListener('keydown', function (e) {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.jogo[data-j], .hero[data-ir]')) { e.preventDefault(); e.target.click(); }
+});
 document.getElementById('folha').addEventListener('click', cliques);
 document.querySelector('main').addEventListener('input', function (e) {
   if (e.target.id === 'busca') procura(e.target.value);
@@ -2128,15 +2264,423 @@ document.querySelector('main').addEventListener('click', function (e) {
   if (e.target.closest('#ff-t')) { var x = EST.simC; EST.simC = EST.simF; EST.simF = x; guarda(); document.getElementById('ff').innerHTML = frenteHtml(); }
 });
 
-function arranca(d) {
-  D = d;
+// ======================= V10: microinterações (compressão, manter premido, botões magnéticos, pílula que desliza,
+// esqueleto → conteúdo, botão que vira progresso, menus que abrem do sítio certo, pesquisa que se expande, inclinação)
+var FX = {
+  rato: window.matchMedia('(hover: hover) and (pointer: fine)'),
+  calmo: window.matchMedia('(prefers-reduced-motion: reduce)'),
+  ok: function () { return FX.rato.matches && !FX.calmo.matches; }
+};
+// no iPhone o :active só funciona com um touchstart registado
+document.addEventListener('touchstart', function () {}, {passive: true});
+
+// ---- 2. Manter premido para confirmar (rato, toque e teclado: Espaço/Enter seguros)
+var HOLD = null;
+function holdStart(b) {
+  if (HOLD) return;
+  var ms = +b.dataset.hold || 900, t0 = performance.now();
+  HOLD = {b: b, raf: 0, p: 0};
+  b.classList.add('hold-on'); b.classList.remove('hold-ok');
+  (function passo(t) {
+    if (!HOLD || HOLD.b !== b) return;
+    var p = Math.min(1, (t - t0) / ms); HOLD.p = p;
+    b.style.setProperty('--hp', p.toFixed(3));
+    if (p >= 1) { holdEnd(true); return; }
+    HOLD.raf = requestAnimationFrame(passo);
+  })(t0);
+}
+function holdEnd(ok) {
+  if (!HOLD) return;
+  var b = HOLD.b, p = HOLD.p; cancelAnimationFrame(HOLD.raf); if (HOLD.sai) HOLD.sai(); HOLD = null;
+  b.classList.remove('hold-on');
+  if (ok) {
+    b.classList.add('hold-ok');
+    if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+    b.dispatchEvent(new CustomEvent('holdok', {bubbles: true}));
+  } else {
+    b.style.setProperty('--hp', 0);
+    if (p < 0.6) aviso('Mantém premido até a barra encher');
+  }
+}
+document.addEventListener('pointerdown', function (e) {
+  var b = e.target.closest && e.target.closest('[data-hold]');
+  if (!b || e.button > 0) return;
+  holdStart(b);
+  var fim = function () { if (HOLD && HOLD.b === b) holdEnd(false); };
+  HOLD.sai = function () { b.removeEventListener('pointerleave', fim); };
+  b.addEventListener('pointerleave', fim);
+});
+['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, function () { if (HOLD) holdEnd(false); }); });
+document.addEventListener('keydown', function (e) {
+  var b = document.activeElement;
+  if (!b || !b.dataset || b.dataset.hold == null || (e.key !== ' ' && e.key !== 'Enter')) return;
+  e.preventDefault(); if (!e.repeat) holdStart(b);
+});
+document.addEventListener('keyup', function (e) { if (HOLD && (e.key === ' ' || e.key === 'Enter')) holdEnd(false); });
+document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('[data-hold]')) e.preventDefault(); });
+// a ação de cada botão de manter premido
+document.addEventListener('holdok', function (e) {
+  var gd = e.target.closest('[data-gdel]');
+  if (gd) {
+    var det = gd.closest('.g-ap');
+    if (det) det.classList.add('g-sai');
+    setTimeout(function () {
+      GUARD = GUARD.filter(function (a) { return a.id !== gd.dataset.gdel; }); guardGrava();
+      aviso('Aposta apagada'); renderApostas();
+    }, FX.calmo.matches ? 0 : 260);
+  }
+});
+
+// ---- 6. Botão que se transforma em progresso (impede carregar duas vezes; sucesso; erro com nova tentativa)
+function btnProg(b, tarefa, tx) {
+  if (!b || b.classList.contains('bp-load')) return Promise.resolve();
+  if (!b.dataset.bpOrig) b.dataset.bpOrig = b.innerHTML;
+  var orig = b.dataset.bpOrig;
+  clearTimeout(b._bpT);
+  b.style.minWidth = b.offsetWidth + 'px';
+  b.classList.remove('bp-ok', 'bp-err'); b.classList.add('bp-load');
+  b.setAttribute('aria-busy', 'true'); b.disabled = true;
+  var poe = function (p) {
+    b.style.setProperty('--bp', p == null ? 0.35 : Math.max(0.04, Math.min(1, p)).toFixed(3));
+    b.innerHTML = '<span class="bp-t">' + esc(tx.load) + (p == null ? '…' : ' ' + Math.round(p * 100) + '%') + '</span>';
+  };
+  poe(0);
+  return Promise.resolve().then(function () { return tarefa(poe); }).then(function () {
+    poe(1);
+    b.classList.remove('bp-load'); b.classList.add('bp-ok'); b.removeAttribute('aria-busy'); b.disabled = false;
+    b.innerHTML = '<span class="bp-t">✓ ' + esc(tx.ok) + '</span>';
+    b._bpT = setTimeout(function () { b.classList.remove('bp-ok'); b.innerHTML = orig; b.style.minWidth = ''; b.style.removeProperty('--bp'); }, 1400);
+  }, function (err) {
+    b.classList.remove('bp-load'); b.classList.add('bp-err'); b.removeAttribute('aria-busy'); b.disabled = false;
+    b.style.removeProperty('--bp');
+    b.innerHTML = '<span class="bp-t">⚠ ' + esc(tx.err) + ' · tentar de novo</span>';
+    aviso(tx.err + (err && err.message ? ' (' + err.message + ')' : ''));
+  });
+}
+// raspadinha às prestações: cada teto de odd é um passo (a % é dos passos feitos), para o ecrã não congelar
+var RASPA_A_FAZER = false;
+function raspaNovaPassos(prog) {
+  if (RASPA_A_FAZER) return Promise.resolve();
+  RASPA_A_FAZER = true;
+  return new Promise(function (ok, falha) {
+    var js = multJogos(), r = {legs: []}, teto = 0, i = 0, N = RASPA_TETOS.length;
+    function passo() {
+      try {
+        if (i < N && !r.legs.length) {
+          teto = RASPA_TETOS[i];
+          if (raspaChega(js, teto, EST.rOdd)) {
+            var op = {maxJ: RASPA_MAXJ, por: 'real', oMax: teto, U: 200};
+            r = multCalc(js.filter(function () { return Math.random() >= 0.25; }), EST.rOdd, op);
+            if (!r.legs.length) r = multCalc(js, EST.rOdd, op);
+          }
+          i++;
+          prog(r.legs.length ? 0.8 : 0.8 * i / N);
+          setTimeout(passo, 0); return;
+        }
+        var alt = r.legs.length ? multCalc(js, EST.rOdd, {maxJ: 8, por: 'real', U: 200}).legs : [];
+        RASPA = {alvo: EST.rOdd, legs: r.legs, teto: teto, alt: alt.length ? multTot(alt) : null, nAlt: alt.length, raspado: false};
+        var b = document.getElementById('r-box'); if (b) { b.innerHTML = raspaBox(); raspaCapa(); }
+        RASPA_A_FAZER = false;
+        if (!r.legs.length) { falha(new Error('não há jogos suficientes')); return; }
+        ok();
+      } catch (er) { RASPA_A_FAZER = false; falha(er); }
+    }
+    passo();
+  });
+}
+raspaNova = function () {
+  var b = document.querySelector('#v-apostas [data-rnova]');
+  if (!b) return raspaNovaPassos(function () {});
+  return btnProg(b, raspaNovaPassos, {load: 'A escolher', ok: 'Pronta, raspa!', err: 'Sem raspadinha'});
+};
+// atualizar as previsões sem recarregar a página: % real do que já chegou do dados.json
+function baixaDados(prog) {
+  return fetch('dados.json?t=' + Date.now(), {cache: 'no-store'}).then(function (r) {
+    if (!r.ok) throw new Error('erro ' + r.status);
+    var tam = +r.headers.get('content-length') || 0, comp = r.headers.get('content-encoding');
+    var est = (tam && !comp) ? tam : (+localStorage.getItem('prev-tam') || 600000);
+    if (!r.body || !r.body.getReader || !window.TextDecoder) { prog(null); return r.json(); }
+    var rd = r.body.getReader(), partes = [], n = 0;
+    return (function le() {
+      return rd.read().then(function (x) {
+        if (x.done) {
+          try { localStorage.setItem('prev-tam', String(n)); } catch (e) {}
+          var tudo = new Uint8Array(n), k = 0; partes.forEach(function (p) { tudo.set(p, k); k += p.length; });
+          return JSON.parse(new TextDecoder('utf-8').decode(tudo));
+        }
+        partes.push(x.value); n += x.value.length; prog(Math.min(0.97, n / est));
+        return le();
+      });
+    })();
+  });
+}
+function atualizaAgora() {
+  var b = document.getElementById('quando');
+  return btnProg(b, function (prog) {
+    return baixaDados(prog).then(function (d) {
+      if (!d || !d.jogos) throw new Error('dados vazios');
+      D = d; marcaTopo(d);
+      var y = window.scrollY; RENDER[EST.vista](); topo(); window.scrollTo(0, y);
+      aoVivo();
+    });
+  }, {load: 'A atualizar', ok: 'Atualizado', err: 'Sem ligação'});
+}
+
+// ---- 7. Menus que abrem a partir de quem os chamou, para cima ou para baixo conforme o espaço
+var MENU = null;
+function posiciona(el, r, larg) {
+  var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  var fundo = window.innerWidth < 900 ? 96 : 12;   // no telemóvel a barra de baixo tapa o fim do ecrã
+  el.style.visibility = 'hidden'; el.style.left = '0px'; el.style.top = '0px';
+  if (larg) el.style.width = larg + 'px';
+  var mw = el.offsetWidth, mh = el.offsetHeight;
+  var cima = r.bottom + 6 + mh > vh - fundo && r.top - 6 - mh > 8;
+  var top = cima ? r.top - 6 - mh : r.bottom + 6;
+  if (!cima && top + mh > vh - 8) { top = Math.max(8, vh - 8 - mh); }
+  var left = larg ? r.left : r.right - mw;
+  left = Math.max(8, Math.min(left, vw - mw - 8));
+  el.style.left = left + 'px'; el.style.top = top + 'px';
+  el.style.transformOrigin = Math.max(0, Math.min(mw, r.left + r.width / 2 - left)) + 'px ' + (cima ? mh + 'px' : '0px');
+  el.classList.toggle('cima', cima);
+  el.style.visibility = '';
+  return cima;
+}
+function menuFecha(semFoco) {
+  if (!MENU) return;
+  var m = MENU; MENU = null;
+  m.el.classList.remove('on'); m.el.classList.add('sai');
+  if (m.trig) { m.trig.setAttribute('aria-expanded', 'false'); if (!semFoco && document.body.contains(m.trig)) m.trig.focus({preventScroll: true}); }
+  setTimeout(function () { m.el.remove(); }, FX.calmo.matches ? 0 : 160);
+}
+function menuAbre(trig, itens) {
+  var era = MENU && MENU.trig === trig; menuFecha(true);
+  if (era) return;
+  var el = document.createElement('div');
+  el.className = 'menu'; el.setAttribute('role', 'menu');
+  el.innerHTML = itens.map(function (x, i) { return x === '-' ? '<div class="menu-sep" role="separator"></div>' : '<button role="menuitem" data-mi="' + i + '"><span class="mi-ic" aria-hidden="true">' + x.ic + '</span>' + x.t + '</button>'; }).join('');
+  document.body.appendChild(el);
+  posiciona(el, trig.getBoundingClientRect());
+  MENU = {el: el, trig: trig, itens: itens, y: window.scrollY};
+  trig.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(function () { el.classList.add('on'); });
+  var b0 = el.querySelector('button'); if (b0) b0.focus({preventScroll: true});
+  el.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mi]'); if (!b) return;
+    var it = itens[+b.dataset.mi]; menuFecha(true); it.fn();
+  });
+  el.addEventListener('keydown', function (e) {
+    var bs = Array.prototype.slice.call(el.querySelectorAll('button')), i = bs.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); bs[(i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length].focus(); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); bs[e.key === 'Home' ? 0 : bs.length - 1].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); menuFecha(); }
+    else if (e.key === 'Tab') menuFecha(true);
+  });
+}
+document.addEventListener('pointerdown', function (e) {
+  if (MENU && !MENU.el.contains(e.target) && !MENU.trig.contains(e.target)) menuFecha(true);
+}, true);
+window.addEventListener('scroll', function () { if (MENU && Math.abs(window.scrollY - MENU.y) > 24) menuFecha(true); }, {passive: true});
+window.addEventListener('resize', function () { menuFecha(true); });
+function menuJogo(trig) {
+  var id = trig.dataset.menu, j = D.jogos.filter(function (x) { return x.id === id; })[0]; if (!j) return;
+  var it = [
+    {ic: '🛡️', t: 'Página do ' + esc(nome(j.casa)), fn: function () { abreEquipa(j.casa); }},
+    {ic: '🛡️', t: 'Página do ' + esc(nome(j.fora)), fn: function () { abreEquipa(j.fora); }}, '-'];
+  [j.casa, j.fora].forEach(function (t) {
+    it.push({ic: eFav(t) ? '★' : '☆', t: (eFav(t) ? 'Deixar de seguir o ' : 'Seguir o ') + esc(nome(t)), fn: function () { trocaFav(t); RENDER[EST.vista](); }});
+  });
+  it.push('-',
+    {ic: '⚔️', t: 'Comparar no Frente a frente', fn: function () { EST.simC = j.casa; EST.simF = j.fora; EST.simN = false; guarda(); mostra('equipas'); var ff = document.getElementById('ff'); if (ff) ff.scrollIntoView({block: 'start'}); }},
+    {ic: '↗', t: 'Partilhar a previsão', fn: function () { partilha(j.id); }},
+    {ic: EST.abertos[j.id] ? '▴' : '▾', t: EST.abertos[j.id] ? 'Fechar os detalhes' : 'Ver todos os detalhes', fn: function () { EST.abertos[j.id] = !EST.abertos[j.id]; refazCartao(j.id); }});
+  menuAbre(trig, it);
+}
+
+// ---- 8. Pesquisa que se expande (no topo, em qualquer separador)
+var SRCH = {sel: -1, lista: []};
+function srchAbre() {
+  var top = document.querySelector('.top'), i = document.getElementById('srch-i');
+  if (top.classList.contains('srch-on')) { i.focus(); return; }
+  top.classList.add('srch-on'); document.getElementById('srch-b').setAttribute('aria-expanded', 'true');
+  i.tabIndex = 0; i.value = ''; srchMostra('');
+  setTimeout(function () { i.focus({preventScroll: true}); }, FX.calmo.matches ? 0 : 60);
+}
+function srchFecha() {
+  var top = document.querySelector('.top'); if (!top.classList.contains('srch-on')) return;
+  top.classList.remove('srch-on'); document.getElementById('srch-b').setAttribute('aria-expanded', 'false');
+  var i = document.getElementById('srch-i'); i.tabIndex = -1; i.blur();
+  var r = document.getElementById('srch-r'); r.classList.remove('on'); r.innerHTML = '';
+}
+function srchMostra(q) {
+  var r = document.getElementById('srch-r'), i = document.getElementById('srch-i');
+  q = semAcento(String(q).trim());
+  SRCH.sel = -1; SRCH.lista = [];
+  if (!D || q.length < 2) { r.classList.remove('on'); r.innerHTML = ''; return; }
+  var ids = Object.keys(D.params.t).filter(function (t) { var e = D.equipas[t] || {}; return semAcento((e.n || '') + ' ' + (e.c || '') + ' ' + (e.a || '')).indexOf(q) >= 0; });
+  ids.sort(function (a, b) { var na = semAcento(nomeLongo(a)), nb = semAcento(nomeLongo(b)); return (na.indexOf(q) === 0 ? 0 : 1) - (nb.indexOf(q) === 0 ? 0 : 1) || na.localeCompare(nb); });
+  ids = ids.slice(0, 7);
+  var h = '';
+  if (!ids.length) h = '<div class="sr-vazio">Nenhuma equipa com «' + esc(i.value.trim()) + '» nas ligas da app.</div>';
+  ids.forEach(function (t, k) {
+    var l = D.params.liga[t], px = D.jogos.filter(function (j) { return (j.casa === t || j.fora === t) && estadoJogo(j).st === 'MARCADO'; })[0];
+    h += '<div class="sr-l"><button class="sr-eq" role="option" id="sr-' + k + '" data-sreq="' + t + '">' + crest(t) + '<span><b>' + esc(nomeLongo(t)) + '</b><small>' + esc(D.comps[l] ? compNome(l) : 'Taças europeias') + '</small></span></button>';
+    if (px) {
+      var cas = px.casa === t, ad = cas ? px.fora : px.casa, d = dt(px.data);
+      h += '<button class="sr-j" data-srir="' + px.id + '">' + esc(nomeDia(d)) + ' ' + fHora.format(d) + ' · ' + (cas ? 'vs ' : 'em ') + esc(nome(ad)) + ' <b>' + pcs(px.p[cas ? 0 : 2]) + '</b></button>';
+    }
+    h += '</div>';
+    SRCH.lista.push(t);
+  });
+  r.innerHTML = h; r.setAttribute('role', 'listbox');
+  var cx = i.getBoundingClientRect();
+  r.classList.add('on');
+  posiciona(r, cx, Math.min(cx.width + 40, document.documentElement.clientWidth - 16));
+}
+function srchMarca(k) {
+  var bs = document.querySelectorAll('#srch-r .sr-eq'); if (!bs.length) return;
+  SRCH.sel = (k + bs.length) % bs.length;
+  bs.forEach(function (b, n) { b.classList.toggle('sel', n === SRCH.sel); });
+  document.getElementById('srch-i').setAttribute('aria-activedescendant', 'sr-' + SRCH.sel);
+  bs[SRCH.sel].scrollIntoView({block: 'nearest'});
+}
+function srchLiga() {
+  document.getElementById('srch-b').addEventListener('click', srchAbre);
+  document.getElementById('srch-x').addEventListener('click', srchFecha);
+  var i = document.getElementById('srch-i');
+  i.addEventListener('input', function () { srchMostra(i.value); });
+  i.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); srchFecha(); document.getElementById('srch-b').focus(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); srchMarca(SRCH.sel + (e.key === 'ArrowDown' ? 1 : -1)); }
+    else if (e.key === 'Enter') { e.preventDefault(); var t = SRCH.lista[Math.max(0, SRCH.sel)]; if (t) { srchFecha(); abreEquipa(t); } }
+  });
+  i.addEventListener('blur', function () { setTimeout(function () { if (!i.value.trim() && document.activeElement !== i && !document.getElementById('srch-r').contains(document.activeElement)) srchFecha(); }, 150); });
+  document.getElementById('srch-r').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-sreq]'), b = e.target.closest('[data-srir]');
+    if (a) { srchFecha(); abreEquipa(a.dataset.sreq); }
+    else if (b) { srchFecha(); irPara(b.dataset.srir); }
+  });
+  document.addEventListener('pointerdown', function (e) {
+    var s = document.getElementById('srch'), r = document.getElementById('srch-r');
+    if (document.querySelector('.top.srch-on') && !s.contains(e.target) && !r.contains(e.target) && !document.getElementById('srch-i').value.trim()) srchFecha();
+  });
+  window.addEventListener('resize', function () { var r = document.getElementById('srch-r'); if (r.classList.contains('on')) posiciona(r, i.getBoundingClientRect(), Math.min(i.getBoundingClientRect().width + 40, document.documentElement.clientWidth - 16)); });
+}
+srchLiga();
+
+// ---- 4. Pílula que desliza nos separadores, filtros e botões de escolha (uma só opção ativa)
+var GL_SEL = '.chips, .seg, .toggle, #tabs, .dias, .m-op', GL_MEM = {}, glPedido = 0;
+function glChave(c) {
+  if (c.id === 'tabs') return 'tabs';
+  var b = c.querySelector(':scope > button'), at = '';
+  if (b) for (var i = 0; i < b.attributes.length; i++) if (b.attributes[i].name.indexOf('data-') === 0) { at = b.attributes[i].name; break; }
+  var cart = c.closest('[data-j]');
+  return (cart ? cart.dataset.j + '|' : '') + c.classList[0] + '|' + at;
+}
+function glUm(c) {
+  var bs = c.querySelectorAll(':scope > button'), on = c.querySelectorAll(':scope > button.on'), pill = c.querySelector(':scope > .glide');
+  if (bs.length < 2 || on.length !== 1 || !c.offsetWidth) {
+    if (c.classList.contains('gl')) c.classList.remove('gl');
+    if (pill) pill.remove();
+    return;
+  }
+  var t = on[0], ic = c.id === 'tabs' ? t.querySelector('.ic') : null;
+  var g = {x: t.offsetLeft + (ic ? ic.offsetLeft : 0), y: t.offsetTop + (ic ? ic.offsetTop : 0), w: (ic || t).offsetWidth, h: (ic || t).offsetHeight};
+  var k = glChave(c), velho = GL_MEM[k];
+  GL_MEM[k] = g;
+  var poe = function (el, v) { el.style.width = v.w + 'px'; el.style.height = v.h + 'px'; el.style.transform = 'translate(' + v.x + 'px,' + v.y + 'px)'; };
+  if (!pill) {
+    pill = document.createElement('span'); pill.className = 'glide'; pill.setAttribute('aria-hidden', 'true');
+    c.insertBefore(pill, c.firstChild);
+    pill.style.transition = 'none'; poe(pill, velho || g);
+    if (!c.classList.contains('gl')) c.classList.add('gl');
+    void pill.offsetWidth; pill.style.transition = '';
+    if (velho) poe(pill, g);
+  } else {
+    if (!c.classList.contains('gl')) c.classList.add('gl');
+    if (pill.style.width !== g.w + 'px' || pill.style.transform !== 'translate(' + g.x + 'px,' + g.y + 'px)') poe(pill, g);
+  }
+}
+function glTudo() { glPedido = 0; document.querySelectorAll(GL_SEL).forEach(glUm); }
+function glPede() { if (!glPedido) glPedido = requestAnimationFrame(glTudo); }
+new MutationObserver(glPede).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['class']});
+window.addEventListener('resize', glPede);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(glPede);
+
+// ---- 3. Botões magnéticos e 9. inclinação dos cartões (só com rato; nada no telemóvel nem com «menos movimento»)
+var MAG_SEL = '.btn, .pill, .voltar, .resumo-ir, .srch-b, #quando', TILT_SEL = '.hero, .jogo:not(.aberto), .favc, .big, .r-card, .resumo';
+var FXP = {x: 0, y: 0, vx: 0, vy: 0, t: 0, raf: 0, mag: [], tilt: null};
+function fxFrame() {
+  FXP.raf = 0;
+  // ímanes: puxam até 6 px na direção do rato quando ele está a menos de 36 px do botão
+  var novos = [];
+  document.querySelectorAll(MAG_SEL).forEach(function (b) {
+    if (b.disabled || b.classList.contains('bp-load')) return;
+    var r = b.getBoundingClientRect(), mx = b._mx || 0, my = b._my || 0;
+    var cx = r.left + r.width / 2 - mx, cy = r.top + r.height / 2 - my, dx = FXP.x - cx, dy = FXP.y - cy;
+    var fx = Math.max(0, Math.abs(dx) - r.width / 2), fy = Math.max(0, Math.abs(dy) - r.height / 2), dist = Math.sqrt(fx * fx + fy * fy);
+    if (dist < 36 && r.bottom > 0 && r.top < window.innerHeight) novos.push([b, dx, dy, 1 - dist / 36, r]);
+  });
+  FXP.mag.forEach(function (b) { if (!novos.some(function (n) { return n[0] === b; })) { b._mx = b._my = 0; b.style.removeProperty('--mx'); b.style.removeProperty('--my'); b.classList.remove('fx-live'); } });
+  FXP.mag = novos.map(function (n) {
+    var b = n[0], k = n[3], lim = 6;
+    b._mx = Math.max(-lim, Math.min(lim, n[1] * 0.22 * k)); b._my = Math.max(-lim * 0.6, Math.min(lim * 0.6, n[2] * 0.3 * k));
+    b.classList.add('fx-live'); b.style.setProperty('--mx', b._mx.toFixed(2) + 'px'); b.style.setProperty('--my', b._my.toFixed(2) + 'px');
+    return b;
+  });
+  // inclinação: a posição do rato e a velocidade a que se mexe (até 3°; 1,6° nos cartões de jogo, que são largos)
+  var T = FXP.tilt;
+  if (T && T.el.isConnected) {
+    var r = T.el.getBoundingClientRect();
+    var px = (FXP.x - r.left) / r.width - 0.5, py = (FXP.y - r.top) / r.height - 0.5;
+    var max = T.el.classList.contains('jogo') ? 1.6 : 3;
+    var ty = px * max * 1.4 + Math.max(-1, Math.min(1, FXP.vx * 0.9)) * max * 0.6;
+    var tx = -py * max * 1.4 - Math.max(-1, Math.min(1, FXP.vy * 0.9)) * max * 0.6;
+    T.rx += (Math.max(-max, Math.min(max, tx)) - T.rx) * 0.2; T.ry += (Math.max(-max, Math.min(max, ty)) - T.ry) * 0.2;
+    T.el.style.setProperty('--rx', T.rx.toFixed(2) + 'deg'); T.el.style.setProperty('--ry', T.ry.toFixed(2) + 'deg');
+    FXP.vx *= 0.85; FXP.vy *= 0.85;
+    if (Math.abs(FXP.vx) > 0.01 || Math.abs(FXP.vy) > 0.01 || Math.abs(tx - T.rx) > 0.05 || Math.abs(ty - T.ry) > 0.05) FXP.raf = requestAnimationFrame(fxFrame);
+  }
+}
+function tiltSolta() {
+  var T = FXP.tilt; if (!T) return; FXP.tilt = null;
+  T.el.classList.remove('fx-live'); T.el.style.removeProperty('--rx'); T.el.style.removeProperty('--ry');
+}
+document.addEventListener('pointermove', function (e) {
+  if (e.pointerType !== 'mouse' || !FX.ok()) { if (FXP.tilt) tiltSolta(); return; }
+  var t = performance.now(), dt_ = Math.max(8, t - (FXP.t || t - 16));
+  FXP.vx = 0.7 * FXP.vx + 0.3 * (e.clientX - FXP.x) / dt_; FXP.vy = 0.7 * FXP.vy + 0.3 * (e.clientY - FXP.y) / dt_;
+  FXP.x = e.clientX; FXP.y = e.clientY; FXP.t = t;
+  var c = e.target.closest && e.target.closest(TILT_SEL);
+  if (c && e.buttons) c = null;   // a carregar no botão: fica a compressão, sem inclinar
+  if (!FXP.tilt || FXP.tilt.el !== c) { tiltSolta(); if (c) { FXP.tilt = {el: c, rx: 0, ry: 0}; c.classList.add('fx-live'); } }
+  if (!FXP.raf) FXP.raf = requestAnimationFrame(fxFrame);
+}, {passive: true});
+document.addEventListener('pointerleave', function () { tiltSolta(); FXP.x = FXP.y = -999; if (!FXP.raf) FXP.raf = requestAnimationFrame(fxFrame); });
+document.addEventListener('pointerdown', function (e) { if (FXP.tilt && e.pointerType === 'mouse') tiltSolta(); });
+FX.calmo.addEventListener && FX.calmo.addEventListener('change', function () { tiltSolta(); FXP.x = FXP.y = -999; fxFrame(); });
+
+// ---- 5. Do esqueleto para o conteúdo: cada separador entra com um fade curto (o esqueleto tem a forma dos cartões)
+function entra(v) {
+  var s = document.getElementById('v-' + v); if (!s || FX.calmo.matches) return;
+  s.classList.remove('entra'); void s.offsetWidth; s.classList.add('entra');
+}
+
+function marcaTopo(d) {
   var g = new Date(d.gerado);
   var mins = Math.round((Date.now() - g) / 60000);
   var quando = mins < 60 ? 'há ' + Math.max(1, mins) + ' min' : (mins < 48 * 60 ? 'há ' + Math.round(mins / 60) + ' h' : 'em ' + fDia.format(g));
-  document.getElementById('quando').textContent = '· ' + quando;
-  document.getElementById('quando').title = 'Previsões atualizadas ' + quando + ' (' + d.jogos.length + ' jogos)';
+  var q = document.getElementById('quando');
+  q.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>' + esc(quando);
+  q.dataset.bpOrig = q.innerHTML;
+  q.title = 'Previsões atualizadas ' + quando + ' (' + d.jogos.length + ' jogos) · toca para atualizar';
+  q.setAttribute('aria-label', 'Previsões atualizadas ' + quando + '. Atualizar agora');
   var t = (d.acerto || {}).todos;
   if (t && t.n) { var pl = document.getElementById('pill'); pl.hidden = false; pl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><b>' + pcs((t.okp != null ? t.okp : t.ok) / t.n) + '</b> de acerto'; }
+}
+document.getElementById('quando').addEventListener('click', function () { if (D) atualizaAgora(); });
+function arranca(d) {
+  D = d;
+  marcaTopo(d);
   if (!RENDER[EST.vista]) EST.vista = 'jogos';
   if (EST.comp !== 'todas' && EST.comp !== 'fav' && !mostrada(EST.comp)) EST.comp = 'todas';
   if (EST.comp === 'fav' && !FAV.length) EST.comp = 'todas';
@@ -2144,11 +2688,11 @@ function arranca(d) {
   aoVivo();
 }
 function carregaEvol() {
-  if (window.__PREV_EVOL) { EVOL = window.__PREV_EVOL; return; }
+  if (window.__PREV_EVOL) { EVOL = window.__PREV_EVOL; EVOL_OK = true; return; }
   fetch('evolucao.json?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (e) {
-    EVOL = (e && e.comps) || null;
+    EVOL = (e && e.comps) || null; EVOL_OK = true;
     if (D && EST.vista === 'tabelas') renderTabelas();
-  }).catch(function () {});
+  }).catch(function () { EVOL_OK = true; if (D && EST.vista === 'tabelas') renderTabelas(); });
 }
 carregaEvol();
 if (window.__PREV_DATA) arranca(window.__PREV_DATA);
