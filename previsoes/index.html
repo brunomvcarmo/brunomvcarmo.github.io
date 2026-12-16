@@ -677,6 +677,46 @@ nav.tabs button:active{--sq:.9}
   button,.chip,.jogo,.hero,.favc,.le,.dest .l,.big,.resumo,.r-card{transform:none!important}
   .sk::after{display:none}
 }
+/* ======================= V11: acabamento */
+.ico{width:1.05em;height:1.05em;flex:none;vertical-align:-.16em;margin-right:.38em}
+.m-tit,.sec-t>span,.dest summary>span,.ap-seg button,.btn,.chip{display:inline-flex;align-items:center}
+.m-tit{display:flex}
+.sec-t>span{gap:0}
+.dest summary .ico{color:var(--accent)}
+.m-tit .ico,.sec-t .ico{color:var(--accent);width:1.1em;height:1.1em}
+.ap-seg button{justify-content:center;gap:0}
+.ap-seg .ico{width:15px;height:15px}
+.btn .ico{width:16px;height:16px;margin-right:6px}
+.chip .ico{width:14px;height:14px;margin-right:0}
+.golos-linha .ico,.hp .ico{width:14px;height:14px;margin-right:4px;opacity:.85}
+.mat .h .ico{width:14px;height:14px;margin:0;color:var(--faint)}
+.hero .ico.cheia{color:#FFD45C!important}
+.menu .mi-ic .ico{width:17px;height:17px;margin:0;color:var(--muted)}
+.ico.cheia{fill:currentColor;color:var(--ouro,#C79A16)!important}
+.g-res .ico,.g-ap .ico,.g-leg .ico{width:13px;height:13px;margin-right:4px}
+.dias button b em{font:600 10px Inter,sans-serif;font-style:normal;margin-left:2px;opacity:.8}
+/* topo alinhado com o conteúdo (cartões e filtros) */
+.top{padding-left:12px;padding-right:12px}
+.top-in{padding:0 4px}
+@media (min-width:900px){.top-in{padding:0 14px}}
+/* filtros fixos: o fundo vai até às margens no computador */
+@media (min-width:900px){.filtros::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--bg);z-index:-1;transition:box-shadow .2s}
+  .filtros.colado{box-shadow:none}.filtros.colado::before{box-shadow:0 6px 12px -10px rgba(0,0,0,.25)}}
+/* o aviso em baixo numa só linha quando cabe */
+.toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}
+/* gráficos: letra que não cresce demais no computador */
+.graf svg{max-width:480px}
+@media (min-width:900px){.graf svg.svg-cal text{font-size:7.5px}}
+/* tabelas no telemóvel: mais espaço para os nomes */
+@media (max-width:440px){
+  table.cl td,table.cl th{padding-left:3px;padding-right:3px}
+  .pcell{min-width:34px;padding:2px 3px;font-size:12px}
+  table.cl td.l .eqc{gap:5px}
+  table.cl th{font-size:10.5px}
+  table.cl td.l .eqc span{font-size:13.5px;white-space:normal;line-height:1.15;overflow:visible}
+  table.cl .crest,table.cl .crest-f{width:18px;height:18px;font-size:7px;flex:none}
+}
+.r-hip,.g-sub{text-wrap:pretty}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -736,7 +776,7 @@ function trocaFav(t) {
   t = String(t); var i = FAV.indexOf(t);
   if (i >= 0) FAV.splice(i, 1); else FAV.push(t);
   try { localStorage.setItem('prev-fav', JSON.stringify(FAV)); } catch (e) {}
-  aviso(i >= 0 ? nome(t) + ' saiu das tuas equipas' : '⭐ ' + nome(t) + ' está nas tuas equipas');
+  aviso(i >= 0 ? nome(t) + ' saiu das tuas equipas' : nome(t) + ' está nas tuas equipas');
 }
 
 var ORDEM = ['por.1', 'uefa.champions', 'uefa.europa', 'uefa.europa.conf', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'eng.2', 'ned.1', 'tur.1', 'bel.1', 'sco.1'];
@@ -748,6 +788,25 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 function pc(x, d) { return (x * 100).toFixed(d || 0).replace('.', ',') + '%'; }
 function pcs(x) { var v = x * 100; return v < 1 && v > 0 ? '<1%' : (v > 99 && v < 100 ? '>99%' : Math.round(v) + '%'); }
 function dec(x, n) { return (+x).toFixed(n == null ? 1 : n).replace('.', ','); }
+// ======================= V11: acabamento — ícones desenhados (o mesmo traço da barra de baixo), em vez de emojis
+var ICS = {
+  mult: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h3.5"/>',
+  raspa: '<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M14 5v2.5M14 11v2M14 16.5V19"/>',
+  forca: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  pin: '<path d="M7 3h10v17l-5-3.5L7 20z"/>',
+  estrela: '<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/>',
+  vs: '<path d="M4 4l9 9M8 4H4v4M20 4l-9 9M16 4h4v4"/><path d="M5 15l4 4M3 21l3-3M19 15l-4 4M21 21l-3-3"/>',
+  brilho: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  bola: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.7h-5L8 10.4z"/><path d="M12 7.5V3.2M16 10.4l4.2-1.3M14.5 15.1l2.6 3.6M9.5 15.1l-2.6 3.6M8 10.4L3.8 9.1"/>',
+  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  escudo: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
+  partilha: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
+  abre: '<path d="M6 9l6 6 6-6"/>',
+  fecha: '<path d="M6 15l6-6 6 6"/>'
+};
+function ic(n, cl) {
+  return '<svg class="ico' + (cl ? ' ' + cl : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICS[n] || '') + '</svg>';
+}
 function nome(id) { var e = D.equipas[id]; return e ? (e.c || e.n).trim() : '?'; }
 function nomeLongo(id) { var e = D.equipas[id]; return e ? (e.n || e.c).trim() : '?'; }
 function dt(s) { return new Date(s); }
@@ -759,6 +818,12 @@ var fDM = new Intl.DateTimeFormat('pt-PT', {timeZone: TZ, day: '2-digit', month:
 var fHora = new Intl.DateTimeFormat('pt-PT', {timeZone: TZ, hour: '2-digit', minute: '2-digit'});
 var fChave = new Intl.DateTimeFormat('en-CA', {timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit'});
 function chaveDia(d) { return fChave.format(d); }
+var fMesC = new Intl.DateTimeFormat('pt-PT', {timeZone: TZ, month: 'short'});
+// número do dia nos filtros; a mais de 6 dias junta o mês («2 jan»), para não parecer desta semana
+function diaNum(d) {
+  var n = fNum.format(d);
+  return (d - Date.now()) > 6.5 * 864e5 ? n + '<em>' + esc(fMesC.format(d).replace('.', '')) + '</em>' : n;
+}
 function nomeDia(d) {
   var hoje = chaveDia(new Date(agoraMs())), k = chaveDia(d);
   var am = chaveDia(new Date(agoraMs() + 864e5)), on = chaveDia(new Date(agoraMs() - 864e5));
@@ -813,7 +878,7 @@ function chipsComp(attr, atual, extra) {
   var cs = ORDEM.filter(function (c) { return mostrada(c); });
   var h = '<div class="chips" role="tablist">';
   if (extra !== false) h += '<button class="chip' + (atual === 'todas' ? ' on' : '') + '" ' + attr + '="todas">Todas</button>';
-  if (extra !== false && FAV.length) h += '<button class="chip' + (atual === 'fav' ? ' on' : '') + '" ' + attr + '="fav">⭐ Minhas</button>';
+  if (extra !== false && FAV.length) h += '<button class="chip' + (atual === 'fav' ? ' on' : '') + '" ' + attr + '="fav">' + ic('estrela') + 'Minhas</button>';
   cs.forEach(function (c) { h += '<button class="chip' + (atual === c ? ' on' : '') + '" ' + attr + '="' + c + '">' + logoComp(c, '') + esc(compNome(c)) + '</button>'; });
   return h + '</div>';
 }
@@ -868,7 +933,7 @@ function cartaoJogo(j) {
     marca = c.exato ? '<span class="exato">★ Exato</span> ' : (c.ok ? '<span class="ok">✓ Certo</span> ' : '<span class="nok">✗ Errado</span> ');
   }
   h += '<div class="palpite"><span class="pt">' + marca + palpiteHtml(j) + '</span><span class="rx" title="Resultado mais provável"><span class="tag">' + t[0] + '-' + t[1] + '</span></span><i class="seta" aria-hidden="true"></i></div>';
-  var extra = '<div class="golos-linha"><span>Resultado mais provável <b>' + t[0] + '-' + t[1] + '</b> ' + pcs(t[2]) + '</span><span>⚽ <b>' + dec(j.xg[0] + j.xg[1], 1) + '</b> golos esperados</span><span>+2,5 <b>' + pcs(j.o25) + '</b></span><span>Ambas marcam <b>' + pcs(j.btts) + '</b></span></div>' + apLinha(j);
+  var extra = '<div class="golos-linha"><span>Resultado mais provável <b>' + t[0] + '-' + t[1] + '</b> ' + pcs(t[2]) + '</span><span>' + ic('bola') + '<b>' + dec(j.xg[0] + j.xg[1], 1) + '</b> golos esperados</span><span>+2,5 <b>' + pcs(j.o25) + '</b></span><span>Ambas marcam <b>' + pcs(j.btts) + '</b></span></div>' + apLinha(j);
   h += '<div class="mais">' + (ab ? extra + painel(j) : '') + '</div></div>';
   return h;
 }
@@ -1072,7 +1137,7 @@ function listaForma(t, n) {
 function matriz(j) {
   var G = j.g, n = 6, mx = 0;
   for (var i = 0; i < n; i++) for (var k = 0; k < n; k++) mx = Math.max(mx, G[i][k]);
-  var h = '<div class="mat" style="grid-template-columns:28px repeat(' + n + ',1fr)"><div class="h" title="' + esc(nome(j.casa)) + ' ↓ / ' + esc(nome(j.fora)) + ' →">⚽</div>';
+  var h = '<div class="mat" style="grid-template-columns:28px repeat(' + n + ',1fr)"><div class="h" title="' + esc(nome(j.casa)) + ' ↓ / ' + esc(nome(j.fora)) + ' →">' + ic('bola') + '</div>';
   for (k = 0; k < n; k++) h += '<div class="h">' + k + '</div>';
   for (i = 0; i < n; i++) {
     h += '<div class="h">' + i + '</div>';
@@ -1097,12 +1162,12 @@ function heroi(js) {
     return fb > fa ? b : a;
   });
   var p = j.p, t = j.top[0], d = dt(j.data);
-  return '<div class="hero" data-ir="' + j.id + '" tabindex="0" role="button" aria-label="Jogo em destaque: ' + esc(nome(j.casa)) + ' – ' + esc(nome(j.fora)) + '"><div class="ht"><span>' + logoComp(j.comp) + esc((D.comps[j.comp] || {}).nome || '') + '</span><span>' + (fav.length ? '⭐ A tua equipa' : 'Jogo em destaque') + '</span></div>' +
+  return '<div class="hero" data-ir="' + j.id + '" tabindex="0" role="button" aria-label="Jogo em destaque: ' + esc(nome(j.casa)) + ' – ' + esc(nome(j.fora)) + '"><div class="ht"><span>' + logoComp(j.comp) + esc((D.comps[j.comp] || {}).nome || '') + '</span><span>' + (fav.length ? ic('estrela', 'cheia') + 'A tua equipa' : 'Jogo em destaque') + '</span></div>' +
     '<div class="vs"><div class="eqh">' + crest(j.casa) + '<b>' + esc(nome(j.casa)) + '</b><span class="pp">' + pcs(p[0]) + '</span></div>' +
     '<div class="mid">' + esc(nomeDia(d)) + '<b>' + fHora.format(d) + '</b>Empate ' + pcs(p[1]) + '</div>' +
     '<div class="eqh">' + crest(j.fora) + '<b>' + esc(nome(j.fora)) + '</b><span class="pp">' + pcs(p[2]) + '</span></div></div>' +
     '<div class="bar"><i class="b1" style="width:' + (p[0] * 100) + '%"></i><i class="bx" style="width:' + (p[1] * 100) + '%"></i><i class="b2" style="width:' + (p[2] * 100) + '%"></i></div>' +
-    '<div class="hp"><span>' + palpiteHtml(j) + '</span><span>Mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span></span><span>⚽ <b>' + dec(j.xg[0] + j.xg[1]) + '</b> golos</span></div></div>';
+    '<div class="hp"><span>' + palpiteHtml(j) + '</span><span>Mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span></span><span>' + ic('bola') + '<b>' + dec(j.xg[0] + j.xg[1]) + '</b> golos</span></div></div>';
 }
 function destaques(js) {
   var pre = js.filter(function (j) { return estadoJogo(j).st === 'MARCADO' && j.g; });
@@ -1118,8 +1183,8 @@ function destaques(js) {
   var f = melhor(function (j) { return j.g[0][0]; }); L.push(['0-0 mais provável', f, pc(f.g[0][0])]);
   var bv = null;
   pre.forEach(function (j) { (j.ap || []).forEach(function (a, k) { if (a && a.v && k < 2 && (!bv || a.p * a.o > bv[1].p * bv[1].o)) bv = [j, a]; }); });
-  if (bv) L.push(['💰 Melhor relação (segura/média)', bv[0], esc(apostaTxt(bv[1].m, bv[0].casa, bv[0].fora)) + ' a ' + oddTxt(bv[1].o)]);
-  var h = '<details class="card dest"' + (EST.dest ? ' open' : '') + '><summary>✨ Destaques dos próximos jogos</summary>';
+  if (bv) L.push(['Melhor relação (segura/média)', bv[0], esc(apostaTxt(bv[1].m, bv[0].casa, bv[0].fora)) + ' a ' + oddTxt(bv[1].o)]);
+  var h = '<details class="card dest"' + (EST.dest ? ' open' : '') + '><summary><span>' + ic('brilho') + 'Destaques dos próximos jogos</span></summary>';
   L.forEach(function (l) { h += '<div class="l" data-ir="' + l[1].id + '"><span class="k">' + l[0] + '</span><span class="j">' + par(l[1]) + '</span><span class="x">' + l[2] + '</span></div>'; });
   return h + '</details>';
 }
@@ -1240,7 +1305,7 @@ function multCalc(js, alvo, op) {
 }
 function multTot(L) { var t = {O: 1, R: 1, P: 1}; L.forEach(function (l) { t.O *= l.o; t.R *= l.r; t.P *= l.p; }); return t; }
 function inteiro(x) { return Math.round(x).toLocaleString('pt-PT'); }
-function hipTxt(x) { return x >= 0.1 ? pc(x, 0) : (x >= 0.01 ? pc(x, 1) : '1 em ' + inteiro(1 / x)); }
+function hipTxt(x) { return x >= 0.1 ? pc(x, 0) : (x >= 0.01 ? pc(x, 1) : '1 em ' + inteiro(1 / x)); }
 // filtros próprios do separador (competição e dia), só com jogos que ainda não começaram e têm odds
 function apJogosComp() { return D.jogos.filter(function (j) { return j.od && estadoJogo(j).st === 'MARCADO' && passaFiltro(j, EST.aComp); }); }
 // dias escolhidos (vários de uma vez; nenhum = todos)
@@ -1252,7 +1317,7 @@ function pernaHtml(l, x) {
     '<div class="o">' + (l.est ? '<span title="Odd estimada a partir das odds 1X2">≈</span>' : '') + oddTxt(l.o) + '</div>' + (x ? '<button data-mx="' + l.j.id + '" title="Tirar este jogo" aria-label="Tirar este jogo">✕</button>' : '<span></span>') + '</div>';
 }
 function multHtml() {
-  var h = '<div class="card mult"><div class="m-tit">🧮 Aposta múltipla</div>';
+  var h = '<div class="card mult"><div class="m-tit">' + ic('mult') + 'Aposta múltipla</div>';
   h += '<div class="m-alvo"><span>Odd mínima que queres</span><b id="m-odd-v">' + oddTxt(EST.mOdd) + '</b></div>' +
     '<input type="range" class="m-range" id="m-odd" min="0" max="' + MULT_PASSOS + '" step="1" value="' + mPosDe(EST.mOdd) + '" aria-label="Odd mínima">' +
     '<div class="m-esc"><span>' + oddTxt(MULT_MIN) + '</span><span>5</span><span>20</span><span>' + MULT_MAX + '</span></div>';
@@ -1275,7 +1340,7 @@ function multRes() {
     '<div><div class="k">Pela app</div><div class="x">' + hipTxt(t.P) + '</div></div></div>';
   h += '<div class="m-nota">' + L.length + (L.length === 1 ? ' jogo' : ' jogos') + ' · com 10 € recebes <b>' + dec(10 * t.O, 2) + ' €</b> se acertares em todos. ' +
     (EST.mPor === 'app' ? 'Pela opinião da app: entre todas as combinações com pelo menos esta odd, é a que a app acha mais provável. Atenção: nos jogos antigos a app deu menos hipóteses ao favorito e ao empate e mais ao azarão do que aconteceu.' : 'A combinação mais provável com pelo menos esta odd' + (EST.mOMax ? '' : ' (escolhe sozinha quantos jogos e de que odd)') + ': conta com a % das casas de apostas, corrigida pelo que aconteceu em 2298 jogos antigos (por exemplo, quando o favorito não ganha empata mais vezes do que perde).') + ' Toca em ✕ para tirar um jogo. A % ao lado de cada aposta é a hipótese real.</div>';
-  h += '<div class="m-acoes"><button class="btn pri" data-gsave="mult">📌 Guardar</button><button class="btn" data-mshare="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>Partilhar</button></div>';
+  h += '<div class="m-acoes"><button class="btn pri" data-gsave="mult">' + ic('pin') + 'Guardar</button><button class="btn" data-mshare="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>Partilhar</button></div>';
   h += maisJogosHtml(EST.mOdd);
   MULT_ULT = {legs: L, O: t.O, R: t.R};
   return h;
@@ -1299,9 +1364,9 @@ function multAtualiza() { var el = document.getElementById('m-res'); if (el) el.
 function mOpcResumo() { return 'odd de cada jogo: ' + (EST.mOMax ? 'até ' + oddTxt(EST.mOMax) : 'qualquer') + ' · ' + (EST.mPor === 'app' ? 'opinião da app' : 'mais provável') + (EST.mVal ? ' · só boa relação' : ''); }
 // ---------------- Raspadinha: muitos acontecimentos muito prováveis numa múltipla de odd 100-1000, escondida por baixo de uma camada para raspar
 function raspaHtml() {
-  var h = '<div class="card raspa"><div class="m-tit">🎟️ Raspadinha</div><div class="m-nota">Muitos acontecimentos muito prováveis juntos numa múltipla (os que mais vezes acertaram nos jogos antigos), até chegar à odd:</div>';
+  var h = '<div class="card raspa"><div class="m-tit">' + ic('raspa') + 'Raspadinha</div><div class="m-nota">Muitos acontecimentos muito prováveis juntos numa múltipla (os que mais vezes acertaram nos jogos antigos), até chegar à odd:</div>';
   h += '<div class="m-op">' + RASPA_ODDS.map(function (o) { return '<button data-rodd="' + o + '"' + (EST.rOdd === o ? ' class="on"' : '') + '>' + o + '</button>'; }).join('') +
-    '<button class="btn pri" data-rnova="1">🎟️ Nova raspadinha</button></div><div id="r-box">' + raspaBox() + '</div></div>';
+    '<button class="btn pri" data-rnova="1">' + ic('raspa') + 'Nova raspadinha</button></div><div id="r-box">' + raspaBox() + '</div></div>';
   return h;
 }
 function raspaBox() {
@@ -1318,7 +1383,7 @@ function raspaBox() {
     h += '<div class="r-leg"><div><b>' + esc(apostaTxt(l.m, l.j.casa, l.j.fora)) + '</b> <small>' + pcs(l.r) + '</small><span data-ir="' + l.j.id + '">' + esc(nome(l.j.casa)) + ' – ' + esc(nome(l.j.fora)) + ' · ' + esc(nomeDia(dt(l.j.data))) + '</span></div><em>' + (l.est ? '≈' : '') + oddTxt(l.o) + '</em></div>';
   });
   h += '</div><div class="m-nota">Cada aposta com odd até ' + oddTxt(Math.max.apply(null, RASPA.legs.map(function (l) { return l.o; }))) + ' (a hipótese real de cada uma está ao lado)' + (RASPA.legs.some(function (l) { return l.est; }) ? '; ≈ = dupla hipótese, odd calculada a partir das odds 1X2 (na casa pode ser um pouco diferente)' : '') + '.</div>' +
-    '<div class="m-acoes"><button class="btn pri" data-gsave="raspa">📌 Guardar</button><button class="btn" data-rshare="1">Partilhar</button></div>';
+    '<div class="m-acoes"><button class="btn pri" data-gsave="raspa">' + ic('pin') + 'Guardar</button><button class="btn" data-rshare="1">Partilhar</button></div>';
   if (RASPA.alt) h += '<div class="m-nota">Para comparar: a mesma odd com só ' + RASPA.nAlt + (RASPA.nAlt === 1 ? ' jogo' : ' jogos') + ' de odd maior acerta cerca de <b>' + hipTxt(RASPA.alt.R) + '</b> — cada jogo a mais junta a margem da casa, por isso muitos acontecimentos prováveis acertam menos vezes do que poucos com a mesma odd total.</div>';
   return h + '<div class="m-nota">É uma brincadeira: cada aposta sozinha é muito provável, mas juntas acertam muito raramente e, pelas contas do teste, cada euro apostado nela devolve em média ' + dec(t.R * t.O, 2) + ' €. Aposta só o que podes perder.</div>';
 }
@@ -1404,7 +1469,7 @@ function guardarAposta(tipo, legs) {
     legs: legs.map(function (l) {
       return {id: l.j.id, comp: l.j.comp, data: l.j.data, jogo: nome(l.j.casa) + ' – ' + nome(l.j.fora), m: l.m, txt: apostaTxt(l.m, l.j.casa, l.j.fora), o: l.o, r: l.r, est: !!l.est};
     })});
-  guardGrava(); aviso('Guardada · vê em «📌 Guardadas»');
+  guardGrava(); aviso('Guardada · está em «Guardadas»');
   guardAtualiza(); apSegConta();
 }
 function guardResolve() {
@@ -1468,22 +1533,22 @@ function guardEstado(a) {
 }
 function guardHtml() {
   guardResolve();
-  var h = '<div class="card guard" id="g-box"><div class="m-tit">📌 As minhas apostas</div>';
-  if (!GUARD.length) return h + '<div class="m-nota">Ainda não guardaste nenhuma. Na múltipla ou na raspadinha toca em «📌 Guardar» e a app vai dizendo se cada jogo acertou.</div></div>';
+  var h = '<div class="card guard" id="g-box"><div class="m-tit">' + ic('pin') + 'As minhas apostas</div>';
+  if (!GUARD.length) return h + '<div class="m-nota">Ainda não guardaste nenhuma. Na múltipla ou na raspadinha toca em «Guardar» e a app vai dizendo se cada jogo acertou.</div></div>';
   var n = {ganhou: 0, perdeu: 0, decorre: 0}, ap = 0, rec = 0, temStake = false;
   var es = GUARD.map(function (a) { var e = guardEstado(a); n[e.est]++;
     if (a.stake > 0 && e.est !== 'decorre') { temStake = true; ap += a.stake; if (e.est === 'ganhou') rec += a.stake * e.Opago; }
     return e; });
-  h += '<div class="g-res"><span><b>' + GUARD.length + '</b> guardadas</span><span class="ok">✓ <b>' + n.ganhou + '</b> ganhas</span><span class="mal">✗ <b>' + n.perdeu + '</b> perdidas</span><span>⏳ <b>' + n.decorre + '</b> a decorrer</span></div>';
+  h += '<div class="g-res"><span><b>' + GUARD.length + '</b> guardadas</span><span class="ok">✓ <b>' + n.ganhou + '</b> ganhas</span><span class="mal">✗ <b>' + n.perdeu + '</b> perdidas</span><span>' + ic('relogio') + '<b>' + n.decorre + '</b> a decorrer</span></div>';
   if (temStake) h += '<div class="m-nota">Nas que já acabaram: apostaste <b>' + dec(ap, 2) + ' €</b> e recebeste <b>' + dec(rec, 2) + ' €</b> (' + (rec - ap >= 0 ? '+' : '') + dec(rec - ap, 2) + ' €).</div>';
   GUARD.forEach(function (a, i) {
-    var e = es[i], cab = e.est === 'ganhou' ? '✓ Ganhou' : (e.est === 'perdeu' ? '✗ Perdeu' : '⏳ ' + (e.ok + e.anul) + ' de ' + a.legs.length + ' certas · faltam ' + e.falta);
+    var e = es[i], cab = e.est === 'ganhou' ? '✓ Ganhou' : (e.est === 'perdeu' ? '✗ Perdeu' : ic('relogio') + (e.ok + e.anul) + ' de ' + a.legs.length + ' certas · faltam ' + e.falta);
     var abre = EST.gAberta === a.id;
-    h += '<details class="g-ap g-' + e.est + '"' + (abre ? ' open' : '') + ' data-gid="' + a.id + '"><summary><div><b>' + (a.tipo === 'raspa' ? '🎟️ Raspadinha' : '🧮 Múltipla') + ' · odd ' + oddTxt(a.O) + '</b>' +
+    h += '<details class="g-ap g-' + e.est + '"' + (abre ? ' open' : '') + ' data-gid="' + a.id + '"><summary><div><b>' + (a.tipo === 'raspa' ? ic('raspa') + 'Raspadinha' : ic('mult') + 'Múltipla') + ' · odd ' + oddTxt(a.O) + '</b>' +
       '<small>' + a.legs.length + (a.legs.length === 1 ? ' jogo' : ' jogos') + ' · hipótese real ' + hipTxt(a.R) + ' · guardada ' + esc(nomeDia(new Date(a.criado)).toLowerCase()) + '</small></div><span class="g-st">' + cab + '</span></summary>';
     e.L.forEach(function (x) {
-      var ic = {ok: '✓', mal: '✗', anul: '–', vivo: x.s.ia ? '▲' : '▼', espera: '⏳', falta: '·'}[x.s.k];
-      h += '<div class="g-leg g-' + x.s.k + (x.s.k === 'vivo' ? (x.s.ia ? ' g-ia' : ' g-nao') : '') + '"><i>' + ic + '</i><div><b>' + esc(x.l.txt) + '</b><span>' + esc(x.l.jogo) + ' · ' + esc(compNome(x.l.comp)) + '</span></div><em>' + (x.l.est ? '≈' : '') + oddTxt(x.l.o) + '<small>' + esc(x.s.t) + '</small></em></div>';
+      var sim = {ok: '✓', mal: '✗', anul: '–', vivo: x.s.ia ? '▲' : '▼', espera: ic('relogio'), falta: '·'}[x.s.k];
+      h += '<div class="g-leg g-' + x.s.k + (x.s.k === 'vivo' ? (x.s.ia ? ' g-ia' : ' g-nao') : '') + '"><i>' + sim + '</i><div><b>' + esc(x.l.txt) + '</b><span>' + esc(x.l.jogo) + ' · ' + esc(compNome(x.l.comp)) + '</span></div><em>' + (x.l.est ? '≈' : '') + oddTxt(x.l.o) + '<small>' + esc(x.s.t) + '</small></em></div>';
     });
     if (e.est === 'perdeu') h += '<div class="m-nota">Falhou: ' + esc(e.falhou.join(' · ')) + '.</div>';
     h += '<div class="g-pe"><label>Apostei <input type="number" inputmode="decimal" min="0" step="0.5" data-gstake="' + a.id + '" value="' + (a.stake > 0 ? a.stake : '') + '" placeholder="0"> €</label>' +
@@ -1498,10 +1563,10 @@ function guardAtualiza() {
   guardPedeESPN();
 }
 function apSeg() {
-  var n = GUARD.length, S = [['mult', '🧮 Múltipla'], ['raspa', '🎟️ Raspadinha'], ['guard', '📌 Guardadas' + (n ? ' <span class="n">' + n + '</span>' : '')]];
+  var n = GUARD.length, S = [['mult', ic('mult') + 'Múltipla'], ['raspa', ic('raspa') + 'Raspadinha'], ['guard', ic('pin') + 'Guardadas' + (n ? ' <span class="n">' + n + '</span>' : '')]];
   return '<div class="seg ap-seg" role="tablist">' + S.map(function (x) { return '<button data-asec="' + x[0] + '"' + (EST.aSec === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>';
 }
-function apSegConta() { var b = document.querySelector('#v-apostas [data-asec="guard"]'); if (b) b.innerHTML = '📌 Guardadas' + (GUARD.length ? ' <span class="n">' + GUARD.length + '</span>' : ''); }
+function apSegConta() { var b = document.querySelector('#v-apostas [data-asec="guard"]'); if (b) b.innerHTML = ic('pin') + 'Guardadas' + (GUARD.length ? ' <span class="n">' + GUARD.length + '</span>' : ''); }
 function renderApostas() {
   var el = document.getElementById('v-apostas');
   if (['mult', 'raspa', 'guard'].indexOf(EST.aSec) < 0) EST.aSec = 'mult';
@@ -1517,8 +1582,8 @@ function renderApostas() {
       h += '<div class="dias"><button data-adia="todos"' + (!EST.aDias.length ? ' class="on"' : '') + '><small>Todos</small><b>' + porComp.length + '</b><i>jogos</i></button>';
       dias.forEach(function (k) {
         var d = new Date(k + 'T12:00:00Z'), n = porComp.filter(function (j) { return chaveDia(dt(j.data)) === k; }).length;
-        var nm = nomeDia(d); nm = nm === 'Hoje' || nm === 'Amanhã' ? nm : fDiaC.format(d).replace('.', '');
-        h += '<button data-adia="' + k + '"' + (EST.aDias.indexOf(k) >= 0 ? ' class="on"' : '') + '><small>' + esc(nm) + '</small><b>' + fNum.format(d) + '</b><i>' + n + (n === 1 ? ' jogo' : ' jogos') + '</i></button>';
+        var nm = nomeDia(d); nm = nm === 'Hoje' || nm === 'Amanhã' ? nm : fDiaC.format(d).replace('.', ''); var dn = diaNum(d);
+        h += '<button data-adia="' + k + '"' + (EST.aDias.indexOf(k) >= 0 ? ' class="on"' : '') + '><small>' + esc(nm) + '</small><b>' + dn + '</b><i>' + n + (n === 1 ? ' jogo' : ' jogos') + '</i></button>';
       });
       h += '</div>';
     }
@@ -1545,8 +1610,8 @@ function renderJogos() {
     h += '<div class="dias"><button data-dia="todos"' + (EST.dia === 'todos' ? ' class="on"' : '') + '><small>Todos</small><b>' + porComp.length + '</b><i>jogos</i></button>';
     dias.forEach(function (k) {
       var d = new Date(k + 'T12:00:00Z'), n = porComp.filter(function (j) { return chaveDia(dt(j.data)) === k; }).length;
-      var nm = nomeDia(d); nm = nm === 'Hoje' || nm === 'Amanhã' ? nm : fDiaC.format(d).replace('.', '');
-      h += '<button data-dia="' + k + '"' + (EST.dia === k ? ' class="on"' : '') + '><small>' + esc(nm) + '</small><b>' + fNum.format(d) + '</b><i>' + n + (n === 1 ? ' jogo' : ' jogos') + '</i></button>';
+      var nm = nomeDia(d); nm = nm === 'Hoje' || nm === 'Amanhã' ? nm : fDiaC.format(d).replace('.', ''); var dn = diaNum(d);
+      h += '<button data-dia="' + k + '"' + (EST.dia === k ? ' class="on"' : '') + '><small>' + esc(nm) + '</small><b>' + dn + '</b><i>' + n + (n === 1 ? ' jogo' : ' jogos') + '</i></button>';
     });
     h += '</div>';
   }
@@ -1711,7 +1776,7 @@ function corrida(c) {
   var s = '<svg class="svg-corr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Evolução das hipóteses">';
   [0, 0.5, 1].forEach(function (f) { var v = mx * f; s += '<line class="eixo" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3) + '" text-anchor="end">' + Math.round(v * 100) + '%</text>'; });
   var passo = Math.max(1, Math.ceil(n / (larga ? 10 : 5)));
-  E.datas.forEach(function (d, i) { if (i % passo === 0 || i === n - 1) s += '<text x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + d.slice(8, 10) + '/' + d.slice(5, 7) + '</text>'; });
+  E.datas.forEach(function (d, i) { if (i === n - 1 || (i % passo === 0 && n - 1 - i >= passo * 0.7)) s += '<text x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + d.slice(8, 10) + '/' + d.slice(5, 7) + '</text>'; });
   eqs.forEach(function (t, k) {
     var pts = (serie[t] || []).map(function (v, i) { return v == null ? null : X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).filter(Boolean);
     s += '<polyline fill="none" stroke="' + PALETA[k] + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="' + pts.join(' ') + '"/>';
@@ -1844,7 +1909,7 @@ function frenteHtml() {
       '<div class="bar"><i class="b1" style="width:' + j.p[0] * 100 + '%"></i><i class="bx" style="width:' + j.p[1] * 100 + '%"></i><i class="b2" style="width:' + j.p[2] * 100 + '%"></i></div>' +
       '<div class="leg"><span>Casa <b>' + pcs(j.p[0]) + '</b></span><span>Empate <b>' + pcs(j.p[1]) + '</b></span><span>Fora <b>' + pcs(j.p[2]) + '</b></span></div>' +
       '<div class="palpite"><span>' + palpiteHtml(j) + '</span><span>Mais provável <span class="tag">' + t[0] + '-' + t[1] + '</span> ' + pcs(t[2]) + '</span></div>' +
-      '<div class="golos-linha"><span>⚽ <b>' + dec(j.xg[0] + j.xg[1]) + '</b> golos esperados</span><span>+2,5 <b>' + pcs(j.o25) + '</b></span><span>Ambas marcam <b>' + pcs(j.btts) + '</b></span></div>' +
+      '<div class="golos-linha"><span>' + ic('bola') + '<b>' + dec(j.xg[0] + j.xg[1]) + '</b> golos esperados</span><span>+2,5 <b>' + pcs(j.o25) + '</b></span><span>Ambas marcam <b>' + pcs(j.btts) + '</b></span></div>' +
       '<div class="jogo aberto" data-j="sim" style="padding:0;cursor:default"><div class="mais" style="display:block">' + painel(j) + '</div></div></div>';
     SIM = j;
   }
@@ -1872,8 +1937,8 @@ function renderEquipas() {
   var h = '<div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' +
     '<input id="busca" type="search" placeholder="Procurar equipa (ex.: Benfica, Arsenal…)" autocomplete="off" value="' + esc(EST.q) + '"></div><div id="busca-res"></div>';
   // as minhas equipas
-  h += '<div class="sec-t">⭐ As minhas equipas<small>' + (FAV.length ? FAV.length : '') + '</small></div>';
-  if (!FAV.length) h += '<div class="card vazio" style="padding:18px">Abre a página de uma equipa e toca em «☆ Seguir» para a teres aqui e no filtro «⭐ Minhas».</div>';
+  h += '<div class="sec-t"><span>' + ic('estrela') + 'As minhas equipas</span><small>' + (FAV.length ? FAV.length : '') + '</small></div>';
+  if (!FAV.length) h += '<div class="card vazio" style="padding:18px">Abre a página de uma equipa e toca em «Seguir» para a teres aqui e no filtro «Minhas».</div>';
   else {
     h += '<div class="favs">';
     FAV.forEach(function (t) {
@@ -1883,9 +1948,9 @@ function renderEquipas() {
     });
     h += '</div>';
   }
-  h += '<div class="sec-t">⚔️ Frente a frente<small>quaisquer duas equipas</small></div><div id="ff">' + frenteHtml() + '</div>';
+  h += '<div class="sec-t"><span>' + ic('vs') + 'Frente a frente</span><small>quaisquer duas equipas</small></div><div id="ff">' + frenteHtml() + '</div>';
   // força
-  h += '<div class="sec-t">💪 Força das equipas<small>top 30 da Europa</small></div><div class="card tab-wrap"><table class="cl"><thead><tr><th class="l" colspan="2">Equipa</th><th class="l c-j">Liga</th><th title="Golos que marcaria por jogo contra uma equipa média">Ataque</th><th title="Golos que sofreria por jogo contra uma equipa média">Defesa</th></tr></thead><tbody>';
+  h += '<div class="sec-t"><span>' + ic('forca') + 'Força das equipas</span><small>top 30 da Europa</small></div><div class="card tab-wrap"><table class="cl"><thead><tr><th class="l" colspan="2">Equipa</th><th class="l c-j">Liga</th><th title="Golos que marcaria por jogo contra uma equipa média">Ataque</th><th title="Golos que sofreria por jogo contra uma equipa média">Defesa</th></tr></thead><tbody>';
   D.forcas.slice(0, 30).forEach(function (f, i) {
     h += '<tr data-eq="' + f.t + '"><td class="pos">' + (i + 1) + '</td><td class="l"><span class="eqc">' + crest(f.t) + '<span>' + esc(nome(f.t)) + '</span></span></td><td class="l c-j" style="color:var(--muted)">' + esc(D.comps[f.liga] ? compNome(f.liga) : '—') + '</td>' +
       '<td>' + dec(f.att, 2) + '</td><td>' + dec(f.def, 2) + '</td></tr>';
@@ -1963,7 +2028,7 @@ function abreEquipa(t) {
       '<div style="margin-top:8px">' + listaForma(t, 10) + '</div>' +
       (np ? '<div class="nota-c">✓/✗ = a app acertou ou não no vencedor (' + ok + ' em ' + np + ').</div>' : '') + '</div>';
   }
-  h += '<div class="acoes" style="padding:0 2px"><button class="btn pri" data-sim="' + t + '">⚔️ Pôr frente a frente</button></div></div>';
+  h += '<div class="acoes" style="padding:0 2px"><button class="btn pri" data-sim="' + t + '">' + ic('vs') + 'Pôr frente a frente</button></div></div>';
   f.innerHTML = h;
   f.scrollTop = 0;
   f.classList.add('on'); document.getElementById('veu').classList.add('on');
@@ -1996,7 +2061,7 @@ document.getElementById('veu').addEventListener('click', function () { fechaEqui
 function graficoCalib(cal) {
   var W = 300, H = 226, L = 34, B = 36, T = 8, R = 16;
   var X = function (v) { return L + (W - L - R) * v; }, Y = function (v) { return T + (H - T - B) * (1 - v); };
-  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Calibração">';
+  var s = '<svg class="svg-cal" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Calibração">';
   [0, 0.25, 0.5, 0.75, 1].forEach(function (v) {
     s += '<line class="eixo" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3) + '" text-anchor="end">' + v * 100 + '%</text>';
     s += '<text x="' + X(v) + '" y="' + (H - 21) + '" text-anchor="middle">' + v * 100 + '%</text>';
@@ -2009,15 +2074,15 @@ function graficoCalib(cal) {
   return s;
 }
 function graficoSemanas(sem) {
-  var W = 320, H = 150, L = 30, B = 22, T = 14, R = 12, n = sem.length;
-  var bw = (W - L - R) / n;
+  var W = window.innerWidth >= 900 ? 460 : 320, H = 150, L = 30, B = 22, T = 14, R = 12, n = sem.length;
+  var bw = (W - L - R) / n, cada = Math.max(1, Math.ceil(32 / bw));   // uma data a cada 32 unidades, no mínimo
   var Y = function (v) { return T + (H - T - B) * (1 - v); };
   var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Acerto por semana">';
   [0, 0.5, 1].forEach(function (v) { s += '<line class="eixo" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3) + '" text-anchor="end">' + v * 100 + '%</text>'; });
   sem.forEach(function (w, i) {
     var v = w[2] / w[1], x = L + i * bw + bw * 0.15;
     s += '<rect x="' + x.toFixed(1) + '" y="' + Y(v).toFixed(1) + '" width="' + (bw * 0.7).toFixed(1) + '" height="' + (Y(0) - Y(v)).toFixed(1) + '" rx="3" fill="' + (v >= 0.5 ? 'var(--accent-2)' : 'var(--cx)') + '"><title>Semana de ' + w[0].slice(8, 10) + '/' + w[0].slice(5, 7) + ': ' + w[2] + ' em ' + w[1] + '</title></rect>';
-    if (n <= 16 || i % 2 === 0) s += '<text x="' + (x + bw * 0.35).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + w[0].slice(8, 10) + '/' + w[0].slice(5, 7) + '</text>';
+    if ((n - 1 - i) % cada === 0) s += '<text x="' + (x + bw * 0.35).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + w[0].slice(8, 10) + '/' + w[0].slice(5, 7) + '</text>';
   });
   s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(1 / 3) + '" y2="' + Y(1 / 3) + '" stroke="var(--bad)" stroke-dasharray="3 3" opacity=".7"/>';
   return s + '</svg>';
@@ -2484,15 +2549,15 @@ window.addEventListener('resize', function () { menuFecha(true); });
 function menuJogo(trig) {
   var id = trig.dataset.menu, j = D.jogos.filter(function (x) { return x.id === id; })[0]; if (!j) return;
   var it = [
-    {ic: '🛡️', t: 'Página do ' + esc(nome(j.casa)), fn: function () { abreEquipa(j.casa); }},
-    {ic: '🛡️', t: 'Página do ' + esc(nome(j.fora)), fn: function () { abreEquipa(j.fora); }}, '-'];
+    {ic: ic('escudo'), t: 'Página do ' + esc(nome(j.casa)), fn: function () { abreEquipa(j.casa); }},
+    {ic: ic('escudo'), t: 'Página do ' + esc(nome(j.fora)), fn: function () { abreEquipa(j.fora); }}, '-'];
   [j.casa, j.fora].forEach(function (t) {
-    it.push({ic: eFav(t) ? '★' : '☆', t: (eFav(t) ? 'Deixar de seguir o ' : 'Seguir o ') + esc(nome(t)), fn: function () { trocaFav(t); RENDER[EST.vista](); }});
+    it.push({ic: ic('estrela', eFav(t) ? 'cheia' : ''), t: (eFav(t) ? 'Deixar de seguir o ' : 'Seguir o ') + esc(nome(t)), fn: function () { trocaFav(t); RENDER[EST.vista](); }});
   });
   it.push('-',
-    {ic: '⚔️', t: 'Comparar no Frente a frente', fn: function () { EST.simC = j.casa; EST.simF = j.fora; EST.simN = false; guarda(); mostra('equipas'); var ff = document.getElementById('ff'); if (ff) ff.scrollIntoView({block: 'start'}); }},
-    {ic: '↗', t: 'Partilhar a previsão', fn: function () { partilha(j.id); }},
-    {ic: EST.abertos[j.id] ? '▴' : '▾', t: EST.abertos[j.id] ? 'Fechar os detalhes' : 'Ver todos os detalhes', fn: function () { EST.abertos[j.id] = !EST.abertos[j.id]; refazCartao(j.id); }});
+    {ic: ic('vs'), t: 'Comparar no Frente a frente', fn: function () { EST.simC = j.casa; EST.simF = j.fora; EST.simN = false; guarda(); mostra('equipas'); var ff = document.getElementById('ff'); if (ff) ff.scrollIntoView({block: 'start'}); }},
+    {ic: ic('partilha'), t: 'Partilhar a previsão', fn: function () { partilha(j.id); }},
+    {ic: ic(EST.abertos[j.id] ? 'fecha' : 'abre'), t: EST.abertos[j.id] ? 'Fechar os detalhes' : 'Ver todos os detalhes', fn: function () { EST.abertos[j.id] = !EST.abertos[j.id]; refazCartao(j.id); }});
   menuAbre(trig, it);
 }
 
