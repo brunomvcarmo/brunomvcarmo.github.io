@@ -42,8 +42,23 @@ COMPS = {
               'zonas': [('Campeão', 1), ('Top 3', 3), ('Top 4', 4)], 'desce': 2, 'playoff': 16},
     'uefa.champions': {'nome': 'Liga dos Campeões', 'curto': 'Champions', 'pais': 'eu', 'mostra': True,
                        'europa': True, 'zonas': [('Top 8', 8), ('Top 24', 24)]},
-    'uefa.europa': {'nome': 'Liga Europa', 'curto': 'L. Europa', 'pais': 'eu', 'mostra': False, 'europa': True},
-    'uefa.europa.conf': {'nome': 'Liga Conferência', 'curto': 'Conferência', 'pais': 'eu', 'mostra': False, 'europa': True},
+    'uefa.europa': {'nome': 'Liga Europa', 'curto': 'L. Europa', 'pais': 'eu', 'mostra': True,
+                    'europa': True, 'zonas': [('Top 8', 8), ('Top 24', 24)]},
+    'uefa.europa.conf': {'nome': 'Liga Conferência', 'curto': 'Conferência', 'pais': 'eu', 'mostra': True,
+                         'europa': True, 'zonas': [('Top 8', 8), ('Top 24', 24)]},
+    # V9 (pedido do Bruno: mais ligas; a Liga Portugal 2 não existe na ESPN). z1 = o 1.º objetivo da «corrida» (campeão, por defeito; sobe; 1.º da fase regular)
+    'eng.2': {'nome': 'Championship', 'curto': 'Championship', 'pais': 'gb-eng', 'mostra': True, 'z1': 'sobe',
+              'zonas': [('Sobe', 2), ('Top 6', 6)], 'desce': 3},
+    'ned.1': {'nome': 'Eredivisie', 'curto': 'Eredivisie', 'pais': 'nl', 'mostra': True,
+              'zonas': [('Campeão', 1), ('Top 2', 2), ('Top 3', 3)], 'desce': 2, 'playoff': 16},
+    'tur.1': {'nome': 'Süper Lig', 'curto': 'Turquia', 'pais': 'tr', 'mostra': True,
+              'zonas': [('Campeão', 1), ('Top 2', 2), ('Top 4', 4)], 'desce': 3},
+    'bel.1': {'nome': 'Liga belga', 'curto': 'Bélgica', 'pais': 'be', 'mostra': True, 'z1': 'primeiro',
+              'zonas': [('1.º', 1), ('Top 6', 6)],
+              'nota': 'Conta só a fase regular: depois os 6 primeiros jogam um play-off com metade dos pontos, que decide o campeão.'},
+    'sco.1': {'nome': 'Liga escocesa', 'curto': 'Escócia', 'pais': 'gb-sct', 'mostra': True, 'z1': 'primeiro',
+              'zonas': [('1.º', 1), ('Top 6', 6)], 'desce': 1, 'playoff': 11,
+              'nota': 'Conta só os jogos já marcados: depois a liga divide-se em dois grupos de 6 (mais 5 jogos), que ainda podem mudar a classificação.'},
 }
 LIGAS = [c for c in COMPS if not COMPS[c].get('europa')]
 LOGOS = {}           # logotipo de cada competição (da ESPN)
@@ -726,6 +741,12 @@ def teste_historico(jogos, desde, ep=None, evol=None):
     return out
 
 
+def fase_extra(fase):
+    """Jogos que não contam para a classificação: play-offs (subida, Europa, campeão na Bélgica), meias-finais, finais."""
+    f = (fase or '').lower()
+    return any(x in f for x in ('playoff', 'play-off', 'promotion', 'final', 'relegation'))
+
+
 def jogos_tabela(jogos, ep, ate=None):
     """Jogos da época atual de cada competição com classificação (a Champions: só a fase de liga).
     Com `ate`, os jogos depois dessa data contam como por jogar (classificação como estava nesse dia)."""
@@ -735,7 +756,7 @@ def jogos_tabela(jogos, ep, ate=None):
             continue
         je = [m for m in jogos if m['comp'] == comp and m['epoca'] == ep[comp]
               and m['st'] not in ('ADIADO',)
-              and (not COMPS[comp].get('europa') or m['fase'] == 'league-phase')]
+              and (m['fase'] == 'league-phase' if COMPS[comp].get('europa') else not fase_extra(m['fase']))]
         if ate is not None:
             je = [m if (m['st'] in ('FT', 'AET', 'PEN') and pdata(m['data']) < ate) else {**m, 'st': 'MARCADO'} for m in je]
         if je:
@@ -877,7 +898,14 @@ def main():
             evol = json.load(fh).get('comps', {})
         # a «corrida» é só da época atual: quando muda a época, começa de novo
         evol = {c: e for c, e in evol.items() if e.get('epoca') == ep.get(c)}
-    if '--teste-historico' in args or not registo or not evol:
+    testadas = set()
+    if os.path.exists(f_evol):
+        with open(f_evol, encoding='utf-8') as fh:
+            testadas = set(json.load(fh).get('testadas') or list(evol))
+    novas = [c for c in COMPS if COMPS[c]['mostra'] and c not in testadas]
+    if novas:
+        print(f'competições novas, a refazer o teste para trás: {novas}', file=sys.stderr)
+    if '--teste-historico' in args or not registo or not evol or novas:
         inicio = min(pdata(m['data']) for m in jogos
                      if m['comp'] in LIGAS and m['epoca'] == ep[m['comp']])
         inicio = (inicio + timedelta(days=21)).replace(hour=0, minute=0, second=0, microsecond=0)
@@ -1007,7 +1035,7 @@ def main():
         eq_usadas.update(x[2] for x in fs)
     out = {
         'gerado': hoje.strftime('%Y-%m-%dT%H:%MZ'),
-        'comps': {c: {**{k: v for k, v in COMPS[c].items() if k in ('nome', 'curto', 'pais', 'europa', 'mostra')},
+        'comps': {c: {**{k: v for k, v in COMPS[c].items() if k in ('nome', 'curto', 'pais', 'europa', 'mostra', 'z1', 'nota')},
                       'logo': LOGOS.get(c, '')} for c in COMPS},
         'apostas_teste': APOSTAS_TESTE,
         'modelo': {'jogos': mod['n'], 'rho': mod['rho'], 'limiar': LIMIAR_PALPITE,
@@ -1033,7 +1061,7 @@ def main():
         json.dump({'atualizado': hoje.strftime('%Y-%m-%dT%H:%MZ'), 'jogos': dict(sorted(registo.items()))},
                   fh, ensure_ascii=False, separators=(',', ':'))
     with open(f_evol, 'w', encoding='utf-8', newline='\n') as fh:
-        json.dump({'atualizado': hoje.strftime('%Y-%m-%dT%H:%MZ'), 'comps': evol}, fh, ensure_ascii=False, separators=(',', ':'))
+        json.dump({'atualizado': hoje.strftime('%Y-%m-%dT%H:%MZ'), 'testadas': [c for c in COMPS if COMPS[c]['mostra']], 'comps': evol}, fh, ensure_ascii=False, separators=(',', ':'))
     a = acerto.get('todos', {})
     print(f'OK: {len(saida_jogos)} próximos jogos, {len(tabelas)} classificações, '
           f'acerto 1X2 {a.get("ok", 0)}/{a.get("n", 0)} em {time.time() - t_ini:.0f}s', file=sys.stderr)

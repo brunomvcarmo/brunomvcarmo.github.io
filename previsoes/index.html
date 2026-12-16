@@ -615,7 +615,9 @@ function trocaFav(t) {
   aviso(i >= 0 ? nome(t) + ' saiu das tuas equipas' : '⭐ ' + nome(t) + ' está nas tuas equipas');
 }
 
-var ORDEM = ['por.1', 'uefa.champions', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1'];
+var ORDEM = ['por.1', 'uefa.champions', 'uefa.europa', 'uefa.europa.conf', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'eng.2', 'ned.1', 'tur.1', 'bel.1', 'sco.1'];
+// o 1.º objetivo de cada liga (D.comps[c].z1): ser campeão (por defeito), subir (2.ªs divisões) ou acabar a fase regular em 1.º (Bélgica, Escócia)
+function obj1(c) { var x = D.comps[c] || {}; return x.europa ? ['Corrida ao top 8', 'acabar a fase de liga nos 8 primeiros', 'Top 8'] : x.z1 === 'sobe' ? ['Corrida à subida', 'subir (2 primeiros)', 'Subida'] : x.z1 === 'primeiro' ? ['Corrida ao 1.º lugar', 'acabar a fase regular em 1.º', '1.º lugar'] : ['Corrida ao título', 'ser campeão', 'Título']; }
 var TZ = 'Europe/Lisbon';
 var URL_APP = 'https://brunomvcarmo.github.io/previsoes/';
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
@@ -961,6 +963,8 @@ function forcaEq(t) { var x = (D.params && D.params.t[t]) || [-.3, -.3]; return 
 function heroi(js) {
   var pre = js.filter(function (j) { return estadoJogo(j).st === 'MARCADO'; });
   if (!pre.length) return '';
+  var perto = pre.filter(function (j) { return +dt(j.data) - agoraMs() < 9 * 864e5; });   // de preferência um jogo dos próximos dias
+  if (perto.length) pre = perto;
   var fav = pre.filter(function (j) { return eFav(j.casa) || eFav(j.fora); });
   var j = fav.length ? fav[0] : pre.reduce(function (a, b) {
     var fa = Math.min(forcaEq(a.casa), forcaEq(a.fora)) + 0.3 * (forcaEq(a.casa) + forcaEq(a.fora));
@@ -1588,10 +1592,10 @@ function corrida(c) {
     var last = pts[pts.length - 1]; if (last) s += '<circle cx="' + last.split(',')[0] + '" cy="' + last.split(',')[1] + '" r="3.5" fill="' + PALETA[k] + '"/>';
   });
   s += '</svg>';
-  var tit = eur ? 'Corrida ao top 8' : (tipo === 'desce' ? 'Luta pela manutenção' : 'Corrida ao título');
-  var sub = eur ? 'Hipótese de acabar a fase de liga nos 8 primeiros, semana a semana' : (tipo === 'desce' ? 'Hipótese de descer, semana a semana' : 'Hipótese de ser campeão, semana a semana');
+  var o1 = obj1(c), tit = tipo === 'desce' ? 'Luta pela manutenção' : o1[0];
+  var sub = tipo === 'desce' ? 'Hipótese de descer, semana a semana' : 'Hipótese de ' + o1[1] + ', semana a semana';
   var h = '<div class="card graf"><h3>' + tit + '</h3><div class="gs">' + sub + '</div>';
-  if (!eur && T.desce) h += '<div class="toggle"><button data-corr="z"' + (tipo === 'z' ? ' class="on"' : '') + '>Título</button><button data-corr="desce"' + (tipo === 'desce' ? ' class="on"' : '') + '>Descida</button></div>';
+  if (!eur && T.desce) h += '<div class="toggle"><button data-corr="z"' + (tipo === 'z' ? ' class="on"' : '') + '>' + o1[2] + '</button><button data-corr="desce"' + (tipo === 'desce' ? ' class="on"' : '') + '>Descida</button></div>';
   h += s + '<div class="lgd">' + eqs.map(function (t, k) { return '<span data-eq="' + t + '"><i style="background:' + PALETA[k] + '"></i>' + esc(nome(t)) + ' <b>' + pcs(ult(t)) + '</b></span>'; }).join('') + '</div></div>';
   return h;
 }
@@ -1642,7 +1646,7 @@ function renderTabelas() {
   h += '<div class="nota">' + (T.falta ? 'Faltam <b>' + T.falta + '</b> jogos. ' : '') +
     'As percentagens vêm de 3000 simulações do resto ' + (eur ? 'da fase de liga' : 'da época') + ' com o modelo. «Prev.» = pontos previstos no fim. Toca numa equipa para ver a página dela. ' +
     (eur ? 'Top 8 passa direto aos oitavos; 9.º a 24.º vai ao play-off; «Fora» = 25.º ou pior.' :
-      'Desempates por diferença de golos e golos marcados (algumas ligas usam o confronto direto, por isso é aproximado).' + (T.playoff ? ' O ' + T.playoff + '.º joga o play-off de descida.' : '')) + '</div>';
+      'Desempates por diferença de golos e golos marcados (algumas ligas usam o confronto direto, por isso é aproximado).' + (T.playoff ? ' O ' + T.playoff + '.º joga o play-off de descida.' : '')) + (D.comps[EST.tab].nota ? ' <b>' + esc(D.comps[EST.tab].nota) + '</b>' : '') + '</div>';
   h += corrida(EST.tab);
   el.innerHTML = h;
   colar();
@@ -1691,7 +1695,7 @@ function opcoesEq(sel) {
   ORDEM.concat(['outros']).forEach(function (l) {
     if (!grupos[l]) return;
     var lista = grupos[l].sort(function (a, b) { return nome(a).localeCompare(nome(b), 'pt'); });
-    h += '<optgroup label="' + esc(l === 'outros' ? 'Outras (Champions)' : (D.comps[l] || {}).nome || l) + '">' +
+    h += '<optgroup label="' + esc(l === 'outros' ? 'Outras (só nas taças europeias)' : (D.comps[l] || {}).nome || l) + '">' +
       lista.map(function (t) { return '<option value="' + t + '"' + (t === sel ? ' selected' : '') + '>' + esc(nomeLongo(t)) + '</option>'; }).join('') + '</optgroup>';
   });
   return h;
@@ -1760,7 +1764,7 @@ function renderEquipas() {
     h += '<tr data-eq="' + f.t + '"><td class="pos">' + (i + 1) + '</td><td class="l"><span class="eqc">' + crest(f.t) + '<span>' + esc(nome(f.t)) + '</span></span></td><td class="l c-j" style="color:var(--muted)">' + esc(D.comps[f.liga] ? compNome(f.liga) : '—') + '</td>' +
       '<td>' + dec(f.att, 2) + '</td><td>' + dec(f.def, 2) + '</td></tr>';
   });
-  h += '</tbody></table></div><div class="nota">«Ataque» = golos que marcaria por jogo contra uma equipa média das 6 ligas, em campo neutro; «Defesa» = golos que sofreria (menos é melhor).</div>';
+  h += '</tbody></table></div><div class="nota">«Ataque» = golos que marcaria por jogo contra uma equipa média das ligas da app, em campo neutro; «Defesa» = golos que sofreria (menos é melhor).</div>';
   // todas por liga
   h += '<div class="sec-t">Todas as equipas</div><div class="card ligas">';
   ORDEM.filter(function (c) { return !D.comps[c].europa && D.tabelas[c]; }).forEach(function (c) {
@@ -1847,7 +1851,7 @@ function miniCorrida(c, t) {
   if (mx < 0.02) return '';
   var W = 300, H = 46, n = s.length;
   var pts = s.map(function (v, i) { return v == null ? null : (4 + (W - 8) * i / (n - 1)).toFixed(1) + ',' + (H - 4 - (H - 8) * v / Math.max(mx, 0.05)).toFixed(1); }).filter(Boolean);
-  var z = D.comps[c].europa ? 'top 8' : 'ser campeão';
+  var z = obj1(c)[1];
   return '<div class="nota-c" style="margin-top:10px">Hipótese de ' + z + ' desde ' + E.datas[0].slice(8, 10) + '/' + E.datas[0].slice(5, 7) + ' (máx. ' + pcs(mx) + ')</div>' +
     '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block"><polyline fill="none" stroke="var(--accent-2)" stroke-width="2.2" stroke-linejoin="round" points="' + pts.join(' ') + '"/></svg>';
 }

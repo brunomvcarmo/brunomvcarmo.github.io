@@ -60,7 +60,9 @@ def verifica_dados(D, E):
         if not t['linhas']:
             erro(f'tabela {c} vazia')
         tot = sum(l['z'][0] for l in t['linhas'])
-        k = int(''.join(ch for ch in t['zonas'][0] if ch.isdigit()) or 1)  # Campeão = 1, Top 8 = 8
+        sys.path.insert(0, os.path.join(RAIZ, 'scripts'))
+        import previsoes as PV0
+        k = dict(PV0.COMPS.get(c, {}).get('zonas', [])).get(t['zonas'][0]) or int(''.join(ch for ch in t['zonas'][0] if ch.isdigit()) or 1)  # Campeão = 1, Top 8 = 8, Sobe = 2
         if abs(tot - k) > 0.01 * k:
             erro(f'tabela {c}: % de {t["zonas"][0]} soma {tot:.3f}')
     for j in D.get('calendario', []):
