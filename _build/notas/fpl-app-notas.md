@@ -614,3 +614,8 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Ver a secção «Simplificar e linguagem (V89)» do CLAUDE.md e `_build/patches/patch89.py`.
 - Lição: funções chamadas cedo (ex.: `newsPt` no `v52FillSquad`) não podem ler `var` definidas mais abaixo — os dicionários ficam dentro de funções (`v89Inj()`, `v89Mes()`).
 
+### V90 e V91 (17 dez 2026) — ler melhor e pequenas coisas (`/impeccable critique`, partes 3 e 4)
+- V90 (`patch90.py`): escala de letra sem tamanhos minúsculos (53 regras de 8.5-10.5 px passaram a 11 px, ou 10 px nas marcas apertadas; 169 meios-tamanhos arredondados); contraste ≥ 4.5 no modo claro (cinzento, verde, laranja, vermelho, verde-azulado do Marco, «fácil» da dificuldade, aviso amarelo do campo); só Inter e Sora; alvos de toque de 44 px; «Saltar para o conteúdo»; título do separador para leitores de ecrã no telemóvel; foco forte na pesquisa; `--c-bruno`/`--c-marco` (corrige o Frente a frente no modo escuro, que a V89 tinha posto com a cor do claro).
+- V91 (`patch91.py`): `fmtQuando`; sino e Avisos com a mesma contagem; caixa dos atalhos escondida quando vazia (o passo do tutorial aponta para a ☆); data dos dados numa linha; «cartão da jornada»; «1.ª»; uma casa decimal; Jogos da jornada com uma escala e «Quando» (data em 2 linhas no telemóvel); «clica» no computador; Exportar/Importar do Laboratório discretos; botão do plantel do rival depois do título no Capitão para o H2H; camisolas sem letras; `aria-level` nos títulos dos cartões.
+- Com a V88 e a V89, ficam resolvidos os 46 pontos da crítica de 17 dez (25/40). Próximo passo sugerido: voltar a correr `/impeccable critique`.
+

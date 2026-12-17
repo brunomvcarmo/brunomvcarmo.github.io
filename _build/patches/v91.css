@@ -1,0 +1,13 @@
+
+  /* ===== V91: pequenas coisas ===== */
+  /* Avisos: «1 importante · 7 avisos» */
+  .v91-alt { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 6px; vertical-align: middle; }
+  /* Resumo: sem a caixa vazia dos atalhos; a data dos dados numa linha discreta */
+  .fav-card.fav-min { display: none; }
+  .live-banner { background: none; border: 0; border-radius: 0; padding: 0 2px; color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .live-banner b { font-weight: 600; color: var(--ink-2); }
+  /* Jogos da jornada: uma só escala de dificuldade (a da app) */
+  #gw2-body .fpl-was { display: none; }
+  /* Laboratório: Exportar/Importar discretos (a nuvem já guarda as experiências) */
+  .lab-new-io .btn { background: none; border: 0; box-shadow: none; color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 6px 6px; }
+  .lab-new-io .btn:hover, .lab-new-io .btn[aria-expanded="true"] { color: var(--accent-strong); }

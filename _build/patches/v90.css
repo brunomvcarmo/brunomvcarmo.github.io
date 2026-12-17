@@ -1,0 +1,35 @@
+
+  /* ===== V90: ler melhor (letra, contraste, alvos de toque, acessibilidade) ===== */
+  :root { --c-bruno: #5B2C83; --c-marco: #0B7A75; }
+  :root[data-theme="dark"] { --c-bruno: #A98BE0; --c-marco: #3CC2B9; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-bruno: #A98BE0; --c-marco: #3CC2B9; } }
+  body { font-variant-numeric: tabular-nums; }
+  /* cabeçalhos das tabelas e etiquetas pequenas legíveis */
+  thead th { font-size: 12px; letter-spacing: .04em; }
+  /* avisos amarelos no campo: texto escuro sobre o amarelo */
+  .pp-flag.d { color: #2A1A00; }
+  /* menu do computador: o separador aberto só com fundo (sem a barra à esquerda) */
+  .nav-item[aria-current="page"] { box-shadow: none; }
+  /* pesquisa: contorno bem visível ao escrever */
+  .srch input:focus, #srch-q:focus { outline: 2px solid var(--accent-strong); outline-offset: 1px; border-color: var(--accent-strong); }
+  :root[data-theme="dark"] .srch input:focus, :root[data-theme="dark"] #srch-q:focus { outline-color: var(--accent-strong); }
+  /* rivais à frente na Classificação: roxo legível no escuro */
+  :root[data-theme="dark"] .v74-gap.ahead .v74-gt { color: #B58BE6; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v74-gap.ahead .v74-gt { color: #B58BE6; } }
+  /* saltar para o conteúdo (teclado e leitores de ecrã) */
+  .v90-skip { position: absolute; left: 12px; top: -60px; z-index: 1000; background: var(--accent-strong); color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .v90-skip:focus { top: 12px; }
+  /* alvos de toque com 44 px no telemóvel (o desenho fica igual; a zona de toque cresce) */
+  @media (pointer: coarse) {
+    .qbtn { position: relative; }
+    .qbtn::after { content: ''; position: absolute; inset: -14px; }
+    .pc-act { min-height: 36px; padding: 6px 12px; position: relative; }
+    .pc-act::after { content: ''; position: absolute; inset: -4px 0; }
+    .v78-open { min-height: 44px; display: inline-flex; align-items: center; }
+    input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; }
+    label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+  }
+  /* telemóvel: o título do separador fica para os leitores de ecrã (o topo mostra a equipa) */
+  @media (max-width: 960px) {
+    .view-head { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; }
+  }

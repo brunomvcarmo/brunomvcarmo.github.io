@@ -155,6 +155,17 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 - Telemóvel: separadores e partes em duas linhas; Classificação com uma linha por gestor (a linha toda abre a equipa); campos lado a lado um por baixo do outro com os nomes em duas linhas; Pesquisa compacta (`fpl-v89-compacta`, botão «Ver os jogos de cada um»); avisos do Resumo só com o texto até «Ver todos».
 - Chips com a resposta primeiro (`#v89-chipv`); Acerto com uma frase de veredicto (`v89Verdict`); Ao vivo no passado quando a jornada acaba; «semana» → «jornada»; botões das partes «Tabela» e «Experiências».
 
+## Ler melhor (V90, `/impeccable critique`)
+- `_build/patches/patch90.py` + `v90.css`. Escala de letra curta: nada abaixo de 11 px no texto (10 px só nas marcas apertadas do campo, gráficos e pontos — lista `TIGHT` no patch); tamanhos usados: 10 · 11 · 12 · 13 · 14 · 15 · 16 · 18 · 20 · 22 · 24 e maiores. Em coisas novas usar só estes.
+- Contraste no modo claro (≥ 4.5 sobre o lilás): `--muted` #625A72, `--good` #0A7050, `--warn` #8F5300, `--bad` #B02E40, `--fdr-1` #17774F; Marco em texto #0B7A75. Cores do Bruno e do Marco em `--c-bruno`/`--c-marco` (claro e escuro) — usar estas em vez de #5B2C83/#0E8F8A fixos.
+- Só duas letras: Inter (texto e números, `font-variant-numeric: tabular-nums` no `body`) e Sora (títulos). Saíram a Barlow e a IBM Plex (também do link do Google Fonts).
+- Telemóvel: zonas de toque de 44 px (`@media (pointer: coarse)`); o `.view-head` fica só para leitores de ecrã. «Saltar para o conteúdo» (`.v90-skip` → `#conteudo`, o `<main>`).
+
+## Pequenas coisas (V91, `/impeccable critique`)
+- `_build/patches/patch91.py` + `v91.js`/`v91.css`. Datas: `fmtQuando(x)` → «qua 16 dez, 02:42» (hora de Lisboa); usar em datas novas. Sino e Avisos: «1 importante · 7 avisos» (`renderAlerts` embrulhado).
+- No computador (rato) a app escreve «clica» onde o texto diz «toca» (`v91Words`, observador em todo o `body`); os textos continuam a escrever-se com «toca». Títulos `h3` que abrem um cartão sem `h2` ficam `aria-level="2"`.
+- Nos textos à mão: «cartão da jornada» (não «cartão roxo»), «1.ª», uma casa decimal (≈+1.8, não ≈+1.75). Jogos da jornada só com a dificuldade da app (a «FPL n» escondida) e «Quando». Camisolas sem letras. Resumo sem a caixa vazia dos atalhos e com a data dos dados numa linha discreta.
+
 ## Impeccable (ferramenta de design)
 - Instalado no projeto a pedido do Bruno: skill em `.claude/skills/impeccable/` (comando `/impeccable …`), agentes em `.claude/agents/impeccable-*`, verificações de design (hooks) em `.claude/settings.json` (depois de cada Edit/Write em ficheiros de interface e no fim de cada resposta; só avisam). Ficha do produto (as duas apps) em `PRODUCT.md`; configuração partilhada em `.impeccable/config.json` (o `config.local.json` fica fora do GitHub). O motor é descarregado das releases do GitHub na 1.ª utilização de cada sessão.
 - Na rotina diária, os avisos das verificações de design não são erros: não os corrigir nem atrasar a publicação por causa deles. Desligar: `npx impeccable hooks off`.
