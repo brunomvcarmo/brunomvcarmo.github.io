@@ -205,7 +205,7 @@ for mgr in ENTRY:
     ids = [q['id'] for q in STATE[mgr]['players']]
     xi, cap = best_xi(ids)
     xs = {p['id'] for p in xi}
-    nxt['teams'][mgr] = [dict(n=byid[i]['n'], ep=byid[i]['ep'][0], xi=i in xs, c=i == cap['id'], real=None) for i in ids]
+    nxt['teams'][mgr] = [dict(id=i, n=byid[i]['n'], ep=byid[i]['ep'][0], xi=i in xs, c=i == cap['id'], real=None) for i in ids]
 LOG.append(nxt)
 OFFICIAL_TEAM_PTS = {int(k): v for k, v in OLD_OTP.items()}
 for g in range(1, LAST + 1):

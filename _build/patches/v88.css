@@ -1,0 +1,28 @@
+/* ===== V88: confiança ===== */
+.v88-fail { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; padding: 10px 14px; border: 1px solid #E0A33A; border-radius: 12px; background: #FFF6E5; color: #5A3A00; font-size: 14px; line-height: 1.4; }
+.v88-fail[hidden] { display: none; }
+.v88-fail .ic87 { width: 18px; height: 18px; flex: none; color: #B26B00; }
+.v88-fail > span { flex: 1 1 220px; }
+.v88-fail .btn { flex: none; }
+:root[data-theme="dark"] .v88-fail { background: #2A2110; border-color: #8A6420; color: #F3DDB0; }
+:root[data-theme="dark"] .v88-fail .ic87 { color: #F0B95A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v88-fail { background: #2A2110; border-color: #8A6420; color: #F3DDB0; } :root:not([data-theme="light"]) .v88-fail .ic87 { color: #F0B95A; } }
+.v88-dl { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: rgba(106, 63, 160, .12); color: inherit; letter-spacing: .04em; white-space: nowrap; }
+.v88-dl.urg { background: #C8102E; color: #fff; }
+:root[data-theme="dark"] .v88-dl { background: rgba(255, 255, 255, .14); }
+.v88-wc { margin: 10px 0 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.v88-wc > summary { cursor: pointer; padding: 10px 12px; font-weight: 700; font-size: 14px; list-style-position: inside; min-height: 44px; box-sizing: border-box; display: list-item; }
+.v88-wc > summary .c { font-weight: 500; color: var(--muted); font-size: 13px; margin-left: 6px; }
+.v88-wcl { list-style: none; margin: 0; padding: 0 8px 4px; }
+.v88-mv { display: grid; grid-template-columns: 24px 1fr 16px 1fr; align-items: center; gap: 6px; padding: 8px 4px; border-top: 1px solid var(--line); min-height: 44px; box-sizing: border-box; cursor: pointer; font-size: 14px; }
+.v88-mv input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.v88-mv .o, .v88-mv .n { display: flex; flex-direction: column; min-width: 0; }
+.v88-mv .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.v88-mv .player-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v88-mv small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.v88-mv .a { color: var(--muted); text-align: center; }
+.v88-mv.done .o, .v88-mv.done .n { opacity: .55; }
+.v88-mv.done .player-name { text-decoration: line-through; }
+.v88-wc .note { padding: 0 12px 10px; margin: 4px 0 0; }
+/* B1: a nota «≈5 min» dentro do botão principal herda a cor do botão */
+.btn.primary .note { color: inherit; opacity: .9; }

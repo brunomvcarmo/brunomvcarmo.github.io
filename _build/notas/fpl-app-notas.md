@@ -603,3 +603,10 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Ver a secção «Acabamento (V87)» do CLAUDE.md e `_build/patches/patch87.py`.
 - Lição: o topo dizia «Pts esp. ≈ 61» (modelo antigo, V53) enquanto o Onze, o Duelo e o placar diziam ≈48.9. Um número que aparece em vários sítios tem de vir da mesma conta (`pickXi` da equipa sugerida).
 - Regras novas: decimais com ponto em todo o lado (também nos textos escritos à mão de cada semana); ícones `ic87` em vez de emojis; nomes de jogadores sempre com `shortName`.
+
+## V88 (17 dez 2026) — confiança (correções da `/impeccable critique`, parte 1 de 4)
+- Ver a secção «Confiança (V88)» do CLAUDE.md e `_build/patches/patch88.py`.
+- A avaliação deu 25/40. O mais grave: cinco números diferentes para os pontos esperados da mesma equipa (topo ≈49, Jornada esperada ≈50.5, Capitão H2H com outro capitão do rival, Duelo com o plantel sem o Wildcard do Marco, Acerto ≈61). Agora há uma só conta (`jespTeams`/`jespCalc`) e todos leem dela: Bruno 48.9 e Marco 52.3 na J16 em todos os sítios.
+- Lição: quando um número aparece em vários ecrãs, calcular num sítio e ler de lá; nunca refazer a soma noutro bloco.
+- Depois: V89 simplificar e linguagem, V90 ler melhor (letra, contraste, alvos de toque), V91 pequenas coisas.
+

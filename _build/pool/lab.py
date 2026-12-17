@@ -196,7 +196,9 @@ def cmd_apagar(args):
 
 
 ADVICE_JS = """() => { const out = {gw: GW_META.next, deadline: GW_META.deadline};
-  ['bruno', 'marco'].forEach(m => { const a = labLiveAdvice(m); if (a) { delete a.live; out[m] = a; } });
+  ['bruno', 'marco'].forEach(m => { const a = labLiveAdvice(m); if (a) { delete a.live; if (typeof v88MeEp === 'function') { const v = v88MeEp(m); if (v != null) a.ep = Math.round(v * 10) / 10; } out[m] = a; } });
+  // V88: os pontos esperados que a app mostra (epAt) de cada jogador, para o Acerto comparar com o número da app
+  out.eps = {}; FULL_POOL.forEach(p => { const v = epAt(p, 0); if (v > 0.05) out.eps[p.id] = Math.round(v * 100) / 100; });
   return out; }"""
 # versões antigas da app (sem o Laboratório): o mesmo, só com o que elas já tinham
 ADVICE_OLD_JS = """() => { const out = {gw: GW_META.next, deadline: GW_META.deadline};
@@ -216,7 +218,7 @@ def put_advice(a, src):
                          'Escrito por _build/pool/lab.py conselho; as equipas fantasma "segue o conselho da app" usam-nas.')
     D.setdefault('gws', {})
     g = str(a['gw'])
-    D['gws'][g] = {'at': now(), 'deadline': a.get('deadline'), 'src': src, **{m: a[m] for m in ('bruno', 'marco') if m in a}}
+    D['gws'][g] = {'at': now(), 'deadline': a.get('deadline'), 'src': src, **{m: a[m] for m in ('bruno', 'marco', 'eps') if m in a}}
     D['gws'] = dict(sorted(D['gws'].items(), key=lambda kv: int(kv[0])))
     D['updated'] = now()
     save(ADV, D)

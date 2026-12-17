@@ -98,7 +98,7 @@ if entry:
         p = LV['entries'][e]['picks']
         if p['event'] != G:
             continue
-        entry['teams'][mgr] = [dict(n=name(i), ep=byid[i][23][0] if i in byid else 0, xi=i in p['starters'], c=i == p['captain'], real=None)
+        entry['teams'][mgr] = [dict(id=i, n=name(i), ep=byid[i][23][0] if i in byid else 0, xi=i in p['starters'], c=i == p['captain'], real=None)
                                for i in p['starters'] + p['bench']]
     entry['note'] = f'onzes reais da J{G} (depois do deadline), pontos esperados de antes do deadline'
     put(pm, 'PRED_LOG', PL)
