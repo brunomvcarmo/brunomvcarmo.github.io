@@ -145,6 +145,16 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 - Acerto: o `lab.py conselho` guarda em `lab/advice.json` → `gws[g].eps` os pontos esperados da app de cada jogador (e `gws[g][gestor].ep`); a app troca os do `PRED_LOG` por esses (`v88PredFix`), por isso a partir da J16 o Acerto mede o número que a app mostrava (antes media o modelo antigo, que dava ≈61). O `PRED_LOG` passa a ter `id` em cada linha.
 - Textos sem palavras de programador: «API», «GitHub», «browser», «claude.ai», «Modelo V53» → «dados oficiais da FPL», «aparelho», etc. (a página Regras e fontes e as menções ao Claude Code no Laboratório ficam).
 
+## Simplificar e linguagem (V89, `/impeccable critique`)
+- `_build/patches/patch89.py` + `v89.js`/`v89.css`.
+- Notícias oficiais da FPL em português com `newsPt(texto)` (lesões, empréstimos, castigos, datas). O `p.news` fica em inglês para as contas (`av58Classify`); traduzir só ao mostrar. Coisas novas que mostrem `p.news` usam `newsPt`.
+- Glossário (`#v89-gloss`) nas Regras e fontes, feito do `GLOSS` (os botões «?»). Palavras novas difíceis: uma entrada no `GLOSS`. «fixture tickers» → «tabelas de dificuldade»; «EO» → «posse efetiva»; «hits» → «por trocas a mais».
+- Verde-azulado (#0E8F8A) só para o Marco: rivais em cinzento no Frente a frente (`.dp-side.rival`) e na distância da Classificação.
+- «‹ Voltar a …» (`#v89-back`) depois de um atalho (`data-goto`, `data-v74go`, `data-v79go`, `data-go`) que muda de separador.
+- Cartão da jornada: «2 de 3 feitos» / «Pronto ✓» na barra; a alternativa numa linha com o aviso de preço (o porquê completo fica nas Transferências). Topo do telemóvel: «9.º · 864 pts · fecha 2 d 1 h».
+- Telemóvel: separadores e partes em duas linhas; Classificação com uma linha por gestor (a linha toda abre a equipa); campos lado a lado um por baixo do outro com os nomes em duas linhas; Pesquisa compacta (`fpl-v89-compacta`, botão «Ver os jogos de cada um»); avisos do Resumo só com o texto até «Ver todos».
+- Chips com a resposta primeiro (`#v89-chipv`); Acerto com uma frase de veredicto (`v89Verdict`); Ao vivo no passado quando a jornada acaba; «semana» → «jornada»; botões das partes «Tabela» e «Experiências».
+
 ## Impeccable (ferramenta de design)
 - Instalado no projeto a pedido do Bruno: skill em `.claude/skills/impeccable/` (comando `/impeccable …`), agentes em `.claude/agents/impeccable-*`, verificações de design (hooks) em `.claude/settings.json` (depois de cada Edit/Write em ficheiros de interface e no fim de cada resposta; só avisam). Ficha do produto (as duas apps) em `PRODUCT.md`; configuração partilhada em `.impeccable/config.json` (o `config.local.json` fica fora do GitHub). O motor é descarregado das releases do GitHub na 1.ª utilização de cada sessão.
 - Na rotina diária, os avisos das verificações de design não são erros: não os corrigir nem atrasar a publicação por causa deles. Desligar: `npx impeccable hooks off`.

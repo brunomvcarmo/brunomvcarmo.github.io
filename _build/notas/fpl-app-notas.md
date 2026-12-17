@@ -610,3 +610,7 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Lição: quando um número aparece em vários ecrãs, calcular num sítio e ler de lá; nunca refazer a soma noutro bloco.
 - Depois: V89 simplificar e linguagem, V90 ler melhor (letra, contraste, alvos de toque), V91 pequenas coisas.
 
+## V89 (17 dez 2026) — simplificar e linguagem (critique, parte 2 de 4)
+- Ver a secção «Simplificar e linguagem (V89)» do CLAUDE.md e `_build/patches/patch89.py`.
+- Lição: funções chamadas cedo (ex.: `newsPt` no `v52FillSquad`) não podem ler `var` definidas mais abaixo — os dicionários ficam dentro de funções (`v89Inj()`, `v89Mes()`).
+

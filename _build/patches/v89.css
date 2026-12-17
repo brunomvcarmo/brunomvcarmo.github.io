@@ -1,0 +1,54 @@
+/* ===== V89: simplificar e linguagem ===== */
+/* glossário */
+.v89-dl { margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 20px; }
+.v89-dl > div { padding: 8px 0; border-top: 1px solid var(--line); }
+.v89-dl dt { font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.v89-dl dd { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+/* «Voltar» depois de um atalho */
+.v89-back { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 6px; padding: 0 2px; font-weight: 600; color: var(--accent-strong); }
+/* Frente a frente: um rival fica em cinzento (o verde-azulado é só do Marco) */
+.dp-side.rival .dp-h { color: var(--ink-2); }
+.dp-side.rival .dp-pitch { box-shadow: inset 0 0 0 2px var(--line-strong); }
+/* Classificação: a distância para ti a cinzento quando o outro vai atrás (o verde-azulado é do Marco) */
+.v74-gap.behind .v74-gbar i { background: var(--line-strong); }
+.v74-gap.behind .v74-gt { color: var(--ink-2); }
+/* cartão da jornada: o aviso de preço dentro da alternativa */
+.sh-alt .v77-price.v89-in-alt { margin: 6px 0 0; font-size: 13px; }
+/* topo do telemóvel: quanto falta */
+.v89-tdl { white-space: nowrap; }
+.v89-tdl.urg { color: #C8102E; font-weight: 700; }
+:root[data-theme="dark"] .v89-tdl.urg { color: #FF8A8A; }
+/* Chips: a resposta primeiro */
+.v89-chipv { display: grid; gap: 2px; }
+.v89-cv-k { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.v89-cv-v { font-family: var(--font-display, inherit); font-size: 22px; color: var(--ink); }
+.v89-chipv .note { margin: 4px 0 0; }
+/* Pesquisa: lista compacta */
+#pl-body.v89-cmp .pc-fx, #pl-body.v89-cmp .pc-form { display: none !important; }
+#pl-body.v89-cmp .pc-in { padding-top: 6px; padding-bottom: 6px; }
+#pl-count + .card-sub { margin-bottom: 0; }
+#v89-plc { margin-left: auto; align-self: flex-start; }
+/* Resumo: os avisos só com o texto, até se abrirem todos */
+#alerts:not(.v89-all) .pcard, #alerts:not(.v89-all) .pc-list { display: none; }
+/* Acerto: a frase do veredicto */
+.v89-verd { margin: 0 0 10px; }
+@media (max-width: 960px) {
+  /* separadores e botões das partes: em duas linhas em vez de escondidos fora do ecrã */
+  .view > .subtabs { flex-wrap: wrap; overflow: visible; }
+  .v72-segwrap { overflow: visible; }
+  .v72-seg { display: flex; flex-wrap: wrap; }
+  /* Classificação: uma linha por gestor; toda a linha abre a equipa */
+  #liga-standings-body .v74-gbar { display: none; }
+  #liga-standings-body .v74-gap { margin-top: 1px; }
+  #liga-standings-body tr.v78-row { position: relative; cursor: pointer; }
+  #liga-standings-body tr.v78-row td { position: static; }
+  #liga-standings-body .v78-open { position: absolute; inset: 0; margin: 0; padding: 0; opacity: 0; width: 100%; height: 100%; z-index: 1; }
+  #liga-standings-body .v78-open:focus-visible { opacity: 1; background: transparent; outline: 2px solid var(--accent); outline-offset: -2px; color: transparent; border-radius: 8px; }
+  #liga-standings-body tr.v78-row::after { content: '›'; color: var(--muted); font-size: 18px; flex: none; margin-left: 2px; }
+}
+@media (max-width: 600px) {
+  /* dois campos lado a lado: um por baixo do outro, com os nomes inteiros */
+  .dp-wrap { grid-template-columns: 1fr; }
+  .dp-wrap .dp { width: 20%; max-width: 78px; }
+  .dp-wrap .dp-n { font-size: 11px; white-space: normal; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+}

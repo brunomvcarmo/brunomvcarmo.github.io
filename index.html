@@ -2566,6 +2566,62 @@
 .v88-wc .note { padding: 0 12px 10px; margin: 4px 0 0; }
 /* B1: a nota «≈5 min» dentro do botão principal herda a cor do botão */
 .btn.primary .note { color: inherit; opacity: .9; }
+/* ===== V89: simplificar e linguagem ===== */
+/* glossário */
+.v89-dl { margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 20px; }
+.v89-dl > div { padding: 8px 0; border-top: 1px solid var(--line); }
+.v89-dl dt { font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.v89-dl dd { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+/* «Voltar» depois de um atalho */
+.v89-back { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 6px; padding: 0 2px; font-weight: 600; color: var(--accent-strong); }
+/* Frente a frente: um rival fica em cinzento (o verde-azulado é só do Marco) */
+.dp-side.rival .dp-h { color: var(--ink-2); }
+.dp-side.rival .dp-pitch { box-shadow: inset 0 0 0 2px var(--line-strong); }
+/* Classificação: a distância para ti a cinzento quando o outro vai atrás (o verde-azulado é do Marco) */
+.v74-gap.behind .v74-gbar i { background: var(--line-strong); }
+.v74-gap.behind .v74-gt { color: var(--ink-2); }
+/* cartão da jornada: o aviso de preço dentro da alternativa */
+.sh-alt .v77-price.v89-in-alt { margin: 6px 0 0; font-size: 13px; }
+/* topo do telemóvel: quanto falta */
+.v89-tdl { white-space: nowrap; }
+.v89-tdl.urg { color: #C8102E; font-weight: 700; }
+:root[data-theme="dark"] .v89-tdl.urg { color: #FF8A8A; }
+/* Chips: a resposta primeiro */
+.v89-chipv { display: grid; gap: 2px; }
+.v89-cv-k { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.v89-cv-v { font-family: var(--font-display, inherit); font-size: 22px; color: var(--ink); }
+.v89-chipv .note { margin: 4px 0 0; }
+/* Pesquisa: lista compacta */
+#pl-body.v89-cmp .pc-fx, #pl-body.v89-cmp .pc-form { display: none !important; }
+#pl-body.v89-cmp .pc-in { padding-top: 6px; padding-bottom: 6px; }
+#pl-count + .card-sub { margin-bottom: 0; }
+#v89-plc { margin-left: auto; align-self: flex-start; }
+/* Resumo: os avisos só com o texto, até se abrirem todos */
+#alerts:not(.v89-all) .pcard, #alerts:not(.v89-all) .pc-list { display: none; }
+/* Acerto: a frase do veredicto */
+.v89-verd { margin: 0 0 10px; }
+@media (max-width: 960px) {
+  /* separadores e botões das partes: em duas linhas em vez de escondidos fora do ecrã */
+  .view > .subtabs { flex-wrap: wrap; overflow: visible; }
+  .v72-segwrap { overflow: visible; }
+  .v72-seg { display: flex; flex-wrap: wrap; }
+  /* Classificação: uma linha por gestor; toda a linha abre a equipa */
+  #liga-standings-body .v74-gbar { display: none; }
+  #liga-standings-body .v74-gap { margin-top: 1px; }
+  #liga-standings-body tr.v78-row { position: relative; cursor: pointer; }
+  #liga-standings-body tr.v78-row td { position: static; }
+  #liga-standings-body .v78-open { position: absolute; inset: 0; margin: 0; padding: 0; opacity: 0; width: 100%; height: 100%; z-index: 1; }
+  #liga-standings-body .v78-open:focus-visible { opacity: 1; background: transparent; outline: 2px solid var(--accent); outline-offset: -2px; color: transparent; border-radius: 8px; }
+  #liga-standings-body tr.v78-row::after { content: '›'; color: var(--muted); font-size: 18px; flex: none; margin-left: 2px; }
+}
+@media (max-width: 600px) {
+  /* dois campos lado a lado: um por baixo do outro, com os nomes inteiros */
+  .dp-wrap { grid-template-columns: 1fr; }
+  .dp-wrap .dp { width: 20%; max-width: 78px; }
+  .dp-wrap .dp-n { font-size: 11px; white-space: normal; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+}
+.v89-pl { font-size: 13px; margin-bottom: 6px; }
+:root[data-theme="dark"] .v89-pl { color: #E6DAF6; }
 </style>
 </head>
 <body>
@@ -2823,7 +2879,7 @@
               <div class="chip-grid" id="chips-half2"></div>
             </section>
             <section class="card">
-              <h2>Usar algum chip esta semana?</h2>
+              <h2>Usar algum chip nesta jornada?</h2>
               <p class="prose" id="chip-advice"></p>
             </section>
           </div>
@@ -3095,7 +3151,7 @@
         </section>
         <section class="card">
           <div class="card-head"><div><h2 id="pl-count">Jogadores</h2><div class="card-sub">Marca até 4 para comparar. Barras = pontos por jornada (verde 6+).</div></div></div>
-          <div class="note" style="margin:-4px 0 10px">Preço com pressão de preço <button type="button" class="qbtn" data-q="preco" aria-label="O que é a pressão de preço?">?</button> · pontos esperados <button type="button" class="qbtn" data-q="ep" aria-label="O que são pontos esperados?">?</button> · próximos 5 jogos pela dificuldade <button type="button" class="qbtn" data-q="fdr" aria-label="O que é a dificuldade?">?</button> · EO na liga <button type="button" class="qbtn" data-q="eo" aria-label="O que é o EO?">?</button></div>
+          <div class="note" style="margin:-4px 0 10px">Preço com pressão de preço <button type="button" class="qbtn" data-q="preco" aria-label="O que é a pressão de preço?">?</button> · pontos esperados <button type="button" class="qbtn" data-q="ep" aria-label="O que são pontos esperados?">?</button> · próximos 5 jogos pela dificuldade <button type="button" class="qbtn" data-q="fdr" aria-label="O que é a dificuldade?">?</button> · posse efetiva na liga <button type="button" class="qbtn" data-q="eo" aria-label="O que é a posse efetiva?">?</button></div>
           <div id="pl-body"></div>
           <div style="text-align:center;margin-top:10px"><button type="button" class="btn" id="pl-more">Mostrar mais</button></div>
         </section>
@@ -3599,7 +3655,7 @@
         <a href="https://fantasy.premierleague.com/" target="_blank" rel="noopener">fantasy.premierleague.com</a>.</div>
           <details class="changelog" style="margin-top:14px">
             <summary>Histórico de atualizações da app</summary>
-            <div class="gen">Gerado em 18 de agosto de 2026 · atualizado a 26 de agosto com o resultado real da Jornada 1 e a equipa da Jornada 2 · reestruturado no mesmo dia para abas evergreen, histórico por jornada e substituições/chips claros · acrescentados o gráfico de evolução, o inventário de chips e a tabela de jogadores em forma · revisto de fundo na noite de 26 de agosto para tirar todos os números de desempenho da API oficial da FPL (xG e xA por jogador e por equipa), corrigir uma afirmação errada sobre o Haaland introduzida nesse mesmo dia, e acrescentar o onze ótimo da jornada, a análise jogador a jogador, a forma das equipas e os líderes de xG/xA · <b>acrescentada nessa mesma noite a aba "Equipa ideal"</b>, com um otimizador que escolhe os 15 jogadores com mais pontos esperados para a jornada seguinte dentro de £100.0M, sobre um conjunto de ~45 jogadores com dados reais verificados · <b>27 de agosto:</b> investigado o Tzolis (id 557, dados oficiais via API) e acrescentado ao conjunto — o otimizador confirma matematicamente que não vale a troca por já ter 3 jogadores da Arsenal no limite e um ep mais baixo que os três · <b>acrescentada nessa mesma noite a aba "Liga"</b>, com dados reais da tua mini-liga (League ID 457722, Mitras Fantasy League 26/27) — classificação dos 20 gestores, comparação do teu plantel com a posse dentro da liga, os picks mais populares que não tens, e a distribuição de capitães — e, na aba "Equipas", uma sequência de calendário até à Jornada 8 e um perfil de risco de capitão · <b>acrescentada nessa mesma noite a aba "H2H"</b>, com dados reais da tua liga a eliminar 1x1 (League ID 457789, Mitras Fantasy H2H 26/27) — calendário de adversários, e uma análise completa do adversário da Jornada 2 (Dan Robinson) separando os jogadores partilhados (que se cancelam) dos exclusivos de cada lado (que decidem o jogo) · <b>acrescentada logo a seguir uma secção na aba "Liga"</b> com o orçamento total, valor do plantel, banco e chips usados/disponíveis de cada um dos 20 gestores (`entry/{id}/history/` da API oficial) — só 2 gestores usaram chip até agora, os dois o "Bench Boost" na J1 · nomes dos chips passados para inglês (Wildcard, Free Hit, Bench Boost, Triple Captain) a pedido do utilizador. · <b>27 de agosto (mais tarde):</b> substituído o conjunto de ~46 jogadores escolhidos à mão pelo <code class="inline">bootstrap-static.json</code> oficial completo (571 jogadores usáveis) — o otimizador da "Equipa ideal" e os alertas de lesão/dúvida passaram a cobrir toda a liga; contribuição defensiva, xG/90 e taxa de titularidade entraram na fórmula de pontos esperados; e a aba "Preços" passou a usar sinais reais de transferências/subida-descida em vez de estimativas. · acrescentada a aba <b>"Onzes prováveis"</b>, com previsão dos onzes titulares dos 10 jogos de cada jornada (toda a Premier League, não só os jogos do Bruno/Marco), sempre só da próxima jornada por jogar, cruzando o estado oficial de disponibilidade com investigação fresca em várias fontes. · acrescentada a secção <b>"Hot takes"</b> dentro da aba "Jornada seguinte", com jogadores que podem surpreender e diferenciadores possíveis, derivados só de dados já recolhidos (zero investigação nova). · <b>30 de agosto:</b> atualizada a app com os resultados reais da Jornada 2 (Bruno: 32 pts, total 91, 3.º da liga; Marco: 38 pts, transferência Porro→De Cuyper, total 78, 11.º da liga) — a classificação completa da mini-liga fica marcada como provisória porque o jogo Aston Villa-Arsenal ainda não tinha sido disputado; refeitas as abas "Onzes prováveis" e "Hot takes" para a Jornada 3; atualizado o adversário H2H de cada gestor para a próxima jornada. · <b>31 de agosto:</b> fechada a Jornada 2 (último jogo, Aston Villa 0-1 Arsenal) — classificação final da liga atualizada para os 20 gestores (Bruno 4.º com 163 pts/104 na jornada, a melhor da época; Marco 9.º empatado com 137 pts/97 na jornada), históricos das duas equipas reescritos com o desempenho real completo. Descoberta técnica desta noite: perto do fim da jornada, a classificação oficial da liga (leagues-classic/standings) ficou mais atualizada do que os endpoints "ao vivo" de cada gestor (entry/history, entry/picks), ao contrário do que se tinha visto a meio da jornada — ver notas do projeto. Despachados 5 agentes de investigação para rever o desempenho real de todos os 20 clubes da Premier League e recomendar reforços para a J3 — destaque para o Semi Ajayi (Hull City, £4.0M), o defesa mais pontuado de toda a FPL neste momento. · <b>1 de setembro (V19):</b> corrigido um erro de segunda ordem no total oficial de pontos do Bruno na J2 (a API deu 81/140 num endpoint e 104/163 noutro, mesmo já com a jornada fechada — reconstruído à mão a partir dos dados oficiais de cada titular, confirmando 104/163) · <b>aplicada a transferência recomendada:</b> saiu o Milan van Ewijk, entrou o Semi Ajayi (£4.1M, defesa mais pontuado da FPL) — atualizados SUBS, "Pontos esperados", "Enablers", "Equipa ideal" e a posse dentro da liga · <b>2 de setembro:</b> corrigido o número de transferências grátis (era suposto ter calculado 3 acumuladas a partir de "zero gastas nas duas primeiras jornadas", mas essa conta estava errada — o utilizador confirmou no site oficial que só tem 1, corrigido em toda a app · também corrigidos 4 jogadores presos no clube antigo no conjunto de 571 da "Equipa ideal" (Nicolas Jackson, Marmoush, Nico González, Disasi — todos mudaram de clube este verão e o ficheiro de base ainda não refletia isso) · <b>corrigida a transferência aplicada:</b> a app tinha assumido, sem confirmar, que a troca recomendada (Milan van Ewijk → Semi Ajayi) tinha sido feita — o utilizador esclareceu que a troca real foi outra: <b>Cristhian Mosquera → Maxim De Cuyper</b>, usando a única transferência grátis (agora 0 disponíveis). Revertido o van Ewijk para a equipa e aplicado o De Cuyper em SQUAD, SUBS, ENABLERS, "Equipa ideal", posse da liga, H2H e nos textos de recomendação — lição: nunca marcar uma troca sugerida como "aplicada" sem confirmação explícita do utilizador sobre o que fez de facto no site oficial · <b>segunda troca da semana:</b> o utilizador fez mais uma transferência real, Dominic Calvert-Lewin → Nicolas Jackson (Aston Villa, £6.5M, punt diferenciador, 0.3% de posse) — inicialmente assumi (sem perguntar) que isto custava um hit de -4 pontos, mas o utilizador esclareceu pouco depois que <b>as duas trocas foram grátis</b>: tinha 2 transferências grátis acumuladas para a J3, não 1 como confirmado antes. Removido o hit (`TRANSFER_HITS` volta a 0), e passa a haver tracking mais cuidadoso: 0 transferências grátis para o resto da J3, 1 nova confirmada para a J4 (`NEXT_GW_FREE_TRANSFERS`) · <b>corrigido o resultado H2H da J2:</b> estava marcado como "desconhecido" porque o perfil do adversário (Dan Robinson) não devolvia dados ao vivo — confirmado via `leagues-h2h-matches/league/457789/?event=2` que o utilizador GANHOU esse confronto 104-90; atualizado o registo H2H (1V-0E-1D) e o calendário · <b>refeita a distribuição de capitães da liga com dados reais da J2</b> (estava presa na J1): Haaland 8/20, Bruno Fernandes 6/20 (melhor pontuação de capitão da jornada, 23 pts×2=46), Joao Pedro 3/20, Alexander Isak 2/20, e 1 gestor (Marco Milhano) com perfil indisponível na API (404 persistente) · recomendação de <b>Triple Captain no Haaland</b> passada para a aba "Jornada seguinte" e para as sugestões do Marco, com a J3 (Man City-Coventry em casa) apontada por várias fontes como a melhor janela da época · atualizados os líderes de xG e o onze ótimo com os números reais e completos da Jornada 2 (30 jogadores verificados um a um via API oficial) · corrigido um bug latente no mapeamento de calendário (FIXTURES_BY_GW apontava a chave errada, o que teria feito os cálculos de dificuldade de equipa olharem para a jornada errada) · refrescada a tabela "Jogadores em forma" para usar só dados 100% oficiais em vez de estimativas da comunidade. <b>Nota de transparência:</b> o levantamento completo de posse/capitania dos 20 gestores da liga (TEMPLATE_GAPS/CAPTAIN_DIST) e o conjunto de 571 jogadores da "Equipa ideal" (FULL_POOL) continuam por re-recolher desde a J1/antes da J2 — ficam marcados como um retrato do arranque da época, não um snapshot fresco da J3. Preços, disponibilidade e estimativas mudam até ao deadline — confirma sempre no site oficial. · <b>3 de setembro:</b> revista a fundo a parte do <b>Xarola Team (Marco)</b> — corrigido o resultado H2H da Jornada 2, que estava errado (marcado como "38 pts, resultado não confirmado", nem batia certo com os 97 pontos oficiais já registados no histórico); confirmado via <code class="inline">leagues-h2h-matches/league/457789/?event=2</code> (entry 1973102) que o Marco <b>ganhou 97-92</b> contra o Andre Filipe da Luz Gonçalves (Já fui) — registo H2H atualizado para 1V-0E-1D. Tentei também confirmar as transferências reais do Marco para a J3 via <code class="inline">entry/1973102/event/3/picks/</code>, mas a jornada ainda não fechou (deadline só a 4 de setembro) e o endpoint devolve 404 para jornadas futuras ainda não processadas — por isso a secção "Pontos esperados"/"O que fazer antes do deadline" do Marco continua a assumir o plantel confirmado mais recente (pós-J2, com a troca Porro→De Cuyper), tal como o próprio utilizador esclareceu não saber que trocas o Marco vai fazer. · <b>7 de setembro (V20):</b> fechada a Jornada 3 e atualizada a app inteira para a Jornada 4. Resultados reais confirmados via API oficial: <b>ambos os gestores usaram o Triple Captain no Haaland</b> na J3 (Man City 1-0 Coventry, 9 pts em bruto ×3 = 27) — Bruno fez 56 pts (Mbeumo 8, Shaw/De Cuyper 4 cada, Tyrick Mitchell fez um bis surpreendente no banco, 15 pts perdidos) e Marco fez 55 pts (transferência real Berge→Sangare confirmada, mais a troca de titular Mateus Fernandes→Groß já sugerida por esta app). Classificação da liga <b>reconstruída à mão</b> para os 20 gestores (a FPL ainda não tinha "fechado" oficialmente a jornada) e validada com sucesso contra o <code class="inline">entry_history</code> de vários gestores — Bruno subiu a 3.º (219 pts), Marco mantém-se 8.º empatado (192 pts, corrigido de um "9.º" anterior). H2H: Bruno perdeu 56-67 ao líder Nuno Rodrigues, novo adversário na J4 é o Nelson Rodrigues (6 jogadores partilhados, incl. o capitão); Marco venceu 55-50 ao Paulo Couceiro, novo adversário é o Renato Pinela (só 4 partilhados, decodificado via API). Reescritas de raiz as tabelas de "Pontos esperados" do Bruno e do Marco com fixtures e forma reais da J4 (destaque: o dérbi Man Utd-Man City, dificuldade 4-4, afeta Bruno Fernandes/Mbeumo/Shaw/Haaland ao mesmo tempo). Refeita a aba "Onzes prováveis"/"Hot takes" com investigação nova para os 10 jogos da J4 (4 agentes em paralelo), sinalizando várias incertezas genuínas em vez de inventar onzes (ex.: Man Utd tem 3 lugares em aberto por lesões recentes). Sequência de calendário deslocada de J3-J8 para J4-J9. Chips, transferências grátis e deadline (agora sex 12 set, 12:30 UTC) atualizados nos dois lados. <b>Deixado por atualizar nesta ronda</b> (falta de dados/orçamento de tempo): o detalhe jogador-a-jogador (xG/xA oficiais) da J3 na aba "Onze ótimo" continua a mostrar a J2 como última jornada; o conjunto de 571 jogadores da "Equipa ideal" e o orçamento/chips dos 20 gestores na aba Liga continuam por re-recolher desde antes da J2 — marcados como conhecidos no texto da própria app. · <b>14 de setembro (V21):</b> fechada (provisoriamente) a Jornada 4 e atualizada a app inteira para a Jornada 5. A J4 ainda não fechou oficialmente na FPL (<code class="inline">data_checked:false</code>, falta o Newcastle-Leeds, seg 14 set 19:00 UK) — todos os números da J4 nesta atualização estão marcados como provisórios, e a <b>classificação da mini-liga não foi tocada</b> (continua a mostrar o final da J3: Bruno 3.º/219 pts, Marco 8.º/192 pts) até a jornada fechar de vez. Resultados reais confirmados via API oficial: Bruno fez <b>71 pts</b> (transferência real confirmada — saiu o Bruno Fernandes, entrou o <b>Cole Palmer</b>, agora capitão — destaque para o Joao Pedro, 12 pts, e o Raya, 14 pts com baliza a zero; o Nicolas Jackson não tem ainda linha oficial de estatísticas publicada pela FPL para esta jornada, apesar de ter sido titular pelo Aston Villa, sinalizado explicitamente em vez de inventado) e Marco fez <b>91 pts</b>, a melhor jornada de sempre do plantel (sem transferência gasta, mas com duas trocas dentro do onze sem custo: o Bobby Thomas entrou pelo Maguire, e a braçadeira passou do Haaland para o <b>Joao Pedro</b>, que rendeu 24 pts; destaque ainda maior para o <b>Pascal Groß</b>, 17 pts, a melhor semana individual de qualquer jogador de qualquer um dos dois plantéis). H2H (ambos provisórios): Bruno perdeu por 1 ponto, 71-72, ao Nelson Rodrigues; Marco venceu confortavelmente, 91-68, ao Renato Pinela. Novos adversários da J5: o Bruno defronta o <b>marco milhano</b>, que jogou o Wildcard na J4 e mudou quase todo o plantel — só 2 jogadores em comum (Haaland, Calafiori), a menor sobreposição de qualquer adversário até agora; o Marco defronta o <b>Tiago Guerreiro (Lups FC)</b>, com 6 jogadores em comum. Reescritas de raiz as tabelas de "Pontos esperados" dos dois com fixtures e forma reais da J5 (destaque: o Haaland tem a melhor fixture da jornada, em casa vs. Sunderland, mas nenhum dos dois o capitaniza desta vez — Palmer e Joao Pedro têm as braçadeiras). Refeita a aba "Onzes prováveis"/"Hot takes" com investigação nova para os 10 jogos da J5, sinalizando incertezas genuínas em vez de inventar onzes (ex.: Coventry tem o avançado suspenso sem substituto nomeado por nenhuma fonte; Man City tem o Foden suspenso; Newcastle e Leeds ainda não tinham fechado a própria J4 à data da investigação). Sequência de calendário deslocada de J4-J9 para J5-J10. Chips, transferências grátis (Bruno: 1 disponível; Marco: 2 disponíveis, não usou a da J4) e deadline (agora sex 18 set, 17:30 UTC) atualizados nos dois lados. <b>Deixado por atualizar nesta ronda</b> (falta de dados/orçamento de tempo, tal como nas rondas anteriores): o detalhe jogador-a-jogador (xG/xA oficiais) na aba "Onze ótimo" continua preso na J2; o conjunto de 571 jogadores da "Equipa ideal" (FULL_POOL) e o orçamento/chips dos 20 gestores na aba Liga continuam por re-recolher desde antes da J2; e, novo desta ronda, a aba "Análise de equipas" (RESULTS_BY_GW, golos reais + xG por equipa) não recebeu uma entrada para a J4 — exigiria reconstruir a xG concedida de ~20 equipas via API, fora do orçamento de tempo desta atualização — fica marcada como conhecida no texto da própria app. · <b>13 de outubro (V22):</b> fechada a Jornada 4 (final: Bruno 72, Marco 92, cada um +1 face ao provisório) e acrescentadas as Jornadas 5 e 6 (a J6 ainda provisória na FPL), com a app atualizada inteira para a <b>Jornada 7</b> (deadline sáb 17 out, 11:00 em Lisboa). Bruno: J5 37 pts, J6 71 pts, total 399, <b>5.º da liga</b>. Transferências reais confirmadas na API: Mbeumo→Saka e Shaw→Lewis Hall. Marco: J5 43, J6 61, total 388, 8.º. Transferências: Mosquera→Neco Williams e Mateus Fernandes→Harvey Barnes. H2H: Bruno 2V-0E-4D (14.º), Marco 3V-0E-3D (9.º). Adversários da J7: Frederico Borges (Bruno) e Miguel Bengalinha (Marco). <b>Feito pela primeira vez desde o início da época:</b> classificação, posse, capitães, orçamentos e chips dos 20 gestores refeitos com os plantéis reais da J6; a linha do Marco passou a estar destacada na classificação; e a aba "Análise de equipas" recebeu as J3-J6 (xG por equipa via API). Também atualizados o detalhe jogador a jogador (J6), os líderes de xG (J4-J6), os jogadores em forma, a sequência de calendário (J7-J12), os onzes prováveis/hot takes da J7 (5 agentes em paralelo) e os clubes de 8 jogadores que mudaram de equipa. Recomendações para a J7 (não aplicadas, à espera de confirmação): capitão Haaland nos dois; Bruno Szoboszlai→Groß; Marco Igor Jesus→Kostoulas. <b>Continua por fazer:</b> refrescar o conjunto de 571 jogadores da "Equipa ideal"/"Preços" (precisa de um <code class="inline">bootstrap-static.json</code> novo enviado pelo utilizador; o acesso direto à API continua bloqueado neste ambiente). · <b>13 de outubro (V23):</b> interface redesenhada de raiz a pedido do utilizador — tema claro com roxo FPL suave (o verde só nos detalhes), menu lateral por áreas (Jornada 7, A tua equipa, Competição, Análise) e sub-abas dentro de cada área, para mostrar só uma coisa de cada vez em vez de páginas compridas; nova página de Resumo com os números-chave de cada gestor; onzes prováveis com seletor de jogo; gráfico de evolução de pontos também para o Marco; a antiga aba "Pontos esperados" passou para Jornada 7 › Pontos esperados. Nenhum dado mudou nesta versão. · <b>13 de outubro (V24):</b> base de jogadores renovada (preços, posse, estado e pontos por jornada dos 667 jogadores, de 13 out) — atualiza Preços, Equipa ideal, Hot takes e alertas de lesão; pontos esperados para as J7-J11 com o separador "Próximas 5 jornadas"; simulador de transferências em Decisões, com as melhores trocas para 5 jornadas; Equipa ideal com horizonte de 1 ou 5 jornadas; o Marco ganhou o onze ótimo e a análise jogador a jogador da J6; novo registo "Previsões vs. real" (J5 comparada, J7 guardada); números da jornada, deadline, registos H2H e transferências grátis (confirmadas: Bruno 1, Marco 2) passam a vir de um bloco de dados único. · <b>14 de outubro (V25):</b> a pedido do utilizador, os pontos esperados deixaram de depender só das últimas jornadas: juntam forma recente (25%), um modelo de base com xG/xA da época, força do adversário e odds da bet365 (35%) e a média das projeções da FPL Form, FPL Copilot, Onside Arena e Fantasy Football Pundit (40%), com a minha leitura por cima (lesões, rotação europeia, penáltis). Novos cartões "O que dizem os sites" (13 artigos de 9 sites), "A minha leitura" e "O que dizem as casas de apostas". Recomendação do Marco revista: Igor Jesus → Thierno Barry (em vez de Kostoulas). · <b>14 de outubro (V26):</b> a dificuldade dos jogos deixou de ser a oficial da FPL e passou a vir dos fixture tickers: média do xgstat (1-5, com casa/fora) e das projeções de golos marcados/sofridos da OddAlerts, em separado para o ataque (avançados) e para a defesa (defesas e guarda-redes). Mudam os jogos da jornada, o calendário J7-J12, o plano a 5 jornadas e todos os pontos esperados; a dificuldade oficial fica visível quando é diferente. O ticker da Fantasy Football Scout não se consegue ler daqui (só funciona no browser).</div>
+            <div class="gen">Gerado em 18 de agosto de 2026 · atualizado a 26 de agosto com o resultado real da Jornada 1 e a equipa da Jornada 2 · reestruturado no mesmo dia para abas evergreen, histórico por jornada e substituições/chips claros · acrescentados o gráfico de evolução, o inventário de chips e a tabela de jogadores em forma · revisto de fundo na noite de 26 de agosto para tirar todos os números de desempenho da API oficial da FPL (xG e xA por jogador e por equipa), corrigir uma afirmação errada sobre o Haaland introduzida nesse mesmo dia, e acrescentar o onze ótimo da jornada, a análise jogador a jogador, a forma das equipas e os líderes de xG/xA · <b>acrescentada nessa mesma noite a aba "Equipa ideal"</b>, com um otimizador que escolhe os 15 jogadores com mais pontos esperados para a jornada seguinte dentro de £100.0M, sobre um conjunto de ~45 jogadores com dados reais verificados · <b>27 de agosto:</b> investigado o Tzolis (id 557, dados oficiais via API) e acrescentado ao conjunto — o otimizador confirma matematicamente que não vale a troca por já ter 3 jogadores da Arsenal no limite e um ep mais baixo que os três · <b>acrescentada nessa mesma noite a aba "Liga"</b>, com dados reais da tua mini-liga (League ID 457722, Mitras Fantasy League 26/27) — classificação dos 20 gestores, comparação do teu plantel com a posse dentro da liga, os picks mais populares que não tens, e a distribuição de capitães — e, na aba "Equipas", uma sequência de calendário até à Jornada 8 e um perfil de risco de capitão · <b>acrescentada nessa mesma noite a aba "H2H"</b>, com dados reais da tua liga a eliminar 1x1 (League ID 457789, Mitras Fantasy H2H 26/27) — calendário de adversários, e uma análise completa do adversário da Jornada 2 (Dan Robinson) separando os jogadores partilhados (que se cancelam) dos exclusivos de cada lado (que decidem o jogo) · <b>acrescentada logo a seguir uma secção na aba "Liga"</b> com o orçamento total, valor do plantel, banco e chips usados/disponíveis de cada um dos 20 gestores (`entry/{id}/history/` da API oficial) — só 2 gestores usaram chip até agora, os dois o "Bench Boost" na J1 · nomes dos chips passados para inglês (Wildcard, Free Hit, Bench Boost, Triple Captain) a pedido do utilizador. · <b>27 de agosto (mais tarde):</b> substituído o conjunto de ~46 jogadores escolhidos à mão pelo <code class="inline">bootstrap-static.json</code> oficial completo (571 jogadores usáveis) — o otimizador da "Equipa ideal" e os alertas de lesão/dúvida passaram a cobrir toda a liga; contribuição defensiva, xG/90 e taxa de titularidade entraram na fórmula de pontos esperados; e a aba "Preços" passou a usar sinais reais de transferências/subida-descida em vez de estimativas. · acrescentada a aba <b>"Onzes prováveis"</b>, com previsão dos onzes titulares dos 10 jogos de cada jornada (toda a Premier League, não só os jogos do Bruno/Marco), sempre só da próxima jornada por jogar, cruzando o estado oficial de disponibilidade com investigação fresca em várias fontes. · acrescentada a secção <b>"Hot takes"</b> dentro da aba "Jornada seguinte", com jogadores que podem surpreender e diferenciadores possíveis, derivados só de dados já recolhidos (zero investigação nova). · <b>30 de agosto:</b> atualizada a app com os resultados reais da Jornada 2 (Bruno: 32 pts, total 91, 3.º da liga; Marco: 38 pts, transferência Porro→De Cuyper, total 78, 11.º da liga) — a classificação completa da mini-liga fica marcada como provisória porque o jogo Aston Villa-Arsenal ainda não tinha sido disputado; refeitas as abas "Onzes prováveis" e "Hot takes" para a Jornada 3; atualizado o adversário H2H de cada gestor para a próxima jornada. · <b>31 de agosto:</b> fechada a Jornada 2 (último jogo, Aston Villa 0-1 Arsenal) — classificação final da liga atualizada para os 20 gestores (Bruno 4.º com 163 pts/104 na jornada, a melhor da época; Marco 9.º empatado com 137 pts/97 na jornada), históricos das duas equipas reescritos com o desempenho real completo. Descoberta técnica desta noite: perto do fim da jornada, a classificação oficial da liga (leagues-classic/standings) ficou mais atualizada do que os endpoints "ao vivo" de cada gestor (entry/history, entry/picks), ao contrário do que se tinha visto a meio da jornada — ver notas do projeto. Despachados 5 agentes de investigação para rever o desempenho real de todos os 20 clubes da Premier League e recomendar reforços para a J3 — destaque para o Semi Ajayi (Hull City, £4.0M), o defesa mais pontuado de toda a FPL neste momento. · <b>1 de setembro (V19):</b> corrigido um erro de segunda ordem no total oficial de pontos do Bruno na J2 (a API deu 81/140 num endpoint e 104/163 noutro, mesmo já com a jornada fechada — reconstruído à mão a partir dos dados oficiais de cada titular, confirmando 104/163) · <b>aplicada a transferência recomendada:</b> saiu o Milan van Ewijk, entrou o Semi Ajayi (£4.1M, defesa mais pontuado da FPL) — atualizados SUBS, "Pontos esperados", "Enablers", "Equipa ideal" e a posse dentro da liga · <b>2 de setembro:</b> corrigido o número de transferências grátis (era suposto ter calculado 3 acumuladas a partir de "zero gastas nas duas primeiras jornadas", mas essa conta estava errada — o utilizador confirmou no site oficial que só tem 1, corrigido em toda a app · também corrigidos 4 jogadores presos no clube antigo no conjunto de 571 da "Equipa ideal" (Nicolas Jackson, Marmoush, Nico González, Disasi — todos mudaram de clube este verão e o ficheiro de base ainda não refletia isso) · <b>corrigida a transferência aplicada:</b> a app tinha assumido, sem confirmar, que a troca recomendada (Milan van Ewijk → Semi Ajayi) tinha sido feita — o utilizador esclareceu que a troca real foi outra: <b>Cristhian Mosquera → Maxim De Cuyper</b>, usando a única transferência grátis (agora 0 disponíveis). Revertido o van Ewijk para a equipa e aplicado o De Cuyper em SQUAD, SUBS, ENABLERS, "Equipa ideal", posse da liga, H2H e nos textos de recomendação — lição: nunca marcar uma troca sugerida como "aplicada" sem confirmação explícita do utilizador sobre o que fez de facto no site oficial · <b>segunda troca da semana:</b> o utilizador fez mais uma transferência real, Dominic Calvert-Lewin → Nicolas Jackson (Aston Villa, £6.5M, punt diferenciador, 0.3% de posse) — inicialmente assumi (sem perguntar) que isto custava um hit de -4 pontos, mas o utilizador esclareceu pouco depois que <b>as duas trocas foram grátis</b>: tinha 2 transferências grátis acumuladas para a J3, não 1 como confirmado antes. Removido o hit (`TRANSFER_HITS` volta a 0), e passa a haver tracking mais cuidadoso: 0 transferências grátis para o resto da J3, 1 nova confirmada para a J4 (`NEXT_GW_FREE_TRANSFERS`) · <b>corrigido o resultado H2H da J2:</b> estava marcado como "desconhecido" porque o perfil do adversário (Dan Robinson) não devolvia dados ao vivo — confirmado via `leagues-h2h-matches/league/457789/?event=2` que o utilizador GANHOU esse confronto 104-90; atualizado o registo H2H (1V-0E-1D) e o calendário · <b>refeita a distribuição de capitães da liga com dados reais da J2</b> (estava presa na J1): Haaland 8/20, Bruno Fernandes 6/20 (melhor pontuação de capitão da jornada, 23 pts×2=46), Joao Pedro 3/20, Alexander Isak 2/20, e 1 gestor (Marco Milhano) com perfil indisponível na API (404 persistente) · recomendação de <b>Triple Captain no Haaland</b> passada para a aba "Jornada seguinte" e para as sugestões do Marco, com a J3 (Man City-Coventry em casa) apontada por várias fontes como a melhor janela da época · atualizados os líderes de xG e o onze ótimo com os números reais e completos da Jornada 2 (30 jogadores verificados um a um via API oficial) · corrigido um bug latente no mapeamento de calendário (FIXTURES_BY_GW apontava a chave errada, o que teria feito os cálculos de dificuldade de equipa olharem para a jornada errada) · refrescada a tabela "Jogadores em forma" para usar só dados 100% oficiais em vez de estimativas da comunidade. <b>Nota de transparência:</b> o levantamento completo de posse/capitania dos 20 gestores da liga (TEMPLATE_GAPS/CAPTAIN_DIST) e o conjunto de 571 jogadores da "Equipa ideal" (FULL_POOL) continuam por re-recolher desde a J1/antes da J2 — ficam marcados como um retrato do arranque da época, não um snapshot fresco da J3. Preços, disponibilidade e estimativas mudam até ao deadline — confirma sempre no site oficial. · <b>3 de setembro:</b> revista a fundo a parte do <b>Xarola Team (Marco)</b> — corrigido o resultado H2H da Jornada 2, que estava errado (marcado como "38 pts, resultado não confirmado", nem batia certo com os 97 pontos oficiais já registados no histórico); confirmado via <code class="inline">leagues-h2h-matches/league/457789/?event=2</code> (entry 1973102) que o Marco <b>ganhou 97-92</b> contra o Andre Filipe da Luz Gonçalves (Já fui) — registo H2H atualizado para 1V-0E-1D. Tentei também confirmar as transferências reais do Marco para a J3 via <code class="inline">entry/1973102/event/3/picks/</code>, mas a jornada ainda não fechou (deadline só a 4 de setembro) e o endpoint devolve 404 para jornadas futuras ainda não processadas — por isso a secção "Pontos esperados"/"O que fazer antes do deadline" do Marco continua a assumir o plantel confirmado mais recente (pós-J2, com a troca Porro→De Cuyper), tal como o próprio utilizador esclareceu não saber que trocas o Marco vai fazer. · <b>7 de setembro (V20):</b> fechada a Jornada 3 e atualizada a app inteira para a Jornada 4. Resultados reais confirmados via API oficial: <b>ambos os gestores usaram o Triple Captain no Haaland</b> na J3 (Man City 1-0 Coventry, 9 pts em bruto ×3 = 27) — Bruno fez 56 pts (Mbeumo 8, Shaw/De Cuyper 4 cada, Tyrick Mitchell fez um bis surpreendente no banco, 15 pts perdidos) e Marco fez 55 pts (transferência real Berge→Sangare confirmada, mais a troca de titular Mateus Fernandes→Groß já sugerida por esta app). Classificação da liga <b>reconstruída à mão</b> para os 20 gestores (a FPL ainda não tinha "fechado" oficialmente a jornada) e validada com sucesso contra o <code class="inline">entry_history</code> de vários gestores — Bruno subiu a 3.º (219 pts), Marco mantém-se 8.º empatado (192 pts, corrigido de um "9.º" anterior). H2H: Bruno perdeu 56-67 ao líder Nuno Rodrigues, novo adversário na J4 é o Nelson Rodrigues (6 jogadores partilhados, incl. o capitão); Marco venceu 55-50 ao Paulo Couceiro, novo adversário é o Renato Pinela (só 4 partilhados, decodificado via API). Reescritas de raiz as tabelas de "Pontos esperados" do Bruno e do Marco com fixtures e forma reais da J4 (destaque: o dérbi Man Utd-Man City, dificuldade 4-4, afeta Bruno Fernandes/Mbeumo/Shaw/Haaland ao mesmo tempo). Refeita a aba "Onzes prováveis"/"Hot takes" com investigação nova para os 10 jogos da J4 (4 agentes em paralelo), sinalizando várias incertezas genuínas em vez de inventar onzes (ex.: Man Utd tem 3 lugares em aberto por lesões recentes). Sequência de calendário deslocada de J3-J8 para J4-J9. Chips, transferências grátis e deadline (agora sex 12 set, 12:30 UTC) atualizados nos dois lados. <b>Deixado por atualizar nesta ronda</b> (falta de dados/orçamento de tempo): o detalhe jogador-a-jogador (xG/xA oficiais) da J3 na aba "Onze ótimo" continua a mostrar a J2 como última jornada; o conjunto de 571 jogadores da "Equipa ideal" e o orçamento/chips dos 20 gestores na aba Liga continuam por re-recolher desde antes da J2 — marcados como conhecidos no texto da própria app. · <b>14 de setembro (V21):</b> fechada (provisoriamente) a Jornada 4 e atualizada a app inteira para a Jornada 5. A J4 ainda não fechou oficialmente na FPL (<code class="inline">data_checked:false</code>, falta o Newcastle-Leeds, seg 14 set 19:00 UK) — todos os números da J4 nesta atualização estão marcados como provisórios, e a <b>classificação da mini-liga não foi tocada</b> (continua a mostrar o final da J3: Bruno 3.º/219 pts, Marco 8.º/192 pts) até a jornada fechar de vez. Resultados reais confirmados via API oficial: Bruno fez <b>71 pts</b> (transferência real confirmada — saiu o Bruno Fernandes, entrou o <b>Cole Palmer</b>, agora capitão — destaque para o Joao Pedro, 12 pts, e o Raya, 14 pts com baliza a zero; o Nicolas Jackson não tem ainda linha oficial de estatísticas publicada pela FPL para esta jornada, apesar de ter sido titular pelo Aston Villa, sinalizado explicitamente em vez de inventado) e Marco fez <b>91 pts</b>, a melhor jornada de sempre do plantel (sem transferência gasta, mas com duas trocas dentro do onze sem custo: o Bobby Thomas entrou pelo Maguire, e a braçadeira passou do Haaland para o <b>Joao Pedro</b>, que rendeu 24 pts; destaque ainda maior para o <b>Pascal Groß</b>, 17 pts, a melhor semana individual de qualquer jogador de qualquer um dos dois plantéis). H2H (ambos provisórios): Bruno perdeu por 1 ponto, 71-72, ao Nelson Rodrigues; Marco venceu confortavelmente, 91-68, ao Renato Pinela. Novos adversários da J5: o Bruno defronta o <b>marco milhano</b>, que jogou o Wildcard na J4 e mudou quase todo o plantel — só 2 jogadores em comum (Haaland, Calafiori), a menor sobreposição de qualquer adversário até agora; o Marco defronta o <b>Tiago Guerreiro (Lups FC)</b>, com 6 jogadores em comum. Reescritas de raiz as tabelas de "Pontos esperados" dos dois com fixtures e forma reais da J5 (destaque: o Haaland tem a melhor fixture da jornada, em casa vs. Sunderland, mas nenhum dos dois o capitaniza desta vez — Palmer e Joao Pedro têm as braçadeiras). Refeita a aba "Onzes prováveis"/"Hot takes" com investigação nova para os 10 jogos da J5, sinalizando incertezas genuínas em vez de inventar onzes (ex.: Coventry tem o avançado suspenso sem substituto nomeado por nenhuma fonte; Man City tem o Foden suspenso; Newcastle e Leeds ainda não tinham fechado a própria J4 à data da investigação). Sequência de calendário deslocada de J4-J9 para J5-J10. Chips, transferências grátis (Bruno: 1 disponível; Marco: 2 disponíveis, não usou a da J4) e deadline (agora sex 18 set, 17:30 UTC) atualizados nos dois lados. <b>Deixado por atualizar nesta ronda</b> (falta de dados/orçamento de tempo, tal como nas rondas anteriores): o detalhe jogador-a-jogador (xG/xA oficiais) na aba "Onze ótimo" continua preso na J2; o conjunto de 571 jogadores da "Equipa ideal" (FULL_POOL) e o orçamento/chips dos 20 gestores na aba Liga continuam por re-recolher desde antes da J2; e, novo desta ronda, a aba "Análise de equipas" (RESULTS_BY_GW, golos reais + xG por equipa) não recebeu uma entrada para a J4 — exigiria reconstruir a xG concedida de ~20 equipas via API, fora do orçamento de tempo desta atualização — fica marcada como conhecida no texto da própria app. · <b>13 de outubro (V22):</b> fechada a Jornada 4 (final: Bruno 72, Marco 92, cada um +1 face ao provisório) e acrescentadas as Jornadas 5 e 6 (a J6 ainda provisória na FPL), com a app atualizada inteira para a <b>Jornada 7</b> (deadline sáb 17 out, 11:00 em Lisboa). Bruno: J5 37 pts, J6 71 pts, total 399, <b>5.º da liga</b>. Transferências reais confirmadas na API: Mbeumo→Saka e Shaw→Lewis Hall. Marco: J5 43, J6 61, total 388, 8.º. Transferências: Mosquera→Neco Williams e Mateus Fernandes→Harvey Barnes. H2H: Bruno 2V-0E-4D (14.º), Marco 3V-0E-3D (9.º). Adversários da J7: Frederico Borges (Bruno) e Miguel Bengalinha (Marco). <b>Feito pela primeira vez desde o início da época:</b> classificação, posse, capitães, orçamentos e chips dos 20 gestores refeitos com os plantéis reais da J6; a linha do Marco passou a estar destacada na classificação; e a aba "Análise de equipas" recebeu as J3-J6 (xG por equipa via API). Também atualizados o detalhe jogador a jogador (J6), os líderes de xG (J4-J6), os jogadores em forma, a sequência de calendário (J7-J12), os onzes prováveis/hot takes da J7 (5 agentes em paralelo) e os clubes de 8 jogadores que mudaram de equipa. Recomendações para a J7 (não aplicadas, à espera de confirmação): capitão Haaland nos dois; Bruno Szoboszlai→Groß; Marco Igor Jesus→Kostoulas. <b>Continua por fazer:</b> refrescar o conjunto de 571 jogadores da "Equipa ideal"/"Preços" (precisa de um <code class="inline">bootstrap-static.json</code> novo enviado pelo utilizador; o acesso direto à API continua bloqueado neste ambiente). · <b>13 de outubro (V23):</b> interface redesenhada de raiz a pedido do utilizador — tema claro com roxo FPL suave (o verde só nos detalhes), menu lateral por áreas (Jornada 7, A tua equipa, Competição, Análise) e sub-abas dentro de cada área, para mostrar só uma coisa de cada vez em vez de páginas compridas; nova página de Resumo com os números-chave de cada gestor; onzes prováveis com seletor de jogo; gráfico de evolução de pontos também para o Marco; a antiga aba "Pontos esperados" passou para Jornada 7 › Pontos esperados. Nenhum dado mudou nesta versão. · <b>13 de outubro (V24):</b> base de jogadores renovada (preços, posse, estado e pontos por jornada dos 667 jogadores, de 13 out) — atualiza Preços, Equipa ideal, Hot takes e alertas de lesão; pontos esperados para as J7-J11 com o separador "Próximas 5 jornadas"; simulador de transferências em Decisões, com as melhores trocas para 5 jornadas; Equipa ideal com horizonte de 1 ou 5 jornadas; o Marco ganhou o onze ótimo e a análise jogador a jogador da J6; novo registo "Previsões vs. real" (J5 comparada, J7 guardada); números da jornada, deadline, registos H2H e transferências grátis (confirmadas: Bruno 1, Marco 2) passam a vir de um bloco de dados único. · <b>14 de outubro (V25):</b> a pedido do utilizador, os pontos esperados deixaram de depender só das últimas jornadas: juntam forma recente (25%), um modelo de base com xG/xA da época, força do adversário e odds da bet365 (35%) e a média das projeções da FPL Form, FPL Copilot, Onside Arena e Fantasy Football Pundit (40%), com a minha leitura por cima (lesões, rotação europeia, penáltis). Novos cartões "O que dizem os sites" (13 artigos de 9 sites), "A minha leitura" e "O que dizem as casas de apostas". Recomendação do Marco revista: Igor Jesus → Thierno Barry (em vez de Kostoulas). · <b>14 de outubro (V26):</b> a dificuldade dos jogos deixou de ser a oficial da FPL e passou a vir das tabelas de dificuldade: média do xgstat (1-5, com casa/fora) e das projeções de golos marcados/sofridos da OddAlerts, em separado para o ataque (avançados) e para a defesa (defesas e guarda-redes). Mudam os jogos da jornada, o calendário J7-J12, o plano a 5 jornadas e todos os pontos esperados; a dificuldade oficial fica visível quando é diferente. O ticker da Fantasy Football Scout não se consegue ler daqui (só funciona no browser).</div>
           </details>
         </section>
       
@@ -4495,7 +4551,7 @@ const DISAGREE = {"gws":[16,17,18,19,20],"next":16,"gen":"2026-12-15T10:54:38Z",
       ['calendario', 'Calendário', [['jogos/plantelcal', 'O teu plantel'], ['avancado/equipas', 'Calendário e equipas'], ['jogos/europa', 'Europa e descanso']],
         [['O teu plantel', ['jogos/plantelcal']], ['Equipas', ['avancado/equipas']], ['Europa e descanso', ['jogos/europa']]]]],
     competicao: [['classificacao', 'Classificação', [['competicao/classificacao', 'Classificação'], ['competicao/jornadaesp', 'Classificação esperada da jornada'], ['competicao/previsao', 'Previsão da classificação'], ['competicao/orcamentos', 'Orçamentos e chips']],
-        [['Classificação', ['competicao/classificacao']], ['Jornada esperada', ['competicao/jornadaesp']], ['Previsão', ['competicao/previsao']], ['Orçamentos e chips', ['competicao/orcamentos']]]],
+        [['Tabela', ['competicao/classificacao']], ['Jornada esperada', ['competicao/jornadaesp']], ['Previsão', ['competicao/previsao']], ['Orçamentos e chips', ['competicao/orcamentos']]]],
       ['confrontos', 'Confrontos', [['competicao/duelo', 'Bruno vs Marco'], ['competicao/h2h', 'Adversário H2H'], ['competicao/comparar', 'Comparar com qualquer gestor'], ['competicao/ganhar', 'Equipa para ganhar a…']],
         [['Bruno vs Marco', ['competicao/duelo']], ['Adversário H2H', ['competicao/h2h']], ['Outro gestor', ['competicao/comparar']], ['Para ganhar a…', ['competicao/ganhar']]]],
       ['liga', 'A liga', [['competicao/vigiar', 'Vigiar rivais'], ['avancado/capitaes', 'Capitães da liga'], ['avancado/lacunas', 'O que a liga tem e tu não'], ['avancado/posse', 'O teu plantel na liga']],
@@ -4503,7 +4559,7 @@ const DISAGREE = {"gws":[16,17,18,19,20],"next":16,"gen":"2026-12-15T10:54:38Z",
     mercado: [['pesquisa', 'Pesquisa', [['mercado/pesquisa', 'Pesquisa'], ['mercado/eptab', 'Pontos esperados por jornada'], ['mercado/forma', 'Em forma'], ['mercado/precos', 'Preços e alternativas'], ['mercado/lesoes', 'Lesões e castigos'],
         ['avancado/hot', 'Diferenciais'], ['mercado/discorda', 'Onde a app discorda'], ['mercado/comparador', 'Comparador']],
         [['Todos', ['mercado/pesquisa']], ['Pontos esperados', ['mercado/eptab']], ['Em forma', ['mercado/forma']], ['Preços', ['mercado/precos']], ['Lesões', ['mercado/lesoes']], ['Diferenciais', ['avancado/hot']], ['A app discorda', ['mercado/discorda']], ['Comparador', ['mercado/comparador']]]],
-      ['lab', 'Laboratório', [['mercado/lab', 'Laboratório'], ['mercado/ideal', 'Equipa ideal']], [['Laboratório', ['mercado/lab']], ['Equipa ideal', ['mercado/ideal']]]]],
+      ['lab', 'Laboratório', [['mercado/lab', 'Laboratório'], ['mercado/ideal', 'Equipa ideal']], [['Experiências', ['mercado/lab']], ['Equipa ideal', ['mercado/ideal']]]]],
     epoca: [['evolucao', 'A época', [['epoca/evolucao', 'Evolução e ranking'], ['epoca/jornada', 'Por jornada'], ['epoca/decisoes', 'As tuas decisões'], ['epoca/detalhe', 'Jogador a jogador'], ['epoca/orcamento', 'Orçamento do plantel']],
         [['Evolução', ['epoca/evolucao']], ['Por jornada', ['epoca/jornada']], ['Decisões', ['epoca/decisoes']], ['Jogador a jogador', ['epoca/detalhe']], ['Orçamento', ['epoca/orcamento']]]],
       ['acerto', 'Acerto da app', [['epoca/previsoes', 'Previsões contra o real'], ['avancado/calibracao', 'Calibração automática']], [['Previsões contra o real', ['epoca/previsoes']], ['Calibração', ['avancado/calibracao']]]]],
@@ -4574,12 +4630,12 @@ const DISAGREE = {"gws":[16,17,18,19,20],"next":16,"gen":"2026-12-15T10:54:38Z",
     v72Wrap(v72Next(document.getElementById('bench-card')), 'v72-onze-pts', 'Pontos esperados jogador a jogador', 'Esta jornada e as próximas 5, com o porquê de cada número');
     v72Wrap(v72Next(document.querySelector('[data-part="semana/capitao"] > .subview > .stack')), 'v72-estrat', 'Estratégia e diferenciais', 'Arriscar ou jogar pelo seguro, e os diferenciais a considerar');
     // Transferências: o essencial em cima; as opiniões e o planeador fechados
-    v72Wrap([v72Up('sites-card', '.grid-2')], 'v72-sites', 'O que dizem os sites e a minha leitura', 'Projeções e opiniões da semana');
+    v72Wrap([v72Up('sites-card', '.grid-2')], 'v72-sites', 'O que dizem os sites e a minha leitura', 'Projeções e opiniões da jornada');
     { const pr = v72Up('auto-plan'); const sd = pr && pr.previousElementSibling && pr.previousElementSibling.classList.contains('sec-div') ? pr.previousElementSibling : null; if (sd) sd.remove();
       v72Wrap([pr, v72Up('plan-root')], 'v72-plan', 'Planear as próximas jornadas', 'Plano automático e plano à mão para as próximas 5'); }
     // Resumo: o «Antes do deadline» (explicação escrita) passa para as Transferências; «Depois da Jornada» para A época
     { const tb = v72Up('bruno-todo-list', '.mgr-view'), tm = v72Up('marco-todo-list', '.mgr-view'), tr = document.querySelector('[data-part="semana/transferencias"] > .subview');
-      if (tr && tb) { const d = v72Wrap([tb, tm], 'v72-why', 'A explicação completa da semana', 'Quando, a troca, o capitão e o onze, em texto'); if (d) tr.appendChild(d); } }
+      if (tr && tb) { const d = v72Wrap([tb, tm], 'v72-why', 'A explicação completa da jornada', 'Quando, a troca, o capitão e o onze, em texto'); if (d) tr.appendChild(d); } }
     { const ab = v72Up('after-gw-bruno', '.mgr-view'), am = v72Up('after-gw-marco', '.mgr-view'), j = document.querySelector('[data-part="epoca/jornada"] > .subview');
       if (j && ab) { j.insertBefore(am, j.firstChild); j.insertBefore(ab, j.firstChild); } }
     document.querySelectorAll('.more-week').forEach(d => d.classList.add('v64-off'));
@@ -4866,7 +4922,7 @@ const DISAGREE = {"gws":[16,17,18,19,20],"next":16,"gen":"2026-12-15T10:54:38Z",
   function v52Why(p) {
     const L = GW_META.last, pts = p.ptsGw || [], mins = p.minsGw || [], g = [L - 2, L - 1, L].filter(x => x >= 1);
     const st = {d: 'dúvida', i: 'lesionado', s: 'suspenso', u: 'indisponível'}[p.status];
-    return `J${g.join('/J')}: ${g.map(x => pts[x - 1] ?? 0).join('/')} pts (${g.map(x => mins[x - 1] ?? 0).join('/')} min). J${GW_META.next}: ${v52Fx(p)} · ≈${v52Ep(p).toFixed(1)} pts esperados.${st ? ` <b>${st}${p.chance != null ? ' ' + p.chance + '%' : ''}</b>${p.news ? ' — ' + p.news : ''}.` : ''}`;
+    return `J${g.join('/J')}: ${g.map(x => pts[x - 1] ?? 0).join('/')} pts (${g.map(x => mins[x - 1] ?? 0).join('/')} min). J${GW_META.next}: ${v52Fx(p)} · ≈${v52Ep(p).toFixed(1)} pts esperados.${st ? ` <b>${st}${p.chance != null ? ' ' + p.chance + '%' : ''}</b>${p.news ? ' — ' + newsPt(p.news) : ''}.` : ''}`;
   }
   function v52BestXi(ps) {
     const by = c => ps.filter(p => p.cls === c).sort((a, b) => v52Ep(b) - v52Ep(a));
@@ -4977,7 +5033,7 @@ const DISAGREE = {"gws":[16,17,18,19,20],"next":16,"gen":"2026-12-15T10:54:38Z",
     if (!fp) return '';
     // V22: o estado do FULL_POOL é de 27 ago. Se o jogador não foi atualizado à mão (FULL_POOL_PATCH) e a
     // investigação fresca dos onzes da próxima jornada o dá como titular, não mostrar um alerta antigo.
-    const newsAttr = fp.news ? ` title="${fp.news.replace(/"/g,'&quot;')}"` : '';
+    const newsAttr = fp.news ? ` title="${newsPt(fp.news).replace(/"/g,'&quot;')}"` : '';
     if (fp.status === 'i') return `<span class="status-chip fall"${newsAttr}>lesionado</span>`;
     if (fp.status === 's') return `<span class="status-chip fall">suspenso</span>`;
     if (fp.status === 'd') {
@@ -5062,13 +5118,13 @@ const DISAGREE = {"gws":[16,17,18,19,20],"next":16,"gen":"2026-12-15T10:54:38Z",
   function renderFdrLegend(id) {
     const el = document.getElementById(id);
     if (!el) return;
-    el.innerHTML = `<span>Dificuldade (fixture tickers, 1 = mais fácil):</span>` + [1,2,3,4,5].map(d => `<span class="legend-item">${pill(d)}${FDR_LABELS[d]}</span>`).join('');
+    el.innerHTML = `<span>Dificuldade (tabelas de dificuldade, 1 = mais fácil):</span>` + [1,2,3,4,5].map(d => `<span class="legend-item">${pill(d)}${FDR_LABELS[d]}</span>`).join('');
   }
   function pill(diff, exact) {
     const d = Math.max(1, Math.min(5, Math.round(diff)));
     return `<span class="diff-pill" style="background:${SEQ[d]};color:${SEQ_TEXT[d]}"${exact != null ? ` title="${(+exact).toFixed(1)}"` : ''}>${exact != null ? (+exact).toFixed(1) : d}</span>`;
   }
-  // V26: dificuldade dos fixture tickers (xgstat + OddAlerts) em vez da oficial da FPL; a oficial fica em fh/fa.
+  // V26: dificuldade das tabelas de dificuldade (xgstat + OddAlerts) em vez da oficial da FPL; a oficial fica em fh/fa.
   function applyTicker(list, gw) {
     (list || []).forEach(f => {
       const t = (FIX_AHEAD[gw] || []).find(x => x.h === f.h && x.a === f.a);
@@ -7026,7 +7082,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
           </tbody>
         </table>
       </div>
-      <p class="note" style="margin-top:8px">Estimativas internas desta app (mesma escala que os pontos esperados do plantel), baseadas na dificuldade dos fixture tickers (xgstat e OddAlerts) e na forma real recente de cada jogador — não são um recálculo formal, mas servem bem para comparar as duas listas entre si.</p>
+      <p class="note" style="margin-top:8px">Estimativas internas desta app (mesma escala que os pontos esperados do plantel), baseadas na dificuldade das tabelas de dificuldade (xgstat e OddAlerts) e na forma real recente de cada jogador — não são um recálculo formal, mas servem bem para comparar as duas listas entre si.</p>
     `;
     // (corre cedo, antes de SUGGESTED_MOVES/pickXi existirem: o v53Texts volta a desenhá-lo no fim do arranque)
     try { const h = V52.h2h || {}, O = h.O, mv = SUGGESTED_MOVES.bruno.transfers, r = pickXi(applyMoves(squadOf('bruno').filter(Boolean), mv), 0);
@@ -7063,7 +7119,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     {id:18, seq:[4,2,3,4,3,4], avg:3.33},
     {id:9 , seq:[4,5,3,2,3,4], avg:3.50},
   ];
-  // V26: sequência recalculada com a dificuldade dos fixture tickers (média das jornadas, com decimais)
+  // V26: sequência recalculada com a dificuldade das tabelas de dificuldade (média das jornadas, com decimais)
   FIXTURE_SWING.forEach(t => {
     const gws = Object.keys(FIX_AHEAD).map(Number).sort((a, b) => a - b);
     const ds = gws.map(g => { const f = FIX_AHEAD[g].find(x => x.h === t.id || x.a === t.id); return f ? (f.h === t.id ? f.th : f.ta) : 3; });
@@ -7265,14 +7321,14 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
         </div>`;
     }
     if (!SUBS.length && !CAPTAIN_CHANGE) {
-      rows = `<p class="prose">Sem mudanças recomendadas esta semana — mantém a mesma equipa e o mesmo capitão.</p>`;
+      rows = `<p class="prose">Sem mudanças recomendadas nesta jornada — mantém a mesma equipa e o mesmo capitão.</p>`;
     }
     document.getElementById('subs-body').innerHTML = rows;
   }
   renderSubs();
 
 
-  document.getElementById('chip-advice').innerHTML = `<b>Nenhum chip esta semana.</b> Resta-te o <b>Free Hit</b>: pelas contas de 15 dez rende mais na <b>J18</b> (≈+5.2 face ao onze do plantel; J16 ≈+4.0, J17 ≈+4.4, J19 ≈+3.6) — a terceira jornada em pouco mais de uma semana, com muita rotação. Tem de ser usado até ao deadline da J19 (sex 1 jan 2027, 18:30); depois perde-se.`;
+  document.getElementById('chip-advice').innerHTML = `<b>Nenhum chip nesta jornada.</b> Resta-te o <b>Free Hit</b>: pelas contas de 15 dez rende mais na <b>J18</b> (≈+5.2 face ao onze do plantel; J16 ≈+4.0, J17 ≈+4.4, J19 ≈+3.6) — a terceira jornada em pouco mais de uma semana, com muita rotação. Tem de ser usado até ao deadline da J19 (sex 1 jan 2027, 18:30); depois perde-se.`;
 
 
   // "Os teus chips" — inventário dos 8 chips (2 conjuntos de 4). Nenhum usado até agora, o que bate
@@ -7954,7 +8010,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
 
     { const sq = MARCO_SQUAD_CURRENT.map(p => ({p, t: (FULL_POOL_BY_NAME[p.name] || {}).team})).filter(x => x.t), sw = id => FIXTURE_SWING.find(t => t.id === id);
       const by = sq.map(x => ({n: x.p.name, a: (sw(x.t) || {avg: 3}).avg})).sort((a, b) => a.a - b.a), best = by.slice(0, 3), worst = by.slice(-3).reverse();
-      document.getElementById('marco-fixture-note').innerHTML = `Melhores sequências do plantel nas J${GW_META.horizon[0]}-J${GW_META.horizon[0] + 5} (fixture tickers): ${best.map(x => `<b>${x.n}</b> (${x.a.toFixed(2)})`).join(', ')}. As mais difíceis: ${worst.map(x => `<b>${x.n}</b> (${x.a.toFixed(2)})`).join(', ')}. Tabela completa em Avançado › Tabelas das equipas.`; }
+      document.getElementById('marco-fixture-note').innerHTML = `Melhores sequências do plantel nas J${GW_META.horizon[0]}-J${GW_META.horizon[0] + 5} (tabelas de dificuldade): ${best.map(x => `<b>${x.n}</b> (${x.a.toFixed(2)})`).join(', ')}. As mais difíceis: ${worst.map(x => `<b>${x.n}</b> (${x.a.toFixed(2)})`).join(', ')}. Tabela completa em Avançado › Tabelas das equipas.`; }
   }
 
   const MARCO_H2H_RESULT_GW1 = {opponent:"Frederico Borges (SL Guinness)", mine:40, theirs:60, result:"perdeste"};
@@ -8167,7 +8223,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     const squad = squadOf(mgr).slice().sort((a, b) => POS_ORDER[a.cls] - POS_ORDER[b.cls] || sum5(b) - sum5(a));
     const proj = projection(squad);
     el.innerHTML = `
-      <div class="card-head"><div><h2>Próximas 5 jornadas</h2><div class="card-sub">Adversário (C = casa, F = fora) e pontos esperados de cada jogador. A cor é a dificuldade do jogo segundo os fixture tickers.</div></div></div>
+      <div class="card-head"><div><h2>Próximas 5 jornadas</h2><div class="card-sub">Adversário (C = casa, F = fora) e pontos esperados de cada jogador. A cor é a dificuldade do jogo segundo as tabelas de dificuldade.</div></div></div>
       <div class="table-scroll"><table class="form plan">
         <thead><tr><th>Jogador</th><th>Pos.</th>${HZ.map(g => `<th class="num" style="text-align:center">J${g}</th>`).join('')}<th class="num">Total</th></tr></thead>
         <tbody>${squad.map(p => `<tr>
@@ -8400,7 +8456,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
   function renderModelSources() {
     const el = document.getElementById('model-sources'); if (!el) return;
     el.innerHTML = `
-      <p class="prose"><b>Como calculo os pontos esperados (desde a V25):</b> cada número junta três leituras. <b>Forma recente</b> (25%): pontos e minutos das últimas três jornadas. <b>Modelo de base</b> (35%): xG e xA por 90 minutos de toda a época, minutos por jogo, probabilidade de baliza a zero, defesas, contribuição defensiva e bónus, ajustados à dificuldade de cada jogo segundo os fixture tickers (xgstat e projeções de golos da OddAlerts, lado do ataque para avançados e do defesa para defesas e guarda-redes) e, na próxima jornada, às odds das casas de apostas. <b>Sites de apoio à FPL</b> (40%): média das projeções publicadas. Sem projeção publicada, fica 40% forma e 60% base. Por fim aplico a minha leitura (lesões, rotação, penáltis), sempre com o motivo à vista, e <b>desde 15 out um desconto automático pelo descanso</b> a quem jogou a meio da semana na Europa ou na Taça da Liga (×0.95 com menos de 3 dias, ×0.98 com 3 a 4; metade na Taça da Liga e nos guarda-redes).</p>
+      <p class="prose"><b>Como calculo os pontos esperados (desde a V25):</b> cada número junta três leituras. <b>Forma recente</b> (25%): pontos e minutos das últimas três jornadas. <b>Modelo de base</b> (35%): xG e xA por 90 minutos de toda a época, minutos por jogo, probabilidade de baliza a zero, defesas, contribuição defensiva e bónus, ajustados à dificuldade de cada jogo segundo as tabelas de dificuldade (xgstat e projeções de golos da OddAlerts, lado do ataque para avançados e do defesa para defesas e guarda-redes) e, na próxima jornada, às odds das casas de apostas. <b>Sites de apoio à FPL</b> (40%): média das projeções publicadas. Sem projeção publicada, fica 40% forma e 60% base. Por fim aplico a minha leitura (lesões, rotação, penáltis), sempre com o motivo à vista, e <b>desde 15 out um desconto automático pelo descanso</b> a quem jogou a meio da semana na Europa ou na Taça da Liga (×0.95 com menos de 3 dias, ×0.98 com 3 a 4; metade na Taça da Liga e nos guarda-redes).</p>
       <p class="prose"><b>Projeções usadas:</b> ${PROJ_SOURCES.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${SRC_NAME[s.key] || s.key}</a>`).join(', ')}. <b>Odds:</b> bet365 (via kickoff.co.uk, ${GW_META.dataDate}). <b>Dificuldade dos jogos:</b> ${TICKER_SOURCES.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.key === 'xgstat' ? 'xgstat' : 'OddAlerts'}</a>`).join(' e ')} (o ticker da Fantasy Football Scout não se consegue ler daqui). <b>Opinião de especialistas:</b> ${[...new Map(EXPERT.sources.map(s => [s.label, s])).values()].map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join(', ')}.</p>`;
   }
   renderSitesCard(); renderReadingCard(); renderOddsCard(); renderModelSources();
@@ -8540,7 +8596,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     opts = opts || {};
     const fx = fxLabel(p, HZ[gi]);
     const flag = p.status && p.status !== 'a'
-      ? `<span class="pp-flag ${p.status}" title="${(p.news || '').replace(/"/g, '&quot;')}">${p.status === 'd' ? '!' : '×'}</span>` : '';
+      ? `<span class="pp-flag ${p.status}" title="${newsPt(p.news || '').replace(/"/g, '&quot;')}">${p.status === 'd' ? '!' : '×'}</span>` : '';
     const badge = opts.cap ? '<span class="pp-badge cap" title="Capitão">C</span>' : (opts.vice ? '<span class="pp-badge vice" title="Vice-capitão">V</span>' : '');
     const label = `${p.name}, ${POS_SHORT[p.cls]}, ${TEAMS[p.team]}, ${fx.txt}, ${f1(epAt(p, gi))} pontos esperados${opts.cap ? ', capitão' : ''}${opts.vice ? ', vice-capitão' : ''}`;
     return `<button type="button" class="pp${epAt(p, gi) < 0.5 ? ' out' : ''}" data-pid="${p.id}" aria-label="${label}">
@@ -8585,7 +8641,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
           ${r.benchOut.map((p, i) => `<div class="bench-slot"><span class="lbl">${i + 1}</span>${pitchToken(p, gi)}</div>`).join('')}
         </div>
       </div>
-      <p class="note" style="margin:8px 4px 0">Cor = dificuldade do jogo nos fixture tickers (verde fácil, vermelho difícil). Número = pontos esperados na J${gw}. <b>!</b> dúvida, <b>×</b> indisponível.</p>`;
+      <p class="note" style="margin:8px 4px 0">Cor = dificuldade do jogo nas tabelas de dificuldade (verde fácil, vermelho difícil). Número = pontos esperados na J${gw}. <b>!</b> dúvida, <b>×</b> indisponível.</p>`;
 
     // Painel lateral
     const sellOf = id => (st.players.find(x => x.id === id) || {}).sell || 0;
@@ -8620,7 +8676,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       ${moveBox}
       <dl class="kv">
         <dt>Formação</dt><dd>${r.form.join('-')}</dd>
-        <dt>Capitão</dt><dd>${capLine(r.cap)}<div class="note" style="margin-top:2px">EO na liga ${eoTxt(r.cap.id)}${qBtn('eo', r.cap.id)} · ${eoReading(r.cap.id, true)}</div></dd>
+        <dt>Capitão</dt><dd>${capLine(r.cap)}<div class="note" style="margin-top:2px">posse efetiva na liga ${eoTxt(r.cap.id)}${qBtn('eo', r.cap.id)} · ${eoReading(r.cap.id, true)}</div></dd>
         <dt>Vice</dt><dd>${capLine(r.vice)}</dd>
       </dl>
       <h3>Ordem do banco <span class="note">· otimizada, ver abaixo</span></h3>
@@ -8634,7 +8690,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
   }));
 
   // ---------- Plano de chips J7-J19 (dado ao utilizador a 14 out; igual para os dois — ambos gastaram o TC na J3) ----------
-  // J7-J12: dificuldade do FIX_AHEAD (fixture tickers). J13-J19: xgstat (research/chips.json, 14 out): [equipa, adversário, casa, dificuldade].
+  // J7-J12: dificuldade do FIX_AHEAD (tabelas de dificuldade). J13-J19: xgstat (research/chips.json, 14 out): [equipa, adversário, casa, dificuldade].
   const LATE_FIX = {"13":[[1,4,0,2.6],[15,13,1,1.5],[14,20,1,1.2],[3,5,1,2.3],[16,17,0,2.8],[5,3,0,3.7],[6,8,1,1.7],[2,9,1,1.9],[13,15,0,4.5],[4,1,1,3.4],[18,11,0,3.0],[10,19,0,3.5],[19,10,1,2.4],[9,2,0,4.1],[20,14,0,4.7],[8,6,0,4.4],[17,16,1,3.3],[11,18,1,2.9],[7,12,1,2.2],[12,7,0,3.8]],"14":[[1,19,0,2.4],[15,4,0,2.7],[14,6,0,3.0],[3,11,1,1.4],[16,7,1,1.2],[5,18,0,3.3],[6,14,1,3.0],[2,8,1,1.7],[13,12,1,1.2],[4,15,1,3.3],[18,5,1,2.6],[10,9,0,3.3],[19,1,1,3.5],[9,10,1,2.6],[20,17,0,3.7],[8,2,0,4.4],[17,20,1,2.2],[11,3,0,4.6],[7,16,0,4.9],[12,13,0,4.8]],"15":[[1,3,1,1.5],[15,6,1,1.6],[16,8,0,2.9],[14,13,1,1.6],[3,1,0,4.6],[5,9,1,1.8],[6,15,0,4.6],[13,14,0,4.4],[4,10,0,3.5],[2,7,0,3.3],[9,5,0,4.2],[10,4,1,2.5],[18,20,0,3.3],[11,19,1,1.9],[8,16,1,3.1],[17,12,0,3.5],[7,2,1,2.7],[20,18,1,2.5],[12,17,1,2.5],[19,11,0,4.0]],"16":[[1,16,1,1.8],[15,11,1,1.2],[16,1,0,4.3],[14,19,1,1.3],[3,7,1,1.5],[5,12,1,1.5],[6,2,1,2.1],[13,10,1,2.0],[4,17,1,1.9],[2,6,0,4.0],[9,18,0,3.5],[10,13,0,4.0],[18,9,1,2.4],[11,15,0,4.8],[8,20,0,3.3],[17,4,0,4.1],[7,3,0,4.5],[20,8,1,2.6],[12,5,0,4.5],[19,14,0,4.7]],"17":[[1,8,0,2.6],[15,17,0,2.7],[16,18,1,1.3],[14,11,0,3.1],[3,19,0,3.1],[5,10,0,3.4],[6,7,0,3.2],[13,2,0,3.8],[4,12,0,3.3],[2,13,1,2.2],[9,20,1,1.6],[10,5,1,2.6],[18,16,0,4.7],[11,14,1,2.9],[8,1,1,3.4],[17,15,1,3.5],[7,6,1,2.8],[20,9,0,4.3],[12,4,1,2.7],[19,3,1,2.8]],"18":[[1,10,0,2.8],[15,9,0,2.8],[16,20,1,1.1],[14,2,0,3.3],[3,8,0,3.2],[5,19,0,3.1],[6,12,0,3.2],[13,11,0,3.4],[4,7,0,3.3],[2,14,1,2.7],[9,15,1,3.3],[10,1,1,3.2],[18,17,0,3.7],[11,13,1,2.5],[8,3,1,2.8],[17,18,1,2.2],[7,4,1,2.7],[20,16,0,4.9],[12,6,1,2.8],[19,5,1,2.8]],"19":[[1,12,1,1.1],[15,19,1,1.1],[16,5,0,3.4],[14,7,1,1.3],[3,2,1,2.0],[5,16,1,2.7],[6,17,1,1.8],[13,9,1,2.0],[4,8,1,1.8],[2,3,0,4.0],[9,13,0,3.9],[10,18,0,3.5],[18,10,1,2.4],[11,20,0,3.2],[8,4,0,4.2],[17,6,0,4.3],[7,14,0,4.7],[20,11,1,2.7],[12,1,0,4.9],[19,15,0,4.9]]};
   const LATE_KICKOFF = {"13":"2026-12-01T20:00:00Z","14":"2026-12-05T12:30:00Z","15":"2026-12-12T15:00:00Z","16":"2026-12-19T12:30:00Z","17":"2026-12-26T12:30:00Z","18":"2026-12-29T19:30:00Z","19":"2027-01-01T20:00:00Z"};
   const CHIP_NAMES = {fh: 'Free Hit', wc: 'Wildcard', bb: 'Bench Boost', tc: 'Triple Captain'};
@@ -8697,7 +8753,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     const avg = squadDiff(mgr, sel);
     el.innerHTML = `
       <div class="card-head"><div><h2>Plano de chips J${CP_GWS[0]}-J${CP_GWS[CP_GWS.length - 1]}</h2><div class="card-sub">Triple Captain já usado na J3 (Bruno e Marco). Plano: ${chipPlanTxt(mgr)}. O número de cada jornada é a dificuldade média dos jogos ${who} (1 = fácil, 5 = difícil).</div></div></div>
-      <div class="cp-legend"><span><b>FH</b> Free Hit</span><span><b>WC</b> Wildcard</span><span><b>BB</b> Bench Boost</span><span><i style="background:var(--fdr-1)"></i>jogos fáceis</span><span><i style="background:var(--fdr-5)"></i>difíceis</span><span>${(() => { const mx = Math.max(...Object.keys(FIX_AHEAD).map(Number)), l = CP_GWS[CP_GWS.length - 1]; return mx >= l ? `J${CP_GWS[0]}-J${l}: fixture tickers (${GW_META.dataDate})` : `J${CP_GWS[0]}-J${mx}: fixture tickers · J${mx + 1}-J${l}: xgstat (${GW_META.dataDate})`; })()}</span></div>
+      <div class="cp-legend"><span><b>FH</b> Free Hit</span><span><b>WC</b> Wildcard</span><span><b>BB</b> Bench Boost</span><span><i style="background:var(--fdr-1)"></i>jogos fáceis</span><span><i style="background:var(--fdr-5)"></i>difíceis</span><span>${(() => { const mx = Math.max(...Object.keys(FIX_AHEAD).map(Number)), l = CP_GWS[CP_GWS.length - 1]; return mx >= l ? `J${CP_GWS[0]}-J${l}: tabelas de dificuldade (${GW_META.dataDate})` : `J${CP_GWS[0]}-J${mx}: tabelas de dificuldade · J${mx + 1}-J${l}: xgstat (${GW_META.dataDate})`; })()}</span></div>
       <div class="cp-track" role="group" aria-label="Jornadas">
         ${CP_GWS.map(gw => `<button type="button" class="cp-gw" data-gw="${gw}" aria-pressed="${gw === sel}">
           <span class="g">J${gw}</span><span class="dt">${gwFirstKickoff(gw)}</span>${tag(gw)}
@@ -8744,7 +8800,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
         <div class="pc-sub">${TEAMS[p.team]} · ${POS_LONG[p.cls]} · <b>£${p.price.toFixed(1)}M</b> ${priceTag(p)} <span class="note">(começou a £${startPrice.toFixed(1)}M${p.cch ? `, ${p.cch > 0 ? '+' : '−'}£${Math.abs(p.cch / 10).toFixed(1)}M esta jornada` : ''})</span></div></div></div>
       <div class="pc-tags">${tags}</div>
       ${pcActs(p, !!mine)}
-      ${p.news ? `<p class="note" style="margin:6px 0 0">Notícia oficial da FPL: ${p.news}</p>` : ''}
+      ${p.news ? `<p class="note" style="margin:6px 0 0">Notícia oficial da FPL: ${newsPt(p.news)}</p>` : ''}
       ${(() => { try { return av58Ficha(p, !!mine); } catch (e) { console.error(e); return ''; } })()}
       ${(() => { try { return dis59Ficha(p); } catch (e) { console.error(e); return ''; } })()}
       ${mine ? `<p class="note" style="margin:6px 0 0">Comprado a £${mine.buy.toFixed(1)}M na J${mine.since} · vende-se por ≈£${mine.sell.toFixed(1)}M (estimativa).</p>` : ''}
@@ -8752,7 +8808,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
         <div><div class="l">Pts na época</div><div class="v">${p.total}</div></div>
         <div><div class="l">Esperados J${HZ[0]}</div><div class="v">${f1(epAt(p, 0))}</div></div>
         <div><div class="l">Posse FPL</div><div class="v">${(p.own || 0).toFixed(1)}%</div></div>
-        <div><div class="l">Posse na liga</div><div class="v">${p.lown || 0}%</div><div class="l" style="margin-top:2px">EO ${eoTxt(p.id)}${qBtn('eo', p.id)}</div></div>
+        <div><div class="l">Posse na liga</div><div class="v">${p.lown || 0}%</div><div class="l" style="margin-top:2px">posse efetiva ${eoTxt(p.id)}${qBtn('eo', p.id)}</div></div>
       </div>
       <p style="margin:-6px 0 12px">${distLine(p, 0)}</p>
       <h3>Pontos por jornada</h3>
@@ -8762,7 +8818,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       <p class="note" style="margin:6px 0 0">Por baixo de cada jornada: minutos jogados (barra cinzenta = não jogou)${pts.length > 12 ? '; desliza para ver as primeiras jornadas' : ''}. Últimas 3 jornadas: xG ${(p.xg3 || 0).toFixed(2)} · xA ${(p.xa3 || 0).toFixed(2)}${p.cls !== 'gk' ? ` · contribuição defensiva ${(p.dc90 || 0).toFixed(1)}/90` : ''}. Total J1-J${pts.length}: ${sumPts} pts (oficiais da FPL).</p>
       <h3>Próximos ${HZ.length} jogos</h3>
       <div class="pc-fx">${HZ.map((g, i) => { const fx = fxLabel(p, g); return `<div style="background:var(--fdr-${fx.d});color:var(--fdr-${fx.d}-ink)"><div class="gwl">J${g}</div><div>${fx.txt}</div><div class="e">${f1(epAt(p, i))}</div></div>`; }).join('')}</div>
-      <p class="note" style="margin:6px 0 0">Total J${HZ[0]}-J${HZ[HZ.length - 1]}: ${f1(sum5(p))} pts esperados. Cor = dificuldade nos fixture tickers.</p>
+      <p class="note" style="margin:6px 0 0">Total J${HZ[0]}-J${HZ[HZ.length - 1]}: ${f1(sum5(p))} pts esperados. Cor = dificuldade nas tabelas de dificuldade.</p>
       <h3>Como chego aos ${f1(epAt(p, 0))} da J${HZ[0]}</h3>
       ${epMix(p.name) || '<p class="note">Sem decomposição para este jogador.</p>'}
       ${ext ? `<p class="note" style="margin:4px 0 0">Projeções dos sites: ${Object.entries(ext).filter(([, v]) => v != null).map(([k, v]) => `${extNames[k] || k} ${v.toFixed(1)}`).join(' · ')}</p>` : ''}
@@ -9312,7 +9368,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
           <td class="num p-hide">${f1(r.perGw)}</td><td class="num hm">${r.chips >= 0.5 ? '+' + f1(r.chips) : '—'}</td>
           <td class="num">${pct(r.p3)}</td><td class="num hm">${pct(r.p1)}</td></tr>`).join('')}</tbody>
       </table></div>
-      <p class="note">${(RIVF || {}).predPrev ? 'Com os plantéis previstos: cada rival faz "o mais comprado da semana que lhe cabe" (uma hipótese; acerta a compra 13% das vezes na 1.ª opção), sem mais trocas depois. ' : ''}▲/▼ = posições que sobe ou desce face a agora. Chips = pontos extra esperados das chips que ainda tem nesse período. ${PREV.h === 19 ? 'Para a J12-J19 ainda não há pontos esperados jogo a jogo: uso a média das J7-J11 de cada plantel, por isso este horizonte é só indicativo.' : ''}</p>`;
+      <p class="note">${(RIVF || {}).predPrev ? 'Com os plantéis previstos: cada rival faz "o mais comprado da jornada que lhe cabe" (uma hipótese; acerta a compra 13% das vezes na 1.ª opção), sem mais trocas depois. ' : ''}▲/▼ = posições que sobe ou desce face a agora. Chips = pontos extra esperados das chips que ainda tem nesse período. ${PREV.h === 19 ? 'Para a J12-J19 ainda não há pontos esperados jogo a jogo: uso a média das J7-J11 de cada plantel, por isso este horizonte é só indicativo.' : ''}</p>`;
     // --- tu vs os da frente ---
     const rowFront = r => {
       const L = LEAGUE_SQUADS[r.e], gapNow = r.now - R.now, gapPrev = (r.now - L.p6) - (R.now - LEAGUE_SQUADS[me].p6);
@@ -9448,7 +9504,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       : `O capitão com mais pontos esperados é o <b><span class="player-name">${myCaps[0].name}</span></b>, mas contra este adversário o <b><span class="player-name">${mb.name}</span></b> dá-te mais hipóteses de ganhar (${winTxt(score(best))} contra ${winTxt(score(0))}).`;
     main.innerHTML = `
       <div class="seg rf-tog" role="group" aria-label="Plantel do rival" style="margin-bottom:10px"><button type="button" class="seg-btn" data-p="0" aria-pressed="${!(RIVF || {}).predH2H}">Plantel atual do rival</button><button type="button" class="seg-btn" data-p="1" aria-pressed="${!!(RIVF || {}).predH2H}">Usar o plantel previsto do rival</button></div>
-      ${(RIVF || {}).predH2H ? `<p class="note" style="margin:0 0 8px">Plantel previsto = o atual com "o mais comprado da semana que lhe cabe" (acerta ${RIVF_HIT.in1}% na 1.ª opção) e capitão pela previsão (acerta ${RIVF_HIT.cap}%). É uma hipótese, não o que ele vai fazer.</p>` : ''}
+      ${(RIVF || {}).predH2H ? `<p class="note" style="margin:0 0 8px">Plantel previsto = o atual com "o mais comprado da jornada que lhe cabe" (acerta ${RIVF_HIT.in1}% na 1.ª opção) e capitão pela previsão (acerta ${RIVF_HIT.cap}%). É uma hipótese, não o que ele vai fazer.</p>` : ''}
       <div class="card-head"><div><h2>Capitão para o H2H da J${HZ[0]}</h2><div class="card-sub">${me} vs ${O.tn} (${O.m}) · ${v88What(D.mgr)} · ${v52After() ? `onze e capitão dele reais da J${HZ[0]}` : `onze dele = melhor onze do plantel da J${GW_META.last}`}</div></div></div>
       <div class="h2h-score">
         <div class="side"><b>${f1(myExp)}</b><span>${me} · C ${shortName(mb.name)}</span></div>
@@ -9679,7 +9735,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
         ? tile(1, 'Transferência', 'todo', `<b>${mv.map(m => `${shortName(FULL_POOL_BY_ID[m.out].name)} → ${shortName(FULL_POOL_BY_ID[m.in].name)}`).join(', ')}</b> · ${sgn(gain)} pts na J${HZ[0]}. ${mv.map(m => priceTag(FULL_POOL_BY_ID[m.in])).join(' ')}`, `<button type="button" class="btn primary" data-go="semana|registo">Já fiz — registar</button><button type="button" class="btn ghost" data-go="semana|transferencias">Porquê</button>`)
         : tile(1, 'Transferência', 'ok', 'Nenhuma troca sugerida: guarda a transferência grátis.', `<button type="button" class="btn ghost" data-go="semana|transferencias">Planeador</button>`);
     let cap = tile(2, 'Capitão', 'todo', `<b><span class="player-name">${r.cap.name}</span></b> ≈${f1(epAt(r.cap, 0))} · ${fxLabel(r.cap, HZ[0]).txt} · vice ${shortName(r.vice.name)}.<br><span class="note">10+ pts: ${pctR(pAtLeast(r.cap, 0, 10))} · ${eoReading(r.cap.id, true)}.</span>`, `<button type="button" class="btn ghost" data-go="semana|capitao">Capitão H2H</button>`);
-    let xi = tile(3, 'Onze e banco', 'todo', `${r.form.join('-')} · banco ${r.benchOut.map(p => shortName(p.name)).join(' → ')}${benchV != null ? ` · o banco vale ≈${f1(benchV)} pts` : ''}.<br><span class="note">Chip: ${chip ? CHIP_NAMES[chip] + (chipUsed ? ' (usado)' : '') : 'nenhum esta semana'}${nextChip ? ` · próximo: ${CHIP_NAMES[nextChip[1].chip]} na J${nextChip[0]}` : ''}.</span>`, `<button type="button" class="btn ghost" data-go="semana|onze">Ver o campo</button>`);
+    let xi = tile(3, 'Onze e banco', 'todo', `${r.form.join('-')} · banco ${r.benchOut.map(p => shortName(p.name)).join(' → ')}${benchV != null ? ` · o banco vale ≈${f1(benchV)} pts` : ''}.<br><span class="note">Chip: ${chip ? CHIP_NAMES[chip] + (chipUsed ? ' (usado)' : '') : 'nenhum nesta jornada'}${nextChip ? ` · próximo: ${CHIP_NAMES[nextChip[1].chip]} na J${nextChip[0]}` : ''}.</span>`, `<button type="button" class="btn ghost" data-go="semana|onze">Ver o campo</button>`);
     if (after) {
       // V51: depois do deadline — o que foi feito no site (plantel, capitão e onze reais)
       const L = LEAGUE_SQUADS[CMP_ENTRY[mgr]] || {}, cj = L['chip' + HZ[0]], benchAll = [...r0.benchGk, ...r0.benchOut];
@@ -9687,7 +9743,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       cap = tile(2, 'Capitão', 'done', `Escolheste <b><span class="player-name">${r0.cap.name}</span></b> (C)${cj === '3xc' ? ' com <b>Triple Captain</b>' : ''} e ${shortName(r0.vice.name)} (V). ≈${f1(epAt(r0.cap, 0))} pts esperados.`, `<button type="button" class="btn ghost" data-go="jogos|aovivo">Ao vivo</button>`);
       xi = tile(3, 'Onze e banco', 'done', `O teu onze: ${r0.form.join('-')} · banco ${benchAll.map(p => shortName(p.name)).join(' → ')}.`, `<button type="button" class="btn ghost" data-go="semana|onze">Ver o campo</button>`);
     }
-    el.innerHTML = `<div class="card-head"><div><h2>${after ? `J${HZ[0]} em curso: o que fizeste` : 'O que fazer esta semana'}</h2><div class="card-sub">${mgr === 'marco' ? 'Xarola Team' : 'Brunorussia FC'} · deadline ${GW_META.deadlineLabel}${after ? ' (já passou)' : ''}</div></div></div><div class="todo">${tr}${cap}${xi}${chip || nextChip ? tile(4, 'Chips', chipUsed ? 'done' : chip ? 'todo' : 'ok', chipUsed ? `Usaste o <b>${CHIP_NAMES[chip]}</b> nesta jornada.${nextChip ? ` A seguir no plano: <b>${CHIP_NAMES[nextChip[1].chip]}</b> na J${nextChip[0]}.` : ''}` : chip ? `Plano: <b>${CHIP_NAMES[chip] || chip}</b> nesta jornada (J${GW_META.next}).` : `Nada nesta jornada. A seguir no plano: <b>${CHIP_NAMES[nextChip[1].chip] || nextChip[1].chip}</b> na J${nextChip[0]}.`, `<button type="button" class="btn ghost" data-act="chips">Ver o plano de chips</button>`) : ''}</div>`;
+    el.innerHTML = `<div class="card-head"><div><h2>${after ? `J${HZ[0]} em curso: o que fizeste` : 'O que fazer nesta jornada'}</h2><div class="card-sub">${mgr === 'marco' ? 'Xarola Team' : 'Brunorussia FC'} · deadline ${GW_META.deadlineLabel}${after ? ' (já passou)' : ''}</div></div></div><div class="todo">${tr}${cap}${xi}${chip || nextChip ? tile(4, 'Chips', chipUsed ? 'done' : chip ? 'todo' : 'ok', chipUsed ? `Usaste o <b>${CHIP_NAMES[chip]}</b> nesta jornada.${nextChip ? ` A seguir no plano: <b>${CHIP_NAMES[nextChip[1].chip]}</b> na J${nextChip[0]}.` : ''}` : chip ? `Plano: <b>${CHIP_NAMES[chip] || chip}</b> nesta jornada (J${GW_META.next}).` : `Nada nesta jornada. A seguir no plano: <b>${CHIP_NAMES[nextChip[1].chip] || nextChip[1].chip}</b> na J${nextChip[0]}.`, `<button type="button" class="btn ghost" data-act="chips">Ver o plano de chips</button>`) : ''}</div>`;
     el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const [v, s] = b.dataset.go.split('|'); showView(v, s); }));
   }
 
@@ -9702,7 +9758,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     eo: ['Posse efetiva (EO) na liga', '% dos 20 plantéis da liga que o têm a titular mais % que o têm de capitão. Com EO 100%, se ele marcar, a liga inteira ganha o mesmo que tu. Abaixo de 100% e se o tens, ganhas terreno; acima, perdes se não o tiveres.'],
     molde: ['Molde e diferencial', 'Molde = jogador que metade ou mais da liga tem; protege-te de perder terreno. Diferencial = jogador que quase ninguém tem (15% ou menos); se pontuar, ganhas terreno a quase todos.'],
     preco: ['Pressão de preço', 'A FPL não publica a fórmula. A app olha para as transferências desta jornada por cada 1% de posse: muita compra face a quem já o tem costuma dar subida (£0,1M) nos dias seguintes. É uma indicação, não uma certeza.'],
-    fdr: ['Dificuldade do jogo', 'De 1 (muito fácil, verde) a 5 (muito difícil, vermelho), pela força do adversário nas casas de apostas e nos fixture tickers, separada em ataque e defesa.'],
+    fdr: ['Dificuldade do jogo', 'De 1 (muito fácil, verde) a 5 (muito difícil, vermelho), pela força do adversário nas casas de apostas e nas tabelas de dificuldade, separada em ataque e defesa.'],
   };
   function qBtn(k, pid) { return `<button type="button" class="qbtn" data-q="${k}"${pid ? ` data-qp="${pid}"` : ''} aria-label="O que é ${GLOSS[k][0]}?${pid ? ' E que equipas da liga o têm' : ''}">?</button>`; }
   // V50 (16 out): quem tem o jogador na liga (titular, banco, capitão), por ordem da classificação
@@ -9818,7 +9874,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     if (o.cap) T.push('<span class="pc-tag cap" title="Capitão">C</span>');
     if (o.vice) T.push('<span class="pc-tag vice" title="Vice-capitão">V</span>');
     const st = PC_STATUS[p.status];
-    if (st) T.push(`<span class="pc-tag ${st[0]}" title="${(p.news || '').replace(/"/g, '&quot;')}">${st[1]}${p.status === 'd' && p.chance != null ? ' ' + p.chance + '%' : ''}</span>`);
+    if (st) T.push(`<span class="pc-tag ${st[0]}" title="${newsPt(p.news || '').replace(/"/g, '&quot;')}">${st[1]}${p.status === 'd' && p.chance != null ? ' ' + p.chance + '%' : ''}</span>`);
     if (o.mine) T.push('<span class="pc-tag mine">no plantel</span>');
     if (eo && eo.eo < 0.15 && epAt(p, o.gi) >= 2) T.push(`<span class="pc-tag diff" title="Só ${Math.round(eo.eo * 100)}% da liga o tem a jogar (titular + capitão)">diferencial</span>`);
     try { T.push(av58Tags(p)); } catch (e) {}
@@ -9859,7 +9915,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
         <div class="pc-fxw"><div class="pc-sec">Próximos ${HZ.length} jogos</div>${fx}</div>
         <div class="pc-form"><div class="pc-sec">Forma · pontos J${first}-J${GW_META.last}</div><div class="row">${sparkline(pts, {w: 168, h: 38})}<span class="pts">${pts.join(' · ')}</span></div></div>
         <div class="pc-info">
-          ${PC_STATUS[p.status] ? `<div class="news${p.status === 'd' ? ' d' : ''}">${PC_STATUS[p.status][1]}${p.chance != null ? ` (${p.chance}% de jogar)` : ''}${p.news ? ` — ${p.news}` : ''}</div>` : ''}
+          ${PC_STATUS[p.status] ? `<div class="news${p.status === 'd' ? ' d' : ''}">${PC_STATUS[p.status][1]}${p.chance != null ? ` (${p.chance}% de jogar)` : ''}${p.news ? ` — ${newsPt(p.news)}` : ''}</div>` : ''}
           <div>Quando joga, 8 em cada 10 vezes faz entre <b>${lo}</b> e <b>${hi}</b> pontos · ≤2 pts ${pctR(pAtMost(p, gi, 2))}</div>
           <div>Posse: ${f1(p.own || 0)}% na FPL${eo ? ` · ${Math.round(eo.own * 100)}% na liga (${Math.round(eo.start * 100)}% titular, ${Math.round(eo.cap * 100)}% capitão) — ${eoReading(p.id)}` : ''}</div>
           ${o.extra ? `<div>${o.extra}</div>` : ''}
@@ -10132,7 +10188,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     const where = d.g ? `J${d.g}` : `J${d.gws[0]}-J${d.gws[d.gws.length - 1]}`;
     const nums = `<b>App ${d59(d.app)}</b> (só a parte da app ${d59(d.own)}) · <b>consenso ${d59(d.cons)}</b>${d.x ? ` <span class="dis59-src">(${dis59SrcTxt(d.x)})</span>` : ''} · ${where}`;
     const why = `<div class="dis59-why"><b>${d.gap > 0 ? 'A app dá mais' : 'A app dá menos'} porque</b> ${d.why}.</div>`;
-    const liga = `<div class="dis59-liga">${mine ? '<b>No teu plantel</b> · ' : ''}Na liga: ${riv.n} de ${riv.of} rivais${eo ? ` · EO ${Math.round(eo.eo * 100)}%` : ''}</div>`;
+    const liga = `<div class="dis59-liga">${mine ? '<b>No teu plantel</b> · ' : ''}Na liga: ${riv.n} de ${riv.of} rivais${eo ? ` · posse efetiva ${Math.round(eo.eo * 100)}%` : ''}</div>`;
     return `${nums}${why}${liga}`;
   }
   function dis59Tags(d) {
@@ -10251,8 +10307,8 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     document.getElementById('pl-count').textContent = `${list.length} jogador${list.length === 1 ? '' : 'es'}`;
     // V43: cartões de jogador; a caixa "Comparar" fica na coluna da direita
     body.innerHTML = list.length ? playerCards(list.slice(0, PL.limit), p => ({mine: my.has(p.id),
-      note: `J${HZ[0]}-J${HZ[HZ.length - 1]}: ${f1(sum5(p))} pts esp. · posse ${(p.own || 0).toFixed(1)}% · liga ${p.lown || 0}% · EO ${eoTxt(p.id)}`,
-      extra: `<label class="pl-cmp"><input type="checkbox" data-sel="${p.id}" ${PL.sel.includes(p.id) ? 'checked' : ''} ${!PL.sel.includes(p.id) && PL.sel.length >= 4 ? 'disabled' : ''} aria-label="Comparar ${p.name}"> Comparar</label>`}))
+      note: `J${HZ[0]}-J${HZ[HZ.length - 1]}: ${f1(sum5(p))} pts esp. · posse ${(p.own || 0).toFixed(1)}% · liga ${p.lown || 0}% · posse efetiva ${eoTxt(p.id)}`,
+      extra: `<label class="pl-cmp"><input type="checkbox" data-sel="${p.id}" ${PL.sel.includes(p.id) ? 'checked' : ''} ${!PL.sel.includes(p.id) && PL.sel.length >= 4 ? 'disabled' : ''} aria-label="Marcar ${p.name} para comparar"> Marcar</label>`}))
       : '<p class="note">Nenhum jogador com estes filtros.</p>';
     document.getElementById('pl-more').hidden = list.length <= PL.limit;
     body.querySelectorAll('[data-sel]').forEach(c => c.addEventListener('change', () => {
@@ -10815,7 +10871,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
   // ===================================================================
   // V46 (16 out 2026) — Previsão dos rivais na app (fase 6). Dados: rivals.json (GitHub Action semanal).
   // Backtest J2-J6 (fase 5): só o capitão é melhor do que regras simples (51% vs 47% "repete o último").
-  // Por isso: transferências = regra "o mais comprado da semana que lhe cabe" (acerta a 1.ª opção 13%, alguma
+  // Por isso: transferências = regra "o mais comprado da jornada que lhe cabe" (acerta a 1.ª opção 13%, alguma
   // das 3 primeiras 26%); capitão = previsão do modelo (rivals.json); chips = só risco geral (nenhuma previsão
   // bateu "qualquer jornada é igual"). Nunca mostrar nada disto como certo.
   // ===================================================================
@@ -10884,7 +10940,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     const xi = pickXi(rivfSquad(e), 0).xi, C = rivfCaps(e, xi), left = rivfChipsLeft(e);
     const caps = C.caps.slice().sort((a, b) => b.w - a.w).slice(0, 3);
     return `<div class="rf-box">
-      <div class="riv-lbl">Próxima jornada · o mais comprado da semana que lhe cabe</div>
+      <div class="riv-lbl">Próxima jornada · o mais comprado da jornada que lhe cabe</div>
       ${R.length ? `<div class="rf-line"><b><span data-pid="${R[0].out.id}">${shortName(R[0].out.name)}</span> → <span data-pid="${R[0].inn.id}">${shortName(R[0].inn.name)}</span></b> <span class="note">(${R[0].rank}.º mais comprado)</span>${R.length > 1 ? `<span class="note"> · ou ${R.slice(1).map(x => `${shortName(x.out.name)} → ${shortName(x.inn.name)}`).join(', ')}</span>` : ''}</div>` : '<div class="note">Nenhum dos mais comprados lhe cabe.</div>'}
       <div class="riv-lbl" style="margin-top:6px">${v52After() ? `Capitão na J${HZ[0]} (real)` : `Capitão provável${C.src === 'regra' ? ' (regra)' : ''}`}</div>
       <div class="rf-line">${v52After() ? `<b>${shortName(LEAGUE_SQUADS[e].c)}</b>` : caps.map((c, i) => `${i ? ' · ' : ''}<span data-pid="${c.cap.id}">${shortName(c.cap.name)}</span> <b>${Math.round(c.w * 100)}%</b>`).join('')}</div>
@@ -10906,7 +10962,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
         <li>Capitães prováveis (soma das probabilidades): ${Object.entries(caps).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, w]) => `${shortName(FULL_POOL_BY_ID[id].name)} ≈ ${f1(w)}`).join(' · ')}.</li>
         <li>Chips por usar até à J19: Wildcard ${cnt('wildcard')}, Free Hit ${cnt('freehit')}, Bench Boost ${cnt('bboost')}, Triple Captain ${cnt('3xc')} rivais.${brk.length ? ` A J${brk[0]} vem logo a seguir à pausa de seleções: costuma haver mais Wildcards.` : ''} As da 1.ª metade perdem-se no deadline da J19.</li>
       </ul>
-      <div class="callout info" style="margin-top:10px"><span class="icon">i</span><div class="body"><p><b>Quão fiável é isto?</b> No teste com as J2-J6 (só com o que se sabia antes de cada deadline), a regra "o mais comprado da semana que lhe cabe" acertou a compra na 1.ª opção 13% das vezes e numa das 3 primeiras 26%; a previsão do capitão acertou 51%. As chips não se conseguiram prever melhor do que "qualquer jornada é igual", por isso a fita mostra só o risco geral (quantas tem e quanto falta para a J19).</p></div></div>
+      <div class="callout info" style="margin-top:10px"><span class="icon">i</span><div class="body"><p><b>Quão fiável é isto?</b> No teste com as J2-J6 (só com o que se sabia antes de cada deadline), a regra "o mais comprado da jornada que lhe cabe" acertou a compra na 1.ª opção 13% das vezes e numa das 3 primeiras 26%; a previsão do capitão acertou 51%. As chips não se conseguiram prever melhor do que "qualquer jornada é igual", por isso a fita mostra só o risco geral (quantas tem e quanto falta para a J19).</p></div></div>
     </section>`;
   }
   async function loadRivals() {
@@ -11070,11 +11126,11 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       <section class="card feature">
         <div class="card-head"><div><h2>O teu confronto da J${ev}</h2><div class="card-sub">${avStatus()}</div></div></div>
         <div class="av-vs">
-          <div class="side${lead > 0 ? ' win' : ''}"><div class="nm">${t.x.name}</div><div class="big">${t.net}</div><div class="note">${avCapTxt(t)}<br>${t.playing} em jogo · ${t.toPlay} por jogar${t.cost ? ` · −${t.cost} hits` : ''}</div></div>
+          <div class="side${lead > 0 ? ' win' : ''}"><div class="nm">${t.x.name}</div><div class="big">${t.net}</div><div class="note">${avCapTxt(t)}<br>${t.playing} em jogo · ${t.toPlay} por jogar${t.cost ? ` · −${t.cost} por trocas a mais` : ''}</div></div>
           <div class="dash">–</div>
-          <div class="side${lead < 0 ? ' win' : ''}"><div class="nm">${ot.x.name}</div><div class="big">${ot.net}</div><div class="note">${ot.x.player} · ${avCapTxt(ot)}<br>${ot.playing} em jogo · ${ot.toPlay} por jogar${ot.cost ? ` · −${ot.cost} hits` : ''}</div></div>
+          <div class="side${lead < 0 ? ' win' : ''}"><div class="nm">${ot.x.name}</div><div class="big">${ot.net}</div><div class="note">${ot.x.player} · ${avCapTxt(ot)}<br>${ot.playing} em jogo · ${ot.toPlay} por jogar${ot.cost ? ` · −${ot.cost} por trocas a mais` : ''}</div></div>
         </div>
-        <p class="prose" style="margin-top:12px">${lead > 0 ? `Estás a ganhar por <b>${lead}</b>.` : lead < 0 ? `Estás a perder por <b>${-lead}</b>.` : 'Estão empatados.'} ${t.toPlay + ot.toPlay ? `Ainda faltam jogar ${t.toPlay} dos teus e ${ot.toPlay} dos dele.` : 'Já não falta jogar ninguém.'}</p>
+        <p class="prose" style="margin-top:12px">${AV.d.finished ? (lead > 0 ? `Ganhaste por <b>${lead}</b>.` : lead < 0 ? `Perdeste por <b>${-lead}</b>.` : 'Empataram.') : lead > 0 ? `Estás a ganhar por <b>${lead}</b>.` : lead < 0 ? `Estás a perder por <b>${-lead}</b>.` : 'Estão empatados.'} ${t.toPlay + ot.toPlay ? `Ainda faltam jogar ${t.toPlay} dos teus e ${ot.toPlay} dos dele.` : 'Já não falta jogar ninguém.'}</p>
       </section>
       <section class="card">
         <div class="card-head"><div><h2>Onde está a diferença</h2><div class="card-sub">Os jogadores que os dois têm (com o mesmo papel) anulam-se; contam os exclusivos e o capitão.</div></div></div>
@@ -11095,7 +11151,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
         .sort((a, b) => b.pts - a.pts || b.pf - a.pf);
       html += `
       <section class="card">
-        <div class="card-head"><div><h2>Classificação H2H se acabasse agora</h2><div class="card-sub">3 pontos por vitória, 1 por empate; desempate pelos pontos marcados.</div></div></div>
+        <div class="card-head"><div><h2>${AV.d.finished ? `Classificação H2H depois da J${ev}` : 'Classificação H2H se acabasse agora'}</h2><div class="card-sub">3 pontos por vitória, 1 por empate; desempate pelos pontos marcados.</div></div></div>
         <div class="table-scroll"><table class="form prev compact">
           <thead><tr><th>#</th><th>Gestor</th><th class="num">V-E-D</th><th class="num">Pts</th></tr></thead>
           <tbody>${rows.map((x, i) => `<tr class="${x.r.entry === CMP_ENTRY.bruno || x.r.entry === CMP_ENTRY.marco ? 'me-row' : ''}"><td>${i + 1} ${avMv(x.r.rank - (i + 1))}</td><td><b>${AV.d.entries[x.r.entry] ? AV.d.entries[x.r.entry].player : x.r.entry}</b><span class="sub" style="display:block;font-size:12px;color:var(--muted)">${nm(x.r.entry)}${x.now != null ? ` · nesta jornada: ${['derrota', 'empate', '', 'vitória'][x.now]}` : ''}</span></td><td class="num">${x.w}-${x.d}-${x.l}</td><td class="num"><b>${x.pts}</b></td></tr>`).join('')}</tbody>
@@ -11192,7 +11248,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       const inXi = xiIds.has(p.id), cap = p.id === X.cap.id, isNew = seen[p.id] && seen[p.id] !== p.status + '|' + (p.news || '');
       if (p.status !== 'a') {
         const st = {d: 'dúvida', i: 'lesionado', s: 'suspenso', u: 'indisponível', n: 'indisponível'}[p.status] || p.status;
-        add(cap ? 3 : inXi ? (p.status === 'd' ? 2 : 3) : 1, 'Lesões', `${p.name} (${inXi ? 'titular sugerido' : 'suplente'}${cap ? ', capitão' : ''}): ${st}${p.chance != null ? ' ' + p.chance + '%' : ''}${p.news ? ` — ${p.news}` : ''}.`, {pid: p.id, isNew, act: 'subs', actTxt: 'Ver substitutos'});
+        add(cap ? 3 : inXi ? (p.status === 'd' ? 2 : 3) : 1, 'Lesões', `${p.name} (${inXi ? 'titular sugerido' : 'suplente'}${cap ? ', capitão' : ''}): ${st}${p.chance != null ? ' ' + p.chance + '%' : ''}${p.news ? ` — ${newsPt(p.news)}` : ''}.`, {pid: p.id, isNew, act: 'subs', actTxt: 'Ver substitutos'});
       }
       if (inXi && !dlPassed && (PROBABLE_LINEUPS_GW2[0] || {}).when) {
         const ln = lineupNotes(p);
@@ -11275,7 +11331,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       <line x1="${P}" y1="${y(0)}" x2="${W - 10}" y2="${y(0)}" stroke="var(--line)"/><line x1="${P}" y1="${y(0)}" x2="${P}" y2="10" stroke="var(--line)"/>
       ${[0, Math.round(max / 2), Math.round(max)].map(t => `<text x="${x(t)}" y="${H - 12}" font-size="10" text-anchor="${t === Math.round(max) ? 'end' : 'middle'}" fill="var(--muted)">${t}</text><text x="${P - 6}" y="${y(t) + 3}" font-size="10" text-anchor="end" fill="var(--muted)">${t}</text>`).join('')}
       <text x="${(W + P) / 2}" y="${H - 1}" font-size="10.5" text-anchor="middle" fill="var(--muted)">previsto</text>
-      ${done.map(r => `<circle cx="${x(r.ep)}" cy="${y(r.real)}" r="4.5" fill="${r.mgr === 'marco' ? '#E08A00' : 'var(--accent)'}" opacity=".75"><title>${r.n}: previsto ${f1(r.ep)}, real ${r.real}</title></circle>`).join('')}
+      ${done.map(r => `<circle cx="${x(r.ep)}" cy="${y(r.real)}" r="4.5" fill="${r.mgr === 'marco' ? '#0E8F8A' : 'var(--accent)'}" opacity=".75"><title>${r.n}: previsto ${f1(r.ep)}, real ${r.real}</title></circle>`).join('')}
     </svg>`;
   }
   function liveEventPoints(gw) {
@@ -11295,12 +11351,13 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       const E = evalRows(rows);
       if (!E) {
         const gwDate = (FIX_AHEAD[entry.gw] || []).map(f => f.k).sort().slice(-1)[0];
-        return `<section class="card"><h2>J${entry.gw} · ${entry.model.split(' (')[0]}</h2><p class="prose">À espera dos pontos reais${gwDate ? ` (último jogo ${dayTime(gwDate)})` : ''}. Enche-se sozinho na atualização automática seguinte.</p><p class="note">Previsões guardadas: ${rows.length} jogadores dos dois plantéis.</p></section>`;
+        return `<section class="card"><h2>J${entry.gw} · previsão guardada</h2><p class="prose">À espera dos pontos reais${gwDate ? ` (último jogo ${dayTime(gwDate)})` : ''}. Enche-se sozinho na atualização automática seguinte.</p><p class="note">Previsões guardadas: ${rows.length} jogadores dos dois plantéis.</p></section>`;
       }
       const miss = E.done.slice().sort((a, b) => Math.abs(b.real - b.ep) - Math.abs(a.real - a.ep)).slice(0, 6);
       const bmax = Math.max(1, ...E.buckets.map(b => Math.max(b.pred, b.real)));
       return `<section class="card">
-        <div class="card-head"><div><h2>J${entry.gw} · previsto contra real</h2><div class="card-sub">${entry.v88 ? 'Pontos esperados que a app mostrava' : 'Modelo dessa altura'} · ${E.n} jogadores dos dois plantéis (roxo Bruno, laranja Marco)</div></div></div>
+        <div class="card-head"><div><h2>J${entry.gw} · previsto contra real</h2><div class="card-sub">${entry.v88 ? 'Pontos esperados que a app mostrava' : 'Modelo dessa altura'} · ${E.n} jogadores dos dois plantéis (roxo Bruno, verde-azulado Marco)</div></div></div>
+        ${typeof V89_READY !== 'undefined' && V89_READY ? `<p class="prose v89-verd">${v89Verdict(E)}</p>` : ''}
         <div class="kpis" style="margin:6px 0 12px">
           <div class="kpi"><div class="label">Erro médio</div><div class="value">${f1(E.mae)}</div><div class="hint">pts por jogador</div></div>
           <div class="kpi"><div class="label">Tendência</div><div class="value">${sgn(E.bias)}</div><div class="hint">${E.bias < -0.3 ? 'o modelo foi otimista' : E.bias > 0.3 ? 'o modelo foi pessimista' : 'sem desvio claro'}</div></div>
@@ -12104,8 +12161,8 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
         <li><b>Quando: até sábado 19 dez às 11:00.</b><span>A J${GW_META.next} começa às 12:30 (Brentford-Newcastle); o Man City-Hull é às 15:00 e o Liverpool-Tottenham às 17:30. Há Taça da Liga na quarta (City e Liverpool jogam): vê os onzes prováveis antes de confirmar.</span></li>
         <li><b>Transferências: guarda a grátis (ficas com 2 na J${GW_META.next + 1}).</b><span>A app comparou guardar e usar: a melhor troca (Calafiori → Hill) dá ≈+1.9 na J${GW_META.next}, mas contra guardar (e ter 2 grátis na J${GW_META.next + 1}) só ganha ≈+1.75 em cinco jornadas — abaixo dos 2 pts que pedimos para gastar uma grátis. O Calafiori (≈${e(8)} pts esperados) jogou 0, 60 e 70 minutos nas últimas três; o Hill (≈${e(60)}) recebe o Coventry. Se preferires fazê-la, está no cartão roxo como alternativa.</span></li>
         <li><b>Capitão: ${shortName(X.cap.name)} (≈${v53f1(epAt(X.cap, 0))}), vice ${shortName(X.vice.name)} (≈${v53f1(epAt(X.vice, 0))}).</b><span>O Haaland recebe o Hull, o jogo com mais golos esperados da jornada. O City joga a taça na quarta: confirma que ele é titular no sábado.</span></li>
-        <li><b>Onze: banco ${[...X.benchGk, ...X.benchOut].map(p => shortName(p.name)).join(' → ')}.</b><span>O van Hecke falhou a J${GW_META.last} com uma doença (75% na FPL) e fica no banco. Sem chip esta semana: o Free Hit fica para a J18 (ver Chips).</span></li>`;
-      const n = document.getElementById('bruno-todo-note'); if (n) n.textContent = `Deadline: ${GW_META.deadlineLabel} em Lisboa. Guarda a grátis (2 na J${GW_META.next + 1}); nenhum chip esta semana; plano: Free Hit na J18.`; }
+        <li><b>Onze: banco ${[...X.benchGk, ...X.benchOut].map(p => shortName(p.name)).join(' → ')}.</b><span>O van Hecke falhou a J${GW_META.last} com uma doença (75% na FPL) e fica no banco. Sem chip nesta jornada: o Free Hit fica para a J18 (ver Chips).</span></li>`;
+      const n = document.getElementById('bruno-todo-note'); if (n) n.textContent = `Deadline: ${GW_META.deadlineLabel} em Lisboa. Guarda a grátis (2 na J${GW_META.next + 1}); nenhum chip nesta jornada; plano: Free Hit na J18.`; }
   { const P = id => FULL_POOL_BY_ID[id], e = id => v53f1(epAt(P(id), 0)), e5 = id => v53f1(P(id).epH.reduce((a, b) => a + b, 0));
   document.getElementById('transfer-advice').innerHTML = `Tens <b>${FREE_TRANSFERS} transferência grátis</b> para a J${GW_META.next} (na J${GW_META.last} usaste a tua: Doku → Ouattara). Sugestão: <b>guardar</b> — chegas à J${GW_META.next + 1} com 2. A melhor troca, Calafiori → Hill, dá ≈${e(60)} contra ≈${e(8)} na J${GW_META.next} (≈${e5(60)} vs ≈${e5(8)} em cinco jornadas), mas, contando com o que vale ter 2 grátis na J${GW_META.next + 1}, o ganho fica em ≈+1.75 — abaixo dos 2 pts que pedimos para gastar uma grátis. No cartão roxo do Resumo, «Usar ou guardar? Comparar» refaz estas contas com os dados do momento.`; }
   { const H = HISTORY.find(h => h.gw === GW_META.last) || {};
@@ -12131,7 +12188,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     } catch (e) { console.error(e); }
   }
   v53Texts();
-  var APP_VERSION = 'V88';
+  var APP_VERSION = 'V89';
   var TUT = {list: [], i: 0, mode: 'full', active: false, miss: []};
   const tutN = v => +(String(v || '').replace(/\D/g, '')) || 0;
   const tutSleep = ms => new Promise(r => setTimeout(r, ms));
@@ -12161,6 +12218,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     ]},
     {id: 'semana', t: 'Esta jornada', steps: [
       {id: 'simples72', ix: 'semana/resumo', since: 'V72', sel: '#ask-row', t: 'Mais simples', d: () => 'A app ficou mais arrumada: menos separadores, e dentro de cada um uma fila de botões que mostra uma coisa de cada vez. O que é comprido (tabelas jogador a jogador, opiniões dos sites, jornadas antigas) fica fechado, a um toque. Aqui em cima, quatro perguntas levam-te direto ao sítio certo.'},
+      {id: 'simples89', ix: 'semana/resumo', since: 'V89', sel: '#sug-hero', t: 'Mais simples de ler', d: () => 'As notícias da FPL aparecem em português e há um glossário nas Regras e fontes. Depois de um atalho para outro separador, «‹ Voltar» leva-te de volta. No telemóvel, o topo diz quanto falta para o deadline, os separadores ficam todos à vista e a Classificação tem uma linha por gestor.'},
       {id: 'confianca88', ix: 'semana/resumo', since: 'V88', sel: '#sug-hero', t: 'Os mesmos números em todo o lado', d: () => 'Os pontos esperados da tua equipa são agora os mesmos no topo, no Onze, no placar do H2H, no Frente a frente, no Duelo e na Jornada esperada. O cartão da jornada diz quanto falta para o deadline e, com Wildcard ou Free Hit, lista as trocas a fazer. Se os dados frescos não chegarem, aparece um aviso no topo.'},
       {id: 'acabamento87', ix: 'semana/resumo', since: 'V87', sel: '#srch-q, #srch-btn', t: 'Acabamento', d: () => 'Os pontos esperados no topo são agora os mesmos do Onze e do Duelo. Os ícones são desenhados (já não são emojis), os decimais levam sempre ponto, e no telemóvel as tabelas dos jogos e os gráficos da época cabem no ecrã.'},
       {id: 'toque86', ix: 'semana/resumo', since: 'V86', sel: '#srch-q, #srch-btn', t: 'Mais fácil de tocar', d: () => 'Os botões respondem ao toque e os separadores deslizam. O que apaga ou muda coisas (apagar uma experiência, limpar o plano, repor o onze, «Já ativei o chip») pede para manteres o botão carregado cerca de 1 segundo, para não acontecer sem querer. Os botões «Calcular» mostram o progresso e um ✓ no fim. No computador, a pesquisa é uma lupa que se abre quando lhe tocas (ou com a tecla /).'},
@@ -12183,7 +12241,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       {id: 'gestos74', ix: 'semana/resumo', since: 'V74', sel: '.view:not([hidden]) > .subtabs', t: 'Deslizar e puxar', d: () => 'No telemóvel, desliza o dedo para o lado para passar ao separador seguinte (Resumo → Onze → Transferências…). No topo de uma página, puxa para baixo para atualizar os dados — diz há quanto tempo foram atualizados.'},
       {id: 'visual73', ix: 'semana/resumo', since: 'V73', sel: '#topa-btn, #manager-switch', t: 'Visual novo', d: () => 'A app mudou de cara: no telemóvel, o topo é a tua equipa — toca no nome para passar para a outra (vês logo o estado de cada uma nesta jornada). Procurar, avisos e definições ficam nos botões redondos ao lado. O roxo escuro marca o mais importante e o lilás o resto.'},
       {id: 'jogos73', ix: 'semana/resumo', since: 'V73', sel: '#games-card', t: 'Quando jogam os teus', d: () => 'Os jogos da jornada que têm jogadores teus, por ordem: dia, hora, quem joga e as camisolas. O capitão leva (C) e os do banco dizem «banco».'},
-      {id: 'sughero65', ix: 'semana/resumo', since: 'V65', opt: true, sel: '#sug-hero', t: 'A sugestão da semana', d: () => `O cartão roxo no topo é a sugestão da app para a J${GW_META.next}: as trocas (quem sai, quem entra e os pontos esperados de cada um), o capitão, a chip e quanto se ganha. Quando há uma alternativa razoável, aparece por baixo com os mesmos números. Também está no topo das Transferências. Toca num jogador para abrir a ficha. Depois do deadline desaparece.`},
+      {id: 'sughero65', ix: 'semana/resumo', since: 'V65', opt: true, sel: '#sug-hero', t: 'A sugestão da jornada', d: () => `O cartão roxo no topo é a sugestão da app para a J${GW_META.next}: as trocas (quem sai, quem entra e os pontos esperados de cada um), o capitão, a chip e quanto se ganha. Quando há uma alternativa razoável, aparece por baixo com os mesmos números. Também está no topo das Transferências. Toca num jogador para abrir a ficha. Depois do deadline desaparece.`},
       {id: 'guardar66', ix: 'semana/resumo', since: 'V66', opt: true, sel: '#sug-hero .sh-ft', t: 'Usar ou guardar?', d: () => `Nem sempre compensa usar todas as transferências grátis. O botão «Usar ou guardar? Comparar» faz as contas na hora: guardar todas, usar 1 ou usar 2, cada uma com o melhor plano para as jornadas seguintes. Uma troca a mais só é recomendada se render mais de ${FT_RULE} pontos nas 5 jornadas — até lá (empate incluído), guardar dá mais margem.`},
       {id: 'todo', ix: 'semana/resumo', since: 'V37', sel: '#sug-hero, #todo', t: 'O que fazer', d: () => { const m = (SUGGESTED_MOVES[curMgr()] || {}).transfers || []; return `Começa sempre aqui: a troca${m.length ? ` (${m.map(x => `${shortName(FULL_POOL_BY_ID[x.out].name)} → ${shortName(FULL_POOL_BY_ID[x.in].name)}`).join(', ')})` : ''}, o capitão (${tutSafe(() => shortName(tutXi().cap.name), '—')}) e o onze para a J${GW_META.next}.`; }},
       {id: 'noticias61', ix: 'semana/noticias', since: 'V61', sel: '#news-root', t: 'Notícias', d: () => `O que os treinadores disseram, lesões, jogos das seleções e mudanças de calendário desta semana, com a fonte e a data. As que falam do ${curMgr() === 'marco' ? 'plantel do Marco' : 'teu plantel'} ou da troca sugerida aparecem primeiro. Agora há ${tutSafe(() => nwItems(curMgr()).length, 0)}.`},
@@ -12585,7 +12643,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     } else {
       rows.push(`<div class="sh-row"><span class="sh-k">${mv.length === 1 ? 'Troca' : 'Trocas'}</span><span class="sh-v">${mv.length ? shMoves(mv) : '<b>Nenhuma troca</b>'}</span></div>`);
     }
-    rows.push(`<div class="sh-row"><span class="sh-k">Capitão</span><span class="sh-v">${shP(cap)}<span class="sh-fh">vice <b>${shortName(vice.name)}</b> · ${pctR(pAtLeast(cap, 0, 10))} de fazer 10+</span></span></div>`);
+    rows.push(`<div class="sh-row"><span class="sh-k">Capitão</span><span class="sh-v">${shP(cap)}<span class="sh-fh">vice <b>${shortName(vice.name)}</b> · ${pctR(pAtLeast(cap, 0, 10))} de fazer 10 ou mais</span></span></div>`);
     if (!fh) rows.push(`<div class="sh-row"><span class="sh-k">Chip</span><span class="sh-v sh-fh"><b>${cp.chip && !cp.used ? CHIP_NAMES[cp.chip] + ' nesta jornada' : 'Nenhum nesta jornada'}</b>${nextChip ? ` · a seguir: ${nextChip}` : ''}</span></div>`);
     const tot = fh ? `<div class="sh-tot"><span class="sh-big">≈${sgn(v88Gain(mgr))}</span><span class="note">pts na J${GW_META.next} com o ${isWc ? 'Wildcard' : 'Free Hit'}, face a não mexer${isWc ? (() => { let d = 0; HZ.forEach((g, i) => { d += xiValueW(fh, i) - xiValueW(sq, i); }); return ` · ≈${sgn(d)} nas próximas ${HZ.length}`; })() : ''}</span></div>`
       : mv.length ? `<div class="sh-tot"><span class="sh-big">≈${sgn(G.g1)}</span><span class="note">pts na J${GW_META.next} · ≈${sgn(G.g5)} nas próximas ${HZ.length} · ${hits ? `custa −${hits}` : `usa ${mv.length} de ${st.ft} grátis, sem custo`}${save ? ` · guarda ${save}: ficas com ${ftNext} grátis para a J${GW_META.next + 1}` : ''}</span></div>`
@@ -12643,7 +12701,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
           <p>${nwEsc(it.x)}</p>
           <div class="nw-ft"><span class="nw-ps">${it.ids.map(id => { const p = FULL_POOL_BY_ID[id]; return `<button type="button" class="nw-p" data-pid="${id}">${nwEsc(shortName(p.name))} <small>${SHORT(p.team)}</small></button>`; }).join('')}</span>
             ${/^https?:\/\//.test(it.url || '') ? `<a class="nw-src" href="${nwEsc(it.url)}" target="_blank" rel="noopener noreferrer">Fonte: ${nwEsc(it.src)} ↗</a>` : `<span class="nw-src">Fonte: ${nwEsc(it.src)}</span>`}</div>
-        </article>`).join('') : `<p class="note">${L.length ? (F === 'meu' ? 'Nenhuma notícia desta semana fala de jogadores do teu plantel ou da troca sugerida.' : 'Nenhuma notícia neste filtro.') : 'Ainda não há notícias para esta jornada.'}</p>`}</div>
+        </article>`).join('') : `<p class="note">${L.length ? (F === 'meu' ? 'Nenhuma notícia desta jornada fala de jogadores do teu plantel ou da troca sugerida.' : 'Nenhuma notícia neste filtro.') : 'Ainda não há notícias para esta jornada.'}</p>`}</div>
       <p class="note">As notícias vêm de sites e conferências de imprensa e podem mudar até ao deadline (${GW_META.deadlineLabel}). Toca num jogador para abrir a ficha. Os estados oficiais (lesionado, dúvida) e os pontos vêm sempre da FPL.</p>`;
     el.querySelectorAll('[data-nwf]').forEach(b => b.addEventListener('click', () => { NW_F = b.dataset.nwf; renderNews(); const n = el.querySelector(`[data-nwf="${NW_F}"]`); if (n) n.focus(); }));
     // avisos oficiais da FPL no plantel (e em quem entra na troca sugerida)
@@ -12652,7 +12710,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       const inIds = ((SUGGESTED_MOVES[mgr] || {}).transfers || []).map(m => m.in);
       const ps = [...squadOf(mgr).filter(Boolean), ...inIds.map(id => FULL_POOL_BY_ID[id]).filter(Boolean)].filter((p, i, a) => a.indexOf(p) === i && p.status && p.status !== 'a');
       of.innerHTML = `<div class="card-head"><div><h2>Avisos oficiais da FPL</h2><div class="card-sub">${team} · jogadores do plantel (e da troca sugerida) com aviso no site da FPL</div></div></div>
-        ${ps.length ? playerCards(ps, p => ({note: p.news || (STATUS_TXT[p.status] || ['—'])[0]})) : '<p class="note">Nenhum jogador do plantel tem aviso na FPL neste momento.</p>'}`;
+        ${ps.length ? playerCards(ps, p => ({note: newsPt(p.news) || (STATUS_TXT[p.status] || ['—'])[0]})) : '<p class="note">Nenhum jogador do plantel tem aviso na FPL neste momento.</p>'}`;
     }
   }
   // Resumo: uma linha a dizer quantas notícias importantes há
@@ -12660,7 +12718,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     const el = document.getElementById('news-line'); if (!el) return;
     const L = nwItems(curMgr()), rel = L.filter(it => it.rel).length, imp = L.filter(it => (it.imp || 1) >= 3).length;
     el.hidden = !L.length; if (!L.length) return;
-    el.innerHTML = `Notícias da semana: <b>${L.length}</b>${rel ? ` · ${rel} sobre o ${curMgr() === 'marco' ? 'plantel do Marco' : 'teu plantel'}` : ''}${imp ? ` · ${imp} que ${imp === 1 ? 'pode' : 'podem'} mudar a decisão` : ''} — <button type="button" class="linklike" id="news-go">ver notícias</button>`;
+    el.innerHTML = `Notícias da jornada: <b>${L.length}</b>${rel ? ` · ${rel} sobre o ${curMgr() === 'marco' ? 'plantel do Marco' : 'teu plantel'}` : ''}${imp ? ` · ${imp} que ${imp === 1 ? 'pode' : 'podem'} mudar a decisão` : ''} — <button type="button" class="linklike" id="news-go">ver notícias</button>`;
     el.querySelector('#news-go').addEventListener('click', () => showView('semana', 'noticias'));
   }
   var NW_READY = true;
@@ -13852,7 +13910,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       let r = null, txt = '', m = 0, l = 0;
       try { r = av58(p); txt = av58RetTxt(p); } catch (e) {}
       try { if (!txt) { const nt = av58Next(p); if (nt && nt.need === 1) txt = `${av58Cards(p).yc} amarelos: a 1 de ${av58BanTxt(nt.ban)} de castigo`; } } catch (e) {}
-      if (!txt && p.status && p.status !== 'a') txt = p.news || (STATUS_TXT[p.status] || ['Indisponível'])[0];
+      if (!txt && p.status && p.status !== 'a') txt = newsPt(p.news) || (STATUS_TXT[p.status] || ['Indisponível'])[0];
       if (!txt) return;
       try { if (r && r.av && (r.inj || r.sus || r.pend)) { m = r.show.slice(0, 5).reduce((s, g) => s + (1 - (r.av[g] == null ? 1 : r.av[g])), 0); const b = AVAIL_PRED.p[p.id]; if (b && b.f) l = HZ.reduce((s, g, k) => s + Math.max(0, (b.f[k] || 0) - epAt(p, k)), 0); } } catch (e) {}
       miss += m; lost += l; out.push({p, txt, miss: m, lost: l});
@@ -14412,10 +14470,10 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
           <p class="note">É só uma comparação: nada disto foi feito na tua equipa. Para chegar aqui precisavas de ${ins.length} transferência${ins.length === 1 ? '' : 's'}.</p>` : `<p class="note">Tem os mesmos 15 jogadores da tua equipa real${T.L.cap !== R.L.cap ? `, mas com ${shortName(T.L.cap.name)} de capitão em vez de ${shortName(R.L.cap.name)}` : ''}.</p>`}
       </section>
       <div class="grid-2">
-        <section class="card"><h2>Diferenciais <span class="note">(${E.diffs.length})</span></h2><div class="card-sub">Titulares que quase ninguém na liga tem a jogar (EO abaixo de 15%): se pontuarem, ganhas terreno a quase todos</div>
-          ${E.diffs.length ? playerCards(E.diffs.slice(0, 5).map(d => d.p), (p, i) => ({acts: false, note: `EO na liga ${labPct(E.diffs[i].e.eo)} · ${Math.round(E.diffs[i].e.own * E.diffs[i].e.n)} de ${E.diffs[i].e.n} têm-no`})) : '<p class="note">Nenhum: todos os titulares são comuns na liga.</p>'}</section>
-        <section class="card"><h2>Ameaças <span class="note">(${E.threats.length})</span></h2><div class="card-sub">Jogadores que muitos rivais têm a jogar (EO de 30% ou mais) e esta equipa não: se pontuarem, perdes terreno</div>
-          ${E.threats.length ? playerCards(E.threats.slice(0, 5).map(d => d.p), (p, i) => ({acts: false, note: `EO na liga ${labPct(E.threats[i].e.eo)} · ${H && [...H.L.s, ...H.L.b].includes(p.id) ? 'o teu adversário do H2H tem-no' : 'fora desta equipa'}`})) : '<p class="note">Nenhuma: tens todos os jogadores populares da liga.</p>'}</section>
+        <section class="card"><h2>Diferenciais <span class="note">(${E.diffs.length})</span></h2><div class="card-sub">Titulares que quase ninguém na liga tem a jogar (posse efetiva abaixo de 15%): se pontuarem, ganhas terreno a quase todos</div>
+          ${E.diffs.length ? playerCards(E.diffs.slice(0, 5).map(d => d.p), (p, i) => ({acts: false, note: `posse efetiva na liga ${labPct(E.diffs[i].e.eo)} · ${Math.round(E.diffs[i].e.own * E.diffs[i].e.n)} de ${E.diffs[i].e.n} têm-no`})) : '<p class="note">Nenhum: todos os titulares são comuns na liga.</p>'}</section>
+        <section class="card"><h2>Ameaças <span class="note">(${E.threats.length})</span></h2><div class="card-sub">Jogadores que muitos rivais têm a jogar (posse efetiva de 30% ou mais) e esta equipa não: se pontuarem, perdes terreno</div>
+          ${E.threats.length ? playerCards(E.threats.slice(0, 5).map(d => d.p), (p, i) => ({acts: false, note: `posse efetiva na liga ${labPct(E.threats[i].e.eo)} · ${H && [...H.L.s, ...H.L.b].includes(p.id) ? 'o teu adversário do H2H tem-no' : 'fora desta equipa'}`})) : '<p class="note">Nenhuma: tens todos os jogadores populares da liga.</p>'}</section>
       </div>
       <section class="card"><h2>Lesões e castigos previstos</h2><div class="card-sub">${A.list.length ? `${A.list.length} jogador${A.list.length === 1 ? '' : 'es'} com aviso${A.miss >= 0.05 ? ` · devem falhar ≈${f1(A.miss)} jogos nas próximas 5 jornadas${A.lost >= 0.05 ? `, ≈${f1(A.lost)} pts esperados a menos` : ''}` : ''} · são probabilidades, não certezas` : 'Nos 15 desta equipa'}</div>
         ${A.list.length ? playerCards(A.list.map(a => a.p), (p, i) => ({acts: false, note: A.list[i].txt})) : '<p class="note">Nenhum dos 15 tem lesão, dúvida ou castigo à vista.</p>'}</section>`;
@@ -14871,7 +14929,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     // a época
     h += `<section class="card"><div class="card-head"><div><h2>O duelo na época</h2><div class="card-sub">Pontos de cada jornada, menos hits. Bruno ${S.w.bruno} · Marco ${S.w.marco}${S.w.empate ? ` · ${S.w.empate} empate${S.w.empate > 1 ? 's' : ''}` : ''} · total ${S.totB}-${S.totM}</div></div></div>
       <div class="duel-strip">${S.R.map(r => `<span class="ds ${r.b > r.m ? 'b' : r.m > r.b ? 'm' : 'e'}${r.live ? ' live' : ''}" title="J${r.g}: Bruno ${r.b} - ${r.m} Marco"><i>J${r.g}</i>${r.b}-${r.m}</span>`).join('')}</div>
-      <p class="note">Azul: ganhou o Bruno · laranja: ganhou o Marco · cinzento: empate.</p></section>`;
+      <p class="note">Roxo: ganhou o Bruno · verde-azulado: ganhou o Marco · cinzento: empate.</p></section>`;
     root.innerHTML = h;
   }
   function duelRefresh() {
@@ -15308,7 +15366,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
     steps.push(capC ? {ok: true, t: `Capitão ${v74Nm(capC)}${capC.id !== S.cap.id ? ` <small>(app: ${v74Nm(S.cap)})</small>` : ''}`} : {ok: false, t: 'Capitão por confirmar'});
     steps.push(chipName ? (cf.chip === S.cp.chip ? {ok: true, t: `${chipName} ativado`} : {ok: false, t: `${chipName} por ativar`}) : {ok: true, t: 'Sem chip'});
     const nOk = steps.filter(s => s.ok).length;
-    const prog = `<div class="v74-prog" role="group" aria-label="Esta jornada: ${nOk} de ${steps.length} feitos"><div class="v74-bar"><i style="width:${Math.round(nOk / steps.length * 100)}%"></i></div>
+    const prog = `<div class="v74-prog" role="group" aria-label="Esta jornada: ${nOk} de ${steps.length} feitos"><div class="v89-pl">${nOk === steps.length ? `<b>Pronto ✓</b> está tudo feito para a J${g}` : `<b>${nOk} de ${steps.length}</b> feitos`}</div><div class="v74-bar"><i style="width:${Math.round(nOk / steps.length * 100)}%"></i></div>
       <div class="v74-steps">${steps.map(s => `<span class="v74-st${s.ok ? ' ok' : ''}"><b aria-hidden="true">${s.ok ? '✓' : '○'}</b>${s.t}</span>`).join('')}</div></div>`;
     const old = el.querySelector('.v74-prog'); if (old) old.remove();
     const h2 = el.querySelector('h2'); if (h2) h2.insertAdjacentHTML('afterend', prog);
@@ -15385,7 +15443,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
         <div><span class="l">Pts na época</span><b>${p.total}</b><span class="c">${(p.own || 0).toFixed(1)}% na FPL</span></div>
       </div>
       ${(p.status && p.status !== 'a') || mine ? `<div class="v74-ps-tags">${p.status && p.status !== 'a' ? `<span class="status-chip ${stCls}">${stTxt}${p.status === 'd' && p.chance != null ? ' ' + p.chance + '%' : ''}</span>` : ''}${mine ? `<span class="status-chip insquad">No ${m === 'marco' ? 'plantel do Marco' : 'teu plantel'}</span>` : ''}${isCap ? '<span class="status-chip watch">O teu capitão</span>' : ''}</div>` : ''}
-      ${p.news ? `<p class="note" style="margin:0">${nwEsc(p.news)}</p>` : ''}
+      ${p.news ? `<p class="note" style="margin:0">${nwEsc(newsPt(p.news))}</p>` : ''}
       <div class="v74-ps-a">
         ${mine ? `<button type="button" class="btn" data-act="subs" data-id="${id}">Trocar</button>` : `<button type="button" class="btn" data-act="plan" data-id="${id}">Pôr no plano</button>`}
         ${mine && open ? `<button type="button" class="btn${isCap ? ' on' : ''}" data-v74cap="${id}" aria-pressed="${isCap}">${isCap ? '✓ Capitão' : 'Capitão'}</button>` : ''}
@@ -15959,7 +16017,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
       <p class="note v78-n">Números no campo = pontos de cada um na J${A.g}${A.live ? ' (ao vivo)' : ''}, o capitão já a ${A.chip === '3xc' ? 'triplicar' : 'dobrar'}.</p>`;
     let p1 = '';
     if (N) {
-      const trList = N.R.length ? N.R.map((t, i) => `<li><span data-pid="${t.out.id}">${nwEsc(shortName(t.out.name))}</span> → <b data-pid="${t.inn.id}">${nwEsc(shortName(t.inn.name))}</b>${t.p != null ? ` <span class="v78-p">${v78Pct(t.p)}</span>` : i === 0 ? ` <span class="note">(${t.rank}.º mais comprado da semana)</span>` : ''}</li>`).join('') : '<li class="note">Sem troca provável.</li>';
+      const trList = N.R.length ? N.R.map((t, i) => `<li><span data-pid="${t.out.id}">${nwEsc(shortName(t.out.name))}</span> → <b data-pid="${t.inn.id}">${nwEsc(shortName(t.inn.name))}</b>${t.p != null ? ` <span class="v78-p">${v78Pct(t.p)}</span>` : i === 0 ? ` <span class="note">(${t.rank}.º mais comprado da jornada)</span>` : ''}</li>`).join('') : '<li class="note">Sem troca provável.</li>';
       const capList = N.caps.map(c => `<span><b data-pid="${c.cap.id}">${nwEsc(shortName(c.cap.name))}</b> <span class="v78-p">${v78Pct(c.w)}</span></span>`).join('');
       const chipLine = N.left.length ? N.left.map(c => { const R = N.radar && N.radar[c]; return `<span><b>${CHIP_PT[c]}</b>${R && R.peak ? ` · mais provável na J${R.peak} (${v78Pct((R.p || {})[R.peak] || 0)})` : ''}</span>`; }).join('') : '<span>Já usou as 4 da 1.ª metade.</span>';
       p1 = passed ? `<p class="v78-line"><span>O deadline da J${GW_META.next} já passou: vê o separador ao lado. A previsão da jornada seguinte aparece quando a app for atualizada.</span></p>` : `
@@ -15970,7 +16028,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
         <div class="v78-line"><span class="v78-k">Capitão provável</span><span class="v78-caps">${capList}</span></div>
         <div class="v78-line"><span class="v78-k">Chips por usar até à J19</span><span class="v78-caps">${chipLine}</span></div>
         ${N.labels.length ? `<div class="v78-line"><span class="v78-k">Como costuma jogar</span><span class="v78-tags">${N.labels.map(t => `<span>${nwEsc(t)}</span>`).join('')}</span></div>` : ''}
-        <p class="note v78-n">${N.src === 'modelo' ? 'Previsão do modelo dos rivais (histórico de cada gestor, o mercado da semana e o calendário).' : 'Previsão pelas regras da app (o mais comprado da semana que lhe cabe; capitão pelo histórico dele).'} Previsões, não certezas: no teste das J2-J6 a troca mais provável acertou ${RIVF_HIT.in1}% das vezes (${RIVF_HIT.in3}% numa das 3) e o capitão ${RIVF_HIT.cap}%. A contorno: quem entra.</p>`;
+        <p class="note v78-n">${N.src === 'modelo' ? 'Previsão do modelo dos rivais (histórico de cada gestor, o mercado da jornada e o calendário).' : 'Previsão pelas regras da app (o mais comprado da jornada que lhe cabe; capitão pelo histórico dele).'} Previsões, não certezas: no teste das J2-J6 a troca mais provável acertou ${RIVF_HIT.in1}% das vezes (${RIVF_HIT.in3}% numa das 3) e o capitão ${RIVF_HIT.cap}%. A contorno: quem entra.</p>`;
     }
     return `<div class="v74-grab" aria-hidden="true"></div>
       <div class="v78-h"><span class="v78-rk">${A.row.rank || '—'}.º</span><div><h2 id="v78-t">${nwEsc(L.m)}${mine ? ' <span class="tag mine">tu</span>' : ''}</h2>
@@ -16899,6 +16957,190 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 19 Dez, 12:30", "h": 4, "a": 17, "h
   try { if (typeof DUELO_READY !== 'undefined' && DUELO_READY) duelRefresh(); } catch (e) { console.error(e); }
   try { renderPredictions('bruno'); renderPredictions('marco'); } catch (e) { console.error(e); }
   v88LoadAdvice();
+  // ===================================================================
+  // V89 (17 dez 2026): simplificar e linguagem (/impeccable critique, parte 2 de 4).
+  // Notícias oficiais da FPL em português, glossário num só sítio, verde-azulado só para o Marco, «Voltar» depois
+  // de um atalho, o cartão da jornada mais curto, a contagem também no topo do telemóvel, a resposta das chips e
+  // do Acerto em primeiro lugar, listas compactas (Classificação, Pesquisa, avisos do Resumo).
+  // ===================================================================
+  var V89 = {from: null};
+  // ---------- notícias oficiais da FPL (inglês) → português ----------
+  function v89Inj() { return v89Inj.d || (v89Inj.d = {
+    'knee injury': 'Lesão no joelho', 'hamstring injury': 'Lesão na parte de trás da coxa', 'unspecified injury': 'Lesão',
+    'ankle injury': 'Lesão no tornozelo', 'illness': 'Doença', 'thigh injury': 'Lesão na coxa', 'hip injury': 'Lesão na anca',
+    'achilles injury': 'Lesão no tendão de Aquiles', 'muscular injury': 'Lesão muscular', 'calf injury': 'Lesão na barriga da perna',
+    'foot injury': 'Lesão no pé', 'knock': 'Pancada', 'concussion': 'Concussão', 'back injury': 'Lesão nas costas',
+    'lack of match fitness': 'Falta de ritmo de jogo', 'groin injury': 'Lesão na virilha', 'shoulder injury': 'Lesão no ombro',
+    'suspended': 'Castigado', 'personal reasons': 'Motivos pessoais', 'ineligible to face parent club': 'Não pode jogar contra o clube dono do passe',
+    'toe injury': 'Lesão num dedo do pé', 'head injury': 'Lesão na cabeça', 'wrist injury': 'Lesão no pulso', 'hand injury': 'Lesão na mão',
+    'chest injury': 'Lesão no peito', 'elbow injury': 'Lesão no cotovelo', 'neck injury': 'Lesão no pescoço', 'leg injury': 'Lesão na perna',
+    'abdominal injury': 'Lesão abdominal', 'rib injury': 'Lesão nas costelas', 'facial injury': 'Lesão na cara', 'broken leg': 'Perna partida',
+    'broken foot': 'Pé partido', 'broken arm': 'Braço partido', 'cruciate ligament injury': 'Rotura de ligamentos cruzados', 'heel injury': 'Lesão no calcanhar',
+    'quad injury': 'Lesão no quadríceps', 'adductor injury': 'Lesão nos adutores', 'red card': 'Expulso', 'international duty': 'Ao serviço da seleção',
+    'loan': 'Emprestado', 'on loan': 'Emprestado', 'transferred': 'Transferido', 'left the club': 'Saiu do clube',
+  }); }
+  function v89Mes() { return {jan: 'jan', feb: 'fev', mar: 'mar', apr: 'abr', may: 'mai', jun: 'jun', jul: 'jul', aug: 'ago', sep: 'set', oct: 'out', nov: 'nov', dec: 'dez', january: 'jan'}; }
+  function v89Dt(d, m) { return `${+d} ${v89Mes()[String(m).toLowerCase().slice(0, 3)] || m}`; }
+  function newsPt(s) {
+    if (!s) return s || '';
+    const t = String(s).trim(); let m;
+    if ((m = t.match(/^Has joined (.+?) on loan(?: for the rest of the season| until (\w+))?\.?$/i))) return `Emprestado (${m[1]})${m[2] ? ' até ' + (v89Mes()[m[2].toLowerCase().slice(0, 3)] || m[2]) : ' até ao fim da época'}`;
+    if ((m = t.match(/^Has joined (.+?) permanently\.?$/i))) return `Transferido em definitivo (${m[1]})`;
+    if ((m = t.match(/^Has joined (.+?)\.?$/i))) return `Saiu para o clube ${m[1]}`;
+    if (/has (departed|left) the club/i.test(t)) return 'Saiu do clube';
+    if (/not included in (the )?squad/i.test(t)) return 'Fora da lista de inscritos';
+    if ((m = t.match(/^Suspended until (\d+) (\w+)/i))) return `Castigado até ${v89Dt(m[1], m[2])}`;
+    const i = t.search(/\s+-\s+/), a = i >= 0 ? t.slice(0, i) : t, b = i >= 0 ? t.slice(i).replace(/^\s+-\s+/, '') : '';
+    const A = v89Inj()[a.toLowerCase()] || a;
+    let B = b;
+    if ((m = b.match(/^(\d+)% chance of playing/i))) B = `${m[1]}% de jogar`;
+    else if (/^unknown return date/i.test(b)) B = 'sem data de regresso';
+    else if ((m = b.match(/^Expected back (\d+) (\w+)/i))) B = `deve voltar a ${v89Dt(m[1], m[2])}`;
+    else if ((m = b.match(/^Suspended until (\d+) (\w+)/i))) B = `castigado até ${v89Dt(m[1], m[2])}`;
+    return B ? `${A} — ${B}` : A;
+  }
+
+  // ---------- glossário: um cartão nas Regras e fontes com todas as palavras difíceis ----------
+  Object.assign(GLOSS, {
+    hit: ['Hit (−4)', 'Cada transferência a mais do que as grátis custa 4 pontos, descontados no total da jornada.'],
+    dez: ['10+ pts', 'A probabilidade de o jogador fazer 10 pontos ou mais nessa jornada — uma boa jornada de capitão.'],
+    ticker: ['Dificuldade dos jogos', 'Tabelas de dificuldade (xgstat e OddAlerts) que dão a cada jogo uma nota de 1 (fácil) a 5 (difícil), em casa e fora.'],
+    cf: ['(C) e (F)', '(C) = joga em casa; (F) = joga fora.'],
+    posse: ['Posse', '% de todos os jogadores da FPL que têm o jogador no plantel. «Liga» = o mesmo, só nas 20 equipas da tua liga.'],
+    dupla: ['Dupla e branca', 'Dupla = a equipa joga duas vezes na mesma jornada (os jogadores somam os dois jogos). Branca = não joga nessa jornada.'],
+  });
+  function v89Gloss() {
+    const sv = document.querySelector('.view[data-view="avancado"] .subview[data-sub="regras"], [data-part="avancado/regras"] > .subview');
+    if (!sv || document.getElementById('v89-gloss')) return;
+    const keys = Object.keys(GLOSS).sort((a, b) => GLOSS[a][0].localeCompare(GLOSS[b][0], 'pt'));
+    sv.insertAdjacentHTML('afterbegin', `<section class="card" id="v89-gloss"><h2>Glossário</h2><div class="card-sub">As palavras e siglas da app, explicadas. Também aparecem nos botões «?» ao lado de cada uma.</div>
+      <dl class="v89-dl">${keys.map(k => `<div><dt>${GLOSS[k][0]}</dt><dd>${GLOSS[k][1]}</dd></div>`).join('')}</dl></section>`);
+  }
+  try { const R = APP_INDEX.find(x => x.v === 'avancado' && x.s === 'regras'); if (R) (R.syn = R.syn || []).push('glossário', 'glossario', 'siglas', 'o que quer dizer', 'palavras'); } catch (e) {}
+
+  // ---------- Frente a frente: as cores dos dois são as de cada um; um rival fica em cinzento ----------
+  var v89V76 = v76Render;
+  v76Render = function () {
+    v89V76();
+    const el = document.getElementById('v76-cf'); if (!el || el.hidden) return;
+    const m = curMgr(), oe = +((document.getElementById('v76-sel') || {}).value || 0), other = m === 'bruno' ? 'marco' : 'bruno';
+    const col = k => (k === 'marco' ? '#0E8F8A' : '#5B2C83');
+    el.style.setProperty('--duel-b', col(m));
+    el.style.setProperty('--duel-m', oe === CMP_ENTRY[other] ? col(other) : 'var(--ink-2)');
+    const sides = el.querySelectorAll('.dp-side');
+    if (sides[0]) { sides[0].classList.remove('bruno', 'marco'); sides[0].classList.add(m); }
+    if (sides[1]) { sides[1].classList.remove('bruno', 'marco', 'rival'); sides[1].classList.add(oe === CMP_ENTRY[other] ? other : 'rival'); }
+  };
+
+  // ---------- «Voltar» depois de um atalho que muda de separador ----------
+  function v89Here() {
+    const v = document.querySelector('.view[data-view]:not([hidden])'); if (!v) return null;
+    const t = v.querySelector(':scope > .subtabs .subtab[aria-selected="true"]');
+    return {v: v.dataset.view, s: t ? t.dataset.sub : '', n: t ? t.textContent.replace(/\s+\d+$/, '').trim() : (v.dataset.title || ''), y: window.scrollY};
+  }
+  function v89BackClear() { const b = document.getElementById('v89-back'); if (b) b.remove(); }
+  document.addEventListener('click', ev => {
+    const go = ev.target.closest('[data-goto], [data-v74go], [data-v79go], [data-go], [data-act="cmp"], [data-act="plan"]');
+    if (go && !go.closest('.nav, .mnav, .subtabs, #v89-back, .tour, .tut')) {
+      const from = v89Here();
+      setTimeout(() => {
+        const to = v89Here(); if (!from || !to || (to.v === from.v && to.s === from.s)) return;
+        v89BackClear(); V89.from = from;
+        const view = document.querySelector(`.view[data-view="${to.v}"]`); if (!view) return;
+        const bar = view.querySelector(':scope > .subtabs');
+        const html = `<button type="button" class="v89-back linklike" id="v89-back">‹ Voltar a ${nwEsc(from.n || 'onde estavas')}</button>`;
+        if (bar) bar.insertAdjacentHTML('beforebegin', html); else view.insertAdjacentHTML('afterbegin', html);
+      }, 0);
+      return;
+    }
+    if (ev.target.closest('#v89-back')) { const f = V89.from; v89BackClear(); if (f) { showView(f.v, f.s); setTimeout(() => window.scrollTo(0, f.y), 50); } return; }
+    if (ev.target.closest('.nav-item, .mnav-btn, .subtab')) v89BackClear();
+  }, true);
+
+  // ---------- cartão da jornada: a alternativa numa linha (a explicação completa fica nas Transferências) ----------
+  function v89Alt() {
+    const mgr = curMgr(), M = SUGGESTED_MOVES[mgr] || {};
+    document.querySelectorAll('.sug-hero').forEach(hero => {
+      const alt = hero.querySelector('.sh-alt'), price = hero.querySelector('.v77-price');
+      if (alt && !alt.dataset.v89 && M.alt && (M.alt.transfers || []).length) {
+        const sq = squadOf(mgr).filter(Boolean), A = shGain(sq, M.alt.transfers);
+        const mv = M.alt.transfers.map(x => `${shortName(FULL_POOL_BY_ID[x.out].name)} → ${shortName(FULL_POOL_BY_ID[x.in].name)}`).join(' e ');
+        alt.dataset.v89 = '1';
+        alt.innerHTML = `Alternativa: <b>${mv}</b> — ≈${sgn(A.g1)} na J${GW_META.next} · ≈${sgn(A.g5)} em ${HZ.length} jornadas. <button type="button" class="linklike" data-goto="semana" data-goto-sub="transferencias">Porquê ›</button>`;
+        alt.querySelector('[data-goto]').addEventListener('click', () => showView('semana', 'transferencias'));
+      }
+      // o aviso de preço é sobre quem entra na alternativa: fica junto dela
+      if (alt && price && !((M.transfers || []).length) && !price.dataset.v89) { price.dataset.v89 = '1'; alt.appendChild(price); price.classList.add('v89-in-alt'); }
+    });
+  }
+  var v89RSH = renderSugHero;
+  renderSugHero = function () { v89RSH(); try { v89Alt(); } catch (e) { console.error(e); } };
+
+  // ---------- topo do telemóvel: quanto falta para o deadline ----------
+  function v89TopDl() {
+    const sub = document.getElementById('topa-sub'); if (!sub) return;
+    const L = typeof v88Left === 'function' ? v88Left() : null;
+    let s = sub.querySelector('.v89-tdl');
+    if (!L) { if (s) s.remove(); return; }
+    if (!s) {
+      const t = sub.firstChild; if (t && t.nodeType === 3) t.textContent = t.textContent.replace('.º na liga', '.º');   // cabe numa linha
+      sub.insertAdjacentHTML('beforeend', ' · <span class="v89-tdl"></span>'); s = sub.querySelector('.v89-tdl');
+    }
+    s.textContent = 'fecha ' + L.txt.replace(/^faltam /, ''); s.classList.toggle('urg', L.urg);
+  }
+  try { const sub = document.getElementById('topa-sub'); if (sub) new MutationObserver(() => { if (!sub.querySelector('.v89-tdl')) v89TopDl(); }).observe(sub, {childList: true}); } catch (e) {}
+  setInterval(v89TopDl, 30000);
+
+  // ---------- Chips: a resposta primeiro ----------
+  function v89Chips() {
+    const part = document.querySelector('[data-part="semana/chips"]'); if (!part) return;
+    const sv = part.querySelector(':scope > .subview') || part; let el = document.getElementById('v89-chipv');
+    if (!el) { sv.insertAdjacentHTML('afterbegin', '<section class="card v89-chipv" id="v89-chipv"></section>'); el = document.getElementById('v89-chipv'); }
+    const mgr = curMgr(), P = typeof chipPlanFor === 'function' ? chipPlanFor(mgr) : CHIP_PLAN, g = GW_META.next, cp = P[g] || {};
+    const now = cp.chip && !cp.used ? CHIP_NAMES[cp.chip] : null;
+    const nx = Object.keys(P).map(Number).sort((a, b) => a - b).find(k => k > g && P[k].chip && !P[k].used);
+    el.innerHTML = `<div class="v89-cv-k">Na J${g}</div><div class="v89-cv-v">${now ? `Usa o <b>${now}</b>` : '<b>Sem chip</b>'}</div>
+      <p class="note">${nx ? `A seguir: ${CHIP_NAMES[P[nx].chip]} na J${nx}.` : 'Sem mais chips planeados para já.'} O porquê e o plano completo estão abaixo.</p>`;
+  }
+
+  // ---------- Pesquisa: lista compacta (sem os jogos e a forma em cada cartão) ----------
+  var V89_CMPK = 'fpl-v89-compacta';
+  function v89PlCompact() {
+    const body = document.getElementById('pl-body'); if (!body) return;
+    let on = lsGet(V89_CMPK); if (on == null) on = window.innerWidth < 700;
+    body.classList.toggle('v89-cmp', !!on);
+    const head = document.querySelector('#pl-count'); if (!head) return;
+    let b = document.getElementById('v89-plc');
+    if (!b) { head.closest('.card-head').insertAdjacentHTML('beforeend', '<button type="button" class="btn small" id="v89-plc"></button>'); b = document.getElementById('v89-plc'); b.addEventListener('click', () => { lsSet(V89_CMPK, !body.classList.contains('v89-cmp')); v89PlCompact(); }); }
+    b.textContent = on ? 'Ver os jogos de cada um' : 'Lista compacta';
+    b.setAttribute('aria-pressed', String(!on));
+  }
+
+  // ---------- Resumo: avisos só com o texto (os cartões dos jogadores aparecem em «Ver todos os avisos») ----------
+  document.addEventListener('click', ev => { const b = ev.target.closest('#alerts .v72-more'); if (b) { const a = document.getElementById('alerts'); if (a) a.classList.add('v89-all'); } }, true);
+
+  // ---------- Acerto: uma frase antes dos números ----------
+  function v89Verdict(E) {
+    const b = E.bias < -0.3 ? 'esperou demasiado' : E.bias > 0.3 ? 'esperou pouco' : 'não puxou para nenhum lado';
+    const c = E.corr >= 0.5 ? 'ordenou bem quem ia fazer mais pontos' : E.corr >= 0.3 ? 'ordenou razoavelmente quem ia fazer mais pontos' : 'ordenou mal quem ia fazer mais pontos';
+    return `<b>Em resumo:</b> a app falhou em média ${f1(E.mae)} pts por jogador, ${b}, acertou a 2 pts ou menos em ${Math.round(E.within2 * 100)}% dos jogadores e ${c}.`;
+  }
+
+  function v89Refresh() {
+    try { v89Gloss(); } catch (e) { console.error(e); }
+    try { v89Chips(); } catch (e) { console.error(e); }
+    try { v89PlCompact(); } catch (e) { console.error(e); }
+    try { v89TopDl(); } catch (e) { console.error(e); }
+    try { v89Alt(); } catch (e) { console.error(e); }
+  }
+  var v89RFM = refreshForManager;
+  refreshForManager = function () { const x = v89RFM.apply(this, arguments); v89Refresh(); return x; };
+  var V89_READY = true;
+  try { renderAlerts(); } catch (e) { console.error(e); }
+  try { renderModelEval(); } catch (e) { console.error(e); }
+  try { renderSugHero(); } catch (e) { console.error(e); }
+  v89Refresh();
+  window.addEventListener('load', () => setTimeout(v89Refresh, 0));
   // ===== Navegação: menu lateral (áreas) + sub-abas (temas dentro de cada área) =====
   const views = [...document.querySelectorAll('.view[data-view]')];
   const viewNames = views.map(v => v.dataset.view);
