@@ -349,7 +349,7 @@
    "researched": "2026-12-15"
   }
  },
- "updated": "2026-12-15T10:54:35Z",
+ "updated": "2026-12-18T09:06:28Z",
  "players": {
   "12": {
    "name": "Saka",
@@ -497,18 +497,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.5,
-    "max": 217.4,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 73.9,
+    "max": 221.8,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
     "J17": 0.0,
-    "J18": 0.02,
-    "J19": 0.04,
-    "J20": 0.06,
-    "J21": 0.15
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.04,
+    "J21": 0.12
    },
    "likely_return": null,
    "likely_return_p": null
@@ -571,18 +571,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 64.1,
-    "max": 192.2,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 65.5,
+    "max": 196.6,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.03,
-    "J19": 0.05,
-    "J20": 0.08,
-    "J21": 0.2
+    "J17": 0.0,
+    "J18": 0.01,
+    "J19": 0.03,
+    "J20": 0.05,
+    "J21": 0.16
    },
    "likely_return": null,
    "likely_return_p": null
@@ -601,21 +601,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 26.5,
-    "max": 79.5,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 28.0,
+    "max": 83.9,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.1,
-    "J18": 0.21,
-    "J19": 0.29,
-    "J20": 0.37,
-    "J21": 0.59
+    "J17": 0.03,
+    "J18": 0.12,
+    "J19": 0.19,
+    "J20": 0.27,
+    "J21": 0.52
    },
    "likely_return": "J21",
-   "likely_return_p": 0.59
+   "likely_return_p": 0.52
   },
   "573": {
    "name": "Sanchez",
@@ -631,21 +631,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 19.8,
-    "max": 59.3,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 21.2,
+    "max": 63.7,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.18,
-    "J18": 0.34,
-    "J19": 0.43,
-    "J20": 0.51,
-    "J21": 0.72
+    "J17": 0.06,
+    "J18": 0.21,
+    "J19": 0.31,
+    "J20": 0.4,
+    "J21": 0.65
    },
-   "likely_return": "J20",
-   "likely_return_p": 0.51
+   "likely_return": "J21",
+   "likely_return_p": 0.65
   },
   "84": {
    "name": "Collins",
@@ -667,15 +667,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.43,
-    "J17": 0.89,
-    "J18": 0.95,
-    "J19": 0.97,
-    "J20": 0.98,
+    "J16": 0.04,
+    "J17": 0.82,
+    "J18": 0.91,
+    "J19": 0.94,
+    "J20": 0.96,
     "J21": 0.99
    },
    "likely_return": "J17",
-   "likely_return_p": 0.89
+   "likely_return_p": 0.82
   },
   "87": {
    "name": "Ajer",
@@ -721,21 +721,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 24.4,
-    "max": 73.2,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 25.8,
+    "max": 77.5,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.12,
-    "J18": 0.25,
-    "J19": 0.33,
-    "J20": 0.41,
-    "J21": 0.65
+    "J17": 0.03,
+    "J18": 0.14,
+    "J19": 0.22,
+    "J20": 0.31,
+    "J21": 0.58
    },
    "likely_return": "J21",
-   "likely_return_p": 0.65
+   "likely_return_p": 0.58
   },
   "90": {
    "name": "Hickey",
@@ -757,15 +757,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.43,
-    "J17": 0.89,
-    "J18": 0.95,
-    "J19": 0.97,
-    "J20": 0.98,
+    "J16": 0.04,
+    "J17": 0.82,
+    "J18": 0.91,
+    "J19": 0.94,
+    "J20": 0.96,
     "J21": 0.99
    },
    "likely_return": "J17",
-   "likely_return_p": 0.89
+   "likely_return_p": 0.82
   },
   "93": {
    "name": "Schuster",
@@ -787,15 +787,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.52,
-    "J17": 0.86,
-    "J18": 0.92,
-    "J19": 0.94,
-    "J20": 0.96,
-    "J21": 0.99
+    "J16": 0.03,
+    "J17": 0.72,
+    "J18": 0.84,
+    "J19": 0.88,
+    "J20": 0.92,
+    "J21": 0.97
    },
-   "likely_return": "J16",
-   "likely_return_p": 0.52
+   "likely_return": "J17",
+   "likely_return_p": 0.72
   },
   "102": {
    "name": "Yarmoliuk",
@@ -877,15 +877,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.43,
-    "J17": 0.89,
-    "J18": 0.95,
-    "J19": 0.97,
-    "J20": 0.98,
+    "J16": 0.04,
+    "J17": 0.82,
+    "J18": 0.91,
+    "J19": 0.94,
+    "J20": 0.96,
     "J21": 0.99
    },
    "likely_return": "J17",
-   "likely_return_p": 0.89
+   "likely_return_p": 0.82
   },
   "116": {
    "name": "Dunk",
@@ -907,15 +907,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.27,
-    "J17": 0.5,
-    "J18": 0.58,
-    "J19": 0.66,
-    "J20": 0.71,
-    "J21": 0.83
+    "J16": 0.08,
+    "J17": 0.38,
+    "J18": 0.48,
+    "J19": 0.57,
+    "J20": 0.64,
+    "J21": 0.79
    },
-   "likely_return": "J17",
-   "likely_return_p": 0.5
+   "likely_return": "J19",
+   "likely_return_p": 0.57
   },
   "121": {
    "name": "Mitoma",
@@ -931,18 +931,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 71.8,
-    "max": 215.5,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 73.3,
+    "max": 219.9,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.02,
-    "J19": 0.04,
-    "J20": 0.06,
-    "J21": 0.18
+    "J17": 0.0,
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.04,
+    "J21": 0.14
    },
    "likely_return": null,
    "likely_return_p": null
@@ -961,18 +961,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 48.0,
-    "max": 143.9,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 49.4,
+    "max": 148.3,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.02,
-    "J18": 0.05,
-    "J19": 0.1,
-    "J20": 0.14,
-    "J21": 0.33
+    "J17": 0.0,
+    "J18": 0.02,
+    "J19": 0.05,
+    "J20": 0.09,
+    "J21": 0.28
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1021,18 +1021,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.5,
-    "max": 217.4,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 73.9,
+    "max": 221.8,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
     "J17": 0.0,
-    "J18": 0.02,
-    "J19": 0.03,
-    "J20": 0.06,
-    "J21": 0.17
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.04,
+    "J21": 0.14
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1057,15 +1057,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.18,
-    "J17": 0.37,
-    "J18": 0.44,
-    "J19": 0.52,
-    "J20": 0.57,
-    "J21": 0.72
+    "J16": 0.05,
+    "J17": 0.27,
+    "J18": 0.36,
+    "J19": 0.45,
+    "J20": 0.51,
+    "J21": 0.68
    },
-   "likely_return": "J19",
-   "likely_return_p": 0.52
+   "likely_return": "J20",
+   "likely_return_p": 0.51
   },
   "142": {
    "name": "James",
@@ -1101,15 +1101,15 @@
     "researched": "2026-11-08"
    },
    "prob": {
-    "J16": 0.13,
-    "J17": 0.51,
-    "J18": 0.66,
-    "J19": 0.78,
+    "J16": 0.11,
+    "J17": 0.5,
+    "J18": 0.65,
+    "J19": 0.77,
     "J20": 0.84,
     "J21": 0.94
    },
-   "likely_return": "J17",
-   "likely_return_p": 0.51
+   "likely_return": "J18",
+   "likely_return_p": 0.65
   },
   "148": {
    "name": "Hato",
@@ -1125,39 +1125,39 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 23.3,
-    "max": 69.8,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 24.7,
+    "max": 74.2,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
-    "J16": 0.01,
-    "J17": 0.16,
-    "J18": 0.27,
-    "J19": 0.38,
-    "J20": 0.46,
-    "J21": 0.64
+    "J16": 0.0,
+    "J17": 0.06,
+    "J18": 0.15,
+    "J19": 0.27,
+    "J20": 0.36,
+    "J21": 0.56
    },
    "likely_return": "J21",
-   "likely_return_p": 0.64
+   "likely_return_p": 0.56
   },
-  "159": {
-   "name": "Caicedo",
+  "165": {
+   "name": "João Pedro",
    "team": 6,
    "status": "d",
    "chance": 75,
-   "news": "Back injury - 75% chance of playing",
-   "news_added": "2026-12-13T14:00:06.087368Z",
+   "news": "Thigh injury - 75% chance of playing",
+   "news_added": "2026-10-24T16:30:09.687729Z",
    "source": "API oficial da FPL (bootstrap-static, via live.json)",
-   "type": "back",
-   "type_pt": "costas",
+   "type": "thigh",
+   "type_pt": "coxa",
    "basis": "tipo",
    "late": false,
    "model_days": {
-    "min": 1,
-    "typical": 4,
-    "max": 14,
-    "since": "2026-12-13T14:00:06Z"
+    "min": 4,
+    "typical": 13,
+    "max": 41,
+    "since": "2026-10-24T16:30:09Z"
    },
    "web": null,
    "prob": {
@@ -1171,42 +1171,12 @@
    "likely_return": "J16",
    "likely_return_p": 0.75
   },
-  "165": {
-   "name": "João Pedro",
-   "team": 6,
-   "status": "i",
-   "chance": 0,
-   "news": "Thigh injury - Unknown return date",
-   "news_added": "2026-10-24T16:30:09.687729Z",
-   "source": "API oficial da FPL (bootstrap-static, via live.json)",
-   "type": "thigh",
-   "type_pt": "coxa",
-   "basis": "tipo",
-   "late": true,
-   "model_days": {
-    "min": 3,
-    "typical": 25.9,
-    "max": 77.7,
-    "since": "2026-12-15T10:54:35Z"
-   },
-   "web": null,
-   "prob": {
-    "J16": 0.01,
-    "J17": 0.13,
-    "J18": 0.22,
-    "J19": 0.33,
-    "J20": 0.41,
-    "J21": 0.59
-   },
-   "likely_return": "J21",
-   "likely_return_p": 0.59
-  },
   "170": {
    "name": "Emegha",
    "team": 6,
-   "status": "d",
-   "chance": 50,
-   "news": "Hamstring injury - 50% chance of playing",
+   "status": "i",
+   "chance": 0,
+   "news": "Hamstring injury - Unknown return date",
    "news_added": "2026-12-12T18:00:05.679898Z",
    "source": "API oficial da FPL (bootstrap-static, via live.json)",
    "type": "hamstring",
@@ -1235,15 +1205,15 @@
     "researched": "2026-12-15"
    },
    "prob": {
-    "J16": 0.5,
-    "J17": 0.82,
-    "J18": 0.94,
-    "J19": 0.98,
-    "J20": 0.99,
-    "J21": 1.0
+    "J16": 0.0,
+    "J17": 0.0,
+    "J18": 0.0,
+    "J19": 0.0,
+    "J20": 0.0,
+    "J21": 0.65
    },
-   "likely_return": "J16",
-   "likely_return_p": 0.5
+   "likely_return": "J21",
+   "likely_return_p": 0.65
   },
   "561": {
    "name": "Anselmino",
@@ -1265,15 +1235,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.32,
-    "J17": 0.53,
-    "J18": 0.61,
-    "J19": 0.67,
-    "J20": 0.72,
-    "J21": 0.82
+    "J16": 0.16,
+    "J17": 0.41,
+    "J18": 0.51,
+    "J19": 0.6,
+    "J20": 0.65,
+    "J21": 0.77
    },
-   "likely_return": "J17",
-   "likely_return_p": 0.53
+   "likely_return": "J18",
+   "likely_return_p": 0.51
   },
   "180": {
    "name": "Woolfenden",
@@ -1289,18 +1259,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 54.9,
-    "max": 164.7,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 56.4,
+    "max": 169.1,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.02,
-    "J18": 0.04,
-    "J19": 0.07,
-    "J20": 0.12,
-    "J21": 0.24
+    "J17": 0.0,
+    "J18": 0.02,
+    "J19": 0.04,
+    "J20": 0.08,
+    "J21": 0.2
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1319,18 +1289,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 47.8,
-    "max": 143.5,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 49.3,
+    "max": 147.9,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.03,
-    "J18": 0.06,
-    "J19": 0.1,
-    "J20": 0.16,
-    "J21": 0.3
+    "J17": 0.01,
+    "J18": 0.03,
+    "J19": 0.06,
+    "J20": 0.11,
+    "J21": 0.25
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1349,18 +1319,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 61.3,
-    "max": 183.8,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 62.7,
+    "max": 188.2,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.03,
-    "J19": 0.05,
-    "J20": 0.1,
-    "J21": 0.2
+    "J17": 0.0,
+    "J18": 0.01,
+    "J19": 0.03,
+    "J20": 0.06,
+    "J21": 0.16
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1376,24 +1346,24 @@
    "type": "ankle",
    "type_pt": "tornozelo",
    "basis": "tipo",
-   "late": false,
+   "late": true,
    "model_days": {
-    "min": 2,
-    "typical": 8,
-    "max": 32,
-    "since": "2026-11-21T16:30:05Z"
+    "min": 3,
+    "typical": 13.3,
+    "max": 40.0,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
-    "J16": 0.16,
-    "J17": 0.42,
-    "J18": 0.5,
-    "J19": 0.55,
-    "J20": 0.62,
-    "J21": 0.73
+    "J16": 0.0,
+    "J17": 0.25,
+    "J18": 0.42,
+    "J19": 0.54,
+    "J20": 0.66,
+    "J21": 0.81
    },
    "likely_return": "J19",
-   "likely_return_p": 0.55
+   "likely_return_p": 0.54
   },
   "204": {
    "name": "Mitchell",
@@ -1439,51 +1409,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 57.4,
-    "max": 172.1,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 58.8,
+    "max": 176.4,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.02,
-    "J18": 0.04,
-    "J19": 0.06,
-    "J20": 0.11,
-    "J21": 0.23
+    "J17": 0.0,
+    "J18": 0.02,
+    "J19": 0.04,
+    "J20": 0.07,
+    "J21": 0.18
    },
    "likely_return": null,
    "likely_return_p": null
-  },
-  "207": {
-   "name": "Mingueza",
-   "team": 8,
-   "status": "d",
-   "chance": 75,
-   "news": "Unspecified injury - 75% chance of playing",
-   "news_added": "2026-12-13T21:00:06.471328Z",
-   "source": "API oficial da FPL (bootstrap-static, via live.json)",
-   "type": "unknown",
-   "type_pt": "não especificada",
-   "basis": "tipo",
-   "late": false,
-   "model_days": {
-    "min": 4,
-    "typical": 13,
-    "max": 45,
-    "since": "2026-12-13T21:00:06Z"
-   },
-   "web": null,
-   "prob": {
-    "J16": 0.75,
-    "J17": 0.91,
-    "J18": 0.97,
-    "J19": 0.99,
-    "J20": 1.0,
-    "J21": 1.0
-   },
-   "likely_return": "J16",
-   "likely_return_p": 0.75
   },
   "208": {
    "name": "Sarr",
@@ -1505,15 +1445,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.59,
-    "J17": 0.87,
-    "J18": 0.92,
-    "J19": 0.94,
-    "J20": 0.96,
-    "J21": 0.99
+    "J16": 0.21,
+    "J17": 0.76,
+    "J18": 0.84,
+    "J19": 0.89,
+    "J20": 0.93,
+    "J21": 0.97
    },
-   "likely_return": "J16",
-   "likely_return_p": 0.59
+   "likely_return": "J17",
+   "likely_return_p": 0.76
   },
   "21": {
    "name": "Nørgaard",
@@ -1535,15 +1475,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.15,
-    "J17": 0.32,
-    "J18": 0.39,
-    "J19": 0.44,
-    "J20": 0.49,
-    "J21": 0.59
+    "J16": 0.05,
+    "J17": 0.24,
+    "J18": 0.32,
+    "J19": 0.37,
+    "J20": 0.43,
+    "J21": 0.55
    },
    "likely_return": "J21",
-   "likely_return_p": 0.59
+   "likely_return_p": 0.55
   },
   "251": {
    "name": "Lecomte",
@@ -1565,12 +1505,12 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.09,
-    "J17": 0.24,
-    "J18": 0.31,
-    "J19": 0.35,
-    "J20": 0.4,
-    "J21": 0.49
+    "J16": 0.01,
+    "J17": 0.17,
+    "J18": 0.24,
+    "J19": 0.29,
+    "J20": 0.34,
+    "J21": 0.45
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1578,32 +1518,32 @@
   "262": {
    "name": "Smith Rowe",
    "team": 10,
-   "status": "i",
-   "chance": 0,
-   "news": "Hip injury - Unknown return date",
+   "status": "d",
+   "chance": 75,
+   "news": "Hip injury - 75% chance of playing",
    "news_added": "2026-11-20T11:30:05.541395Z",
    "source": "API oficial da FPL (bootstrap-static, via live.json)",
    "type": "hip",
    "type_pt": "anca",
    "basis": "tipo",
-   "late": true,
+   "late": false,
    "model_days": {
-    "min": 3,
-    "typical": 12.5,
-    "max": 37.5,
-    "since": "2026-12-15T10:54:35Z"
+    "min": 2,
+    "typical": 8,
+    "max": 29,
+    "since": "2026-11-20T11:30:05Z"
    },
    "web": null,
    "prob": {
-    "J16": 0.0,
-    "J17": 0.39,
-    "J18": 0.57,
-    "J19": 0.65,
-    "J20": 0.74,
-    "J21": 0.86
+    "J16": 0.75,
+    "J17": 0.91,
+    "J18": 0.97,
+    "J19": 0.99,
+    "J20": 1.0,
+    "J21": 1.0
    },
-   "likely_return": "J18",
-   "likely_return_p": 0.57
+   "likely_return": "J16",
+   "likely_return_p": 0.75
   },
   "264": {
    "name": "Bobb",
@@ -1685,45 +1625,45 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.24,
-    "J17": 0.55,
-    "J18": 0.65,
-    "J19": 0.71,
-    "J20": 0.77,
-    "J21": 0.85
+    "J16": 0.02,
+    "J17": 0.42,
+    "J18": 0.56,
+    "J19": 0.62,
+    "J20": 0.7,
+    "J21": 0.81
    },
-   "likely_return": "J17",
-   "likely_return_p": 0.55
+   "likely_return": "J18",
+   "likely_return_p": 0.56
   },
   "635": {
    "name": "Larsson",
    "team": 10,
-   "status": "i",
-   "chance": 0,
-   "news": "Muscular injury - Expected back 26 Dec",
+   "status": "d",
+   "chance": 75,
+   "news": "Muscular injury - 75% chance of playing",
    "news_added": "2026-12-06T15:00:05.894880Z",
    "source": "API oficial da FPL (bootstrap-static, via live.json)",
    "type": "muscle",
    "type_pt": "muscular",
-   "basis": "FPL",
+   "basis": "tipo",
    "late": false,
    "model_days": {
-    "min": 16.4,
-    "typical": 19.4,
-    "max": 26.4,
+    "min": 4,
+    "typical": 13,
+    "max": 36,
     "since": "2026-12-06T15:00:05Z"
    },
    "web": null,
    "prob": {
-    "J16": 0.0,
-    "J17": 0.44,
-    "J18": 0.81,
-    "J19": 0.89,
-    "J20": 0.95,
-    "J21": 0.99
+    "J16": 0.75,
+    "J17": 0.91,
+    "J18": 0.97,
+    "J19": 0.99,
+    "J20": 1.0,
+    "J21": 1.0
    },
-   "likely_return": "J18",
-   "likely_return_p": 0.81
+   "likely_return": "J16",
+   "likely_return_p": 0.75
   },
   "240": {
    "name": "Iroegbunam",
@@ -1745,15 +1685,45 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.2,
-    "J17": 0.48,
-    "J18": 0.57,
-    "J19": 0.65,
-    "J20": 0.7,
-    "J21": 0.82
+    "J16": 0.02,
+    "J17": 0.37,
+    "J18": 0.47,
+    "J19": 0.57,
+    "J20": 0.63,
+    "J21": 0.78
+   },
+   "likely_return": "J19",
+   "likely_return_p": 0.57
+  },
+  "282": {
+   "name": "Giles",
+   "team": 11,
+   "status": "i",
+   "chance": 0,
+   "news": "Calf injury - Expected back 26 Dec",
+   "news_added": "2026-12-17T22:00:06.258956Z",
+   "source": "API oficial da FPL (bootstrap-static, via live.json)",
+   "type": "calf",
+   "type_pt": "gémeo",
+   "basis": "FPL",
+   "late": false,
+   "model_days": {
+    "min": 5.1,
+    "typical": 8.1,
+    "max": 15.1,
+    "since": "2026-12-17T22:00:06Z"
+   },
+   "web": null,
+   "prob": {
+    "J16": 0.0,
+    "J17": 0.46,
+    "J18": 0.76,
+    "J19": 0.89,
+    "J20": 0.94,
+    "J21": 0.99
    },
    "likely_return": "J18",
-   "likely_return_p": 0.57
+   "likely_return_p": 0.76
   },
   "291": {
    "name": "Matazo",
@@ -1769,18 +1739,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.5,
-    "max": 217.4,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 73.9,
+    "max": 221.8,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.02,
-    "J19": 0.04,
-    "J20": 0.06,
-    "J21": 0.15
+    "J17": 0.0,
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.04,
+    "J21": 0.12
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1788,9 +1758,9 @@
   "295": {
    "name": "McBurnie",
    "team": 11,
-   "status": "d",
-   "chance": 75,
-   "news": "Thigh injury - 75% chance of playing",
+   "status": "i",
+   "chance": 0,
+   "news": "Thigh injury - Unknown return date",
    "news_added": "2026-12-14T21:30:06.231567Z",
    "source": "API oficial da FPL (bootstrap-static, via live.json)",
    "type": "thigh",
@@ -1805,15 +1775,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.75,
-    "J17": 0.91,
-    "J18": 0.97,
-    "J19": 0.99,
-    "J20": 1.0,
-    "J21": 1.0
+    "J16": 0.0,
+    "J17": 0.4,
+    "J18": 0.54,
+    "J19": 0.65,
+    "J20": 0.72,
+    "J21": 0.85
    },
-   "likely_return": "J16",
-   "likely_return_p": 0.75
+   "likely_return": "J18",
+   "likely_return_p": 0.54
   },
   "297": {
    "name": "Gyabi",
@@ -1879,15 +1849,15 @@
     "researched": "2026-11-08"
    },
    "prob": {
-    "J16": 0.4,
-    "J17": 0.79,
-    "J18": 0.86,
-    "J19": 0.92,
-    "J20": 0.94,
-    "J21": 0.98
+    "J16": 0.04,
+    "J17": 0.67,
+    "J18": 0.78,
+    "J19": 0.86,
+    "J20": 0.91,
+    "J21": 0.97
    },
    "likely_return": "J17",
-   "likely_return_p": 0.79
+   "likely_return_p": 0.67
   },
   "563": {
    "name": "Morita",
@@ -1903,21 +1873,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 19.8,
-    "max": 59.5,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 21.3,
+    "max": 63.9,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.19,
-    "J18": 0.3,
-    "J19": 0.43,
-    "J20": 0.51,
-    "J21": 0.71
+    "J17": 0.06,
+    "J18": 0.17,
+    "J19": 0.3,
+    "J20": 0.4,
+    "J21": 0.63
    },
-   "likely_return": "J20",
-   "likely_return_p": 0.51
+   "likely_return": "J21",
+   "likely_return_p": 0.63
   },
   "576": {
    "name": "Stroud",
@@ -1939,15 +1909,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.25,
-    "J17": 0.58,
-    "J18": 0.66,
-    "J19": 0.74,
-    "J20": 0.79,
-    "J21": 0.88
+    "J16": 0.02,
+    "J17": 0.45,
+    "J18": 0.56,
+    "J19": 0.66,
+    "J20": 0.72,
+    "J21": 0.85
    },
-   "likely_return": "J17",
-   "likely_return_p": 0.58
+   "likely_return": "J18",
+   "likely_return_p": 0.56
   },
   "308": {
    "name": "Furlong",
@@ -1969,15 +1939,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.22,
-    "J17": 0.43,
-    "J18": 0.54,
-    "J19": 0.59,
-    "J20": 0.66,
-    "J21": 0.77
+    "J16": 0.07,
+    "J17": 0.33,
+    "J18": 0.45,
+    "J19": 0.52,
+    "J20": 0.59,
+    "J21": 0.73
    },
-   "likely_return": "J18",
-   "likely_return_p": 0.54
+   "likely_return": "J19",
+   "likely_return_p": 0.52
   },
   "619": {
    "name": "Palacios",
@@ -1999,15 +1969,75 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.31,
-    "J17": 0.57,
-    "J18": 0.68,
-    "J19": 0.74,
-    "J20": 0.8,
-    "J21": 0.89
+    "J16": 0.1,
+    "J17": 0.44,
+    "J18": 0.59,
+    "J19": 0.66,
+    "J20": 0.73,
+    "J21": 0.85
    },
-   "likely_return": "J17",
-   "likely_return_p": 0.57
+   "likely_return": "J18",
+   "likely_return_p": 0.59
+  },
+  "331": {
+   "name": "Gudmundsson",
+   "team": 13,
+   "status": "d",
+   "chance": 75,
+   "news": "Knock - 75% chance of playing",
+   "news_added": "2026-12-17T15:30:05.729988Z",
+   "source": "API oficial da FPL (bootstrap-static, via live.json)",
+   "type": "knock",
+   "type_pt": "pancada",
+   "basis": "tipo",
+   "late": false,
+   "model_days": {
+    "min": 1,
+    "typical": 4,
+    "max": 12,
+    "since": "2026-12-17T15:30:05Z"
+   },
+   "web": null,
+   "prob": {
+    "J16": 0.75,
+    "J17": 0.91,
+    "J18": 0.97,
+    "J19": 0.99,
+    "J20": 1.0,
+    "J21": 1.0
+   },
+   "likely_return": "J16",
+   "likely_return_p": 0.75
+  },
+  "332": {
+   "name": "Justin",
+   "team": 13,
+   "status": "d",
+   "chance": 75,
+   "news": "Knock - 75% chance of playing",
+   "news_added": "2026-12-17T15:30:05.741703Z",
+   "source": "API oficial da FPL (bootstrap-static, via live.json)",
+   "type": "knock",
+   "type_pt": "pancada",
+   "basis": "tipo",
+   "late": false,
+   "model_days": {
+    "min": 1,
+    "typical": 4,
+    "max": 12,
+    "since": "2026-12-17T15:30:05Z"
+   },
+   "web": null,
+   "prob": {
+    "J16": 0.75,
+    "J17": 0.91,
+    "J18": 0.97,
+    "J19": 0.99,
+    "J20": 1.0,
+    "J21": 1.0
+   },
+   "likely_return": "J16",
+   "likely_return_p": 0.75
   },
   "336": {
    "name": "Okafor",
@@ -2059,15 +2089,45 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.27,
-    "J17": 0.57,
-    "J18": 0.65,
-    "J19": 0.71,
-    "J20": 0.77,
-    "J21": 0.86
+    "J16": 0.02,
+    "J17": 0.43,
+    "J18": 0.54,
+    "J19": 0.61,
+    "J20": 0.7,
+    "J21": 0.81
    },
-   "likely_return": "J17",
-   "likely_return_p": 0.57
+   "likely_return": "J18",
+   "likely_return_p": 0.54
+  },
+  "346": {
+   "name": "Calvert-Lewin",
+   "team": 13,
+   "status": "d",
+   "chance": 75,
+   "news": "Knock - 75% chance of playing",
+   "news_added": "2026-12-17T15:30:05.764040Z",
+   "source": "API oficial da FPL (bootstrap-static, via live.json)",
+   "type": "knock",
+   "type_pt": "pancada",
+   "basis": "tipo",
+   "late": false,
+   "model_days": {
+    "min": 1,
+    "typical": 4,
+    "max": 12,
+    "since": "2026-12-17T15:30:05Z"
+   },
+   "web": null,
+   "prob": {
+    "J16": 0.75,
+    "J17": 0.91,
+    "J18": 0.97,
+    "J19": 0.99,
+    "J20": 1.0,
+    "J21": 1.0
+   },
+   "likely_return": "J16",
+   "likely_return_p": 0.75
   },
   "349": {
    "name": "Mateo Joseph",
@@ -2083,18 +2143,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 69.4,
-    "max": 208.1,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 70.8,
+    "max": 212.4,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.02,
-    "J19": 0.03,
-    "J20": 0.07,
-    "J21": 0.18
+    "J17": 0.0,
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.05,
+    "J21": 0.14
    },
    "likely_return": null,
    "likely_return_p": null
@@ -2113,18 +2173,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 69.4,
-    "max": 208.1,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 70.8,
+    "max": 212.4,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.02,
-    "J19": 0.04,
-    "J20": 0.06,
-    "J21": 0.16
+    "J17": 0.0,
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.04,
+    "J21": 0.13
    },
    "likely_return": null,
    "likely_return_p": null
@@ -2187,18 +2247,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.5,
-    "max": 217.4,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 73.9,
+    "max": 221.8,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.02,
-    "J19": 0.04,
-    "J20": 0.06,
-    "J21": 0.15
+    "J17": 0.0,
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.04,
+    "J21": 0.12
    },
    "likely_return": null,
    "likely_return_p": null
@@ -2208,30 +2268,30 @@
    "team": 14,
    "status": "i",
    "chance": 0,
-   "news": "Knee injury - Unknown return date",
+   "news": "Knee injury - Expected back 30 Dec",
    "news_added": "2026-07-23T12:01:23.596909Z",
    "source": "API oficial da FPL (bootstrap-static, via live.json)",
    "type": "knee",
    "type_pt": "joelho",
-   "basis": "tipo",
-   "late": true,
+   "basis": "FPL",
+   "late": false,
    "model_days": {
-    "min": 3,
-    "typical": 72.5,
-    "max": 217.4,
-    "since": "2026-12-15T10:54:35Z"
+    "min": 156.5,
+    "typical": 159.5,
+    "max": 166.5,
+    "since": "2026-07-23T12:01:23Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.02,
-    "J19": 0.04,
-    "J20": 0.06,
-    "J21": 0.15
+    "J17": 0.0,
+    "J18": 0.48,
+    "J19": 0.75,
+    "J20": 0.88,
+    "J21": 0.98
    },
-   "likely_return": null,
-   "likely_return_p": null
+   "likely_return": "J19",
+   "likely_return_p": 0.75
   },
   "371": {
    "name": "Gravenberch",
@@ -2247,21 +2307,51 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 20.9,
-    "max": 62.6,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 22.3,
+    "max": 67.0,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.17,
-    "J18": 0.31,
-    "J19": 0.4,
-    "J20": 0.49,
-    "J21": 0.69
+    "J17": 0.06,
+    "J18": 0.19,
+    "J19": 0.28,
+    "J20": 0.38,
+    "J21": 0.61
    },
    "likely_return": "J21",
-   "likely_return_p": 0.69
+   "likely_return_p": 0.61
+  },
+  "374": {
+   "name": "Endo",
+   "team": 14,
+   "status": "i",
+   "chance": 0,
+   "news": "Muscular injury - Expected back 30 Jan",
+   "news_added": "2026-12-15T15:30:05.386794Z",
+   "source": "API oficial da FPL (bootstrap-static, via live.json)",
+   "type": "muscle",
+   "type_pt": "muscular",
+   "basis": "FPL",
+   "late": false,
+   "model_days": {
+    "min": 42.4,
+    "typical": 45.4,
+    "max": 52.4,
+    "since": "2026-12-15T15:30:05Z"
+   },
+   "web": null,
+   "prob": {
+    "J16": 0.0,
+    "J17": 0.0,
+    "J18": 0.0,
+    "J19": 0.0,
+    "J20": 0.0,
+    "J21": 0.0
+   },
+   "likely_return": null,
+   "likely_return_p": null
   },
   "380": {
    "name": "Ekitiké",
@@ -2277,18 +2367,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.5,
-    "max": 217.4,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 73.9,
+    "max": 221.8,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.02,
-    "J19": 0.04,
-    "J20": 0.06,
-    "J21": 0.15
+    "J17": 0.0,
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.04,
+    "J21": 0.12
    },
    "likely_return": null,
    "likely_return_p": null
@@ -2433,15 +2523,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.32,
-    "J17": 0.61,
-    "J18": 0.69,
-    "J19": 0.74,
-    "J20": 0.82,
-    "J21": 0.89
+    "J16": 0.11,
+    "J17": 0.49,
+    "J18": 0.6,
+    "J19": 0.66,
+    "J20": 0.76,
+    "J21": 0.85
    },
-   "likely_return": "J17",
-   "likely_return_p": 0.61
+   "likely_return": "J18",
+   "likely_return_p": 0.6
   },
   "428": {
    "name": "Cunha",
@@ -2487,18 +2577,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.5,
-    "max": 217.4,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 73.9,
+    "max": 221.8,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.02,
-    "J19": 0.03,
-    "J20": 0.07,
-    "J21": 0.15
+    "J17": 0.0,
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.05,
+    "J21": 0.12
    },
    "likely_return": null,
    "likely_return_p": null
@@ -2561,18 +2651,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 47.9,
-    "max": 143.7,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 49.4,
+    "max": 148.1,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.02,
-    "J18": 0.06,
-    "J19": 0.11,
-    "J20": 0.17,
-    "J21": 0.3
+    "J17": 0.0,
+    "J18": 0.03,
+    "J19": 0.07,
+    "J20": 0.12,
+    "J21": 0.25
    },
    "likely_return": null,
    "likely_return_p": null
@@ -2597,15 +2687,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.25,
-    "J17": 0.59,
-    "J18": 0.7,
-    "J19": 0.77,
-    "J20": 0.82,
-    "J21": 0.89
+    "J16": 0.01,
+    "J17": 0.47,
+    "J18": 0.6,
+    "J19": 0.69,
+    "J20": 0.76,
+    "J21": 0.86
    },
-   "likely_return": "J17",
-   "likely_return_p": 0.59
+   "likely_return": "J18",
+   "likely_return_p": 0.6
   },
   "454": {
    "name": "Elanga",
@@ -2681,18 +2771,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.5,
-    "max": 217.4,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 73.9,
+    "max": 221.8,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.01,
-    "J18": 0.02,
-    "J19": 0.04,
-    "J20": 0.06,
-    "J21": 0.15
+    "J17": 0.0,
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.04,
+    "J21": 0.12
    },
    "likely_return": null,
    "likely_return_p": null
@@ -2822,17 +2912,17 @@
    "team": 19,
    "status": "d",
    "chance": 75,
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "Calf injury - 75% chance of playing",
    "news_added": "2026-12-14T21:30:06.083509Z",
    "source": "API oficial da FPL (bootstrap-static, via live.json)",
-   "type": "unknown",
-   "type_pt": "não especificada",
+   "type": "calf",
+   "type_pt": "gémeo",
    "basis": "tipo",
    "late": false,
    "model_days": {
     "min": 4,
     "typical": 13,
-    "max": 45,
+    "max": 35,
     "since": "2026-12-14T21:30:06Z"
    },
    "web": null,
@@ -2867,15 +2957,15 @@
    },
    "web": null,
    "prob": {
-    "J16": 0.2,
-    "J17": 0.47,
-    "J18": 0.56,
-    "J19": 0.66,
-    "J20": 0.71,
-    "J21": 0.82
+    "J16": 0.02,
+    "J17": 0.36,
+    "J18": 0.46,
+    "J19": 0.58,
+    "J20": 0.64,
+    "J21": 0.78
    },
-   "likely_return": "J18",
-   "likely_return_p": 0.56
+   "likely_return": "J19",
+   "likely_return_p": 0.58
   },
   "455": {
    "name": "Tonali",
@@ -2921,18 +3011,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.5,
-    "max": 217.4,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 73.9,
+    "max": 221.8,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
     "J17": 0.0,
-    "J18": 0.02,
-    "J19": 0.04,
-    "J20": 0.06,
-    "J21": 0.16
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.04,
+    "J21": 0.13
    },
    "likely_return": null,
    "likely_return_p": null
@@ -2951,18 +3041,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.5,
-    "max": 217.4,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 73.9,
+    "max": 221.8,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
     "J17": 0.0,
-    "J18": 0.02,
-    "J19": 0.04,
-    "J20": 0.06,
-    "J21": 0.16
+    "J18": 0.01,
+    "J19": 0.02,
+    "J20": 0.04,
+    "J21": 0.13
    },
    "likely_return": null,
    "likely_return_p": null
@@ -2981,18 +3071,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 47.4,
-    "max": 142.1,
-    "since": "2026-12-15T10:54:35Z"
+    "typical": 48.8,
+    "max": 146.4,
+    "since": "2026-12-18T09:06:28Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.02,
-    "J18": 0.05,
-    "J19": 0.11,
-    "J20": 0.16,
-    "J21": 0.32
+    "J17": 0.0,
+    "J18": 0.02,
+    "J19": 0.07,
+    "J20": 0.11,
+    "J21": 0.27
    },
    "likely_return": null,
    "likely_return_p": null
@@ -3002,30 +3092,30 @@
    "team": 20,
    "status": "i",
    "chance": 0,
-   "news": "Hamstring injury - Unknown return date",
+   "news": "Hamstring injury - Expected back 2 Jan",
    "news_added": "2026-09-25T21:30:10.370384Z",
    "source": "API oficial da FPL (bootstrap-static, via live.json)",
    "type": "hamstring",
    "type_pt": "posterior da coxa",
-   "basis": "tipo",
-   "late": true,
+   "basis": "FPL",
+   "late": false,
    "model_days": {
-    "min": 3,
-    "typical": 40.3,
-    "max": 120.8,
-    "since": "2026-12-15T10:54:35Z"
+    "min": 95.1,
+    "typical": 98.1,
+    "max": 105.1,
+    "since": "2026-09-25T21:30:10Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.03,
-    "J18": 0.09,
-    "J19": 0.14,
-    "J20": 0.2,
-    "J21": 0.38
+    "J17": 0.0,
+    "J18": 0.0,
+    "J19": 0.44,
+    "J20": 0.76,
+    "J21": 0.97
    },
-   "likely_return": null,
-   "likely_return_p": null
+   "likely_return": "J20",
+   "likely_return_p": 0.76
   },
   "535": {
    "name": "Alderete",
@@ -3091,15 +3181,15 @@
     "researched": "2026-11-30"
    },
    "prob": {
-    "J16": 0.48,
-    "J17": 0.78,
-    "J18": 0.87,
-    "J19": 0.91,
-    "J20": 0.94,
-    "J21": 0.98
+    "J16": 0.17,
+    "J17": 0.65,
+    "J18": 0.79,
+    "J19": 0.85,
+    "J20": 0.9,
+    "J21": 0.96
    },
    "likely_return": "J17",
-   "likely_return_p": 0.78
+   "likely_return_p": 0.65
   },
   "544": {
    "name": "Xhaka",
@@ -3135,15 +3225,15 @@
     "researched": "2026-11-30"
    },
    "prob": {
-    "J16": 0.27,
-    "J17": 0.53,
-    "J18": 0.65,
-    "J19": 0.71,
-    "J20": 0.77,
-    "J21": 0.89
+    "J16": 0.09,
+    "J17": 0.42,
+    "J18": 0.57,
+    "J19": 0.64,
+    "J20": 0.71,
+    "J21": 0.86
    },
-   "likely_return": "J17",
-   "likely_return_p": 0.53
+   "likely_return": "J18",
+   "likely_return_p": 0.57
   },
   "545": {
    "name": "Sadiki",
@@ -3180,37 +3270,67 @@
    "team": 20,
    "status": "i",
    "chance": 0,
-   "news": "Knee injury - Unknown return date",
+   "news": "Knee injury - Expected back 2 Jan",
    "news_added": "2026-09-09T14:00:08.462705Z",
    "source": "API oficial da FPL (bootstrap-static, via live.json)",
    "type": "knee",
    "type_pt": "joelho",
-   "basis": "tipo",
-   "late": true,
+   "basis": "FPL",
+   "late": false,
    "model_days": {
-    "min": 3,
-    "typical": 48.4,
-    "max": 145.3,
-    "since": "2026-12-15T10:54:35Z"
+    "min": 111.4,
+    "typical": 114.4,
+    "max": 121.4,
+    "since": "2026-09-09T14:00:08Z"
    },
    "web": null,
    "prob": {
     "J16": 0.0,
-    "J17": 0.02,
-    "J18": 0.06,
-    "J19": 0.1,
-    "J20": 0.14,
-    "J21": 0.3
+    "J17": 0.0,
+    "J18": 0.0,
+    "J19": 0.45,
+    "J20": 0.76,
+    "J21": 0.97
    },
-   "likely_return": null,
-   "likely_return_p": null
+   "likely_return": "J20",
+   "likely_return_p": 0.76
+  },
+  "548": {
+   "name": "Rigg",
+   "team": 20,
+   "status": "d",
+   "chance": 75,
+   "news": "Unspecified injury - 75% chance of playing",
+   "news_added": "2026-12-17T06:00:06.941588Z",
+   "source": "API oficial da FPL (bootstrap-static, via live.json)",
+   "type": "unknown",
+   "type_pt": "não especificada",
+   "basis": "tipo",
+   "late": false,
+   "model_days": {
+    "min": 4,
+    "typical": 13,
+    "max": 45,
+    "since": "2026-12-17T06:00:06Z"
+   },
+   "web": null,
+   "prob": {
+    "J16": 0.75,
+    "J17": 0.91,
+    "J18": 0.97,
+    "J19": 0.99,
+    "J20": 1.0,
+    "J21": 1.0
+   },
+   "likely_return": "J16",
+   "likely_return_p": 0.75
   },
   "549": {
    "name": "Talbi",
    "team": 20,
-   "status": "d",
-   "chance": 75,
-   "news": "Hamstring injury - 75% chance of playing",
+   "status": "i",
+   "chance": 0,
+   "news": "Hamstring injury - Expected back 16 Jan",
    "news_added": "2026-12-13T15:00:06.260755Z",
    "source": "API oficial da FPL (bootstrap-static, via live.json)",
    "type": "hamstring",
@@ -3239,15 +3359,15 @@
     "researched": "2026-12-15"
    },
    "prob": {
-    "J16": 0.75,
-    "J17": 0.91,
-    "J18": 0.97,
-    "J19": 0.99,
-    "J20": 1.0,
-    "J21": 1.0
+    "J16": 0.0,
+    "J17": 0.09,
+    "J18": 0.48,
+    "J19": 0.67,
+    "J20": 0.79,
+    "J21": 0.95
    },
-   "likely_return": "J16",
-   "likely_return_p": 0.75
+   "likely_return": "J19",
+   "likely_return_p": 0.67
   },
   "553": {
    "name": "Isidor",
@@ -3286,6 +3406,36 @@
    },
    "likely_return": "J16",
    "likely_return_p": 0.75
+  },
+  "673": {
+   "name": "Browne",
+   "team": 20,
+   "status": "i",
+   "chance": 0,
+   "news": "Ankle injury - Unknown return date",
+   "news_added": "2026-12-15T19:00:06.448648Z",
+   "source": "API oficial da FPL (bootstrap-static, via live.json)",
+   "type": "ankle",
+   "type_pt": "tornozelo",
+   "basis": "tipo",
+   "late": false,
+   "model_days": {
+    "min": 2,
+    "typical": 8,
+    "max": 32,
+    "since": "2026-12-15T19:00:06Z"
+   },
+   "web": null,
+   "prob": {
+    "J16": 0.14,
+    "J17": 0.57,
+    "J18": 0.7,
+    "J19": 0.76,
+    "J20": 0.8,
+    "J21": 0.89
+   },
+   "likely_return": "J17",
+   "likely_return_p": 0.57
   }
  },
  "durations_basis": "UEFA Elite Club Injury Study (Ekstrand et al., BJSM 2020;54:421-6, tabela 1): min = percentil 10, typ = mediana, max = percentil 90, em dias. Lesões que a FPL dá como \"lesionado\" tendem a ser das mais longas; o modelo condiciona ao tempo já passado."

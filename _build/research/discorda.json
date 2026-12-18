@@ -2267,7 +2267,7 @@
    "measured": "2026-12-15T10:49:26Z"
   },
   "16": {
-   "saved": "2026-12-15T10:54:38Z",
+   "saved": "2026-12-18T09:06:30Z",
    "deadline": "2026-12-19T11:00:00Z",
    "src": "guardado antes do deadline",
    "rows": [
@@ -2303,7 +2303,7 @@
      "mid",
      "ARS",
      5.4,
-     6.1,
+     6.0,
      4.5,
      4,
      "jogo",
@@ -2315,8 +2315,8 @@
      "Nicolas Jackson",
      "fwd",
      "AVL",
-     4.2,
-     4.9,
+     4.3,
+     5.0,
      3.2,
      3,
      "epoca",
@@ -2376,6 +2376,19 @@
      "está em forma (9, 8 e 1 pontos nas últimas 3 jornadas) e a app dá peso à forma recente; os sites olham mais para a época toda"
     ],
     [
+     165,
+     "Joao Pedro",
+     "fwd",
+     "CHE",
+     2.9,
+     2.8,
+     1.0,
+     2,
+     "epoca",
+     5,
+     "o modelo base da app (época toda: 0,6 golos + assistências esperados por 90 minutos, bónus) dá-lhe mais do que os sites"
+    ],
+    [
      223,
      "Jean-Philippe Mateta",
      "fwd",
@@ -2407,12 +2420,25 @@
      "def",
      "IPS",
      2.1,
-     1.7,
+     1.8,
      2.6,
      3,
      "epoca",
      0,
      "o modelo base da app (época toda) espera mais golos sofridos e menos balizas a zero do que os sites"
+    ],
+    [
+     331,
+     "Gabriel Gudmundsson",
+     "def",
+     "LEE",
+     2.5,
+     2.5,
+     3.3,
+     3,
+     "minutos",
+     0,
+     "a app só conta com ≈74% de o ver jogar (lesão, dúvida, castigo ou previsão de regresso); os sites contam mais com ele"
     ],
     [
      389,
