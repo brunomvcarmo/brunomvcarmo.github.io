@@ -1,0 +1,30 @@
+
+  /* ===== V92: unslop (heydamir/unslop, CC BY 4.0) — polimento ===== */
+  /* 1 títulos pequenos: o patch tira as maiúsculas espaçadas; aqui só o que vinha em maiúsculas no texto */
+  .v92-sc { text-transform: none; letter-spacing: 0; }
+  /* 2 letra no máximo 600 (o patch troca 700/800/900 por 600) */
+  .dc-b.strong { font-weight: 600; }
+  /* 4 cantos: botões com o raio dos controlos (10 px), etiquetas com 6 px; pílulas só nas barras e pontos */
+  .ask, .riv-tog, .chart-toggle, .cmp-quick button, .cmp-common button, .fav-chip, .nw-p, .lab-exb, .parts-go, .pc-chip { border-radius: 10px; }
+  .pill, .status-chip, .rest b, .al-count, .sim-chip, .strat-badge, .v77-chip, .v77-b, .v78-p, .v78-tags span, .sh-ft .rec-tag, .v88-dl { border-radius: 6px; }
+  .ask { box-shadow: none; font-weight: 500; }
+  /* 5 roxo só no que importa: gestores escolhidos em «Quem vigiar» em lilás com contorno, não cheios */
+  .riv-tog[aria-pressed="true"] { background: var(--accent-weak); border-color: var(--accent-mid); color: var(--accent-strong); }
+  :root[data-theme="dark"] .riv-tog[aria-pressed="true"] { background: rgba(185, 150, 230, .16); border-color: rgba(185, 150, 230, .45); color: #E6D9F7; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .riv-tog[aria-pressed="true"] { background: rgba(185, 150, 230, .16); border-color: rgba(185, 150, 230, .45); color: #E6D9F7; } }
+  /* «1 importante» nos Avisos: texto na cor do aviso, sem pílula cheia */
+  .al-count, .al-count.hot { background: none; padding: 0; min-width: 0; vertical-align: baseline; font-size: 13px; font-weight: 600; }
+  .al-count.hot { color: var(--bad); }
+  /* 6 deadline: vermelho só nas últimas horas; depois de fechar fica cinzento */
+  .status-item.deadline.closed { border-color: var(--line); background: var(--surface); }
+  .status-item.deadline.closed .v, .status-item.deadline.closed #countdown { color: var(--ink-2) !important; }
+  /* 7 telemóvel: separadores e partes numa linha que desliza (com o ativo sempre à vista) */
+  @media (max-width: 960px) {
+    .view > .subtabs, .v72-seg { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none; scroll-padding-inline: 16px; max-width: 100%; }
+    .view > .subtabs::-webkit-scrollbar, .v72-seg::-webkit-scrollbar { display: none; }
+    .view > .subtabs .subtab, .v72-seg > * { flex: none; white-space: nowrap; }
+    .v72-segwrap { overflow: visible; }
+    .view > .subtabs { max-width: calc(100% - 52px); vertical-align: top; }
+  }
+  /* 8 sem animações em repetição fora do ao vivo e do «a carregar»: o jogador escolhido para mudar fica marcado, sem pulsar */
+  .pp.v74-pick { animation: none; outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }

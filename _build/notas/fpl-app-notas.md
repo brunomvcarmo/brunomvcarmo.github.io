@@ -619,3 +619,7 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - V91 (`patch91.py`): `fmtQuando`; sino e Avisos com a mesma contagem; caixa dos atalhos escondida quando vazia (o passo do tutorial aponta para a ☆); data dos dados numa linha; «cartão da jornada»; «1.ª»; uma casa decimal; Jogos da jornada com uma escala e «Quando» (data em 2 linhas no telemóvel); «clica» no computador; Exportar/Importar do Laboratório discretos; botão do plantel do rival depois do título no Capitão para o H2H; camisolas sem letras; `aria-level` nos títulos dos cartões.
 - Com a V88 e a V89, ficam resolvidos os 46 pontos da crítica de 17 dez (25/40). Próximo passo sugerido: voltar a correr `/impeccable critique`.
 
+### V92 (21 dez 2026) — unslop (plugin heydamir/unslop)
+- Pedido do Bruno: usar o plugin unslop (Damir Sokolovsky, CC BY 4.0). Instalado no projeto (`.claude/settings.json`). Auditoria: pouco «slop» → modo polimento (manter o roxo, a arrumação e os separadores).
+- `patch92.py`: 32 regras de títulos em maiúsculas espaçadas → escrita normal 12 px; 141 pesos 700-900 → 600; 18 tamanhos grandes arredondados (26→24, 30→28, 34→32, 38→36) e meios tamanhos no código → 12; botões 10 px / etiquetas 6 px; «Quem vigiar» e «1 importante» sem fundo cheio; deadline encerrado em cinzento; telemóvel com separadores numa linha que desliza (substitui as duas linhas da V89); sem a pulsação do `v74-pick`; «AO VIVO» → «ao vivo».
+
