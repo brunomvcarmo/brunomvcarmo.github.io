@@ -12,3 +12,4 @@ Uma linha por execução (hora de Lisboa). Tipos: completa, última hora, nada.
 | 2026-12-18 09:20 | ultima_hora | dados frescos (live/rivais/projeções/odds); onzes prováveis e Pundit indisponíveis, sem notícias novas fiáveis; recomendações mantidas | sim |
 | 2026-12-19 09:19 | ultima_hora | Dados frescos (preços, projeções, odds); onzes prováveis e xgstat indisponíveis; sem pesquisa web; recomendações iguais (sem troca, capitão Haaland) | sim |
 | 2026-12-20 09:04 | nada | nenhuma jornada nova fechada; deadline da J17 daqui a 146 h | não |
+| 2026-12-21 09:04 | nada | nenhuma jornada nova fechada; deadline da J17 daqui a 122 h | não |
