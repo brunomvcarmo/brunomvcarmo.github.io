@@ -68,6 +68,10 @@ stats['tamanhos'] += k2
 rep('class="av-dot">AO VIVO</span>', 'class="av-dot">ao vivo</span>', 3)
 rep("`AO VIVO · ${f.min}'`", "`ao vivo · ${f.min}'`")
 
+# tutorial: «Ficha do jogador» aponta para um jogador do campo (no Resumo, com a jornada a decorrer, não há nenhum à vista no telemóvel)
+rep("{id: 'ficha', ix: 'semana/resumo', since: 'V27', sel: '#sug-hero [data-pid], #todo .player-name, #todo [data-pid], .pcard',",
+    "{id: 'ficha', ix: 'semana/onze', since: 'V27', sel: '#pitch-root .pp[data-pid], .pcard',")
+
 # ---------- CSS e JS ----------
 CSS = (HERE / 'v92.css').read_text(encoding='utf-8')
 rep('</style>', CSS + '</style>')
