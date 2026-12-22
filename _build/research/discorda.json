@@ -2547,11 +2547,11 @@
     "157": 90,
     "223": 90
    },
-   "final": false,
-   "measured": "2026-12-22T07:53:55Z"
+   "final": true,
+   "measured": "2026-12-22T15:46:12Z"
   },
   "17": {
-   "saved": "2026-12-22T08:03:40Z",
+   "saved": "2026-12-22T15:46:18Z",
    "deadline": "2026-12-26T11:00:00Z",
    "src": "guardado antes do deadline",
    "rows": [

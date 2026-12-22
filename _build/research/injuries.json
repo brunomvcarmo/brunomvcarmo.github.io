@@ -328,7 +328,7 @@
    "researched": "2026-12-22"
   }
  },
- "updated": "2026-12-22T08:03:37Z",
+ "updated": "2026-12-22T15:46:13Z",
  "players": {
   "12": {
    "name": "Saka",
@@ -432,9 +432,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 75.9,
-    "max": 227.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 76.1,
+    "max": 228.2,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -506,9 +506,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 67.5,
-    "max": 202.5,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 67.7,
+    "max": 203.0,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -566,21 +566,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 29.9,
-    "max": 89.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 30.1,
+    "max": 90.3,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
     "J18": 0.02,
-    "J19": 0.08,
-    "J20": 0.15,
-    "J21": 0.42,
-    "J22": 0.54
+    "J19": 0.07,
+    "J20": 0.14,
+    "J21": 0.41,
+    "J22": 0.53
    },
    "likely_return": "J22",
-   "likely_return_p": 0.54
+   "likely_return_p": 0.53
   },
   "573": {
    "name": "Sanchez",
@@ -596,21 +596,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 23.2,
-    "max": 69.7,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 23.4,
+    "max": 70.1,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
-    "J18": 0.05,
-    "J19": 0.14,
-    "J20": 0.24,
-    "J21": 0.54,
+    "J18": 0.04,
+    "J19": 0.13,
+    "J20": 0.23,
+    "J21": 0.53,
     "J22": 0.65
    },
    "likely_return": "J21",
-   "likely_return_p": 0.54
+   "likely_return_p": 0.53
   },
   "84": {
    "name": "Collins",
@@ -656,21 +656,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 27.8,
-    "max": 83.5,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 28.0,
+    "max": 84.0,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
     "J18": 0.03,
-    "J19": 0.09,
-    "J20": 0.17,
-    "J21": 0.48,
-    "J22": 0.57
+    "J19": 0.08,
+    "J20": 0.16,
+    "J21": 0.47,
+    "J22": 0.56
    },
    "likely_return": "J22",
-   "likely_return_p": 0.57
+   "likely_return_p": 0.56
   },
   "90": {
    "name": "Hickey",
@@ -686,18 +686,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 17.4,
-    "max": 52.3,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 17.6,
+    "max": 52.8,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
-    "J18": 0.11,
-    "J19": 0.24,
-    "J20": 0.37,
+    "J18": 0.09,
+    "J19": 0.22,
+    "J20": 0.35,
     "J21": 0.69,
-    "J22": 0.77
+    "J22": 0.76
    },
    "likely_return": "J21",
    "likely_return_p": 0.69
@@ -722,15 +722,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.24,
-    "J18": 0.44,
-    "J19": 0.53,
-    "J20": 0.61,
+    "J17": 0.22,
+    "J18": 0.42,
+    "J19": 0.52,
+    "J20": 0.6,
     "J21": 0.79,
-    "J22": 0.84
+    "J22": 0.83
    },
    "likely_return": "J19",
-   "likely_return_p": 0.53
+   "likely_return_p": 0.52
   },
   "107": {
    "name": "Furo",
@@ -782,15 +782,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.2,
-    "J18": 0.38,
-    "J19": 0.48,
-    "J20": 0.56,
+    "J17": 0.18,
+    "J18": 0.37,
+    "J19": 0.47,
+    "J20": 0.55,
     "J21": 0.77,
     "J22": 0.82
    },
    "likely_return": "J20",
-   "likely_return_p": 0.56
+   "likely_return_p": 0.55
   },
   "116": {
    "name": "Dunk",
@@ -806,21 +806,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 11.4,
+    "typical": 11.5,
     "max": 35.0,
-    "since": "2026-12-22T08:03:37Z"
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
-    "J18": 0.2,
-    "J19": 0.44,
-    "J20": 0.58,
-    "J21": 0.84,
+    "J18": 0.17,
+    "J19": 0.42,
+    "J20": 0.57,
+    "J21": 0.83,
     "J22": 0.88
    },
    "likely_return": "J20",
-   "likely_return_p": 0.58
+   "likely_return_p": 0.57
   },
   "121": {
    "name": "Mitoma",
@@ -836,9 +836,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 75.3,
-    "max": 225.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 75.4,
+    "max": 226.3,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -866,18 +866,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 51.4,
-    "max": 154.2,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 51.6,
+    "max": 154.7,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
     "J18": 0.0,
-    "J19": 0.02,
+    "J19": 0.01,
     "J20": 0.04,
-    "J21": 0.21,
-    "J22": 0.28
+    "J21": 0.2,
+    "J22": 0.27
    },
    "likely_return": null,
    "likely_return_p": null
@@ -926,9 +926,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 75.9,
-    "max": 227.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 76.1,
+    "max": 228.2,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -962,15 +962,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.13,
-    "J18": 0.24,
-    "J19": 0.34,
-    "J20": 0.41,
-    "J21": 0.62,
-    "J22": 0.67
+    "J17": 0.12,
+    "J18": 0.22,
+    "J19": 0.33,
+    "J20": 0.4,
+    "J21": 0.61,
+    "J22": 0.66
    },
    "likely_return": "J21",
-   "likely_return_p": 0.62
+   "likely_return_p": 0.61
   },
   "142": {
    "name": "James",
@@ -1006,15 +1006,15 @@
     "researched": "2026-11-08"
    },
    "prob": {
-    "J17": 0.36,
-    "J18": 0.56,
-    "J19": 0.71,
-    "J20": 0.8,
-    "J21": 0.93,
+    "J17": 0.34,
+    "J18": 0.54,
+    "J19": 0.7,
+    "J20": 0.79,
+    "J21": 0.92,
     "J22": 0.97
    },
    "likely_return": "J18",
-   "likely_return_p": 0.56
+   "likely_return_p": 0.54
   },
   "148": {
    "name": "Hato",
@@ -1030,21 +1030,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 26.7,
-    "max": 80.1,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 26.9,
+    "max": 80.6,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
-    "J18": 0.04,
-    "J19": 0.13,
-    "J20": 0.22,
-    "J21": 0.45,
-    "J22": 0.61
+    "J18": 0.03,
+    "J19": 0.11,
+    "J20": 0.2,
+    "J21": 0.44,
+    "J22": 0.6
    },
    "likely_return": "J22",
-   "likely_return_p": 0.61
+   "likely_return_p": 0.6
   },
   "158": {
    "name": "Gittens",
@@ -1140,15 +1140,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.23,
-    "J18": 0.36,
-    "J19": 0.47,
-    "J20": 0.55,
-    "J21": 0.71,
+    "J17": 0.21,
+    "J18": 0.34,
+    "J19": 0.46,
+    "J20": 0.54,
+    "J21": 0.7,
     "J22": 0.79
    },
    "likely_return": "J20",
-   "likely_return_p": 0.55
+   "likely_return_p": 0.54
   },
   "180": {
    "name": "Woolfenden",
@@ -1164,18 +1164,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 58.4,
-    "max": 175.1,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 58.5,
+    "max": 175.6,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
     "J18": 0.0,
     "J19": 0.01,
-    "J20": 0.04,
-    "J21": 0.14,
-    "J22": 0.24
+    "J20": 0.03,
+    "J21": 0.13,
+    "J22": 0.23
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1194,18 +1194,18 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 51.3,
-    "max": 153.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 51.4,
+    "max": 154.3,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
     "J18": 0.0,
-    "J19": 0.02,
+    "J19": 0.01,
     "J20": 0.05,
-    "J21": 0.18,
-    "J22": 0.29
+    "J21": 0.17,
+    "J22": 0.28
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1224,9 +1224,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 64.7,
-    "max": 194.1,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 64.9,
+    "max": 194.6,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -1235,7 +1235,7 @@
     "J19": 0.01,
     "J20": 0.03,
     "J21": 0.11,
-    "J22": 0.2
+    "J22": 0.19
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1254,21 +1254,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 15.3,
-    "max": 46.0,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 15.5,
+    "max": 46.5,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
-    "J17": 0.01,
-    "J18": 0.15,
-    "J19": 0.3,
-    "J20": 0.47,
-    "J21": 0.71,
+    "J17": 0.0,
+    "J18": 0.13,
+    "J19": 0.27,
+    "J20": 0.45,
+    "J21": 0.7,
     "J22": 0.81
    },
    "likely_return": "J21",
-   "likely_return_p": 0.71
+   "likely_return_p": 0.7
   },
   "203": {
    "name": "Canvot",
@@ -1344,9 +1344,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 60.8,
-    "max": 182.4,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 61.0,
+    "max": 182.9,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -1354,7 +1354,7 @@
     "J18": 0.0,
     "J19": 0.01,
     "J20": 0.03,
-    "J21": 0.13,
+    "J21": 0.12,
     "J22": 0.22
    },
    "likely_return": null,
@@ -1374,21 +1374,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 27.9,
-    "max": 83.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 28.1,
+    "max": 84.3,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
-    "J18": 0.03,
-    "J19": 0.09,
-    "J20": 0.2,
-    "J21": 0.43,
-    "J22": 0.57
+    "J18": 0.02,
+    "J19": 0.08,
+    "J20": 0.19,
+    "J21": 0.42,
+    "J22": 0.56
    },
    "likely_return": "J22",
-   "likely_return_p": 0.57
+   "likely_return_p": 0.56
   },
   "218": {
    "name": "Doucouré",
@@ -1568,15 +1568,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.11,
-    "J18": 0.19,
-    "J19": 0.26,
-    "J20": 0.33,
-    "J21": 0.47,
-    "J22": 0.54
+    "J17": 0.1,
+    "J18": 0.18,
+    "J19": 0.25,
+    "J20": 0.32,
+    "J21": 0.46,
+    "J22": 0.53
    },
    "likely_return": "J22",
-   "likely_return_p": 0.54
+   "likely_return_p": 0.53
   },
   "251": {
    "name": "Lecomte",
@@ -1598,12 +1598,12 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.08,
-    "J18": 0.16,
-    "J19": 0.21,
-    "J20": 0.27,
+    "J17": 0.07,
+    "J18": 0.15,
+    "J19": 0.2,
+    "J20": 0.26,
     "J21": 0.38,
-    "J22": 0.45
+    "J22": 0.44
    },
    "likely_return": null,
    "likely_return_p": null
@@ -1718,15 +1718,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.21,
-    "J18": 0.39,
-    "J19": 0.48,
-    "J20": 0.59,
+    "J17": 0.19,
+    "J18": 0.38,
+    "J19": 0.47,
+    "J20": 0.58,
     "J21": 0.74,
-    "J22": 0.81
+    "J22": 0.8
    },
    "likely_return": "J20",
-   "likely_return_p": 0.59
+   "likely_return_p": 0.58
   },
   "635": {
    "name": "Larsson",
@@ -1772,16 +1772,16 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 14.9,
-    "max": 44.6,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 15.0,
+    "max": 45.0,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
-    "J18": 0.1,
-    "J19": 0.31,
-    "J20": 0.45,
+    "J18": 0.09,
+    "J19": 0.29,
+    "J20": 0.43,
     "J21": 0.72,
     "J22": 0.81
    },
@@ -1832,9 +1832,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 75.9,
-    "max": 227.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 76.1,
+    "max": 228.2,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -1868,15 +1868,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.26,
-    "J18": 0.42,
-    "J19": 0.57,
-    "J20": 0.65,
-    "J21": 0.81,
+    "J17": 0.24,
+    "J18": 0.41,
+    "J19": 0.55,
+    "J20": 0.64,
+    "J21": 0.8,
     "J22": 0.86
    },
    "likely_return": "J19",
-   "likely_return_p": 0.57
+   "likely_return_p": 0.55
   },
   "297": {
    "name": "Gyabi",
@@ -1942,15 +1942,15 @@
     "researched": "2026-11-08"
    },
    "prob": {
-    "J17": 0.39,
-    "J18": 0.59,
-    "J19": 0.75,
-    "J20": 0.83,
+    "J17": 0.36,
+    "J18": 0.57,
+    "J19": 0.73,
+    "J20": 0.82,
     "J21": 0.94,
     "J22": 0.97
    },
    "likely_return": "J18",
-   "likely_return_p": 0.59
+   "likely_return_p": 0.57
   },
   "563": {
    "name": "Morita",
@@ -1966,21 +1966,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 23.3,
-    "max": 69.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 23.4,
+    "max": 70.3,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
-    "J18": 0.03,
-    "J19": 0.14,
-    "J20": 0.24,
-    "J21": 0.52,
-    "J22": 0.64
+    "J18": 0.02,
+    "J19": 0.12,
+    "J20": 0.23,
+    "J21": 0.51,
+    "J22": 0.63
    },
    "likely_return": "J21",
-   "likely_return_p": 0.52
+   "likely_return_p": 0.51
   },
   "576": {
    "name": "Stroud",
@@ -2002,15 +2002,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.23,
-    "J18": 0.39,
-    "J19": 0.53,
-    "J20": 0.61,
-    "J21": 0.79,
+    "J17": 0.21,
+    "J18": 0.37,
+    "J19": 0.51,
+    "J20": 0.6,
+    "J21": 0.78,
     "J22": 0.85
    },
    "likely_return": "J19",
-   "likely_return_p": 0.53
+   "likely_return_p": 0.51
   },
   "305": {
    "name": "Davis",
@@ -2062,12 +2062,12 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.16,
-    "J18": 0.31,
-    "J19": 0.39,
-    "J20": 0.49,
+    "J17": 0.14,
+    "J18": 0.3,
+    "J19": 0.38,
+    "J20": 0.48,
     "J21": 0.66,
-    "J22": 0.73
+    "J22": 0.72
    },
    "likely_return": "J21",
    "likely_return_p": 0.66
@@ -2122,15 +2122,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.22,
-    "J18": 0.42,
-    "J19": 0.52,
-    "J20": 0.63,
+    "J17": 0.2,
+    "J18": 0.41,
+    "J19": 0.51,
+    "J20": 0.62,
     "J21": 0.79,
     "J22": 0.84
    },
    "likely_return": "J19",
-   "likely_return_p": 0.52
+   "likely_return_p": 0.51
   },
   "336": {
    "name": "Okafor",
@@ -2182,15 +2182,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.2,
-    "J18": 0.35,
-    "J19": 0.46,
-    "J20": 0.58,
-    "J21": 0.74,
+    "J17": 0.18,
+    "J18": 0.34,
+    "J19": 0.44,
+    "J20": 0.57,
+    "J21": 0.73,
     "J22": 0.8
    },
    "likely_return": "J20",
-   "likely_return_p": 0.58
+   "likely_return_p": 0.57
   },
   "349": {
    "name": "Mateo Joseph",
@@ -2206,9 +2206,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.8,
-    "max": 218.4,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 73.0,
+    "max": 218.9,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -2216,7 +2216,7 @@
     "J18": 0.0,
     "J19": 0.0,
     "J20": 0.02,
-    "J21": 0.1,
+    "J21": 0.09,
     "J22": 0.17
    },
    "likely_return": null,
@@ -2236,16 +2236,16 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 72.8,
-    "max": 218.4,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 73.0,
+    "max": 218.9,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
     "J18": 0.0,
-    "J19": 0.01,
-    "J20": 0.02,
+    "J19": 0.0,
+    "J20": 0.01,
     "J21": 0.09,
     "J22": 0.16
    },
@@ -2310,9 +2310,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 75.9,
-    "max": 227.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 76.1,
+    "max": 228.2,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -2370,21 +2370,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 24.3,
-    "max": 72.9,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 24.5,
+    "max": 73.4,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
-    "J18": 0.05,
-    "J19": 0.12,
-    "J20": 0.22,
-    "J21": 0.5,
-    "J22": 0.64
+    "J18": 0.04,
+    "J19": 0.11,
+    "J20": 0.21,
+    "J21": 0.49,
+    "J22": 0.63
    },
    "likely_return": "J22",
-   "likely_return_p": 0.64
+   "likely_return_p": 0.63
   },
   "374": {
    "name": "Endo",
@@ -2430,9 +2430,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 75.9,
-    "max": 227.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 76.1,
+    "max": 228.2,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -2466,15 +2466,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.2,
-    "J18": 0.33,
-    "J19": 0.48,
-    "J20": 0.55,
-    "J21": 0.7,
+    "J17": 0.18,
+    "J18": 0.31,
+    "J19": 0.46,
+    "J20": 0.54,
+    "J21": 0.69,
     "J22": 0.77
    },
    "likely_return": "J20",
-   "likely_return_p": 0.55
+   "likely_return_p": 0.54
   },
   "131": {
    "name": "Baleba",
@@ -2586,15 +2586,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.29,
-    "J18": 0.43,
-    "J19": 0.53,
-    "J20": 0.66,
+    "J17": 0.27,
+    "J18": 0.42,
+    "J19": 0.51,
+    "J20": 0.65,
     "J21": 0.79,
-    "J22": 0.86
+    "J22": 0.85
    },
    "likely_return": "J19",
-   "likely_return_p": 0.53
+   "likely_return_p": 0.51
   },
   "433": {
    "name": "Ugarte",
@@ -2610,9 +2610,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 75.9,
-    "max": 227.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 76.1,
+    "max": 228.2,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -2684,9 +2684,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 51.3,
-    "max": 154.0,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 51.5,
+    "max": 154.5,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -2694,8 +2694,8 @@
     "J18": 0.0,
     "J19": 0.02,
     "J20": 0.06,
-    "J21": 0.18,
-    "J22": 0.28
+    "J21": 0.17,
+    "J22": 0.27
    },
    "likely_return": null,
    "likely_return_p": null
@@ -2780,15 +2780,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.25,
-    "J18": 0.44,
-    "J19": 0.56,
-    "J20": 0.67,
-    "J21": 0.8,
-    "J22": 0.86
+    "J17": 0.23,
+    "J18": 0.42,
+    "J19": 0.55,
+    "J20": 0.66,
+    "J21": 0.79,
+    "J22": 0.85
    },
    "likely_return": "J19",
-   "likely_return_p": 0.56
+   "likely_return_p": 0.55
   },
   "593": {
    "name": "Dedić",
@@ -2834,9 +2834,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 75.9,
-    "max": 227.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 76.1,
+    "max": 228.2,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -2960,15 +2960,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.26,
-    "J18": 0.45,
-    "J19": 0.64,
-    "J20": 0.72,
+    "J17": 0.24,
+    "J18": 0.44,
+    "J19": 0.63,
+    "J20": 0.71,
     "J21": 0.86,
     "J22": 0.91
    },
    "likely_return": "J19",
-   "likely_return_p": 0.64
+   "likely_return_p": 0.63
   },
   "403": {
    "name": "Sávio",
@@ -2984,21 +2984,21 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 15.3,
-    "max": 45.9,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 15.5,
+    "max": 46.4,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
     "J17": 0.0,
-    "J18": 0.1,
-    "J19": 0.35,
-    "J20": 0.47,
-    "J21": 0.73,
+    "J18": 0.08,
+    "J19": 0.32,
+    "J20": 0.45,
+    "J21": 0.72,
     "J22": 0.81
    },
    "likely_return": "J21",
-   "likely_return_p": 0.73
+   "likely_return_p": 0.72
   },
   "513": {
    "name": "Xavi",
@@ -3014,9 +3014,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 75.9,
-    "max": 227.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 76.1,
+    "max": 228.2,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -3044,9 +3044,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 75.9,
-    "max": 227.8,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 76.1,
+    "max": 228.2,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -3074,9 +3074,9 @@
    "late": true,
    "model_days": {
     "min": 3,
-    "typical": 50.8,
-    "max": 152.4,
-    "since": "2026-12-22T08:03:37Z"
+    "typical": 51.0,
+    "max": 152.9,
+    "since": "2026-12-22T15:46:13Z"
    },
    "web": null,
    "prob": {
@@ -3084,8 +3084,8 @@
     "J18": 0.0,
     "J19": 0.02,
     "J20": 0.05,
-    "J21": 0.2,
-    "J22": 0.29
+    "J21": 0.19,
+    "J22": 0.28
    },
    "likely_return": null,
    "likely_return_p": null
@@ -3460,15 +3460,15 @@
    },
    "web": null,
    "prob": {
-    "J17": 0.29,
-    "J18": 0.51,
-    "J19": 0.6,
-    "J20": 0.68,
-    "J21": 0.82,
+    "J17": 0.27,
+    "J18": 0.49,
+    "J19": 0.58,
+    "J20": 0.66,
+    "J21": 0.81,
     "J22": 0.87
    },
-   "likely_return": "J18",
-   "likely_return_p": 0.51
+   "likely_return": "J19",
+   "likely_return_p": 0.58
   }
  },
  "durations_basis": "UEFA Elite Club Injury Study (Ekstrand et al., BJSM 2020;54:421-6, tabela 1): min = percentil 10, typ = mediana, max = percentil 90, em dias. Lesões que a FPL dá como \"lesionado\" tendem a ser das mais longas; o modelo condiciona ao tempo já passado."

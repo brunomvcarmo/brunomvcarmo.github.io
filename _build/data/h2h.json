@@ -1,7 +1,7 @@
 {
  "last": 16,
  "next": 17,
- "lastFinal": false,
+ "lastFinal": true,
  "table": [
   {
    "entry": 2713965,
@@ -22,7 +22,7 @@
    "d": 0,
    "l": 5,
    "pts": 33,
-   "pf": 962,
+   "pf": 968,
    "rank": 2
   },
   {
@@ -33,7 +33,7 @@
    "d": 0,
    "l": 5,
    "pts": 33,
-   "pf": 959,
+   "pf": 966,
    "rank": 3
   },
   {
@@ -99,7 +99,7 @@
    "d": 0,
    "l": 8,
    "pts": 24,
-   "pf": 938,
+   "pf": 941,
    "rank": 9
   },
   {
@@ -121,7 +121,7 @@
    "d": 0,
    "l": 9,
    "pts": 21,
-   "pf": 895,
+   "pf": 897,
    "rank": 11
   },
   {
@@ -132,7 +132,7 @@
    "d": 0,
    "l": 9,
    "pts": 21,
-   "pf": 858,
+   "pf": 860,
    "rank": 12
   },
   {
@@ -143,7 +143,7 @@
    "d": 1,
    "l": 9,
    "pts": 19,
-   "pf": 957,
+   "pf": 958,
    "rank": 13
   },
   {
@@ -220,7 +220,7 @@
    "d": 0,
    "l": 12,
    "pts": 12,
-   "pf": 665,
+   "pf": 667,
    "rank": 20
   }
  ],
@@ -340,7 +340,7 @@
      "gw": 16,
      "opp": "Luis Pico",
      "team": "Pico FC",
-     "mine": 74,
+     "mine": 77,
      "theirs": 67
     }
    ],
@@ -468,7 +468,7 @@
      "opp": "Henrique Rodrigues",
      "team": "Henriquejunior",
      "mine": 80,
-     "theirs": 45
+     "theirs": 47
     }
    ],
    "schedule": [
@@ -2016,7 +2016,7 @@
     "a": 2400508,
     "an": "marco milhano",
     "at": "marco's Team",
-    "ap": 86,
+    "ap": 93,
     "b": 1885251,
     "bn": "Dan Robinson",
     "bt": "CHEIRAMUCU",
@@ -2026,7 +2026,7 @@
     "a": 8030866,
     "an": "Henrique Rodrigues",
     "at": "Henriquejunior",
-    "ap": 45,
+    "ap": 47,
     "b": 1973102,
     "bn": "Marco Carmo",
     "bt": "Xarola Team",
@@ -2036,7 +2036,7 @@
     "a": 2152388,
     "an": "Nelson Rodrigues",
     "at": "Rodri Team",
-    "ap": 75,
+    "ap": 81,
     "b": 2345657,
     "bn": "rui moreira",
     "bt": "BADATEAM",
@@ -2056,7 +2056,7 @@
     "a": 3973926,
     "an": "Pedro Bengalinha",
     "at": "BengalinhaFC",
-    "ap": 57,
+    "ap": 59,
     "b": 630696,
     "bn": "Filipe Borges",
     "bt": "SLB77",
@@ -2066,7 +2066,7 @@
     "a": 5191766,
     "an": "Bruno Carmo",
     "at": "Brunorussia FC",
-    "ap": 74,
+    "ap": 77,
     "b": 4159737,
     "bn": "Luis Pico",
     "bt": "Pico FC",
@@ -2086,7 +2086,7 @@
     "a": 5406100,
     "an": "Frederico Borges",
     "at": "SL Guinness",
-    "ap": 83,
+    "ap": 84,
     "b": 2713965,
     "bn": "Tomás Corregedor",
     "bt": "Bruno + 10",
@@ -2110,7 +2110,7 @@
     "b": 1969702,
     "bn": "Sergio Casinha",
     "bt": "Estrelas D Bensafrim",
-    "bp": 77
+    "bp": 79
    }
   ],
   "17": [

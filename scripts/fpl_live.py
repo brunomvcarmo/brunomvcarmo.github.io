@@ -81,6 +81,9 @@ def main():
                  for f in fixtures)
     closing = bool(old and old.get('event') == cur and any(not x['f'] for x in old.get('fixtures', []))
                    and all(f.get('finished') or ts(f['kickoff_time']) > now for f in fixtures))
+    # e uma última vez quando a FPL dá a jornada por fechada (bónus finais e substituições automáticas)
+    closing = closing or bool(old and old.get('event') == cur and not (old.get('finished') and old.get('checked'))
+                              and ev.get('finished') and ev.get('data_checked'))
     if not (active or closing or FORCE):
         print(f'J{cur}: sem jogos a decorrer — nada a fazer.')
         return

@@ -64,7 +64,7 @@ NEW = r'''      { const P = id => FULL_POOL_BY_ID[id], e = id => v53f1(epAt(P(id
   document.getElementById('transfer-advice').innerHTML = `Tens <b>${FREE_TRANSFERS} transferências grátis</b> para a J${GW_META.next} (na J${GW_META.last} guardaste a tua). Sugestão: <b>guardar as duas</b> — chegas à J${GW_META.next + 1} com 3. A melhor troca, Evanilson → Calvert-Lewin, dá ≈${e(346)} contra ≈${e(79)} na J${GW_META.next} (≈${e5(346)} vs ≈${e5(79)} em cinco jornadas), mas, contando com o que vale ter mais uma grátis guardada, o ganho fica em ≈+1.8 — abaixo dos 2 pts que pedimos por troca. No cartão da jornada do Resumo, «Usar ou guardar? Comparar» refaz estas contas com os dados do momento.`; }
   { const H = HISTORY.find(h => h.gw === GW_META.last) || {};
   document.getElementById('gw2-suggestion').innerHTML = `
-    <b>O que aconteceu na J${GW_META.last}:</b> ${H.points} pts (média ${H.avgPoints}). Guardaste a grátis; capitão Haaland (13 pts, 26 a dobrar); o De Cuyper fez 14. Ficaram 22 pts no banco, 15 deles do Alysson. No H2H ganhaste 74-67 ao Luis Pico.
+    <b>O que aconteceu na J${GW_META.last}:</b> ${H.points} pts (média ${H.avgPoints}). Guardaste a grátis; capitão Haaland (13 pts, 26 a dobrar); o De Cuyper fez 14. O van Hecke entrou pelo Calafiori, que não jogou, e o Alysson fez 15 no banco. ${(R => R ? `No H2H ${R.mine > R.theirs ? 'ganhaste' : R.mine < R.theirs ? 'perdeste' : 'empataste'} ${R.mine}-${R.theirs} com o ${R.opp}.` : '')(((GW_META.h2h.bruno || {}).results || []).find(r => r.gw === GW_META.last))}
     <br><br>
     <b>Para a J${GW_META.next} (deadline ${GW_META.deadlineLabel} em Lisboa):</b> no H2H defrontas o rui moreira.
     <br><br>
@@ -81,7 +81,7 @@ NEW = r'''      { const P = id => FULL_POOL_BY_ID[id], e = id => v53f1(epAt(P(id
       <li><b>Depois:</b><span>Free Hit na J18 (terça, 29 dez) e Bench Boost na J19, com um banco de ≈16 pts esperados. Trocar a ordem (Free Hit agora, Wildcard na J18 e Bench Boost na J19) dá o mesmo ≈+34: serve se quiseres ver as lesões antes de montar a equipa.</span></li>
     `;
     document.getElementById('marco-todo-note').textContent = `Plano de chips: Wildcard na J17, Free Hit na J18 e Bench Boost na J19; os chips da 1.ª metade perdem-se depois da J19 (sex 1 jan 2027, 18:30). Deadline: ${GW_META.deadlineLabel} em Lisboa.`;
-    document.getElementById('marco-subs-note').innerHTML = `<b>O que mudou na J${GW_META.last} (confirmado no site da FPL):</b> Barnes → Ødegaard, sem custo (o Wildcard ficou por usar); capitão Haaland (13 pts, 26 a dobrar); ${(MARCO_HISTORY.find(h => h.gw === GW_META.last) || {}).points} pts e ganhaste o H2H 80-45 ao Henrique Rodrigues. O Barnes, que saiu, fez 18 pts. Na J${GW_META.next} defrontas o Pedro Bengalinha. <b>A vigiar:</b> o <b>Mateta</b> (saiu agarrado à coxa em Sunderland, 75% na FPL) e o <b>Palmer</b> (28 minutos por causa de uma constipação).`; }
+    document.getElementById('marco-subs-note').innerHTML = `<b>O que mudou na J${GW_META.last} (confirmado no site da FPL):</b> Barnes → Ødegaard, sem custo (o Wildcard ficou por usar); capitão Haaland (13 pts, 26 a dobrar); ${(MARCO_HISTORY.find(h => h.gw === GW_META.last) || {}).points} pts; ${(R => R ? `no H2H ${R.mine > R.theirs ? 'ganhaste' : R.mine < R.theirs ? 'perdeste' : 'empataste'} ${R.mine}-${R.theirs} com o ${R.opp}` : '')(((GW_META.h2h.marco || {}).results || []).find(r => r.gw === GW_META.last))}. O Barnes, que saiu, fez 18 pts. Na J${GW_META.next} defrontas o Pedro Bengalinha. <b>A vigiar:</b> o <b>Mateta</b> (saiu agarrado à coxa em Sunderland, 75% na FPL) e o <b>Palmer</b> (28 minutos por causa de uma constipação).`; }
 '''
 s = s[:a] + NEW + s[b:]
 # ---------- «Usar ou guardar»: os 2 pts são por cada troca a mais (antes, usar as duas passava com ≈+2.6 pelas duas juntas) ----------
@@ -122,6 +122,11 @@ if "'Diego Gómez Amarilla': " not in s:
 A = "p.cls === 'mid' && !ps.includes(p) && p.status === 'a' && p.price <= mid.price + 0.5)"
 if A in s:
     s = s.replace(A, "p.cls === 'mid' && !ps.includes(p) && p.status === 'a' && p.price <= mid.price && ps.filter(q => q !== mid && q.team === p.team).length < 3)")
+
+# ---------- jornada fechada pela FPL: o Duelo usa os pontos oficiais, não os do último ficheiro ao vivo (dizia 74-80 com 77-80 oficial) ----------
+A = "if (AV.d && +AV.d.event === g && AV.d.entries[e] && !(AV.d.finished && AV.d.checked)) { const t = avTeam(e); if (t) return {v: t.net, live: true}; }"
+if A in s:
+    s = s.replace(A, A.replace("!(AV.d.finished && AV.d.checked))", "!(AV.d.finished && AV.d.checked) && !pgFinal(g))"))
 
 H.write_text(s, encoding='utf-8', newline='\n')
 print('J17 aplicado')

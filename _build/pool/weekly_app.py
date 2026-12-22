@@ -187,6 +187,8 @@ def hist_note(mgr, e, g):
          + (f'Validado por soma jogador a jogador: bate com os {pts} da API oficial.' if tot == pts else f'(A soma jogador a jogador dá {tot}: diferença por confirmar.)')
          + f'<br><br>{tr_txt} Capitão: <b>{cap}</b> — {cp} pts (×{3 if chip == "3xc" else 2} = {cp * (3 if chip == "3xc" else 2)}).<br><br>'
          f'<b>Os que mais pontuaram:</b> {who}.')
+    auto = (RV['entries'][e]['gws'].get(str(g)) or {}).get('auto') or []
+    if auto: t += ' Substituições automáticas: ' + ', '.join(f'{BYID[i]["n"]} por {BYID[o]["n"]}' for i, o in auto if i in BYID and o in BYID) + '.'
     if low: t += ' Sem minutos no onze: ' + ', '.join(low) + '.'
     t += f' Pontos no banco: <b>{bench}</b>.'
     if g == LAST and META.get('lastProvisional'): t += f'<br><br><i>Jornada ainda sem o fecho oficial da FPL (bónus por confirmar): pode mexer 1-2 pontos.</i>'
@@ -195,6 +197,25 @@ for mgr, arr in (('bruno', 'HISTORY'), ('marco', 'MARCO_HISTORY')):
     e = ENTRY[mgr]
     a, b = block(arr, '[')
     have = [int(x) for x in re.findall(r'\n      gw: ?(\d+),', s[a:b])]
+    # a última jornada já escrita pode estar com números provisórios (antes das substituições automáticas e dos bónus):
+    # se a FPL já diz outra coisa, a entrada é escrita de novo (J17: a app dizia 74 e a FPL fechou com 77)
+    off = {r['event']: r['points'] for r in LV['entries'][e]['history']}
+    for g in have:
+        m = re.search(r'    \{\n      gw: ?%d,\n.*?\n    \},\n' % g, s[a:b], re.S); assert m, (arr, g)
+        v = [int(x) for x in re.search(r'points: (-?\d+),\n      avgPoints: (\d+),', m.group(0)).groups()] if re.search(r'points: (-?\d+),\n      avgPoints: (\d+),', m.group(0)) else None
+        if v is None or (v[0] == off.get(g, v[0]) and v[1] == (avg.get(g) or v[1])): continue
+        if g != LAST and v[0] == off.get(g):   # só a média mudou: corrige o número (e onde o texto a diz)
+            novo = m.group(0).replace(f'avgPoints: {v[1]},', f'avgPoints: {avg[g]},')
+            novo = re.sub(r'(da média(?: oficial| provisória)?) \(%d\b' % v[1], lambda k: re.sub(' provisória', '', k.group(1)) + f' ({avg[g]}', novo)
+            novo = re.sub(r'(da média \(%d\)) — [+−-]?\d+' % avg[g], lambda k: k.group(1) + f' — {v[0] - avg[g]:+d}', novo)
+            print(f'{arr} J{g}: média {v[1]} → {avg[g]}')
+            s = s[:a + m.start()] + novo + s[a + m.end():]; b += len(novo) - len(m.group(0)); continue
+        if g != LAST:
+            print(f'AVISO: {arr} J{g} diz {v[0]} pts (média {v[1]}) e a FPL {off.get(g)} ({avg.get(g)})'); continue
+        s = s[:a + m.start()] + s[a + m.end():]; have.remove(g)
+        if mgr == 'marco': s = re.sub(r'  const MARCO_SQUAD_GW%d = \[\n.*?\n  \];\n' % g, '', s, count=1, flags=re.S)
+        print(f'{arr} J{g}: {v[0]} → {off[g]} pts (média {v[1]} → {avg.get(g)})')
+        break
     for g in range(max(have) + 1, LAST + 1):   # todas as jornadas em falta (ex.: uma semana sem atualização)
         note, pts, av, bench = hist_note(mgr, e, g)
         pk = picks_for(e, g)
