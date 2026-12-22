@@ -638,3 +638,9 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - **Lição:** procurar com pouca profundidade (8 a 16 planos em paralelo) perdia 0.7 pts no plano do Bruno; ficou em 24 (30 no `plano.py`).
 - **Lição:** comparar ordens de chips depois de aplicar a regra dos 2 pts dava uma ordem errada, porque a regra castiga só as ordens em que há trocas nesta jornada. Primeiro escolhe-se a ordem, depois a troca.
 - **Lição:** «E se tivesses seguido a app?» não contava as chips aconselhadas (Marco: Free Hit J12 e Wildcard J13). Com elas a app fica em 574 contra 555; o Wildcard da J13 teria sido pior nessa jornada (59 contra 72).
+
+## V94 (22 dez 2026) — aspeto mais simples e visual
+- O Bruno perguntou como melhorar a aparência; fotografias dos ecrãs reais e três imagens «Agora / Ideia» feitas dentro da própria app (dados verdadeiros) → «Faz tudo». Ver a secção «Aspeto mais simples e visual (V94)» do CLAUDE.md.
+- O que pesava: caixas grandes a dizer «nenhuma troca / nenhum chip», 200 px por jogador na Pesquisa (agora ~70), a data repetida em cada jogo e a mesma sugestão escrita três vezes nas Transferências.
+- **Lição:** mostrar a ideia com os dados do utilizador ao lado do que existe hoje dá uma decisão numa palavra; propor por escrito não dava.
+- **Lição:** a regra `@media (pointer: coarse)` da V90 dá `display` às etiquetas com caixas de marcar; para as esconder no telemóvel é preciso um seletor com `#id`.

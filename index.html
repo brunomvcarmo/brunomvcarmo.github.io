@@ -2734,6 +2734,101 @@
 @media (max-width: 600px) { .pl93-l li { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; } }
 :root[data-theme="dark"] .cp-tag.wc, :root[data-theme="dark"] .cp-tag.bb { color: #14101C; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cp-tag.wc, :root:not([data-theme="light"]) .cp-tag.bb { color: #14101C; } }
+/* ===== V94: aspeto mais simples e visual ===== */
+.v94-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* campo: relva às riscas, camisolas maiores (todos os campos com .dp) */
+.dp-pitch { border-radius: 12px; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .055) 0 34px, transparent 34px 68px), linear-gradient(180deg, #1F9A5B, #147C46); }
+.dp svg { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .28)); }
+/* cartão da jornada */
+.sug-hero.v94 { --h-ink: var(--ink); --h-mut: var(--muted); --h-line: var(--line); padding: 18px 20px; }
+.sug-hero.v94 h2 { font-size: 24px; line-height: 1.22; margin: 0 0 14px; text-wrap: balance; }
+.sug-hero.v94 .v94-eye { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 13px; font-weight: 500; color: var(--h-mut); margin: 0 0 6px; }
+.v94-eye .v88-dl { margin: 0; letter-spacing: 0; }
+.v94-pit .dp-pitch { padding: 14px 4px 12px; gap: 10px; }
+.v94-pit .dp-side { max-width: 560px; margin: 0 auto; }
+.v94-pit .dp { width: 25%; max-width: 116px; } .v94-pit .dp svg { width: 40px; height: 40px; }
+.v94-pit .dp-n { font-size: 12px; margin-top: 2px; white-space: normal; text-align: center; overflow: visible; max-width: none; } .v94-pit .dp-pitch .dp-n { text-shadow: 0 1px 1px rgba(0, 0, 0, .35); }
+.v94-pit .dp-v { font-size: 12px; font-weight: 500; background: none; padding: 0; } .v94-pit .dp-bench .dp-v { color: var(--muted); }
+.v94-pit .dp-c { right: calc(50% - 26px); width: 17px; height: 17px; line-height: 17px; font-size: 11px; }
+.v94-n { font-size: 13px; line-height: 1.5; color: var(--h-mut, var(--muted)); margin: 10px 0 0; }
+.v94-l { list-style: none; margin: 6px 0 0; padding: 0; }
+.v94-l li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--h-line); }
+.v94-l li:last-child { border-bottom: 0; }
+.v94-ck { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; box-sizing: border-box; background: var(--good-weak); color: var(--good); }
+.v94-l li.td .v94-ck { background: none; border: 2px solid var(--accent-mid); }
+.v94-tx { flex: 1; min-width: 0; } .v94-tx b { display: block; font-size: 15px; font-weight: 600; color: var(--h-ink); } .v94-tx small { display: block; font-size: 13px; line-height: 1.4; color: var(--h-mut); }
+.v94-l .btn { flex: none; }
+.v94-f { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.v94-mv { margin: 0 0 12px; }
+.sug-hero.v94 .v77-price, .sug-hero.v94 .v88-wc { margin-top: 12px; }
+.sug-hero.v94 .sh-ft { margin-top: 0; }
+/* H2H numa linha */
+.v94-h2h { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer; margin: 0 0 14px; padding: 14px 20px; }
+.v94-h2h[hidden] { display: none; }
+.v94-hs b { display: block; font-family: Sora, Inter, sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2; } .v94-hs.r { text-align: right; } .v94-hs.r b { color: var(--muted); }
+.v94-h2h small { font-size: 13px; color: var(--muted); }
+.v94-hm { flex: 1; text-align: center; min-width: 0; } .v94-hb { display: block; height: 6px; border-radius: 3px; background: var(--line-strong); overflow: hidden; margin: 5px 0; } .v94-hb i { display: block; height: 100%; background: var(--accent); }
+.v94-h2h:hover { border-color: var(--accent-mid); }
+/* jogos */
+.v94-day { font-size: 20px; margin: 20px 0 10px; } .v94-day:first-child { margin-top: 4px; }
+.v94-gc { padding: 12px 18px 4px; margin-bottom: 12px; } .v94-gc h3 { font-family: inherit; font-size: 14px; font-weight: 600; margin: 0; color: var(--accent); }
+.v94-g + .v94-g { border-top: 1px solid var(--line); }
+.v94-g summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 38px 38px 1fr; align-items: center; column-gap: 10px; padding: 12px 0; border-radius: 8px; }
+.v94-g summary::-webkit-details-marker { display: none; }
+.v94-g summary:has(.v94-sc) { grid-template-columns: 1fr 34px auto 34px 1fr; }
+.v94-g summary svg { width: 38px; height: 38px; } .v94-g summary:has(.v94-sc) svg { width: 34px; height: 34px; }
+.v94-gt { min-width: 0; } .v94-gt.r { text-align: right; } .v94-gt b { display: block; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.v94-df { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); } .v94-df i { width: 8px; height: 8px; border-radius: 50%; background: #9AA0AC; }
+.v94-df.k1 i { background: #0C7A48; } .v94-df.k2 i { background: #2FB277; } .v94-df.k4 i { background: #E2596B; } .v94-df.k5 i { background: #B4213A; }
+.v94-sc { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; } .v94-sc.on { color: var(--bad); }
+.v94-me { grid-column: 1 / -1; margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--accent-weak); color: var(--accent); font-size: 13px; text-align: center; } .v94-me b { color: var(--ink); font-weight: 600; }
+.v94-od { padding: 0 0 12px; } .v94-od > div { display: grid; grid-template-columns: 1fr 130px 1fr; align-items: baseline; padding: 5px 0; } .v94-od small { grid-column: 2; grid-row: 1; text-align: center; font-size: 13px; color: var(--muted); }
+.v94-od b { grid-row: 1; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; } .v94-od small + b { grid-column: 1; text-align: right; } .v94-od b + b { grid-column: 3; } .v94-od .note { text-align: center; margin: 6px 0 0; }
+.v94-gn { margin: 4px 2px 0; }
+/* pesquisa */
+.v94-sb { padding: 0; border: 0; background: none; box-shadow: none; margin-bottom: 12px; }
+.v94-sb #pl-q { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.v94-pos { display: flex; gap: 5px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+.v94-pos button { flex: 1 0 auto; font: inherit; font-size: 14px; font-weight: 500; padding: 9px 8px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.v94-pos button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.v94-pos .v94-fil.on, .v94-pos .v94-fil[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.v94-fp { margin-top: 10px; } .v94-fp[hidden] { display: none; } .v94-fp .note { margin: 12px 0 0; }
+.v94-lh { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .v94-lh h2 { font-size: 16px; margin: 0; } .v94-lh #v94-cmp { margin-left: auto; }
+.v94-lk { display: block; text-align: right; font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.v94-pl { list-style: none; margin: 0; padding: 0; }
+.v94-r { display: flex; align-items: center; border-bottom: 1px solid var(--line); } .v94-r:last-child { border-bottom: 0; }
+.v94-rb { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 0; font: inherit; text-align: left; background: none; border: 0; color: var(--ink); cursor: pointer; border-radius: 8px; }
+.v94-rb > svg { flex: none; width: 36px; height: 36px; } .v94-ri { flex: 1; min-width: 0; }
+.v94-rn { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 15px; } .v94-rn b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v94-rp { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .v94-pr { font-style: normal; font-size: 10px; margin-left: 3px; } .v94-pr.up { color: var(--good); } .v94-pr.dn { color: var(--bad); }
+.v94-mine, .v94-st { flex: none; font-size: 12px; font-weight: 500; border-radius: 6px; padding: 1px 6px; background: var(--accent-weak); color: var(--accent); } .v94-st.doubt { background: var(--warn-weak); color: var(--warn); } .v94-st.inj { background: var(--bad-weak); color: var(--bad); }
+.v94-fx { display: flex; gap: 3px; margin-top: 5px; } .v94-fx span { min-width: 32px; padding: 2px 3px; border-radius: 4px; font-size: 11px; font-weight: 600; text-align: center; box-sizing: border-box; }
+.v94-fx .k1 { background: var(--fdr-1); color: var(--fdr-1-ink); } .v94-fx .k2 { background: var(--fdr-2); color: var(--fdr-2-ink); } .v94-fx .k3 { background: var(--fdr-3); color: var(--fdr-3-ink); } .v94-fx .k4 { background: var(--fdr-4); color: var(--fdr-4-ink); } .v94-fx .k5 { background: var(--fdr-5); color: var(--fdr-5-ink); }
+.v94-rv { font-family: Sora, Inter, sans-serif; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pl-body .v94-ck2 { display: none; } #pl-body.v94-cmpon .v94-ck2 { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; } .v94-ck2 input { width: 20px; height: 20px; accent-color: var(--accent); }
+.v94-r.sel { background: var(--accent-weak); }
+@media (max-width: 600px) { .sug-hero.v94 { padding: 16px; } .v94-h2h { padding: 12px 16px; } .v94-gc { padding: 12px 14px 4px; } }
+@media (min-width: 1000px) { .v94-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; } .v94-do .v94-l { margin-top: 0; } }
+@media (min-width: 900px) { .v94-pos button { flex: 0 0 auto; padding: 9px 16px; } .v94-sb #pl-q { max-width: 460px; } .v94-pit .dp svg { width: 46px; height: 46px; } .v94-pit .dp-n, .v94-pit .dp-v { font-size: 13px; } .v94-pit .dp-c { right: calc(50% - 30px); } }
+/* claro: cartão branco, letra da app */
+:root[data-theme="light"] .sug-hero.v94 { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .sug-hero.v94 { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); } }
+:root[data-theme="light"] .sug-hero.v94 .v88-dl { background: none; padding: 0; color: var(--accent); font-weight: 600; } :root[data-theme="light"] .sug-hero.v94 .v88-dl.urg { color: var(--bad); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .sug-hero.v94 .v88-dl { background: none; padding: 0; color: var(--accent); font-weight: 600; } :root:not([data-theme="dark"]) .sug-hero.v94 .v88-dl.urg { color: var(--bad); } }
+:root[data-theme="light"] .sug-hero.v94 .btn { background: var(--surface); border-color: var(--line-strong); color: var(--accent); } :root[data-theme="light"] .sug-hero.v94 .btn.primary { background: #5B2C83; border-color: #5B2C83; color: #fff; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .sug-hero.v94 .btn { background: var(--surface); border-color: var(--line-strong); color: var(--accent); } :root:not([data-theme="dark"]) .sug-hero.v94 .btn.primary { background: #5B2C83; border-color: #5B2C83; color: #fff; } }
+/* escuro: fica o cartão roxo de sempre */
+:root[data-theme="dark"] .sug-hero.v94 { --h-ink: #fff; --h-mut: rgba(255, 255, 255, .72); --h-line: rgba(255, 255, 255, .14); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sug-hero.v94 { --h-ink: #fff; --h-mut: rgba(255, 255, 255, .72); --h-line: rgba(255, 255, 255, .14); } }
+:root[data-theme="dark"] .sug-hero.v94 .btn { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .3); color: #fff; } :root[data-theme="dark"] .sug-hero.v94 .btn.primary { background: #E7DDF7; border-color: #E7DDF7; color: #24133A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sug-hero.v94 .btn { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .3); color: #fff; } :root:not([data-theme="light"]) .sug-hero.v94 .btn.primary { background: #E7DDF7; border-color: #E7DDF7; color: #24133A; } }
+:root[data-theme="dark"] .dp-pitch { background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .04) 0 34px, transparent 34px 68px), linear-gradient(180deg, #17704A, #115536); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dp-pitch { background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .04) 0 34px, transparent 34px 68px), linear-gradient(180deg, #17704A, #115536); } }
+:root[data-theme="dark"] .v94-pos button[aria-pressed="true"] { color: #14101C; } :root[data-theme="dark"] .v94-pit .dp-bench { background: rgba(255, 255, 255, .08); } :root[data-theme="dark"] .v94-pit .dp-bench .dp, D .v94-pit .dp-bench .dp-v { color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v94-pos button[aria-pressed="true"] { color: #14101C; } :root:not([data-theme="light"]) .v94-pit .dp-bench { background: rgba(255, 255, 255, .08); } :root:not([data-theme="light"]) .v94-pit .dp-bench .dp, D .v94-pit .dp-bench .dp-v { color: #fff; } }
+:root[data-theme="dark"] body { --kit-o: rgba(255, 255, 255, .38); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { --kit-o: rgba(255, 255, 255, .38); } }
 </style>
 </head>
 <body>
@@ -2811,11 +2906,10 @@
         <button class="subtab" type="button" data-sub="chips">Chips</button>
       </div>
       <div class="subview" data-sub="resumo">
-<nav class="ask-row" id="ask-row" aria-label="Perguntas rápidas"><button type="button" class="ask" data-goto="semana" data-goto-sub="onze">Quem ponho a jogar?</button><button type="button" class="ask" data-goto="mercado" data-goto-sub="pesquisa">Quem compro?</button><button type="button" class="ask" data-goto="competicao" data-goto-sub="classificacao">Como vou na liga?</button><button type="button" class="ask" data-goto="competicao" data-goto-sub="duelo">Bruno vs Marco</button></nav>
 <section class="card sug-hero" id="sug-hero" aria-label="A sugestão da app para esta jornada" hidden></section>
+<button type="button" class="card v94-h2h" id="v94-h2h" data-v74go="competicao/h2h" hidden></button>
+<nav class="ask-row" id="ask-row" aria-label="Perguntas rápidas"><button type="button" class="ask" data-goto="semana" data-goto-sub="onze">Quem ponho a jogar?</button><button type="button" class="ask" data-goto="mercado" data-goto-sub="pesquisa">Quem compro?</button><button type="button" class="ask" data-goto="competicao" data-goto-sub="classificacao">Como vou na liga?</button><button type="button" class="ask" data-goto="competicao" data-goto-sub="duelo">Bruno vs Marco</button></nav>
 <section class="card fav-card" id="fav-card"></section>
-<div class="live-banner" id="live-banner" role="status" hidden></div>
-<div class="auto-line" id="auto-line" hidden></div>
 <div class="auto-line nw-line" id="news-line" hidden></div>
 <section class="card games-card" id="games-card" hidden></section>
 <section class="card duel-card" id="duelo-resumo" hidden></section>
@@ -2832,6 +2926,8 @@
       </div>
       <div class="glance glance2" id="glance2" style="margin-top:16px"></div>
 
+<div class="live-banner" id="live-banner" role="status" style="margin-top:16px" hidden></div>
+<div class="auto-line" id="auto-line" hidden></div>
       <details class="more-week"><summary>Mais detalhes desta jornada (explicação escrita, depois da J<span class="gw-l">7</span>, atalhos)</summary>
       <div class="grid-2" style="margin-top:16px">
         <div class="stack">
@@ -2941,23 +3037,15 @@
         <section class="card sug-hero" id="sug-hero-t" aria-label="A sugestão da app para esta jornada" hidden></section>
 
         <div class="mgr-view" data-mgr="bruno">
-          <div class="grid-2">
-            <section class="card feature">
-              <h2>Mudanças recomendadas</h2>
-              <div class="card-sub">O que mudar antes do deadline</div>
-              <div id="subs-body"></div>
-              <div class="advice-block"><h3>Transferência</h3><p id="transfer-advice"></p></div>
-            </section>
-            <section class="card">
-              <h2>Contexto</h2>
-              <div class="card-sub">Ponto de situação do plantel</div>
-              <p class="prose" id="gw2-suggestion"></p>
-            </section>
-          </div>
+          <section class="card">
+            <h2>Contexto</h2>
+            <div class="card-sub">Ponto de situação do plantel</div>
+            <p class="prose" id="gw2-suggestion"></p>
+          </section>
         </div>
         <div class="mgr-view" data-mgr="marco">
           <section class="card">
-            <h2>Onze e banco do Marco</h2>
+            <h2>Contexto</h2>
             <div class="card-sub">O que mudou na J<span class="gw-l">7</span> e o que vigiar</div>
             <p class="prose" id="marco-subs-note"></p>
           </section>
@@ -3018,24 +3106,7 @@
       </div>
       <div class="subview" data-sub="jornada">
 
-        <section class="card">
-          <div class="table-scroll">
-            <table class="gw2">
-              <thead><tr><th>Casa</th><th>Fora</th><th>Quando</th></tr></thead>
-              <tbody id="gw2-body"></tbody>
-            </table>
-          </div>
-          <div class="fdr-legend" id="fdr-legend-1"></div>
-        </section>
-        <section class="card" style="margin-top:16px">
-          <h2>O que dizem as casas de apostas</h2>
-          <div class="card-sub">Odds da bet365 (lidas a <span class="gw-date">3 nov 2026</span>) e o que delas se tira: golos esperados de cada equipa e probabilidade de baliza a zero</div>
-          <div class="table-scroll"><table class="form">
-            <thead><tr><th>Jogo</th><th class="num">Casa / Empate / Fora</th><th class="num">Golos esperados</th><th class="num">Baliza a zero (casa / fora)</th></tr></thead>
-            <tbody id="odds-body"></tbody>
-          </table></div>
-          <p class="note">Os golos esperados saem de ajustar uma distribuição de Poisson às odds de vitória e de mais/menos 2.5 golos. Entram no modelo de base dos pontos esperados.</p>
-        </section>
+        <div id="gw2-body"></div>
       
 <div class="sec-div">O teu plantel</div>
 
@@ -3244,10 +3315,12 @@
       </div>
       <div class="subview" data-sub="pesquisa">
 
-        <section class="card">
+        <section class="v94-sb">
+          <input type="search" id="pl-q" placeholder="Procurar jogador ou clube" aria-label="Procurar jogador ou clube" autocomplete="off">
+          <div class="v94-pos" id="v94-pos" role="group" aria-label="Posição"><button type="button" data-pos="" aria-pressed="true">Todos</button><button type="button" data-pos="gk" aria-pressed="false" aria-label="Guarda-redes">GR</button><button type="button" data-pos="def" aria-pressed="false" aria-label="Defesas">DEF</button><button type="button" data-pos="mid" aria-pressed="false" aria-label="Médios">MED</button><button type="button" data-pos="fwd" aria-pressed="false" aria-label="Avançados">AVA</button><button type="button" class="v94-fil" id="v94-fil" aria-expanded="false" aria-controls="v94-fp">Filtros</button></div>
+          <div class="card v94-fp" id="v94-fp" hidden>
           <div class="filters" id="pl-filters">
-            <label class="f-q"><span>Nome</span><input type="search" id="pl-q" placeholder="ex.: Saka" autocomplete="off"></label>
-            <label><span>Posição</span><select id="pl-pos"><option value="">Todas</option><option value="gk">Guarda-redes</option><option value="def">Defesas</option><option value="mid">Médios</option><option value="fwd">Avançados</option></select></label>
+            <label hidden><span>Posição</span><select id="pl-pos"><option value="">Todas</option><option value="gk">Guarda-redes</option><option value="def">Defesas</option><option value="mid">Médios</option><option value="fwd">Avançados</option></select></label>
             <label><span>Clube</span><select id="pl-team"><option value="">Todos</option></select></label>
             <label><span>Preço até <b id="pl-price-v">£15.5M</b></span><input type="range" id="pl-price" min="3.5" max="15.5" step="0.5" value="15.5"></label>
             <label><span>Ordenar por</span><select id="pl-sort">
@@ -3257,10 +3330,12 @@
             <label class="f-chk"><input type="checkbox" id="pl-avail"> <span>Só disponíveis</span></label>
             <label class="f-chk"><input type="checkbox" id="pl-mine"> <span>Só o meu plantel</span></label>
           </div>
+          <div class="note">O que quer dizer: pressão de preço <button type="button" class="qbtn" data-q="preco" aria-label="O que é a pressão de preço?">?</button> · pontos esperados <button type="button" class="qbtn" data-q="ep" aria-label="O que são pontos esperados?">?</button> · dificuldade dos jogos <button type="button" class="qbtn" data-q="fdr" aria-label="O que é a dificuldade?">?</button> · posse efetiva <button type="button" class="qbtn" data-q="eo" aria-label="O que é a posse efetiva?">?</button></div>
+          </div>
         </section>
         <section class="card">
-          <div class="card-head"><div><h2 id="pl-count">Jogadores</h2><div class="card-sub">Marca até 4 para comparar. Barras = pontos por jornada (verde 6+).</div></div></div>
-          <div class="note" style="margin:-4px 0 10px">Preço com pressão de preço <button type="button" class="qbtn" data-q="preco" aria-label="O que é a pressão de preço?">?</button> · pontos esperados <button type="button" class="qbtn" data-q="ep" aria-label="O que são pontos esperados?">?</button> · próximos 5 jogos pela dificuldade <button type="button" class="qbtn" data-q="fdr" aria-label="O que é a dificuldade?">?</button> · posse efetiva na liga <button type="button" class="qbtn" data-q="eo" aria-label="O que é a posse efetiva?">?</button></div>
+          <div class="v94-lh"><h2 id="pl-count">Jogadores</h2><button type="button" class="btn small" id="v94-cmp" aria-pressed="false">Comparar vários</button></div>
+          <span class="v94-lk" id="v94-key"></span>
           <div id="pl-body"></div>
           <div style="text-align:center;margin-top:10px"><button type="button" class="btn" id="pl-more">Mostrar mais</button></div>
         </section>
@@ -4630,7 +4705,7 @@ const DISAGREE = {"gws":[17,18,19,20,21],"next":17,"gen":"2026-12-22T16:16:19Z",
       const falta = MGRS.filter(m => Object.keys(N.pend).some(kp => kp.endsWith('|' + m)) && !pode(m));
       let f = document.getElementById('nuvem-faixa');
       if (!falta.length) { if (f) f.hidden = true; return; }
-      if (!f) { const lb = document.getElementById('live-banner'); if (!lb) return; lb.insertAdjacentHTML('beforebegin', '<div class="nuvem-faixa" id="nuvem-faixa" role="status"></div>'); f = document.getElementById('nuvem-faixa'); }
+      if (!f) { const lb = document.getElementById('ask-row'); if (!lb) return; lb.insertAdjacentHTML('beforebegin', '<div class="nuvem-faixa" id="nuvem-faixa" role="status"></div>'); f = document.getElementById('nuvem-faixa'); }
       f.hidden = false;
       f.innerHTML = `<i class="ic87 i-nuvem" aria-hidden="true"></i>O que mudaste ${falta.map(m => m === 'bruno' ? 'no Bruno' : 'no Marco').join(' e ')} ficou só neste aparelho. ${falta.map(m => `<button type="button" class="btn ghost nuvem-desb" data-m="${m}">Desbloquear ${m === 'bruno' ? 'Bruno' : 'Marco'}</button>`).join(' ')}`;
       f.querySelectorAll('.nuvem-desb').forEach(b => b.onclick = () => desbloqueia(b.dataset.m));
@@ -5247,19 +5322,6 @@ const DISAGREE = {"gws":[17,18,19,20,21],"next":17,"gen":"2026-12-22T16:16:19Z",
     });
   }
   applyTicker(FIXTURES_GW2, GW_META.next);
-  function renderFixtures(containerId, fixtures) {
-    const body = document.getElementById(containerId);
-    fixtures.forEach(f => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td><div class="team-cell">${pill(f.dh, f.th)}<span>${TEAMS[f.h]}</span>${f.fh != null && f.fh !== f.dh ? `<span class="fpl-was">FPL ${f.fh}</span>` : ''}</div></td>
-        <td><div class="team-cell">${pill(f.da, f.ta)}<span>${TEAMS[f.a]}</span>${f.fa != null && f.fa !== f.da ? `<span class="fpl-was">FPL ${f.fa}</span>` : ''}</div></td>
-        <td class="kt">${String(f.when).replace(/^(.*), (\d\d:\d\d)$/, '<span class="nw87">$1</span>, <span class="nw87">$2</span>')}</td>
-      `;
-      body.appendChild(tr);
-    });
-  }
-  renderFixtures('gw2-body', FIXTURES_GW2);
 
   // ===========================================================================
   // ABA "ONZES PROVÁVEIS" — previsão dos onzes titulares dos 10 jogos da
@@ -7473,7 +7535,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     if (!SUBS.length && !CAPTAIN_CHANGE) {
       rows = `<p class="prose">Sem mudanças recomendadas nesta jornada — mantém a mesma equipa e o mesmo capitão.</p>`;
     }
-    document.getElementById('subs-body').innerHTML = rows;
+    const sb = document.getElementById('subs-body'); if (sb) sb.innerHTML = rows;
   }
   renderSubs();
 
@@ -8648,7 +8710,6 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
   renderPointsChart(MARCO_HISTORY, 'marco-');
   wireChartToggle('marco-');
   renderProbableLineups();
-  renderFdrLegend('fdr-legend-1');
   renderFdrLegend('fdr-legend-2');
 
   // Tabelas largas rolam dentro da própria caixa em vez de empurrar a página de lado.
@@ -8688,12 +8749,13 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
   };
   try { pl93ApplyMoves(); } catch (e) { console.error(e); }
   const PITCH_MODE = {bruno: 'sug', marco: 'sug'};
+  // [cor, 2.ª cor, desenho]: st = riscas ao alto, sl = mangas de outra cor, tr = lisa com gola e punhos (V94; desenhos simples, não são as camisolas oficiais)
   const TEAM_KIT = {
-    1: ['#EF0107', '#FFFFFF'], 2: ['#670E36', '#95BFE5'], 3: ['#DA291C', '#111111'], 4: ['#E30613', '#FFFFFF'],
-    5: ['#0057B8', '#FFFFFF'], 6: ['#034694', '#FFFFFF'], 7: ['#59CBE8', '#0B2341'], 8: ['#1B458F', '#C4122E'],
-    9: ['#003399', '#FFFFFF'], 10: ['#FFFFFF', '#111111'], 11: ['#F5A12D', '#111111'], 12: ['#3A64A3', '#FFFFFF'],
-    13: ['#FFFFFF', '#1D428A'], 14: ['#C8102E', '#FFFFFF'], 15: ['#6CABDD', '#1C2C5B'], 16: ['#DA291C', '#FFFFFF'],
-    17: ['#241F20', '#FFFFFF'], 18: ['#DD0000', '#FFFFFF'], 19: ['#FFFFFF', '#132257'], 20: ['#EB172B', '#FFFFFF'],
+    1: ['#E3202B', '#FFFFFF', 'sl'], 2: ['#7A1238', '#97C6E8', 'sl'], 3: ['#D3202A', '#151515', 'st'], 4: ['#E0212B', '#FFFFFF', 'st'],
+    5: ['#1262C6', '#FFFFFF', 'st'], 6: ['#1747B5', '#FFFFFF', 'tr'], 7: ['#69BEE8', '#FFFFFF', 'st'], 8: ['#1B4FA8', '#CF2434', 'st'],
+    9: ['#1C4DB0', '#FFFFFF', 'tr'], 10: ['#FFFFFF', '#17181B', 'sl'], 11: ['#F2A02B', '#17181B', 'st'], 12: ['#2456C4', '#FFFFFF', 'sl'],
+    13: ['#FFFFFF', '#2456A6', 'tr'], 14: ['#C1122B', '#F3E6C2', 'tr'], 15: ['#74B3E2', '#FFFFFF', 'tr'], 16: ['#D3202A', '#17181B', 'tr'],
+    17: ['#17181B', '#FFFFFF', 'st'], 18: ['#DA1525', '#FFFFFF', 'tr'], 19: ['#FFFFFF', '#152050', 'sl'], 20: ['#E0212B', '#FFFFFF', 'st'],
   };
   const SHORT_NAME = {
     'Diego Gómez Amarilla': 'D. Gómez',
@@ -8716,8 +8778,11 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     return w[w.length - 1];
   }
   function shirtSvg(team, cls) {
-    const [fill, ink] = cls === 'gk' ? ['#2F2F2F', '#F2D24B'] : (TEAM_KIT[team] || ['#999', '#fff']);
-    return `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 5 L4 11 L8 20 L12 18 V40 H32 V18 L36 20 L40 11 L30 5 Q22 11 14 5 Z" fill="${fill}" stroke="rgba(0,0,0,.28)" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+    const [fill, ink, k] = cls === 'gk' ? ['#2F2F2F', '#F2D24B', 'tr'] : (TEAM_KIT[team] || ['#999999', '#FFFFFF', 'tr']);
+    const art = k === 'st' ? `<path d="M15.4 7.4h2.8V40h-2.8zM20.6 8.4h2.8V40h-2.8zM25.8 7.4h2.8V40h-2.8z" fill="${ink}"/>`
+      : k === 'sl' ? `<path d="M14 5 4 11 8 20 12 18 13.4 9ZM30 5 40 11 36 20 32 18 30.6 9Z" fill="${ink}"/>`
+      : `<path d="M4 11 8 20 9.8 19.1 5.8 10ZM40 11 36 20 34.2 19.1 38.2 10Z" fill="${ink}"/>`;
+    return `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 5 L4 11 L8 20 L12 18 V40 H32 V18 L36 20 L40 11 L30 5 Q22 11 14 5 Z" fill="${fill}"/>${art}<path d="M14.8 6 Q22 11.6 29.2 6" fill="none" stroke="${ink}" stroke-width="1.8"/><path d="M14 5 L4 11 L8 20 L12 18 V40 H32 V18 L36 20 L40 11 L30 5 Q22 11 14 5 Z" fill="none" style="stroke:var(--kit-o,rgba(20,16,28,.3))" stroke-width="1" stroke-linejoin="round"/></svg>`;
   }
   const epAt = (p, gi) => (p && p.epH ? (p.epH[gi] || 0) : 0);
   // V51 (17 out): depois do deadline da jornada HZ[0], o onze, o capitão, o vice e o banco de um plantel real da liga
@@ -10479,22 +10544,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
   function fx5(p) {
     return `<span class="fx5">${HZ.map(g => { const fx = fxLabel(p, g); return `<span style="background:var(--fdr-${fx.d});color:var(--fdr-${fx.d}-ink)" title="J${g}: ${fx.txt}">${fx.txt === 'sem jogo' ? '—' : fx.txt.split(' + ').map(t => t.slice(0, 3)).join('+')}</span>`; }).join('')}</span>`;
   }
-  function renderPlayers() {
-    const body = document.getElementById('pl-body'); if (!body) return;
-    const list = plFiltered(), my = mineIds();
-    document.getElementById('pl-count').textContent = `${list.length} jogador${list.length === 1 ? '' : 'es'}`;
-    // V43: cartões de jogador; a caixa "Comparar" fica na coluna da direita
-    body.innerHTML = list.length ? playerCards(list.slice(0, PL.limit), p => ({mine: my.has(p.id),
-      note: `J${HZ[0]}-J${HZ[HZ.length - 1]}: ${f1(sum5(p))} pts esp. · posse ${(p.own || 0).toFixed(1)}% · liga ${p.lown || 0}% · posse efetiva ${eoTxt(p.id)}`,
-      extra: `<label class="pl-cmp"><input type="checkbox" data-sel="${p.id}" ${PL.sel.includes(p.id) ? 'checked' : ''} ${!PL.sel.includes(p.id) && PL.sel.length >= 4 ? 'disabled' : ''} aria-label="Marcar ${p.name} para comparar"> Marcar</label>`}))
-      : '<p class="note">Nenhum jogador com estes filtros.</p>';
-    document.getElementById('pl-more').hidden = list.length <= PL.limit;
-    body.querySelectorAll('[data-sel]').forEach(c => c.addEventListener('change', () => {
-      const id = +c.dataset.sel;
-      PL.sel = c.checked ? [...PL.sel, id].slice(0, 4) : PL.sel.filter(x => x !== id);
-      renderPlayers(); renderPc();
-    }));
-  }
+  function renderPlayers() {}   // V94: desenhada mais abaixo (uma linha por jogador)
   (function plInit() {
     const t = document.getElementById('pl-team'); if (!t) return;
     Object.keys(TEAMS).map(Number).sort((a, b) => TEAMS[a].localeCompare(TEAMS[b])).forEach(id => { const o = document.createElement('option'); o.value = id; o.textContent = TEAMS[id]; t.appendChild(o); });
@@ -12288,7 +12338,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     } catch (e) { console.error(e); }
   }
   v53Texts();
-  var APP_VERSION = 'V93';
+  var APP_VERSION = 'V94';
   var TUT = {list: [], i: 0, mode: 'full', active: false, miss: []};
   const tutN = v => +(String(v || '').replace(/\D/g, '')) || 0;
   const tutSleep = ms => new Promise(r => setTimeout(r, ms));
@@ -12318,6 +12368,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     ]},
     {id: 'semana', t: 'Esta jornada', steps: [
       {id: 'simples72', ix: 'semana/resumo', since: 'V72', sel: '#ask-row', t: 'Mais simples', d: () => 'A app ficou mais arrumada: menos separadores, e dentro de cada um uma fila de botões que mostra uma coisa de cada vez. O que é comprido (tabelas jogador a jogador, opiniões dos sites, jornadas antigas) fica fechado, a um toque. Aqui em cima, quatro perguntas levam-te direto ao sítio certo.'},
+      {id: 'visual94', ix: 'semana/resumo', since: 'V94', sel: '#sug-hero', t: 'Um aspeto novo', d: () => 'O Resumo começa com a resposta numa frase, o teu onze em campo e três linhas: a troca, o capitão e a chip. As camisolas têm agora o desenho de cada clube, os Jogos estão por dia e hora com os teus jogadores, e a Pesquisa tem uma linha por jogador.'},
       {id: 'plano93', ix: 'semana/chips', since: 'V93', sel: '#pl93', t: 'Trocas e chips num só plano', d: () => 'A app experimenta todas as ordens possíveis das tuas chips e, em cada uma, as melhores trocas das próximas 5 jornadas. Aqui vês o plano jornada a jornada, a equipa de cada chip em campo e quanto perdias por outra ordem. É daqui que saem agora a troca sugerida, a chip e o «Usar ou guardar?».'},
       {id: 'calmo92', ix: 'semana/resumo', since: 'V92', sel: '#bell-btn', t: 'Aspeto mais calmo', d: () => 'Títulos pequenos em escrita normal (sem MAIÚSCULAS), letra menos grossa, botões com os mesmos cantos e o roxo só no que importa. No telemóvel os separadores ficam numa linha que desliza para o lado.'},
       {id: 'peq91', ix: 'semana/resumo', since: 'V91', sel: '#bell-btn', t: 'Arrumações finais', d: () => 'O sino e os Avisos contam da mesma maneira («1 importante · 7 avisos»), as datas aparecem sempre como «qua 16 dez, 02:42» e os Jogos da jornada usam uma só escala de dificuldade.'},
@@ -12337,7 +12388,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       {id: 'preco77', ix: 'semana/resumo', since: 'V77', sel: '#sug-hero', t: 'Comprar antes de subir', d: () => 'Quando um jogador que a app te sugere comprar tem muita procura (pode subir £0,1M em breve), ou um que sugere vender tem muitas saídas (pode descer), aparece um aviso <i class="ic87 i-dinheiro" aria-hidden="true"></i> no cartão da jornada. Na folha de cada jogador também vês se o preço está a subir ou a descer.'},
       {id: 'frente76', ix: 'competicao/h2h', since: 'V76', sel: '#v76-cf', t: 'Frente a frente com qualquer gestor', d: () => 'O teu campo ao lado do de outro gestor, com o placar e a probabilidade de ganhar. Os jogadores que os dois têm ficam esbatidos (anulam-se). Na lista «Comparar com» escolhes qualquer gestor da liga; começa no teu adversário H2H da jornada.'},
       {id: 'escuro75', ix: 'semana/resumo', since: 'V75', sel: '#set-btn', t: 'Modo escuro novo', d: () => 'O modo escuro foi desenhado de raiz: fundo quase preto, cartões em cinzento-ardósia e o mais importante (o topo, o cartão da jornada, o placar) em roxo muito escuro. Escolhe-o em <i class="ic87 i-def" aria-hidden="true"></i> › Tema › Escuro — ou deixa o telemóvel decidir sozinho à noite.'},
-      {id: 'hero74', ix: 'semana/resumo', since: 'V74', sel: '#sug-hero', t: 'A tua jornada, passo a passo', d: () => 'O cartão da jornada mostra o que já está feito nesta jornada (troca, capitão, chip) numa barra. «Confirmar … (C)» marca o capitão como escolhido (lembra-te de o pôr também no site da FPL). Depois do deadline, o mesmo cartão mostra os teus pontos ao vivo e quantos jogadores faltam jogar.'},
+      {id: 'hero74', ix: 'semana/resumo', since: 'V74', sel: '#sug-hero', t: 'A tua jornada, passo a passo', d: () => 'O cartão da jornada mostra o que já está feito nesta jornada (troca, capitão, chip): ✓ é feito, o círculo é por fazer. «Confirmar … (C)» marca o capitão como escolhido (lembra-te de o pôr também no site da FPL). Depois do deadline, o mesmo cartão mostra os teus pontos ao vivo e quantos jogadores faltam jogar.'},
       {id: 'setas74', ix: 'semana/resumo', since: 'V74', sel: '#topa-btn, #manager-switch', t: 'O que mudou desde ontem', d: () => 'As setinhas ▲▼ mostram o que mudou desde o dia anterior neste aparelho: a tua posição na liga, os preços e os pontos esperados (no campo, na folha do jogador e na tabela). Alguns números trazem contexto, como «o melhor do teu plantel».'},
       {id: 'arrastar74', ix: 'semana/onze', since: 'V74', sel: '#pitch-root', t: 'Arrastar jogadores', d: () => 'Arrasta um jogador do banco para cima de um titular para os trocar (no telemóvel, carrega uns instantes e depois arrasta; ou toca no jogador › «Mudar no onze»). A app só deixa formações válidas e mostra os pontos esperados do teu onze contra o dela. «Repor o onze da app» desfaz.'},
       {id: 'placar74', ix: 'competicao/classificacao', since: 'V74', sel: '#v74-placar, #liga-standings-body', t: 'Placar do H2H e distâncias', d: () => 'No topo, o teu jogo H2H da jornada como um placar, com a probabilidade de ganhar (ao vivo durante a jornada). Na classificação, cada gestor tem uma barrinha com a distância para ti: roxo à tua frente, verde-azulado atrás.'},
@@ -12345,8 +12396,8 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       {id: 'gestos74', ix: 'semana/resumo', since: 'V74', sel: '.view:not([hidden]) > .subtabs', t: 'Deslizar e puxar', d: () => 'No telemóvel, desliza o dedo para o lado para passar ao separador seguinte (Resumo → Onze → Transferências…). No topo de uma página, puxa para baixo para atualizar os dados — diz há quanto tempo foram atualizados.'},
       {id: 'visual73', ix: 'semana/resumo', since: 'V73', sel: '#topa-btn, #manager-switch', t: 'Visual novo', d: () => 'A app mudou de cara: no telemóvel, o topo é a tua equipa — toca no nome para passar para a outra (vês logo o estado de cada uma nesta jornada). Procurar, avisos e definições ficam nos botões redondos ao lado. O roxo escuro marca o mais importante e o lilás o resto.'},
       {id: 'jogos73', ix: 'semana/resumo', since: 'V73', sel: '#games-card', t: 'Quando jogam os teus', d: () => 'Os jogos da jornada que têm jogadores teus, por ordem: dia, hora, quem joga e as camisolas. O capitão leva (C) e os do banco dizem «banco».'},
-      {id: 'sughero65', ix: 'semana/resumo', since: 'V65', opt: true, sel: '#sug-hero', t: 'A sugestão da jornada', d: () => `O cartão da jornada no topo é a sugestão da app para a J${GW_META.next}: as trocas (quem sai, quem entra e os pontos esperados de cada um), o capitão, a chip e quanto se ganha. Quando há uma alternativa razoável, aparece por baixo com os mesmos números. Também está no topo das Transferências. Toca num jogador para abrir a ficha. Depois do deadline desaparece.`},
-      {id: 'guardar66', ix: 'semana/resumo', since: 'V66', opt: true, sel: '#sug-hero .sh-ft', t: 'Usar ou guardar?', d: () => `Nem sempre compensa usar todas as transferências grátis. O botão «Usar ou guardar? Comparar» faz as contas na hora: guardar todas, usar 1 ou usar 2, cada uma com o melhor plano para as jornadas seguintes. Uma troca a mais só é recomendada se render mais de ${FT_RULE} pontos nas 5 jornadas — até lá (empate incluído), guardar dá mais margem.`},
+      {id: 'sughero65', ix: 'semana/resumo', since: 'V65', opt: true, sel: '#sug-hero', t: 'A sugestão da jornada', d: () => `O cartão da jornada no topo é a sugestão da app para a J${GW_META.next}: a troca, o capitão e a chip, com o onze em campo. As opções lado a lado estão no topo das Transferências. Toca num jogador para abrir a ficha. Depois do deadline desaparece.`},
+      {id: 'guardar66', ix: 'semana/transferencias', since: 'V66', opt: true, sel: '#sug-hero-t .sh-ft', t: 'Usar ou guardar?', d: () => `Nem sempre compensa usar todas as transferências grátis. Esta tabela compara as opções: guardar todas, usar 1 ou usar 2, cada uma com o melhor plano para as jornadas seguintes. Uma troca a mais só é recomendada se render mais de ${FT_RULE} pontos nas 5 jornadas — até lá (empate incluído), guardar dá mais margem.`},
       {id: 'todo', ix: 'semana/resumo', since: 'V37', sel: '#sug-hero, #todo', t: 'O que fazer', d: () => { const m = (SUGGESTED_MOVES[curMgr()] || {}).transfers || []; return `Começa sempre aqui: a troca${m.length ? ` (${m.map(x => `${shortName(FULL_POOL_BY_ID[x.out].name)} → ${shortName(FULL_POOL_BY_ID[x.in].name)}`).join(', ')})` : ''}, o capitão (${tutSafe(() => shortName(tutXi().cap.name), '—')}) e o onze para a J${GW_META.next}.`; }},
       {id: 'noticias61', ix: 'semana/noticias', since: 'V61', sel: '#news-root', t: 'Notícias', d: () => `O que os treinadores disseram, lesões, jogos das seleções e mudanças de calendário desta semana, com a fonte e a data. As que falam do ${curMgr() === 'marco' ? 'plantel do Marco' : 'teu plantel'} ou da troca sugerida aparecem primeiro. Agora há ${tutSafe(() => nwItems(curMgr()).length, 0)}.`},
       {id: 'avisos', ix: 'semana/resumo', since: 'V31', sel: '#alerts', t: 'Avisos', d: () => `Lesões, onzes prováveis, preços a mexer e o que falta antes do deadline (${GW_META.deadlineLabel}). Agora há ${tutSafe(() => buildAlerts().length, 0)}.`},
@@ -12355,7 +12406,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       {id: 'jxj', ix: 'semana/onze', pre: () => v72Open('v72-onze-pts'), since: 'V22', sel: '#pts-body-jornada, #marco-pts-body', t: 'Jogador a jogador', d: () => 'Os pontos esperados de cada jogador nesta jornada e de onde vêm (forma, base, sites).'},
       {id: 'caph2h', ix: 'semana/capitao', since: 'V28', sel: '#caph2h-main', t: 'Capitão H2H', d: () => `Que capitão te dá mais hipóteses de ganhar o H2H desta jornada (contra ${GW_META.h2h[curMgr()].next}), não só mais pontos.`},
       {id: 'estrat', ix: 'semana/capitao', pre: () => v72Open('v72-estrat'), since: 'V39', sel: '#strat-root', t: 'Estratégia', d: () => `Conforme a tua posição (${tutSafe(() => tutRow().rank + '.º', '—')}): proteger (copiar os rivais), equilibrar ou arriscar (diferenciais).`},
-      {id: 'sug', ix: 'semana/transferencias', since: 'V22', sel: '#transfer-advice, #marco-subs-note, #subs-body', t: 'Transferência sugerida', d: () => 'A troca sugerida para esta jornada e porquê, com o que dizem os sites e a leitura própria.'},
+      {id: 'sug', ix: 'semana/transferencias', since: 'V22', sel: '#sug-hero-t', t: 'Transferência sugerida', d: () => 'A troca sugerida para esta jornada, ou guardar, com as opções lado a lado. Mais abaixo, a explicação completa, o que dizem os sites e a leitura própria.'},
       {id: 'auto', ix: 'semana/transferencias', pre: () => v72Open('v72-plan'), since: 'V39', sel: '#auto-plan', t: 'Plano automático', d: () => `A melhor sequência de trocas da J${HZ[0]} à J${HZ[HZ.length - 1]}, com hits e transferências grátis.`},
       {id: 'antesdepois71', ix: 'semana/antesdepois', since: 'V71', sel: '#ad-root', t: 'Antes e depois da troca', d: () => 'Escolhe quem sai e quem entra e desliza: o campo passa do teu onze de agora para o onze com a troca, com os pontos esperados, o banco e o capitão a mudar. Começa na troca sugerida (ou na que mais rende). Não mexe na tua equipa.'},
       {id: 'manual', ix: 'semana/transferencias', pre: () => v72Open('v72-plan'), since: 'V30', sel: '#plan-root', t: 'Plano manual', d: () => 'Monta o teu plano jornada a jornada e vê o ganho. É só uma simulação: não mexe no plantel.'},
@@ -12365,7 +12416,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       {id: 'dgwplan', ix: 'semana/chips', pre: () => v72Open('v72-dgw'), since: 'V54', noSimple: true, sel: '#dgw-plan', t: 'Chips da 2.ª metade', d: () => `Um plano para o Wildcard, Free Hit, Bench Boost e Triple Captain a partir da J20, com o porquê e o caminho. ${tutSafe(() => { const P = dgwPlan(curMgr()).plan; return [P.wc && 'WC J' + P.wc.g, P.fh && 'FH J' + P.fh.g, P.bb && 'BB J' + P.bb.g, P.tc && 'TC J' + P.tc.g].filter(Boolean).join(' · '); })}`},
     ]},
     {id: 'jogos', t: 'Jogos', steps: [
-      {id: 'jornada', ix: 'jogos/jornada', since: 'V23', sel: '#gw2-body', t: 'Jogos da jornada', d: () => `Os 10 jogos da J${GW_META.next}, com a dificuldade e as odds.`},
+      {id: 'jornada', ix: 'jogos/jornada', since: 'V23', sel: '#gw2-body', t: 'Jogos da jornada', d: () => `Os 10 jogos da J${GW_META.next} por dia e hora, com a dificuldade e os teus jogadores. Toca num jogo para ver os golos esperados e as odds.`},
       {id: 'onzes', ix: 'jogos/onzes', since: 'V15', sel: '#onzes-fixtures', t: 'Onzes prováveis', d: () => 'Os titulares prováveis de cada jogo, para saberes antes do deadline quem pode ficar de fora.'},
       {id: 'aovivo', ix: 'jogos/aovivo', since: 'V42', sel: '#av-equipa', t: 'Ao vivo', d: () => 'Durante a jornada: os teus pontos, o H2H e a liga em tempo real (atualiza de 15 em 15 minutos no site).'},
       {id: 'cal71', ix: 'jogos/plantelcal', since: 'V71', sel: '#cal15-root', t: 'O calendário do teu plantel', d: () => 'Os teus 15 nas próximas 5 jornadas num mapa de calor: verde quando se espera muito, vermelho quando se espera pouco. De relance vês quem vender e quando.'},
@@ -12384,7 +12435,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       {id: 'orcam', ix: 'competicao/orcamentos', since: 'V41', sel: '#liga-budgets', t: 'Orçamentos e chips', d: () => tutSafe(() => { const B = budgetOf(tutMe(), LEAGUE_SQUADS); return `Valor de mercado (£${B.market.toFixed(1)}M) vs orçamento real (£${B.real.toFixed(1)}M): o que podes mesmo gastar, pelos preços de venda.`; }, 'Valor de mercado vs orçamento real: o que cada um pode mesmo gastar, e as chips que ainda tem.')},
     ]},
     {id: 'jogadores', t: 'Jogadores', steps: [
-      {id: 'pesquisa', ix: 'mercado/pesquisa', since: 'V30', sel: '#pl-filters', t: 'Pesquisa', d: () => 'Filtra por posição, clube, preço e disponibilidade; ordena por pontos esperados, forma ou posse.'},
+      {id: 'pesquisa', ix: 'mercado/pesquisa', since: 'V30', sel: '.v94-sb', t: 'Pesquisa', d: () => 'Escreve um nome ou clube, ou escolhe a posição. Em «Filtros» estão o clube, o preço, a ordem e os disponíveis.'},
       {id: 'comparador', ix: 'mercado/comparador', since: 'V35', sel: '#pc-pick', t: 'Comparador', d: () => 'Até 4 jogadores "lado a lado", com as métricas certas para a posição de cada um.'},
       {id: 'ideal', ix: 'mercado/ideal', since: 'V40', wait: 1400, sel: '#ideal2', t: 'Equipa ideal', d: () => 'A melhor equipa para 1 ou 5 jornadas. Tranca jogadores com o cadeado e escolhe o orçamento.'},
       {id: 'lab62', ix: 'mercado/lab', since: 'V62', wait: 700, sel: '#lab-list', t: 'Laboratório', d: () => `Experimenta equipas sem mexer na tua equipa verdadeira. Cria uma de raiz, a partir do teu plantel, da Equipa ideal, da Equipa simulada ou do plantel de um rival (e há um botão "Guardar como experiência" na Equipa ideal e no Comparar equipas). Cada uma guarda os 15, o capitão, o vice, a ordem do banco, o orçamento e uma nota tua. Agora tens ${tutSafe(() => labList().length, 0)}. "Exportar" e "Importar" passam-nas para outro dispositivo com um código.`},
@@ -12410,7 +12461,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       {id: 'orcplantel', ix: 'epoca/orcamento', since: 'V22', sel: '#budget-bar, #marco-budget-stats', t: 'Orçamento do plantel', d: () => `Para onde vai o dinheiro do plantel. Banco: £${tutSafe(() => SQUAD_STATE[curMgr()].bank.toFixed(1), '0.0')}M.`},
     ]},
     {id: 'rotina', t: 'Ligações e rotina', steps: [
-      {id: 'lig1', ix: 'mercado/pesquisa', since: 'V48', sel: '#pl-body .pc-acts', t: 'Ligações entre ferramentas', d: () => 'Os botões pequenos nos cartões levam-te à ferramenta seguinte: "Comparar" junta o jogador ao comparador; "Pôr no plano" abre o planeador com ele.'},
+      {id: 'lig1', ix: 'mercado/pesquisa', since: 'V48', sel: '#pl-body .v94-r', t: 'Ligações entre ferramentas', d: () => 'Toca num jogador para abrir a folha dele: "Comparar" junta-o ao comparador; "Pôr no plano" abre o planeador com ele. «Comparar vários» deixa marcar até 4 de uma vez.'},
       {id: 'lig2', ix: 'competicao/vigiar', since: 'V48', sel: '#riv-root .riv-card .pc-acts', t: 'Mais ligações', d: () => 'Num rival: "Equipa para lhe ganhar". Num aviso de lesão: "Ver substitutos" (já filtrados pela posição e pelo teu orçamento).'},
       {id: 'avanc', since: 'V47', noSimple: true, sel: '.nav-item.adv, .page-foot .adv-link', t: 'Regras e fontes', d: () => 'Como funcionam os pontos, de onde vem cada número e o histórico de versões da app. Estão aqui no rodapé e no <i class="ic87 i-def" aria-hidden="true"></i> Definições.'},
       {id: 'rotina', since: 'V49', sel: null, t: 'A rotina da semana', d: () => '<b>Sexta:</b> abre "O que fazer". <b>Depois de fazeres a troca no site:</b> "Registar o que fiz". <b>Segunda ou terça:</b> pede ao Claude Code a atualização da jornada.'},
@@ -12700,8 +12751,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     const name = r => r.n === 0 ? `Guardar ${C.ft === 1 ? 'a grátis' : C.ft > 1 ? 'as ' + C.ft : ''}` : `Usar ${r.n}${r.hits ? ` (−${r.hits})` : ''}: ${r.first.map(m => `${P(m.out)} → ${P(m.in)}`).join(', ')}`;
     return `<table><thead><tr><th>Opção na J${GW_META.next}</th><th class="num">J${GW_META.next}</th><th class="num">5 jornadas</th></tr></thead><tbody>
       ${C.R.map(r => `<tr${r === C.rec ? ' class="rec"' : ''}><td>${name(r)}${r === C.rec ? '<span class="rec-tag">recomendado</span>' : ''}<br><span class="note">ficas com ${r.next} grátis para a J${GW_META.next + 1}</span></td><td class="num">${sgn(r.j1)}</td><td class="num">${r.n ? sgn(r.tot - g0) : '—'}</td></tr>`).join('')}
-      </tbody></table>
-      <p class="note" style="margin:6px 0 0">Pontos esperados face a não mexer, com o melhor plano para as jornadas seguintes; «5 jornadas» compara com guardar e já conta o valor de chegar ao fim com grátis guardadas. Cada troca a mais só é recomendada se render mais de ${FT_RULE} pts nas 5 jornadas (no empate, guarda): abaixo disso é ruído, e uma grátis guardada dá margem para lesões e jornadas a meio da semana.${C.o && Object.keys(C.o).length ? ` Já conta com ${pl93And(pl93Seq(C.o))}.` : ''}</p>`;
+      </tbody></table>`;
   }
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-shft]'); if (!b) return;
@@ -13593,7 +13643,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       renderPlayers();
       const note = document.getElementById('pl-subs-note');
       const html = `Substitutos de <b>${p.name}</b>: ${POS_SHORT[p.cls]}, disponíveis, até £${budget.toFixed(1)}M (banco £${st.bank.toFixed(1)}M + preço de venda dele). Com o filtro de preço em passos de £0,5M.`;
-      if (note) note.innerHTML = html; else { const f = document.getElementById('pl-filters'); if (f) f.insertAdjacentHTML('afterend', `<p class="note" id="pl-subs-note">${html}</p>`); }
+      if (note) note.innerHTML = html; else { const f = document.getElementById('v94-pos'); if (f) f.insertAdjacentHTML('afterend', `<p class="note" id="pl-subs-note">${html}</p>`); }
     }
     else if (act === 'eu') { EU_SEL = HZ[0]; showView('jogos', 'europa'); renderEuroGw(); }
     else if (act === 'chips') { showView('semana', 'chips'); }
@@ -15046,6 +15096,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     try { if (typeof V82_READY !== 'undefined' && V82_READY) v82Refresh(); } catch (e) { console.error(e); }   // V82
     try { if (typeof V85_READY !== 'undefined' && V85_READY) v85Refresh(); } catch (e) { console.error(e); }   // V85
     try { if (typeof V93_READY !== 'undefined' && V93_READY) v93Refresh(); } catch (e) { console.error(e); }   // V93
+    try { if (typeof V94_READY !== 'undefined' && V94_READY) v94Refresh(); } catch (e) { console.error(e); }   // V94
     try { if (typeof V86_READY !== 'undefined' && V86_READY) v86Refresh(); } catch (e) { console.error(e); }   // V86
   }
   // gravar os palpites (sem botão: guarda à medida que se escolhe)
@@ -15457,6 +15508,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     const el = document.getElementById('sug-hero'); if (!el) return;
     const m = curMgr(), g = GW_META.next;
     if (v74Passed()) { v74HeroLive(el, m); return; }
+    if (el.classList.contains('v94')) return;   // V94: o cartão novo já tem isto
     if (el.hidden || !el.querySelector('.sh-eye')) return;
     const S = v74Sug(m), st = SQUAD_STATE[m] || {}, cf = v74Of(V74_CF, m, g) || {};
     const capC = cf.cap && FULL_POOL_BY_ID[cf.cap] && S.sq.concat(S.team).some(p => p.id === cf.cap) ? FULL_POOL_BY_ID[cf.cap] : null;
@@ -15541,7 +15593,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       <div class="v74-ps-k">
         <div><span class="l">Próximo · J${g}</span><b class="fx" style="background:var(--fdr-${fx.d});color:var(--fdr-${fx.d}-ink)">${fx.txt}</b></div>
         <div><span class="l">Pts esperados</span><b>${f1(e)}${v74Arr(v74dEp(p), '', 0.3)}</b>${ctx ? `<span class="c">${ctx}</span>` : ''}</div>
-        <div><span class="l">Pts na época</span><b>${p.total}</b><span class="c">${(p.own || 0).toFixed(1)}% na FPL</span></div>
+        <div><span class="l">Pts na época</span><b>${p.total}</b><span class="c">${(p.own || 0).toFixed(1)}% na FPL · ${p.lown || 0}% na liga</span></div>
       </div>
       ${(p.status && p.status !== 'a') || mine ? `<div class="v74-ps-tags">${p.status && p.status !== 'a' ? `<span class="status-chip ${stCls}">${stTxt}${p.status === 'd' && p.chance != null ? ' ' + p.chance + '%' : ''}</span>` : ''}${mine ? `<span class="status-chip insquad">No ${m === 'marco' ? 'plantel do Marco' : 'teu plantel'}</span>` : ''}${isCap ? '<span class="status-chip watch">O teu capitão</span>' : ''}</div>` : ''}
       ${p.news ? `<p class="note" style="margin:0">${nwEsc(newsPt(p.news))}</p>` : ''}
@@ -15827,7 +15879,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
   function v74Refresh(local) {
     if (!local) try { v74Snap(); } catch (e) { console.error(e); }
     try { v74TopArrow(); } catch (e) { console.error(e); }
-    try { v74Hero(); } catch (e) { console.error(e); }
+    try { if (local && typeof V94_READY !== 'undefined' && V94_READY) renderSugHero(); else v74Hero(); } catch (e) { console.error(e); }
     try { v74Gaps(); } catch (e) { console.error(e); }
     try { lazyRender('competicao/classificacao', v74Placar); } catch (e) { console.error(e); }
     try { lazyRender('mercado/eptab', renderEpTab); } catch (e) { console.error(e); }
@@ -16018,7 +16070,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
             dn: outs.filter(p => pricePressure(p).lvl <= -1).sort((a, b) => pricePressure(a).per1 - pricePressure(b).per1), chip: chipIds.length ? CHIP_NAMES[cp.chip] : null};
   }
   function v77HeroPrice() {
-    const el = document.getElementById('sug-hero'); if (!el || el.hidden || v74Passed()) return;
+    const el = document.getElementById('sug-hero'); if (!el || el.hidden || v74Passed() || el.classList.contains('v94')) return;
     const o = el.querySelector('.v77-price'); if (o) o.remove();
     const P = v77Price(curMgr()); if (!P.up.length && !P.dn.length) return;
     const nm = L => L.slice(0, 3).map(v74Nm).join(', ') + (L.length > 3 ? ` e mais ${L.length - 3}` : '');
@@ -17230,7 +17282,6 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
   function v89Refresh() {
     try { v89Gloss(); } catch (e) { console.error(e); }
     try { v89Chips(); } catch (e) { console.error(e); }
-    try { v89PlCompact(); } catch (e) { console.error(e); }
     try { v89TopDl(); } catch (e) { console.error(e); }
     try { v89Alt(); } catch (e) { console.error(e); }
   }
@@ -17650,7 +17701,6 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       set(m + '-todo-note', `Deadline: ${GW_META.deadlineLabel} em Lisboa. ${big ? `${pl93Nm(chip)} nesta jornada` : rec.n ? mvT(rec.first) : st.ft ? `Guarda ${nFt} (${nxt} na J${g + 1})` : 'Sem mais trocas'}${rest.length ? `; plano: ${pl93And(rest.map(x => `${pl93Nm(P.o[x])} na J${x}`))}` : ''}.${P.chips.length ? ` As chips desta metade perdem-se depois da J${P.end}.` : ''}`, true);
       if (m === 'bruno') {
         SUBS = pl93Subs(); { const c0 = ((DECISOES.bruno.gws || {})[GW_META.last] || [])[0]; CAPTAIN_CHANGE = c0 && c0 !== X.cap.id && FULL_POOL_BY_ID[c0] ? {out: FULL_POOL_BY_ID[c0].name, in: X.cap.name, note: `≈${f1(epAt(X.cap, 0))} pts esperados contra ≈${e1(c0)}.`} : null; } renderSubs();
-        set('transfer-advice', `Tens <b>${st.ft} ${st.ft === 1 ? 'transferência grátis' : 'transferências grátis'}</b> para a J${g}. ${big ? `Sugestão: <b>${pl93Nm(chip)}</b>, por isso as grátis ficam guardadas.` : rec.n === 0 ? `Sugestão: <b>guardar${st.ft > 1 ? (st.ft === 2 ? ' as duas' : ' todas') : ''}</b> — chegas à J${g + 1} com ${nxt}. ${r1 && r1.first.length ? `A melhor troca, ${mvT(r1.first)}, só ganha ≈${pl93N(r1.tot - r0.tot)} em ${n5} jornadas, contando com o que vale ter mais uma grátis guardada${Object.keys(P.o).length ? ` e com o ${pl93And(pl93Seq(P.o))}` : ''}.` : ''}` : `Sugestão: <b>${mvT(rec.first)}</b> — ganha ≈${pl93N(rec.tot - r0.tot)} em ${n5} jornadas contra guardar.`} «Usar ou guardar? Comparar», no cartão da jornada, mostra as opções lado a lado.`);
         set('gw2-suggestion', `<b>O que aconteceu na J${GW_META.last}:</b> ${pl93Past(m)}<br><br><b>Para a J${g} (deadline ${GW_META.deadlineLabel} em Lisboa):</b> no H2H defrontas o ${(GW_META.h2h.bruno || {}).next || '—'}.<br><br>A app sugere: <b>${big ? pl93Nm(chip) : rec.n ? mvT(rec.first) : st.ft ? 'guardar ' + nFt : 'sem mais trocas'}</b>; capitão <b>${shortName(X.cap.name)}</b>; ${chip ? `<b>${pl93Nm(chip)}</b>` : `<b>sem chip</b>${rest.length ? ` (${pl93And(rest.map(x => `${pl93Nm(P.o[x])} na J${x}`))})` : ''}`}.`);
       } else set('marco-subs-note', `<b>O que aconteceu na J${GW_META.last} (confirmado no site da FPL):</b> ${pl93Past(m)} Na J${g} defrontas o ${(GW_META.h2h.marco || {}).next || '—'}.${pl93Note(m, 'vigiar') ? ` <b>A vigiar:</b> ${pl93Note(m, 'vigiar')}` : ''}`);
     });
@@ -17701,6 +17751,150 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
   function v93Refresh() { pl93Render(); v89Chips(); }
   var V93_READY = true;
   try { v93Refresh(); renderAutoPlan(); } catch (e) { console.error(e); }
+  // ===================================================================
+  // V94 (22 dez 2026): aspeto mais simples e mais visual (pedido do Bruno, imagens «Agora / Ideia» aprovadas):
+  //  1 camisolas com o desenho de cada clube (shirtSvg/TEAM_KIT) · 2 Resumo: a resposta numa frase, o onze em campo e três linhas
+  //  3 Jogos da jornada por dia e hora, com as camisolas e os teus · 4 Pesquisa: uma linha por jogador · 5 Transferências sem repetições
+  // ===================================================================
+  var V94 = {day: null};
+  function v94Fora(p, g) { return fixturesFor(p.team, g).map(f => `${f.home ? 'em casa com o' : 'fora com o'} ${TEAMS[f.opp]}`).join(' e ') || 'sem jogo'; }
+  function v94Dl() { const L = v88Left(); return L ? `<span class="v88-dl${L.urg ? ' urg' : ''}">${L.txt}</span>` : ''; }
+  function v94Fecha() { return fmtQuando(GW_META.deadline); }
+  // uma linha «feito / por fazer»
+  function v94Li(ok, t, sub, btn) { return `<li class="${ok ? 'ok' : 'td'}"><span class="v94-ck" aria-hidden="true">${ok ? '✓' : ''}</span><span class="v94-tx"><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}<span class="v94-sr">${ok ? ' (feito)' : ' (por fazer)'}</span></span>${btn || ''}</li>`; }
+
+  // ---------- Resumo ----------
+  function v94Hero() {
+    const el = document.getElementById('sug-hero'); if (!el) return;
+    if (el.hidden || v74Passed() || !el.querySelector('.sh-eye')) { el.classList.remove('v94'); return; }
+    const m = curMgr(), g = GW_META.next, S = v74Sug(m), L = v88Line(m), st = SQUAD_STATE[m] || {}, M = SUGGESTED_MOVES[m] || {}, P = pl93Plan(m), cf = v74Of(V74_CF, m, g) || {};
+    const nm = p => nwEsc(shortName(p.name)), nid = id => nm(FULL_POOL_BY_ID[id]), one = P && P.ft[P.rec], n1 = P && P.ft.find(x => x.n === (one ? one.n : 0) + 1);
+    const chip = S.cp.chip && !S.cp.used ? S.cp.chip : null, chipN = chip ? CHIP_NAMES[chip] : '', big = !!S.chipK, mul = chip === 'tc' ? 3 : 2;
+    const capC = cf.cap && FULL_POOL_BY_ID[cf.cap] && S.sq.concat(S.team).some(p => p.id === cf.cap) ? FULL_POOL_BY_ID[cf.cap] : null, cap = capC || S.cap;
+    const left = Math.max(0, (st.ft || 0) - S.mv.length), nxt = Math.min(5, left + 1);
+    // a resposta
+    const t1 = big ? `Usa o ${chipN}.` : S.mv.length === 1 ? `Troca o ${nid(S.mv[0].out)} pelo ${nid(S.mv[0].in)}.` : S.mv.length ? `Faz ${S.mv.length} trocas.` : S.done ? 'Troca feita.' : 'Não mexas na equipa.';
+    const t2 = `${!big && chip ? `Usa o ${chipN}, com o ${nm(cap)}` : nm(cap)} a capitão.`;
+    // as linhas
+    const LI = [];
+    if (!big) {
+      if (S.mv.length) S.mv.forEach((x, i) => LI.push(v94Li(false, `${nid(x.out)} → ${nid(x.in)}`, i ? '' : (one && one.n ? `≈${sgn(one.tot - P.ft[0].tot)} em ${HZ.length} jornadas contra guardar` : `≈${sgn(shGain(S.sq, S.mv).g1)} pts na J${g}`), i ? '' : '<button type="button" class="btn" data-goto="semana" data-goto-sub="registo">Já fiz</button>')));
+      else LI.push(v94Li(true, S.done ? 'Troca feita' : !st.ft ? 'Sem mais trocas grátis' : st.ft === 1 ? 'Guardas a troca grátis' : `Guardas as ${st.ft} trocas`, `ficas com ${nxt} na J${g + 1}${!S.done && st.ft && n1 && n1.first.length ? `; trocar só dava ≈${sgn(n1.tot - one.tot)}` : ''}`));
+    } else LI.push(v94Li(cf.chip === chip, cf.chip === chip ? `${chipN} ativado` : `Ativa o ${chipN}`, chip === 'wc' ? 'a equipa nova fica para as jornadas seguintes' : `equipa só para a J${g}; a tua volta na J${g + 1}`, cf.chip === chip ? '' : `<button type="button" class="btn" data-v74chip="${chip}">Já ativei</button>`));
+    LI.push(v94Li(!!capC, `${nm(cap)} a capitão`, `≈${f1(epAt(cap, 0))} pts, ${v94Fora(cap, g)}${capC && capC.id !== S.cap.id ? ` · a app sugere o ${nm(S.cap)}` : ''}`, capC ? '' : `<button type="button" class="btn primary" data-v74cap="${S.cap.id}">Confirmar</button>`));
+    if (!big) {
+      const pl = chipPlanFor(m), nx = Object.keys(pl).map(Number).sort((a, b) => a - b).find(k => k > g && pl[k].chip && !pl[k].used);
+      LI.push(chip ? v94Li(cf.chip === chip, cf.chip === chip ? `${chipN} ativado` : `Ativa o ${chipN}`, chip === 'bb' ? 'contam os pontos dos 15' : 'o capitão conta a triplicar', cf.chip === chip ? '' : `<button type="button" class="btn" data-v74chip="${chip}">Já ativei</button>`)
+        : v94Li(true, 'Sem chip', nx ? `o ${CHIP_NAMES[pl[nx].chip]} fica para a J${nx}` : 'sem chips por usar para já'));
+    }
+    const mine = new Set(S.sq.map(p => p.id)), isNew = L.S.team.some(p => !mine.has(p.id)), wc = el.querySelector('.v88-wc'), price = (S.mv.length || big) && el.querySelector('.v77-price'), gain = (S.mv.length || big) ? v88Gain(m) : null;
+    el.classList.add('v94');
+    el.innerHTML = `<div class="sh-eye v94-eye"><span>J${g} · fecha ${v94Fecha()}</span>${v94Dl()}</div>
+      <h2>${t1}<br>${t2}</h2>
+      <div class="v94-2"><div class="v94-pit">${v85Side({xi: L.xi, bench: big || chip === 'bb' ? L.bench : [], cap: L.cap, vice: L.vice, val: p => f1(epAt(p, 0) * (p.id === L.cap.id ? mul : 1)), mark: p => !mine.has(p.id)})}
+      ${isNew || gain != null ? `<p class="v94-n">${isNew ? 'Contorno amarelo = quem entra. ' : ''}${gain != null ? `≈${f1(L.total)} pts esperados na J${g}, ≈${sgn(gain)} face a não mexer.` : ''}</p>` : ''}</div>
+      <div class="v94-do"><ul class="v94-l">${LI.join('')}</ul>
+      <div class="v94-f"><button type="button" class="btn" data-goto="semana" data-goto-sub="transferencias">Porquê</button><button type="button" class="btn" data-goto="semana" data-goto-sub="onze">Mudar o onze</button></div></div></div>`;
+    const f = el.querySelector('.v94-f'); if (price) f.before(price); if (wc) f.before(wc);
+    el.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showView(b.dataset.goto, b.dataset.gotoSub)));
+  }
+  // o H2H da jornada em uma linha
+  function v94H2h() {
+    const el = document.getElementById('v94-h2h'); if (!el) return;
+    const m = curMgr(), H = GW_META.h2h[m] || {}, e = H.nextEntry; el.hidden = true; if (!e || v74Passed()) return;
+    const V = v88Vs(CMP_ENTRY[m], e); if (!V || !isFinite(V.a) || !isFinite(V.b)) return;
+    el.hidden = false;
+    el.innerHTML = `<span class="v94-hs"><small>Tu</small><b>${f1(V.a)}</b></span><span class="v94-hm"><small>H2H da J${GW_META.next}</small>${V.pw == null ? '' : `<span class="v94-hb"><i style="width:${Math.round(V.pw * 100)}%"></i></span><small>${pctR(V.pw)} de ganhar</small>`}</span><span class="v94-hs r"><small>${nwEsc(H.next || '')}</small><b>${f1(V.b)}</b></span>`;
+    el.setAttribute('aria-label', `H2H da J${GW_META.next}: tu ${f1(V.a)}, ${H.next || 'adversário'} ${f1(V.b)} pontos esperados. Ver o confronto`);
+  }
+
+  // ---------- Transferências: a decisão e as opções lado a lado, uma só vez ----------
+  function v94HeroT() {
+    const el = document.getElementById('sug-hero-t'); if (!el) return;
+    if (el.hidden || v74Passed() || !el.querySelector('.sh-eye')) { el.classList.remove('v94'); return; }
+    const m = curMgr(), g = GW_META.next, S = v74Sug(m), P = pl93Plan(m), st = SQUAD_STATE[m] || {}, big = !!S.chipK, chipN = big ? CHIP_NAMES[S.chipK] : '', wc = el.querySelector('.v88-wc'), price = el.querySelector('.v77-price') || (document.querySelector('#sug-hero .v77-price') || {cloneNode: () => null}).cloneNode(true);
+    const seq = P && Object.keys(P.o).length ? ` Já conta com as chips do plano: ${pl93And(pl93Seq(P.o))}.` : '';
+    if (!big && !S.done && !FTC[m] && pl93Fresh(m)) try { FTC[m] = ftCompare(m); } catch (e) { console.error(e); }
+    el.classList.add('v94');
+    el.innerHTML = `<div class="sh-eye v94-eye"><span>J${g} · fecha ${v94Fecha()}</span>${v94Dl()}</div>
+      <h2>${big ? `Usa o ${chipN}: as trocas ficam sem custo` : S.done ? 'Trocas sugeridas feitas ✓' : S.mv.length ? `Faz ${S.mv.length === 1 ? 'esta troca' : `estas ${S.mv.length} trocas`}` : st.ft === 1 ? 'Guarda a troca grátis' : st.ft ? `Guarda as ${st.ft} trocas` : 'Sem mais trocas nesta jornada'}</h2>
+      ${S.mv.length ? `<div class="v94-mv">${shMoves(S.mv)}</div>` : ''}
+      ${big ? `<p class="v94-n">${pl93Why(P || {o: {}}, g, true)}</p>` : `<div class="sh-ft">${FTC[m] ? ftCompareHtml(m) : '<button type="button" class="btn" data-shft>Usar ou guardar? Comparar</button>'}</div>${FTC[m] ? `<p class="v94-n">Cada troca a mais tem de render mais de ${FT_RULE} pts; abaixo disso é ruído e a app guarda.${seq}</p>` : ''}`}
+      <div class="v94-f">${S.mv.length || big ? '<button type="button" class="btn primary" data-goto="semana" data-goto-sub="registo">Já fiz: registar</button>' : ''}<button type="button" class="btn" data-goto="semana" data-goto-sub="chips">Ver o plano das 5 jornadas</button></div>`;
+    const f = el.querySelector('.v94-f'); if (price && price.nodeType) f.before(price); if (wc) f.before(wc);
+    el.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => showView(b.dataset.goto, b.dataset.gotoSub)));
+  }
+  var v94RSH = renderSugHero;
+  renderSugHero = function () {
+    ['sug-hero', 'sug-hero-t'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.remove('v94'); });
+    v94RSH();
+    try { v94HeroT(); } catch (e) { console.error(e); }   // antes do Resumo: usa o aviso de preço dele
+    try { v94Hero(); } catch (e) { console.error(e); }
+    try { v94H2h(); } catch (e) { console.error(e); }
+  };
+
+  // ---------- Jogos da jornada: por dia e hora ----------
+  var V94_DIF = ['', 'muito fácil', 'fácil', 'médio', 'difícil', 'muito difícil'];
+  function v94Dif(d) { const n = Math.max(1, Math.min(5, Math.round(d))); return `<span class="v94-df k${n}"><i aria-hidden="true"></i>${V94_DIF[n]}</span>`; }
+  function v94Games() {
+    const el = document.getElementById('gw2-body'); if (!el) return;
+    const g = GW_META.next, m = curMgr(), sq = squadOf(m).filter(Boolean), o = {timeZone: 'Europe/Lisbon'}, F = (FIX_AHEAD[g] || []).slice().sort((a, b) => String(a.k).localeCompare(String(b.k)));
+    const live = typeof AV !== 'undefined' && AV.d && +AV.d.event === g ? AV.d.fixtures : [], D = new Map();
+    F.forEach(x => { const d = new Date(x.k), day = d.toLocaleDateString('pt-PT', Object.assign({weekday: 'long', day: 'numeric', month: 'long'}, o)), h = d.toLocaleTimeString('pt-PT', Object.assign({hour: '2-digit', minute: '2-digit'}, o)); if (!D.has(day)) D.set(day, new Map()); const H = D.get(day); if (!H.has(h)) H.set(h, []); H.get(h).push(x); });
+    const side = (id, d, r) => `<span class="v94-gt${r ? ' r' : ''}"><b>${TEAMS[id]}</b>${v94Dif(d)}</span>`;
+    const row = x => {
+      const L = live.find(f => f.h === x.h && f.a === x.a && f.s), ps = sq.filter(p => p.team === x.h || p.team === x.a), O = MATCH_ODDS.find(q => q.h === x.h && q.a === x.a), dh = x.th ?? x.dh, da = x.ta ?? x.da;
+      const open = `<div class="v94-od"><div><small>Dificuldade</small><b>${f1(dh)}</b><b>${f1(da)}</b></div>${O ? `<div><small>Golos esperados</small><b>${f1(O.lh)}</b><b>${f1(O.la)}</b></div><div><small>Baliza a zero</small><b>${O.cs_h}%</b><b>${O.cs_a}%</b></div><p class="note">Odds da bet365: casa ${O.o.home.toFixed(2)}, empate ${O.o.draw.toFixed(2)}, fora ${O.o.away.toFixed(2)}.</p>` : '<p class="note">Ainda sem odds para este jogo.</p>'}</div>`;
+      return `<details class="v94-g"><summary>${side(x.h, dh, true)}${shirtSvg(x.h, 'def')}${L ? `<span class="v94-sc${L.d ? '' : ' on'}">${L.hs}–${L.as}</span>` : ''}${shirtSvg(x.a, 'def')}${side(x.a, da)}${ps.length ? `<span class="v94-me">Teus: <b>${ps.map(p => nwEsc(shortName(p.name))).join(', ')}</b></span>` : ''}</summary>${open}</details>`;
+    };
+    el.innerHTML = [...D].map(([day, H]) => `<h2 class="v94-day">${day[0].toUpperCase() + day.slice(1)}</h2>${[...H].map(([h, L]) => `<section class="card v94-gc"><h3>${h}</h3>${L.map(row).join('')}</section>`).join('')}`).join('') + `<p class="note v94-gn">A cor diz a dificuldade do jogo para cada equipa. Toca num jogo para ver os golos esperados e as odds (lidas a ${nwEsc(GW_META.dataDate)}).</p>`;
+  }
+
+  // ---------- Pesquisa: uma linha por jogador ----------
+  var V94_SORT = {ep1: () => `pts esperados na J${HZ[0]}`, ep5: () => `pts esperados J${HZ[0]}-J${HZ[HZ.length - 1]}`, val: () => 'pts esperados por £M', form: () => 'pts nas últimas 3', total: () => 'pts na época', own: () => 'posse na FPL', lown: () => 'posse na liga', price: () => 'preço', xgi: () => 'xG+xA nas últimas 3', haul: () => 'hipótese de 10+'};
+  function v94Val(p, k) { return {ep1: () => f1(epAt(p, 0)), ep5: () => f1(sum5(p)), val: () => (sum5(p) / p.price).toFixed(2), form: () => last3(p), total: () => p.total, own: () => (p.own || 0).toFixed(1) + '%', lown: () => (p.lown || 0) + '%', price: () => '£' + p.price.toFixed(1), xgi: () => ((p.xg3 || 0) + (p.xa3 || 0)).toFixed(1), haul: () => pctR(pAtLeast(p, 0, 10))}[k](); }
+  function v94Row(p, k, my) {
+    const s = PC_STATUS[p.status], pr = pricePressure(p), on = PL.sel.includes(p.id), fx = HZ.map(g => { const x = fxLabel(p, g); return `<span class="k${x.d}" title="J${g}: ${x.txt}">${x.txt === 'sem jogo' ? '—' : x.txt.split(' + ').map(t => t.slice(0, 3)).join('+')}</span>`; }).join('');
+    const st = s ? `<span class="v94-st ${s[0]}">${p.status === 'd' && p.chance != null ? p.chance + '%' : s[1]}</span>` : '', arr = pr.lvl ? `<i class="v94-pr ${pr.lvl > 0 ? 'up' : 'dn'}" title="${pr.lvl > 0 ? 'Pode subir de preço' : 'Pode descer de preço'}">${pr.lvl > 0 ? '▲' : '▼'}</i>` : '';
+    return `<li class="v94-r${on ? ' sel' : ''}"><button type="button" class="v94-rb" data-pid="${p.id}" aria-label="${nwEsc(p.name)}, ${TEAMS[p.team]}, ${POS_SHORT[p.cls]}, £${p.price.toFixed(1)}M, ${v94Val(p, k)} ${V94_SORT[k]()}${s ? ', ' + s[1] : ''}">${shirtSvg(p.team, p.cls)}<span class="v94-ri"><span class="v94-rn"><b>${nwEsc(shortName(p.name))}</b>${my.has(p.id) ? '<span class="v94-mine">teu</span>' : ''}${st}<span class="v94-rp">£${p.price.toFixed(1)}M${arr}</span></span><span class="v94-fx">${fx}</span></span><span class="v94-rv">${v94Val(p, k)}</span></button>
+      <label class="v94-ck2"><input type="checkbox" data-sel="${p.id}" ${on ? 'checked' : ''} ${!on && PL.sel.length >= 4 ? 'disabled' : ''} aria-label="Marcar ${nwEsc(p.name)} para comparar"></label></li>`;
+  }
+  renderPlayers = function () {
+    const body = document.getElementById('pl-body'); if (!body) return;
+    const list = plFiltered(), my = mineIds(), k = document.getElementById('pl-sort').value, V = id => document.getElementById(id);
+    V('pl-count').textContent = `${list.length} jogador${list.length === 1 ? '' : 'es'}`; V('v94-key').textContent = V94_SORT[k]();
+    body.innerHTML = list.length ? `<ul class="v94-pl">${list.slice(0, PL.limit).map(p => v94Row(p, k, my)).join('')}</ul>` : '<p class="note">Nenhum jogador com estes filtros.</p>';
+    V('pl-more').hidden = list.length <= PL.limit;
+    // botões das posições e nº de filtros ligados
+    const pos = V('pl-pos').value; document.querySelectorAll('#v94-pos [data-pos]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pos === pos)));
+    const pr = V('pl-price'), n = (V('pl-team').value ? 1 : 0) + (+pr.value < +pr.max ? 1 : 0) + (k !== 'ep1' ? 1 : 0) + (V('pl-avail').checked ? 1 : 0) + (V('pl-mine').checked ? 1 : 0);
+    const F = V('v94-fil'); F.textContent = n ? `Filtros · ${n}` : 'Filtros'; F.classList.toggle('on', n > 0);
+    v94CmpBar();
+  };
+  function v94CmpBar() {
+    const on = !!V94.cmp, b = document.getElementById('v94-cmp'), body = document.getElementById('pl-body'); if (!b) return;
+    body.classList.toggle('v94-cmpon', on); b.setAttribute('aria-pressed', String(on)); b.textContent = !on ? 'Comparar vários' : PL.sel.length > 1 ? `Comparar os ${PL.sel.length}` : 'Marca até 4';
+  }
+  v89PlCompact = function () {};
+  (function v94Init() {
+    const V = id => document.getElementById(id), body = V('pl-body'); if (!body) return;
+    const old = V('v89-plc'); if (old) old.remove(); body.classList.remove('v89-cmp');
+    V('v94-pos').addEventListener('click', ev => { const b = ev.target.closest('[data-pos]'); if (!b) return; V('pl-pos').value = b.dataset.pos; V('pl-pos').dispatchEvent(new Event('change')); });
+    V('v94-fil').addEventListener('click', () => { const p = V('v94-fp'), o = p.hidden; p.hidden = !o; V('v94-fil').setAttribute('aria-expanded', String(o)); });
+    V('v94-cmp').addEventListener('click', () => { if (V94.cmp && PL.sel.length > 1) { showView('mercado', 'comparador'); renderPc(); return; } V94.cmp = !V94.cmp; v94CmpBar(); });
+    body.addEventListener('change', ev => { const c = ev.target.closest('[data-sel]'); if (!c) return; const id = +c.dataset.sel; PL.sel = c.checked ? [...PL.sel.filter(x => x !== id), id].slice(0, 4) : PL.sel.filter(x => x !== id); renderPlayers(); renderPc(); });
+    renderPlayers();
+  })();
+
+  // ---------- arrumar as Transferências: o contexto vai para «A explicação completa» ----------
+  try {
+    const why = document.getElementById('v72-why'), tr = document.querySelector('[data-part="semana/transferencias"] > .subview');
+    if (why && tr) ['gw2-suggestion', 'marco-subs-note'].forEach(id => { const e = document.getElementById(id), v = e && e.closest('.mgr-view'); if (v && !why.contains(v)) why.appendChild(v); });
+  } catch (e) { console.error(e); }
+
+  function v94Refresh() { try { v94Games(); } catch (e) { console.error(e); } try { renderSugHero(); } catch (e) { console.error(e); } }
+  var V94_READY = true;
+  v94Refresh();
   // ===== Navegação: menu lateral (áreas) + sub-abas (temas dentro de cada área) =====
   const views = [...document.querySelectorAll('.view[data-view]')];
   const viewNames = views.map(v => v.dataset.view);

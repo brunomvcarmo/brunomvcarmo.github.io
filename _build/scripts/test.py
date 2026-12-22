@@ -109,8 +109,9 @@ async def main():
                     c = await pg.evaluate("document.getElementById('crumbs').innerText")
                     if want not in c: errs.append(f'LINK {sel} -> {c}')
                     return c
-                extra.append(await act("showView('mercado','pesquisa')", '#pl-body [data-act="cmp"]', 'Comparador'))
-                extra.append(await act("showView('mercado','pesquisa')", '#pl-body [data-act="plan"]', 'Transferências'))
+                # V94: a folha do jogador (tocar na linha) tem o «Comparar» e o «Pôr no plano»
+                extra.append(await act("showView('mercado','pesquisa'); document.querySelector('#pl-body .v94-rb').click()", '#v74-ps [data-act="cmp"]', 'Comparador'))
+                extra.append(await act("showView('mercado','pesquisa'); [...document.querySelectorAll('#pl-body .v94-rb')].find(b => !b.querySelector('.v94-mine')).click()", '#v74-ps [data-act="plan"]', 'Transferências'))
                 if not await pg.query_selector('#plan-root .plan-add'): errs.append('LINK plano sem formulário')
                 extra.append(await act("showView('competicao','vigiar')", '#riv-root [data-act="rcmp"]', 'Comparar'))
                 extra.append(await act("showView('competicao','vigiar')", '#riv-root [data-act="rwin"]', 'Equipa para ganhar'))

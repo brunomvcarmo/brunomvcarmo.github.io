@@ -10,7 +10,7 @@ Fases:
             + discorda.py medir (pontos reais das discordâncias guardadas: quem teve razão, a app ou o consenso)
   gerar     gen25.py (bloco de dados, inclui duplas/brancas e as discordâncias app × consenso, guardadas antes do deadline) + swapdata.py (troca no index.html) + weekly_app.py (tabelas)
             + plano.py (V93: trocas e chips num só plano — sugestões, chips e textos com contas)
-  testes    test_plano.py + test.py + test_tutorial.py + test_aovivo.py + test_lab.py (precisam do Playwright: bash _build/setup-cloud.sh)
+  testes    test_plano.py + test_visual.py + test.py + test_tutorial.py + test_aovivo.py + test_lab.py (precisam do Playwright: bash _build/setup-cloud.sh)
             e, no fim, lab.py conselho (V62: guarda em lab/advice.json o conselho da app para a próxima jornada)
   semana    dados + gerar + testes (sem parar para as partes à mão — ver abaixo)
   deadline  depois do deadline da próxima jornada: fpl_fetch.py + apply_picks.py (plantéis, capitães e chips reais)
@@ -38,6 +38,7 @@ FASES = {
               ('Tabelas da app', P('_build/pool/weekly_app.py')),
               ('Plano de trocas e chips', P('_build/pool/plano.py'))],
     'testes': [('Testes do plano de trocas e chips', P('_build/scripts/test_plano.py')),
+               ('Testes do aspeto', P('_build/scripts/test_visual.py')),
                ('Testes da app', P('_build/scripts/test.py')),
                ('Testes do tutorial', P('_build/scripts/test_tutorial.py')),
                ('Testes do Ao vivo', P('_build/scripts/test_aovivo.py', '.', '_build/shots')),
@@ -48,7 +49,7 @@ FASES = {
                  ('Verificar a jornada em toda a app', P('_build/scripts/check_jornada.py'))],
 }
 FASES['semana'] = FASES['dados'] + FASES['gerar'] + FASES['testes']
-OK_TEST = {'Testes do plano de trocas e chips': 'ERRORS 0', 'Testes da app': 'ERRORS 0', 'Testes do tutorial': 'TOTAL ERRORS 0', 'Testes do Ao vivo': 'ERRORS 0', 'Testes do Laboratório': 'ERRORS 0', 'Verificar a jornada em toda a app': 'ERRORS 0'}
+OK_TEST = {'Testes do aspeto': 'ERRORS 0', 'Testes do plano de trocas e chips': 'ERRORS 0', 'Testes da app': 'ERRORS 0', 'Testes do tutorial': 'TOTAL ERRORS 0', 'Testes do Ao vivo': 'ERRORS 0', 'Testes do Laboratório': 'ERRORS 0', 'Verificar a jornada em toda a app': 'ERRORS 0'}
 
 
 def main():
