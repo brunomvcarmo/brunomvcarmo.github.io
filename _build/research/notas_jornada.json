@@ -1,0 +1,19 @@
+{
+ "gw": 17,
+ "risco": [
+  {"name": "Erling Haaland", "profile": "Escolha segura", "note": "vai a Newcastle (sábado, 20:00), que não tem o Wissa e tem o Burn em dúvida; marcou dois ao Hull. ≈6.7 pts esperados no FPL Copilot, o 1.º da jornada."},
+  {"name": "Bruno Fernandes", "profile": "Diferencial", "note": "recebe o Forest no domingo; 15 pts na J16 no campo do Arsenal. ≈6.2 no FPL Copilot e à frente do Haaland no Beat FPL. Nenhum dos dois o tem."},
+  {"name": "Florian Wirtz", "profile": "Meio-termo", "note": "vai a Hull (sábado, 17:30); 3.º no FPL Copilot (≈5.8). Está nos dois plantéis."}
+ ],
+ "bruno": {
+  "troca": "O Calafiori não saiu do banco na J16: é o primeiro a vender quando gastares uma.",
+  "capitao": "O Haaland marcou dois ao Hull; o Newcastle não tem o Wissa e tem o Burn em dúvida.",
+  "onze": "O Alysson fez 15 pts no teu banco na J16, mas não está no onze provável do Villa: confirma antes do deadline.",
+  "passado": "O De Cuyper fez 14. O van Hecke entrou pelo Calafiori, que não jogou, e o Alysson fez 15 no banco."
+ },
+ "marco": {
+  "capitao": "O Haaland marcou dois ao Hull; é o último jogo de sábado.",
+  "passado": "O Wildcard ficou por usar e o Barnes, que saiu, fez 18 pts.",
+  "vigiar": "o <b>Mateta</b> (saiu agarrado à coxa em Sunderland, 75% na FPL) e o <b>Palmer</b> (28 minutos por causa de uma constipação)."
+ }
+}

@@ -240,6 +240,8 @@ _AUTO = ROOT / '_build' / 'rotina' / 'auto.json'   # V56: última atualização 
 if _AUTO.exists(): js.append('const AUTO_UPDATE = ' + json.dumps(json.load(open(_AUTO, encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) + ';')
 import noticias as _noticias   # V61: notícias da semana (research/noticias.json)
 js.append(_noticias.linha())
+import plano as _plano   # V93: plano de trocas e chips (research/plano.json, refeito no fim do «gerar») e as frases da jornada (notas_jornada.json)
+js.append(_plano.linha_plano()); js.append(_plano.linha_notas())
 js.append('const GW_META = ' + json.dumps(META, ensure_ascii=False) + ';')
 js.append('const POOL_KEYS = ' + json.dumps(KEYS) + ';')
 js.append('const POOL24 = [\n' + ',\n'.join(json.dumps([p[k] for k in KEYS], ensure_ascii=False, separators=(',', ':')) for p in pool) + '\n].map(r => Object.fromEntries(POOL_KEYS.map((k, i) => [k, r[i]])));')

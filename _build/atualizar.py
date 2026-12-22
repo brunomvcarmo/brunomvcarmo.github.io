@@ -9,7 +9,8 @@ Fases:
             + research_week.py (projeções, odds, xgstat, OddAlerts) + lineups_rw.py (onzes) + h2h_week.py (H2H)
             + discorda.py medir (pontos reais das discordâncias guardadas: quem teve razão, a app ou o consenso)
   gerar     gen25.py (bloco de dados, inclui duplas/brancas e as discordâncias app × consenso, guardadas antes do deadline) + swapdata.py (troca no index.html) + weekly_app.py (tabelas)
-  testes    test.py + test_tutorial.py + test_aovivo.py + test_lab.py (precisam do Playwright: bash _build/setup-cloud.sh)
+            + plano.py (V93: trocas e chips num só plano — sugestões, chips e textos com contas)
+  testes    test_plano.py + test.py + test_tutorial.py + test_aovivo.py + test_lab.py (precisam do Playwright: bash _build/setup-cloud.sh)
             e, no fim, lab.py conselho (V62: guarda em lab/advice.json o conselho da app para a próxima jornada)
   semana    dados + gerar + testes (sem parar para as partes à mão — ver abaixo)
   deadline  depois do deadline da próxima jornada: fpl_fetch.py + apply_picks.py (plantéis, capitães e chips reais)
@@ -17,7 +18,7 @@ Fases:
 
 Entre "dados" e "gerar" há trabalho à mão (ver CLAUDE.md, "Atualização semanal"): opiniões dos sites
 (_build/research/expert.json + expert_pt.json), a leitura própria (READING em _build/pool/model25.py) e as taças
-(_build/research/cups.json). Depois de "gerar": as recomendações e textos da semana (ver _build/patches/patch_j10.py).
+(_build/research/cups.json) e as frases da jornada (_build/research/notas_jornada.json). As recomendações saem sozinhas do plano.
 Opção: --continuar  (não pára num passo que falhe; mostra tudo no fim)."""
 import subprocess, sys, time
 from pathlib import Path
@@ -34,8 +35,10 @@ FASES = {
               ('Onde a app discorda: medir quem teve razão', P('_build/pool/discorda.py', 'medir'))],
     'gerar': [('Bloco de dados (gen25)', P('_build/pool/gen25.py')),
               ('Troca no index.html', P('_build/build/swapdata.py', '_build/redesign/data25.js')),
-              ('Tabelas da app', P('_build/pool/weekly_app.py'))],
-    'testes': [('Testes da app', P('_build/scripts/test.py')),
+              ('Tabelas da app', P('_build/pool/weekly_app.py')),
+              ('Plano de trocas e chips', P('_build/pool/plano.py'))],
+    'testes': [('Testes do plano de trocas e chips', P('_build/scripts/test_plano.py')),
+               ('Testes da app', P('_build/scripts/test.py')),
                ('Testes do tutorial', P('_build/scripts/test_tutorial.py')),
                ('Testes do Ao vivo', P('_build/scripts/test_aovivo.py', '.', '_build/shots')),
                ('Testes do Laboratório', P('_build/scripts/test_lab.py')),
@@ -45,7 +48,7 @@ FASES = {
                  ('Verificar a jornada em toda a app', P('_build/scripts/check_jornada.py'))],
 }
 FASES['semana'] = FASES['dados'] + FASES['gerar'] + FASES['testes']
-OK_TEST = {'Testes da app': 'ERRORS 0', 'Testes do tutorial': 'TOTAL ERRORS 0', 'Testes do Ao vivo': 'ERRORS 0', 'Testes do Laboratório': 'ERRORS 0', 'Verificar a jornada em toda a app': 'ERRORS 0'}
+OK_TEST = {'Testes do plano de trocas e chips': 'ERRORS 0', 'Testes da app': 'ERRORS 0', 'Testes do tutorial': 'TOTAL ERRORS 0', 'Testes do Ao vivo': 'ERRORS 0', 'Testes do Laboratório': 'ERRORS 0', 'Verificar a jornada em toda a app': 'ERRORS 0'}
 
 
 def main():

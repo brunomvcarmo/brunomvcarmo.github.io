@@ -7,7 +7,7 @@ Tabelas refeitas: FIXTURES_GW1 (última jornada) e FIXTURES_GW2 (próxima), RESU
 FIXTURES_BY_GW/UPCOMING_GWS, LEAGUE_STANDINGS, H2H_RESULT_GWn/H2H_RESULTS_* e H2H_SCHEDULE dos dois,
 HISTORY/MARCO_HISTORY (+ entrada da última jornada, texto gerado a partir dos números oficiais), MARCO_SQUAD_GWn,
 PROBABLE_LINEUPS_GW2, XG_LEADERS e HOT_PLAYERS (últimas 3 jornadas).
-NÃO mexe nas recomendações (SUGGESTED_MOVES, SUBS, CAPTAIN_CHANGE, CHIP_PLAN): essas são decisões, revêem-se à mão."""
+NÃO mexe nas recomendações (SUGGESTED_MOVES, SUBS, CAPTAIN_CHANGE, CHIP_PLAN): saem do plano (V93, _build/pool/plano.py)."""
 import csv, json, re
 from datetime import datetime, timedelta
 from pathlib import Path

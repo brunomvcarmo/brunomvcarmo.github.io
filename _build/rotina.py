@@ -80,9 +80,9 @@ def recs(qual):
     js = """(() => { const out = {gw: GW_META.next, date: new Date().toISOString()};
       ['bruno', 'marco'].forEach(m => {
         const mv = (SUGGESTED_MOVES[m] || {transfers: []}).transfers;
-        const r = pickXi(applyMoves(squadOf(m).filter(Boolean), mv), 0);
         const P = id => FULL_POOL_BY_ID[id] || {};
-        const cp = (typeof chipPlanFor === 'function' ? chipPlanFor(m) : CHIP_PLAN)[GW_META.next] || {};
+        const cp = (typeof chipPlanFor === 'function' ? chipPlanFor(m) : CHIP_PLAN)[GW_META.next] || {}, T = !cp.used && (cp.chip === 'wc' || cp.chip === 'fh') ? (SUGGESTED_MOVES[m] || {})[cp.chip] : null;
+        const r = pickXi(T && T.length === 15 ? T.map(P) : applyMoves(squadOf(m).filter(Boolean), mv), 0);   // V93: com Wildcard/Free Hit, a equipa da chip
         out[m] = {transfers: mv.map(x => ({out: x.out, in: x.in, outN: P(x.out).name, inN: P(x.in).name})),
           cap: r.cap.name, capId: r.cap.id, capEp: +epAt(r.cap, 0).toFixed(1), vice: r.vice.name,
           chip: cp.chip && !cp.used ? cp.chip : null,

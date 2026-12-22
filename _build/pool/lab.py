@@ -214,7 +214,7 @@ ADVICE_OLD_JS = """() => { const out = {gw: GW_META.next, deadline: GW_META.dead
 
 def put_advice(a, src):
     D = load(ADV, {})
-    D.setdefault('nota', 'Fotografias do conselho da app antes de cada deadline (troca, onze, banco, capitão e vice aconselhados). '
+    D.setdefault('nota', 'Fotografias do conselho da app antes de cada deadline (troca, onze, banco, capitão e vice aconselhados; ch = a chip, com a equipa dela no Wildcard e no Free Hit). '
                          'Escrito por _build/pool/lab.py conselho; as equipas fantasma "segue o conselho da app" usam-nas.')
     D.setdefault('gws', {})
     g = str(a['gw'])
@@ -234,7 +234,7 @@ def cmd_conselho():
     put_advice(a, 'app')
     for m in ('bruno', 'marco'):
         if m in a:
-            print(f"conselho J{a['gw']} {m}: {len(a[m]['transfers'])} troca(s) {a[m]['transfers']}, capitão {a[m]['cap']}, vice {a[m]['vice']}")
+            print(f"conselho J{a['gw']} {m}: {len(a[m]['transfers'])} troca(s) {a[m]['transfers']}, capitão {a[m]['cap']}, vice {a[m]['vice']}" + (f", chip {a[m]['ch']['c']}" if a[m].get('ch') else ''))
 
 
 def cmd_reconstruir():
