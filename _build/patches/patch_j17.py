@@ -118,5 +118,10 @@ if 'function j17Tabela' not in s:
 if "'Diego Gómez Amarilla': " not in s:
     s = s.replace("  const SHORT_NAME = {\n", "  const SHORT_NAME = {\n    'Diego Gómez Amarilla': 'D. Gómez',\n", 1)
 
+# ---------- Laboratório: a troca de exemplo respeita o máximo de 3 por clube e o preço (o guia do Marco propunha um 4.º do Brighton) ----------
+A = "p.cls === 'mid' && !ps.includes(p) && p.status === 'a' && p.price <= mid.price + 0.5)"
+if A in s:
+    s = s.replace(A, "p.cls === 'mid' && !ps.includes(p) && p.status === 'a' && p.price <= mid.price && ps.filter(q => q !== mid && q.team === p.team).length < 3)")
+
 H.write_text(s, encoding='utf-8', newline='\n')
 print('J17 aplicado')

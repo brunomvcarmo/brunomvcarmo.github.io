@@ -14254,7 +14254,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
   function labExamples() {
     const x = labCur(), ps = x ? labPs(x) : [];
     const mid = ps.filter(p => p.cls === 'mid').sort((a, b) => epAt(a, 0) - epAt(b, 0))[0];
-    const alt = mid && FULL_POOL.filter(p => p.cls === 'mid' && !ps.includes(p) && p.status === 'a' && p.price <= mid.price + 0.5).sort((a, b) => sum5(b) - sum5(a))[0];
+    const alt = mid && FULL_POOL.filter(p => p.cls === 'mid' && !ps.includes(p) && p.status === 'a' && p.price <= mid.price && ps.filter(q => q !== mid && q.team === p.team).length < 3).sort((a, b) => sum5(b) - sum5(a))[0];
     const top = ps.slice().sort((a, b) => epAt(b, 0) - epAt(a, 0)), riv = (LEAGUE_SQUADS[h2hOppEntry(curMgr())] || {}).m;
     return [mid && alt ? `troca ${shortName(mid.name)} por ${shortName(alt.name)}` : 'troca Saka por Cherki',
       top.length >= 2 ? `tranca ${shortName(top[0].name)} e ${shortName(top[1].name)}` : 'tranca Haaland e Groß', 'orçamento 101',
