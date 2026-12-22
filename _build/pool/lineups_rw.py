@@ -26,7 +26,8 @@ def fold(s):
 boot = get(f'https://fantasy.premierleague.com/api/bootstrap-static/?t={int(time.time())}', True)
 NEXT = next(e['id'] for e in boot['events'] if e['is_next'])
 CUR = next((e['id'] for e in boot['events'] if e['is_current'] and not e['finished']), None)
-fx = [f for g in ([CUR] if CUR else []) + [NEXT] for f in get(f'https://fantasy.premierleague.com/api/fixtures/?event={g}&t={int(time.time())}', True)]
+fx = [f for g in ([CUR] if CUR else []) + [NEXT] for f in get(f'https://fantasy.premierleague.com/api/fixtures/?event={g}&t={int(time.time())}', True)
+      if not f['finished_provisional']]   # os jogos já acabados da jornada em curso não contam
 SHORT = {t['short_name']: t['id'] for t in boot['teams']}
 SHORT.update({'NOT': SHORT.get('NFO'), 'BRI': SHORT.get('BHA')})
 # nomes da app (POOL24 do index.html), por id
@@ -68,6 +69,7 @@ page = get('https://www.rotowire.com/soccer/lineups.php')
 t = re.sub(r'<script.*?</script>|<style.*?</style>', '', page, flags=re.S)
 t = re.sub(r'<[^>]+>', '|', t); t = html.unescape(t); t = re.sub(r'\s+', ' ', t); t = re.sub(r'\|( ?\|)+', '|', t)
 hdr = re.findall(r'\|(\w+ \d+)\| ([\d:]+ [AP]M ET)\|Tickets\|Alerts\|(\w+)\|(\w+)\|', t)
+hdr_all = list(hdr)
 # só os jogos desta jornada (na pausa das seleções o RotoWire já mostra jogos da seguinte, ainda sem onze)
 hdr = [x for x in hdr if any(f['team_h'] == SHORT.get(x[2]) and f['team_a'] == SHORT.get(x[3]) for f in fx)]
 tok = [x.strip() for x in t.split('|') if x.strip()]
@@ -75,8 +77,8 @@ POS = {'GK', 'DL', 'DC', 'DR', 'DMC', 'MC', 'ML', 'MR', 'AML', 'AMC', 'AMR', 'FW
 sides = []
 k = 0
 while k < len(tok):
-    if tok[k] in ('Predicted Lineup', 'Confirmed Lineup'):
-        kind = tok[k]; xi = []; j = k + 1
+    if tok[k].endswith(('Predicted Lineup', 'Confirmed Lineup')) and tok[k + 1] in POS:   # desde 22 dez 2026: «Chelsea Confirmed Lineup»
+        kind = 'Confirmed Lineup' if 'Confirmed' in tok[k] else 'Predicted Lineup'; xi = []; j = k + 1
         while j < len(tok) and tok[j] in POS:
             q = None; p, n = tok[j], tok[j + 1]; j += 2
             if j < len(tok) and tok[j] in ('QUES', 'OUT', 'SUS'):
@@ -90,7 +92,9 @@ while k < len(tok):
         sides.append((kind, xi, inj)); k = j
     else:
         k += 1
-assert len(sides) == 2 * len(hdr), (len(sides), len(hdr))
+if len(sides) == 2 * len(hdr_all):   # as duas partes de cada jogo, pela ordem da página: ficam só as dos jogos que contam
+    sides = [x for i, h_ in enumerate(hdr_all) if h_ in hdr for x in sides[2 * i:2 * i + 2]]
+assert len(sides) == 2 * len(hdr) and hdr, (len(sides), len(hdr))
 
 def lisbon(dt):
     """Hora de Lisboa (sem tzdata no Windows): UTC+1 do último domingo de março ao último domingo de outubro, 01:00 UTC."""

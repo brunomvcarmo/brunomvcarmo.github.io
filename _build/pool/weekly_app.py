@@ -244,7 +244,7 @@ for c, n in (('gk', 3), ('def', 4), ('mid', 6), ('fwd', 4)):
     lines = []
     for p in ps:
         r = pts3(p); nt = f'{"+".join(map(str, r))} = {sum(r)} pts nas J{L3[0]}-J{L3[-1]}'
-        if p['s'] != 'a': nt += f' · {p["nw"] or "estado: " + p["s"]}'
+        if p['s'] != 'a': nt += ' · ' + {'d': 'em dúvida', 'i': 'lesionado', 's': 'castigado'}.get(p['s'], 'indisponível') + ' na FPL'   # em português; o detalhe está na ficha
         lines.append(f'      {{name:{js(p["n"])}, club:{js(TEAMS_APP[p["t"]])}, recentGwPoints:{js(r)}, sources:2, inSquad:{"true" if p["id"] in mine else "false"}, note:{js(nt)}}},\n')
     hot[c] = ''.join(lines)
 txt = '  const HOT_PLAYERS = {\n' + ''.join(f'    {c}: [\n{hot[c]}    ],\n' for c in ('gk', 'def', 'mid', 'fwd')) + '  };\n'

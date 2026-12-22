@@ -134,7 +134,7 @@ def _text(kind, sg, r, S, AR):
             m = int((S or {}).get('mins') or 0)
             return 'a app quase não tem minutos dele nesta época (%d no total): o modelo só conta com quem tem jogado; os sites contam que jogue' % m
         if r.get('rd'):
-            return 'a app tem uma leitura própria: ' + r['rd'][0].lower() + r['rd'][1:]
+            return 'a app tem uma leitura própria: ' + r['rd'][0].lower() + r['rd'][1:].rstrip('.')
         if r.get('st') in ('i', 'd', 's', 'u', 'n') or AR < 0.9:
             return 'a app só conta com ≈%d%% de o ver jogar (lesão, dúvida, castigo ou previsão de regresso); os sites contam mais com ele' % round(AR * 100)
         return 'a app desconta minutos: jogou %d minutos nas últimas 3 jornadas' % (r.get('m3') or 0)

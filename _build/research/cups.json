@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-24",
+ "updated": "2026-12-22",
  "note": "Calendário das taças e da Europa 2026/27 para o detetor de jornadas duplas e brancas (dgw_model.py). Atualizar a cada jornada: equipas eliminadas (pl_in), sorteios (draws/ties) e resultados. Ids das equipas = ids da FPL (1 Arsenal … 20 Sunderland).",
  "elo_other": {
   "championship": 1650,
@@ -145,12 +145,10 @@
     }
    ],
    "pl_in": [
-    3,
     8,
     9,
     14,
-    15,
-    20
+    15
    ],
    "ties": {
     "QF": [
@@ -170,6 +168,16 @@
       15,
       "Bradford City"
      ]
+    ],
+    "SF": [
+     [
+      9,
+      15
+     ],
+     [
+      14,
+      8
+     ]
     ]
    },
    "others": {
@@ -178,7 +186,8 @@
    },
    "draws": [
     "R4 jogada a 27-29 out: o Arsenal caiu nos penáltis com o Fleetwood (League Two).",
-    "Quartos sorteados a 28 out (semana de 14 dez): Palace-Sunderland, Fleetwood-Everton, Liverpool-Bournemouth, City-Bradford."
+    "Quartos sorteados a 28 out (semana de 14 dez): Palace-Sunderland, Fleetwood-Everton, Liverpool-Bournemouth, City-Bradford.",
+    "Meias-finais a duas mãos: Everton-Man City e Liverpool-Crystal Palace (semanas de 11 jan e 1 fev)."
    ],
    "sources": [
     "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Cup",
@@ -195,6 +204,12 @@
      "Sunderland 3-2 Brentford",
      "Liverpool 1-1 Chelsea (6-5 g.p.)",
      "Everton 3-1 Newcastle"
+    ],
+    "QF": [
+     "Man City 5-0 Bradford City",
+     "Crystal Palace 1-0 Sunderland",
+     "Liverpool 4-2 Bournemouth",
+     "Fleetwood Town 0-4 Everton"
     ]
    }
   },

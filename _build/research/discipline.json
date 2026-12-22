@@ -84,7 +84,7 @@
    "team": 1,
    "yellow": 1,
    "red": 0,
-   "minutes": 1329,
+   "minutes": 1419,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -93,16 +93,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "4": {
    "name": "Gabriel",
    "team": 1,
-   "yellow": 2,
+   "yellow": 3,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -111,16 +111,44 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
-   "risk": null
+   "risk": {
+    "yc": 3,
+    "n": 5,
+    "need": 2,
+    "ban": 1,
+    "cut": 19,
+    "y90": 0.183,
+    "share": 1.0,
+    "pm": [
+     [
+      17,
+      0.167
+     ],
+     [
+      18,
+      0.167
+     ],
+     [
+      19,
+      0.167
+     ]
+    ],
+    "pb": {
+     "19": 0.028,
+     "20": 0.046
+    },
+    "ex": [],
+    "tot": 0.074
+   }
   },
   "5": {
    "name": "J.Timber",
    "team": 1,
    "yellow": 2,
    "red": 0,
-   "minutes": 634,
+   "minutes": 649,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -129,7 +157,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -147,7 +175,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -165,7 +193,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -183,7 +211,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -191,24 +219,6 @@
    "name": "Rice",
    "team": 1,
    "yellow": 2,
-   "red": 0,
-   "minutes": 1121,
-   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
-   "pending_ban": null,
-   "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
-   },
-   "risk": null
-  },
-  "15": {
-   "name": "Ødegaard",
-   "team": 1,
-   "yellow": 1,
    "red": 0,
    "minutes": 1211,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
@@ -219,7 +229,25 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "15": {
+   "name": "Ødegaard",
+   "team": 1,
+   "yellow": 1,
+   "red": 0,
+   "minutes": 1293,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -228,7 +256,7 @@
    "team": 1,
    "yellow": 3,
    "red": 0,
-   "minutes": 815,
+   "minutes": 889,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -237,7 +265,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -245,33 +273,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.267,
-    "share": 0.81,
+    "y90": 0.253,
+    "share": 0.79,
     "pm": [
      [
-      16,
-      0.194
-     ],
-     [
       17,
-      0.194
+      0.182
      ],
      [
       18,
-      0.194
+      0.182
      ],
      [
       19,
-      0.194
+      0.182
      ]
     ],
     "pb": {
-     "18": 0.038,
-     "19": 0.061,
-     "20": 0.073
+     "19": 0.033,
+     "20": 0.054
     },
     "ex": [],
-    "tot": 0.172
+    "tot": 0.087
    }
   },
   "17": {
@@ -279,7 +302,7 @@
    "team": 1,
    "yellow": 2,
    "red": 0,
-   "minutes": 366,
+   "minutes": 373,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -288,7 +311,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -306,7 +329,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -315,7 +338,7 @@
    "team": 1,
    "yellow": 1,
    "red": 0,
-   "minutes": 1057,
+   "minutes": 1147,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -324,7 +347,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -333,7 +356,7 @@
    "team": 1,
    "yellow": 1,
    "red": 0,
-   "minutes": 1001,
+   "minutes": 1091,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -342,7 +365,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -351,7 +374,7 @@
    "team": 1,
    "yellow": 2,
    "red": 0,
-   "minutes": 774,
+   "minutes": 856,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -360,16 +383,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "557": {
    "name": "Tzolis",
    "team": 1,
-   "yellow": 2,
+   "yellow": 3,
    "red": 0,
-   "minutes": 682,
+   "minutes": 772,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -378,16 +401,44 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
-   "risk": null
+   "risk": {
+    "yc": 3,
+    "n": 5,
+    "need": 2,
+    "ban": 1,
+    "cut": 19,
+    "y90": 0.276,
+    "share": 0.63,
+    "pm": [
+     [
+      17,
+      0.16
+     ],
+     [
+      18,
+      0.16
+     ],
+     [
+      19,
+      0.16
+     ]
+    ],
+    "pb": {
+     "19": 0.026,
+     "20": 0.043
+    },
+    "ex": [],
+    "tot": 0.069
+   }
   },
   "32": {
    "name": "Cash",
    "team": 2,
    "yellow": 6,
    "red": 0,
-   "minutes": 846,
+   "minutes": 923,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -396,7 +447,7 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -405,7 +456,7 @@
    "team": 2,
    "yellow": 1,
    "red": 0,
-   "minutes": 515,
+   "minutes": 527,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -414,7 +465,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -423,7 +474,7 @@
    "team": 2,
    "yellow": 1,
    "red": 0,
-   "minutes": 845,
+   "minutes": 935,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -432,7 +483,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -441,7 +492,7 @@
    "team": 2,
    "yellow": 3,
    "red": 0,
-   "minutes": 1055,
+   "minutes": 1145,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -450,7 +501,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -458,33 +509,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.227,
+    "y90": 0.215,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.203
-     ],
-     [
       17,
-      0.203
+      0.193
      ],
      [
       18,
-      0.203
+      0.193
      ],
      [
       19,
-      0.203
+      0.193
      ]
     ],
     "pb": {
-     "18": 0.041,
-     "19": 0.066,
-     "20": 0.078
+     "19": 0.037,
+     "20": 0.06
     },
     "ex": [],
-    "tot": 0.185
+    "tot": 0.098
    }
   },
   "37": {
@@ -501,7 +547,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -510,7 +556,7 @@
    "team": 2,
    "yellow": 3,
    "red": 0,
-   "minutes": 811,
+   "minutes": 823,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -519,7 +565,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -527,41 +573,36 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.268,
-    "share": 0.63,
+    "y90": 0.265,
+    "share": 0.5,
     "pm": [
      [
-      16,
-      0.154
-     ],
-     [
       17,
-      0.154
+      0.125
      ],
      [
       18,
-      0.154
+      0.125
      ],
      [
       19,
-      0.154
+      0.125
      ]
     ],
     "pb": {
-     "18": 0.024,
-     "19": 0.04,
-     "20": 0.051
+     "19": 0.016,
+     "20": 0.027
     },
     "ex": [],
-    "tot": 0.115
+    "tot": 0.043
    }
   },
   "45": {
    "name": "McGinn",
    "team": 2,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 1154,
+   "minutes": 1241,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -570,41 +611,56 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.214,
-    "share": 0.95,
+    "y90": 0.254,
+    "share": 0.94,
     "pm": [
      [
-      16,
-      0.184
-     ],
-     [
       17,
-      0.184
+      0.212
      ],
      [
       18,
-      0.184
+      0.212
      ],
      [
       19,
-      0.184
+      0.212
      ]
     ],
     "pb": {
-     "18": 0.034,
-     "19": 0.055,
-     "20": 0.068
+     "18": 0.212,
+     "19": 0.167,
+     "20": 0.132
     },
-    "ex": [],
-    "tot": 0.157
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.511
    }
   },
   "47": {
@@ -612,7 +668,7 @@
    "team": 2,
    "yellow": 1,
    "red": 0,
-   "minutes": 1196,
+   "minutes": 1286,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -621,16 +677,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "52": {
    "name": "Alysson",
    "team": 2,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 591,
+   "minutes": 663,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -639,41 +695,56 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.32,
-    "share": 0.39,
+    "y90": 0.376,
+    "share": 0.49,
     "pm": [
      [
-      16,
-      0.117
-     ],
-     [
       17,
-      0.117
+      0.168
      ],
      [
       18,
-      0.117
+      0.168
      ],
      [
       19,
-      0.117
+      0.168
      ]
     ],
     "pb": {
-     "18": 0.014,
-     "19": 0.024,
-     "20": 0.032
+     "18": 0.168,
+     "19": 0.14,
+     "20": 0.116
     },
-    "ex": [],
-    "tot": 0.07
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.424
    }
   },
   "53": {
@@ -681,7 +752,7 @@
    "team": 2,
    "yellow": 2,
    "red": 0,
-   "minutes": 794,
+   "minutes": 871,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -690,7 +761,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -698,17 +769,20 @@
    "name": "Gomes",
    "team": 2,
    "yellow": 3,
-   "red": 1,
-   "minutes": 694,
+   "red": 2,
+   "minutes": 748,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
+   "suspended": {
+    "until": "2027-01-02",
+    "news": "Suspended until 2 Jan"
+   },
    "pending_ban": null,
    "next_threshold": {
     "n": 5,
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -716,33 +790,25 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.293,
-    "share": 0.8,
+    "y90": 0.281,
+    "share": 0.73,
     "pm": [
      [
-      16,
-      0.208
-     ],
-     [
       17,
-      0.208
+      0.0
      ],
      [
       18,
-      0.208
+      0.0
      ],
      [
       19,
-      0.208
+      0.184
      ]
     ],
-    "pb": {
-     "18": 0.043,
-     "19": 0.069,
-     "20": 0.082
-    },
+    "pb": {},
     "ex": [],
-    "tot": 0.194
+    "tot": 0.0
    }
   },
   "166": {
@@ -750,7 +816,7 @@
    "team": 2,
    "yellow": 2,
    "red": 0,
-   "minutes": 1098,
+   "minutes": 1185,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -759,7 +825,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -777,16 +843,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "597": {
    "name": "Suzuki",
    "team": 2,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 1260,
+   "minutes": 1350,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -795,7 +861,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -813,7 +879,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -822,7 +888,7 @@
    "team": 3,
    "yellow": 1,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -831,7 +897,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -840,7 +906,7 @@
    "team": 3,
    "yellow": 4,
    "red": 0,
-   "minutes": 1343,
+   "minutes": 1433,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -849,7 +915,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -857,39 +923,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.24,
+    "y90": 0.229,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.213
-     ],
-     [
       17,
-      0.213
+      0.205
      ],
      [
       18,
-      0.213
+      0.205
      ],
      [
       19,
-      0.213
+      0.205
      ]
     ],
     "pb": {
-     "17": 0.213,
-     "18": 0.168,
-     "19": 0.132,
-     "20": 0.104
+     "18": 0.205,
+     "19": 0.163,
+     "20": 0.129
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -909,7 +964,7 @@
       ]
      ]
     ],
-    "tot": 0.617
+    "tot": 0.497
    }
   },
   "64": {
@@ -917,7 +972,7 @@
    "team": 3,
    "yellow": 4,
    "red": 0,
-   "minutes": 1232,
+   "minutes": 1297,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -926,7 +981,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -934,39 +989,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.255,
-    "share": 0.83,
+    "y90": 0.246,
+    "share": 0.73,
     "pm": [
      [
-      16,
-      0.19
-     ],
-     [
       17,
-      0.19
+      0.165
      ],
      [
       18,
-      0.19
+      0.165
      ],
      [
       19,
-      0.19
+      0.165
      ]
     ],
     "pb": {
-     "17": 0.19,
-     "18": 0.154,
-     "19": 0.125,
-     "20": 0.101
+     "18": 0.165,
+     "19": 0.138,
+     "20": 0.115
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -986,7 +1030,7 @@
       ]
      ]
     ],
-    "tot": 0.569
+    "tot": 0.418
    }
   },
   "68": {
@@ -994,7 +1038,7 @@
    "team": 3,
    "yellow": 4,
    "red": 0,
-   "minutes": 1194,
+   "minutes": 1274,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1003,7 +1047,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -1011,39 +1055,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.261,
-    "share": 0.64,
+    "y90": 0.249,
+    "share": 0.84,
     "pm": [
      [
-      16,
-      0.155
-     ],
-     [
       17,
-      0.155
+      0.188
      ],
      [
       18,
-      0.155
+      0.188
      ],
      [
       19,
-      0.155
+      0.188
      ]
     ],
     "pb": {
-     "17": 0.155,
-     "18": 0.131,
-     "19": 0.11,
-     "20": 0.093
+     "18": 0.188,
+     "19": 0.153,
+     "20": 0.124
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -1063,7 +1096,7 @@
       ]
      ]
     ],
-    "tot": 0.489
+    "tot": 0.465
    }
   },
   "69": {
@@ -1071,7 +1104,7 @@
    "team": 3,
    "yellow": 3,
    "red": 0,
-   "minutes": 716,
+   "minutes": 772,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1080,7 +1113,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -1088,33 +1121,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.288,
-    "share": 0.81,
+    "y90": 0.276,
+    "share": 0.77,
     "pm": [
      [
-      16,
-      0.208
-     ],
-     [
       17,
-      0.208
+      0.144
      ],
      [
       18,
-      0.208
+      0.175
      ],
      [
       19,
-      0.208
+      0.186
      ]
     ],
     "pb": {
-     "18": 0.043,
-     "19": 0.069,
-     "20": 0.082
+     "19": 0.025,
+     "20": 0.05
     },
     "ex": [],
-    "tot": 0.194
+    "tot": 0.075
    }
   },
   "70": {
@@ -1122,7 +1150,7 @@
    "team": 3,
    "yellow": 1,
    "red": 1,
-   "minutes": 769,
+   "minutes": 859,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1131,16 +1159,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "71": {
    "name": "Cook",
    "team": 3,
-   "yellow": 2,
+   "yellow": 3,
    "red": 0,
-   "minutes": 425,
+   "minutes": 458,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1149,16 +1177,44 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
-   "risk": null
+   "risk": {
+    "yc": 3,
+    "n": 5,
+    "need": 2,
+    "ban": 1,
+    "cut": 19,
+    "y90": 0.363,
+    "share": 0.22,
+    "pm": [
+     [
+      17,
+      0.077
+     ],
+     [
+      18,
+      0.077
+     ],
+     [
+      19,
+      0.077
+     ]
+    ],
+    "pb": {
+     "19": 0.006,
+     "20": 0.011
+    },
+    "ex": [],
+    "tot": 0.017
+   }
   },
   "73": {
    "name": "Adams",
    "team": 3,
    "yellow": 4,
    "red": 0,
-   "minutes": 1127,
+   "minutes": 1217,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1167,7 +1223,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -1175,39 +1231,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.271,
+    "y90": 0.257,
     "share": 0.9,
     "pm": [
      [
-      16,
-      0.216
-     ],
-     [
       17,
-      0.216
+      0.206
      ],
      [
       18,
-      0.216
+      0.206
      ],
      [
       19,
-      0.216
+      0.206
      ]
     ],
     "pb": {
-     "17": 0.216,
-     "18": 0.169,
-     "19": 0.133,
-     "20": 0.104
+     "18": 0.206,
+     "19": 0.163,
+     "20": 0.13
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -1227,7 +1272,7 @@
       ]
      ]
     ],
-    "tot": 0.622
+    "tot": 0.499
    }
   },
   "74": {
@@ -1235,7 +1280,7 @@
    "team": 3,
    "yellow": 1,
    "red": 0,
-   "minutes": 162,
+   "minutes": 171,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1244,7 +1289,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1262,7 +1307,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -1271,38 +1316,27 @@
     "ban": 1,
     "cut": 19,
     "y90": 0.392,
-    "share": 0.28,
+    "share": 0.2,
     "pm": [
      [
-      16,
-      0.103
-     ],
-     [
       17,
-      0.103
+      0.074
      ],
      [
       18,
-      0.103
+      0.074
      ],
      [
       19,
-      0.103
+      0.074
      ]
     ],
     "pb": {
-     "17": 0.103,
-     "18": 0.092,
-     "19": 0.083,
-     "20": 0.074
+     "18": 0.074,
+     "19": 0.069,
+     "20": 0.063
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -1322,7 +1356,7 @@
       ]
      ]
     ],
-    "tot": 0.353
+    "tot": 0.206
    }
   },
   "78": {
@@ -1330,7 +1364,7 @@
    "team": 3,
    "yellow": 1,
    "red": 0,
-   "minutes": 241,
+   "minutes": 266,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1339,7 +1373,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1348,7 +1382,7 @@
    "team": 3,
    "yellow": 1,
    "red": 0,
-   "minutes": 1250,
+   "minutes": 1314,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1357,7 +1391,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1366,7 +1400,7 @@
    "team": 3,
    "yellow": 4,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1375,7 +1409,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -1383,39 +1417,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.239,
+    "y90": 0.228,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.213
-     ],
-     [
       17,
-      0.213
+      0.204
      ],
      [
       18,
-      0.213
+      0.204
      ],
      [
       19,
-      0.213
+      0.204
      ]
     ],
     "pb": {
-     "17": 0.213,
-     "18": 0.167,
-     "19": 0.132,
-     "20": 0.104
+     "18": 0.204,
+     "19": 0.162,
+     "20": 0.129
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -1435,8 +1458,29 @@
       ]
      ]
     ],
-    "tot": 0.616
+    "tot": 0.496
    }
+  },
+  "82": {
+   "name": "Kelleher",
+   "team": 4,
+   "yellow": 0,
+   "red": 1,
+   "minutes": 1380,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": {
+    "until": "2026-12-30",
+    "news": "Suspended until 30 Dec"
+   },
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
+   },
+   "risk": null
   },
   "84": {
    "name": "Collins",
@@ -1452,7 +1496,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1461,7 +1505,7 @@
    "team": 4,
    "yellow": 3,
    "red": 0,
-   "minutes": 1260,
+   "minutes": 1350,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1470,7 +1514,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -1478,33 +1522,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.201,
+    "y90": 0.191,
     "share": 0.67,
     "pm": [
      [
-      16,
-      0.125
-     ],
-     [
       17,
-      0.125
+      0.12
      ],
      [
       18,
-      0.125
+      0.12
      ],
      [
       19,
-      0.125
+      0.12
      ]
     ],
     "pb": {
-     "18": 0.016,
-     "19": 0.028,
-     "20": 0.036
+     "19": 0.014,
+     "20": 0.025
     },
     "ex": [],
-    "tot": 0.079
+    "tot": 0.04
    }
   },
   "88": {
@@ -1512,7 +1551,7 @@
    "team": 4,
    "yellow": 2,
    "red": 0,
-   "minutes": 1191,
+   "minutes": 1281,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1521,7 +1560,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1539,7 +1578,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1548,7 +1587,7 @@
    "team": 4,
    "yellow": 3,
    "red": 0,
-   "minutes": 980,
+   "minutes": 1007,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1557,7 +1596,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -1565,33 +1604,27 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.238,
-    "share": 0.53,
+    "y90": 0.234,
+    "share": 0.29,
     "pm": [
      [
-      16,
-      0.118
-     ],
-     [
       17,
-      0.118
+      0.066
      ],
      [
       18,
-      0.118
+      0.066
      ],
      [
       19,
-      0.118
+      0.066
      ]
     ],
     "pb": {
-     "18": 0.014,
-     "19": 0.024,
-     "20": 0.032
+     "20": 0.008
     },
     "ex": [],
-    "tot": 0.071
+    "tot": 0.013
    }
   },
   "98": {
@@ -1599,7 +1632,7 @@
    "team": 4,
    "yellow": 4,
    "red": 1,
-   "minutes": 1240,
+   "minutes": 1330,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1608,7 +1641,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -1616,39 +1649,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.254,
+    "y90": 0.242,
     "share": 0.96,
     "pm": [
      [
-      16,
-      0.216
-     ],
-     [
       17,
-      0.216
+      0.207
      ],
      [
       18,
-      0.216
+      0.207
      ],
      [
       19,
-      0.216
+      0.207
      ]
     ],
     "pb": {
-     "17": 0.216,
-     "18": 0.169,
-     "19": 0.133,
-     "20": 0.104
+     "18": 0.207,
+     "19": 0.164,
+     "20": 0.13
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -1668,7 +1690,7 @@
       ]
      ]
     ],
-    "tot": 0.622
+    "tot": 0.501
    }
   },
   "100": {
@@ -1685,7 +1707,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1694,7 +1716,7 @@
    "team": 4,
    "yellow": 2,
    "red": 1,
-   "minutes": 545,
+   "minutes": 572,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1703,7 +1725,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1712,7 +1734,7 @@
    "team": 4,
    "yellow": 1,
    "red": 0,
-   "minutes": 873,
+   "minutes": 963,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1721,7 +1743,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1730,7 +1752,7 @@
    "team": 4,
    "yellow": 4,
    "red": 1,
-   "minutes": 1004,
+   "minutes": 1084,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1739,7 +1761,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -1747,39 +1769,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.275,
-    "share": 0.67,
+    "y90": 0.262,
+    "share": 0.96,
     "pm": [
      [
-      16,
-      0.168
-     ],
-     [
       17,
-      0.168
+      0.223
      ],
      [
       18,
-      0.168
+      0.223
      ],
      [
       19,
-      0.168
+      0.223
      ]
     ],
     "pb": {
-     "17": 0.168,
-     "18": 0.139,
-     "19": 0.116,
-     "20": 0.097
+     "18": 0.223,
+     "19": 0.173,
+     "20": 0.135
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -1799,7 +1810,7 @@
       ]
      ]
     ],
-    "tot": 0.52
+    "tot": 0.53
    }
   },
   "108": {
@@ -1816,7 +1827,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1825,7 +1836,7 @@
    "team": 4,
    "yellow": 2,
    "red": 0,
-   "minutes": 931,
+   "minutes": 993,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1834,7 +1845,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1843,7 +1854,7 @@
    "team": 5,
    "yellow": 1,
    "red": 0,
-   "minutes": 829,
+   "minutes": 915,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1852,7 +1863,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1861,7 +1872,7 @@
    "team": 5,
    "yellow": 5,
    "red": 0,
-   "minutes": 973,
+   "minutes": 1063,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1870,7 +1881,7 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1879,7 +1890,7 @@
    "team": 5,
    "yellow": 4,
    "red": 0,
-   "minutes": 1228,
+   "minutes": 1314,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1888,7 +1899,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -1896,39 +1907,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.256,
-    "share": 0.84,
+    "y90": 0.244,
+    "share": 0.9,
     "pm": [
      [
-      16,
-      0.193
-     ],
-     [
       17,
-      0.193
+      0.197
      ],
      [
       18,
-      0.193
+      0.197
      ],
      [
       19,
-      0.193
+      0.197
      ]
     ],
     "pb": {
-     "17": 0.193,
-     "18": 0.155,
-     "19": 0.126,
-     "20": 0.101
+     "18": 0.197,
+     "19": 0.158,
+     "20": 0.127
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -1948,7 +1948,7 @@
       ]
      ]
     ],
-    "tot": 0.575
+    "tot": 0.482
    }
   },
   "116": {
@@ -1965,7 +1965,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1974,7 +1974,7 @@
    "team": 5,
    "yellow": 2,
    "red": 1,
-   "minutes": 632,
+   "minutes": 635,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -1983,7 +1983,25 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "123": {
+   "name": "Hinshelwood",
+   "team": 5,
+   "yellow": 1,
+   "red": 0,
+   "minutes": 415,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -1992,7 +2010,7 @@
    "team": 5,
    "yellow": 4,
    "red": 0,
-   "minutes": 1330,
+   "minutes": 1420,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2001,7 +2019,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -2009,39 +2027,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.242,
+    "y90": 0.231,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.215
-     ],
-     [
       17,
-      0.215
+      0.206
      ],
      [
       18,
-      0.215
+      0.206
      ],
      [
       19,
-      0.215
+      0.206
      ]
     ],
     "pb": {
-     "17": 0.215,
-     "18": 0.169,
-     "19": 0.132,
-     "20": 0.104
+     "18": 0.206,
+     "19": 0.163,
+     "20": 0.13
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -2061,7 +2068,7 @@
       ]
      ]
     ],
-    "tot": 0.62
+    "tot": 0.499
    }
   },
   "129": {
@@ -2069,7 +2076,7 @@
    "team": 5,
    "yellow": 1,
    "red": 0,
-   "minutes": 1014,
+   "minutes": 1030,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2078,7 +2085,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2096,7 +2103,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2105,7 +2112,7 @@
    "team": 5,
    "yellow": 2,
    "red": 0,
-   "minutes": 915,
+   "minutes": 994,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2114,7 +2121,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2123,7 +2130,7 @@
    "team": 5,
    "yellow": 3,
    "red": 1,
-   "minutes": 470,
+   "minutes": 560,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2132,7 +2139,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -2140,33 +2147,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.358,
+    "y90": 0.329,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.226
-     ],
-     [
       17,
-      0.275
+      0.28
      ],
      [
       18,
-      0.292
+      0.28
      ],
      [
       19,
-      0.298
+      0.28
      ]
     ],
     "pb": {
-     "18": 0.062,
-     "19": 0.11,
-     "20": 0.128
+     "19": 0.079,
+     "20": 0.113
     },
     "ex": [],
-    "tot": 0.3
+    "tot": 0.192
    }
   },
   "504": {
@@ -2174,7 +2176,7 @@
    "team": 5,
    "yellow": 2,
    "red": 0,
-   "minutes": 1290,
+   "minutes": 1380,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2183,7 +2185,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2201,7 +2203,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2219,7 +2221,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2228,7 +2230,7 @@
    "team": 5,
    "yellow": 5,
    "red": 0,
-   "minutes": 810,
+   "minutes": 900,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2237,7 +2239,7 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2246,7 +2248,7 @@
    "team": 6,
    "yellow": 1,
    "red": 0,
-   "minutes": 974,
+   "minutes": 1064,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2255,7 +2257,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2264,7 +2266,7 @@
    "team": 6,
    "yellow": 3,
    "red": 0,
-   "minutes": 1330,
+   "minutes": 1420,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2273,7 +2275,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -2281,33 +2283,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.193,
+    "y90": 0.185,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.176
-     ],
-     [
       17,
-      0.176
+      0.169
      ],
      [
       18,
-      0.176
+      0.169
      ],
      [
       19,
-      0.176
+      0.169
      ]
     ],
     "pb": {
-     "18": 0.031,
-     "19": 0.051,
-     "20": 0.063
+     "19": 0.028,
+     "20": 0.047
     },
     "ex": [],
-    "tot": 0.145
+    "tot": 0.076
    }
   },
   "101": {
@@ -2324,7 +2321,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2342,7 +2339,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2360,93 +2357,37 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "149": {
    "name": "Colwill",
    "team": 6,
-   "yellow": 4,
+   "yellow": 5,
    "red": 0,
-   "minutes": 1140,
+   "minutes": 1230,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
+   "suspended": {
+    "until": "2026-12-30",
+    "news": "Suspended until 30 Dec"
+   },
    "pending_ban": null,
    "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
+    "n": 10,
+    "ban": 2,
+    "cutoff_matches": 32,
+    "cutoff_gw": 32,
+    "team_matches_played": 16
    },
-   "risk": {
-    "yc": 4,
-    "n": 5,
-    "need": 1,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.269,
-    "share": 1.0,
-    "pm": [
-     [
-      16,
-      0.236
-     ],
-     [
-      17,
-      0.236
-     ],
-     [
-      18,
-      0.236
-     ],
-     [
-      19,
-      0.236
-     ]
-    ],
-    "pb": {
-     "17": 0.236,
-     "18": 0.18,
-     "19": 0.138,
-     "20": 0.105
-    },
-    "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
-     [
-      17,
-      [
-       18
-      ]
-     ],
-     [
-      18,
-      [
-       19
-      ]
-     ],
-     [
-      19,
-      [
-       20
-      ]
-     ]
-    ],
-    "tot": 0.659
-   }
+   "risk": null
   },
   "151": {
    "name": "Acheampong",
    "team": 6,
    "yellow": 1,
    "red": 0,
-   "minutes": 945,
+   "minutes": 1035,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2455,7 +2396,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2464,7 +2405,7 @@
    "team": 6,
    "yellow": 3,
    "red": 1,
-   "minutes": 1320,
+   "minutes": 1348,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2473,7 +2414,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -2481,33 +2422,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.195,
-    "share": 0.97,
+    "y90": 0.192,
+    "share": 0.74,
     "pm": [
      [
-      16,
-      0.172
-     ],
-     [
       17,
-      0.172
+      0.132
      ],
      [
       18,
-      0.172
+      0.132
      ],
      [
       19,
-      0.172
+      0.132
      ]
     ],
     "pb": {
-     "18": 0.03,
-     "19": 0.049,
-     "20": 0.061
+     "19": 0.018,
+     "20": 0.03
     },
     "ex": [],
-    "tot": 0.139
+    "tot": 0.048
    }
   },
   "156": {
@@ -2515,7 +2451,7 @@
    "team": 6,
    "yellow": 4,
    "red": 0,
-   "minutes": 1116,
+   "minutes": 1206,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2524,7 +2460,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -2532,39 +2468,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.273,
+    "y90": 0.259,
     "share": 0.97,
     "pm": [
      [
-      16,
-      0.233
-     ],
-     [
       17,
-      0.233
+      0.222
      ],
      [
       18,
-      0.233
+      0.222
      ],
      [
       19,
-      0.233
+      0.222
      ]
     ],
     "pb": {
-     "17": 0.233,
-     "18": 0.178,
-     "19": 0.137,
-     "20": 0.105
+     "18": 0.222,
+     "19": 0.173,
+     "20": 0.134
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -2584,7 +2509,7 @@
       ]
      ]
     ],
-    "tot": 0.653
+    "tot": 0.529
    }
   },
   "159": {
@@ -2592,7 +2517,7 @@
    "team": 6,
    "yellow": 3,
    "red": 0,
-   "minutes": 806,
+   "minutes": 896,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2601,7 +2526,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -2609,33 +2534,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.269,
+    "y90": 0.252,
     "share": 0.94,
     "pm": [
      [
-      16,
-      0.224
-     ],
-     [
       17,
-      0.224
+      0.212
      ],
      [
       18,
-      0.224
+      0.212
      ],
      [
       19,
-      0.224
+      0.212
      ]
     ],
     "pb": {
-     "18": 0.05,
-     "19": 0.078,
-     "20": 0.091
+     "19": 0.045,
+     "20": 0.071
     },
     "ex": [],
-    "tot": 0.219
+    "tot": 0.116
    }
   },
   "161": {
@@ -2643,7 +2563,7 @@
    "team": 6,
    "yellow": 2,
    "red": 0,
-   "minutes": 892,
+   "minutes": 953,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2652,7 +2572,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2661,7 +2581,7 @@
    "team": 6,
    "yellow": 1,
    "red": 0,
-   "minutes": 521,
+   "minutes": 549,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2670,7 +2590,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2688,7 +2608,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2706,7 +2626,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2724,16 +2644,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "568": {
    "name": "Barco",
    "team": 6,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 131,
+   "minutes": 141,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2742,7 +2662,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2751,7 +2671,7 @@
    "team": 6,
    "yellow": 1,
    "red": 0,
-   "minutes": 817,
+   "minutes": 896,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2760,7 +2680,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2769,7 +2689,7 @@
    "team": 7,
    "yellow": 2,
    "red": 0,
-   "minutes": 1182,
+   "minutes": 1272,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2778,7 +2698,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2787,7 +2707,7 @@
    "team": 7,
    "yellow": 3,
    "red": 0,
-   "minutes": 1232,
+   "minutes": 1322,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2796,7 +2716,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -2804,33 +2724,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.204,
+    "y90": 0.194,
     "share": 0.9,
     "pm": [
      [
-      16,
-      0.167
-     ],
-     [
       17,
-      0.167
+      0.16
      ],
      [
       18,
-      0.167
+      0.16
      ],
      [
       19,
-      0.167
+      0.16
      ]
     ],
     "pb": {
-     "18": 0.028,
-     "19": 0.047,
-     "20": 0.058
+     "19": 0.026,
+     "20": 0.043
     },
     "ex": [],
-    "tot": 0.133
+    "tot": 0.068
    }
   },
   "176": {
@@ -2847,7 +2762,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2856,7 +2771,7 @@
    "team": 7,
    "yellow": 1,
    "red": 0,
-   "minutes": 360,
+   "minutes": 424,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2865,7 +2780,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2874,7 +2789,7 @@
    "team": 7,
    "yellow": 1,
    "red": 0,
-   "minutes": 1152,
+   "minutes": 1215,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2883,7 +2798,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2901,7 +2816,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2910,7 +2825,7 @@
    "team": 7,
    "yellow": 1,
    "red": 0,
-   "minutes": 803,
+   "minutes": 829,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2919,7 +2834,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2928,7 +2843,7 @@
    "team": 7,
    "yellow": 1,
    "red": 0,
-   "minutes": 548,
+   "minutes": 628,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2937,7 +2852,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -2955,16 +2870,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "575": {
    "name": "Yirenkyi",
    "team": 7,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 664,
+   "minutes": 709,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -2973,37 +2888,56 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.3,
-    "share": 0.06,
+    "y90": 0.362,
+    "share": 0.23,
     "pm": [
      [
-      16,
-      0.019
-     ],
-     [
       17,
-      0.019
+      0.08
      ],
      [
       18,
-      0.019
+      0.08
      ],
      [
       19,
-      0.019
+      0.08
      ]
     ],
-    "pb": {},
-    "ex": [],
-    "tot": 0.002
+    "pb": {
+     "18": 0.08,
+     "19": 0.073,
+     "20": 0.068
+    },
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.221
    }
   },
   "584": {
@@ -3011,7 +2945,7 @@
    "team": 7,
    "yellow": 2,
    "red": 0,
-   "minutes": 270,
+   "minutes": 360,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3020,7 +2954,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3029,7 +2963,7 @@
    "team": 8,
    "yellow": 0,
    "red": 1,
-   "minutes": 769,
+   "minutes": 859,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3038,7 +2972,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3047,7 +2981,7 @@
    "team": 8,
    "yellow": 2,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3056,7 +2990,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3074,7 +3008,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3083,7 +3017,7 @@
    "team": 8,
    "yellow": 1,
    "red": 0,
-   "minutes": 392,
+   "minutes": 482,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3092,7 +3026,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3101,7 +3035,7 @@
    "team": 8,
    "yellow": 3,
    "red": 0,
-   "minutes": 1330,
+   "minutes": 1420,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3110,7 +3044,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -3118,33 +3052,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.193,
+    "y90": 0.185,
     "share": 0.99,
     "pm": [
      [
-      16,
-      0.174
-     ],
-     [
       17,
-      0.174
+      0.167
      ],
      [
       18,
-      0.174
+      0.167
      ],
      [
       19,
-      0.174
+      0.167
      ]
     ],
     "pb": {
-     "18": 0.03,
-     "19": 0.05,
-     "20": 0.062
+     "19": 0.028,
+     "20": 0.046
     },
     "ex": [],
-    "tot": 0.142
+    "tot": 0.074
    }
   },
   "211": {
@@ -3152,7 +3081,7 @@
    "team": 8,
    "yellow": 7,
    "red": 0,
-   "minutes": 991,
+   "minutes": 1070,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3161,7 +3090,7 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3170,7 +3099,7 @@
    "team": 8,
    "yellow": 3,
    "red": 0,
-   "minutes": 418,
+   "minutes": 508,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3179,7 +3108,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -3187,128 +3116,36 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.378,
+    "y90": 0.345,
     "share": 0.39,
     "pm": [
      [
-      16,
-      0.137
-     ],
-     [
       17,
-      0.137
+      0.126
      ],
      [
       18,
-      0.137
+      0.126
      ],
      [
       19,
-      0.137
+      0.126
      ]
     ],
     "pb": {
-     "18": 0.019,
-     "19": 0.032,
-     "20": 0.042
+     "19": 0.016,
+     "20": 0.028
     },
     "ex": [],
-    "tot": 0.093
+    "tot": 0.043
    }
   },
   "214": {
    "name": "Kamada",
    "team": 8,
-   "yellow": 3,
-   "red": 0,
-   "minutes": 1308,
-   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
-   "pending_ban": null,
-   "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
-   },
-   "risk": {
-    "yc": 3,
-    "n": 5,
-    "need": 2,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.196,
-    "share": 1.0,
-    "pm": [
-     [
-      16,
-      0.178
-     ],
-     [
-      17,
-      0.178
-     ],
-     [
-      18,
-      0.178
-     ],
-     [
-      19,
-      0.178
-     ]
-    ],
-    "pb": {
-     "18": 0.032,
-     "19": 0.052,
-     "20": 0.064
-    },
-    "ex": [],
-    "tot": 0.148
-   }
-  },
-  "222": {
-   "name": "Strand Larsen",
-   "team": 8,
-   "yellow": 1,
-   "red": 0,
-   "minutes": 712,
-   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
-   "pending_ban": null,
-   "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
-   },
-   "risk": null
-  },
-  "223": {
-   "name": "Mateta",
-   "team": 8,
-   "yellow": 0,
-   "red": 1,
-   "minutes": 399,
-   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
-   "pending_ban": null,
-   "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
-   },
-   "risk": null
-  },
-  "588": {
-   "name": "Khalaili",
-   "team": 8,
    "yellow": 4,
    "red": 0,
-   "minutes": 894,
+   "minutes": 1398,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3317,7 +3154,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -3325,39 +3162,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.315,
-    "share": 0.45,
+    "y90": 0.233,
+    "share": 1.0,
     "pm": [
      [
-      16,
-      0.132
-     ],
-     [
       17,
-      0.132
+      0.208
      ],
      [
       18,
-      0.132
+      0.208
      ],
      [
       19,
-      0.132
+      0.208
      ]
     ],
     "pb": {
-     "17": 0.132,
-     "18": 0.114,
-     "19": 0.099,
-     "20": 0.086
+     "18": 0.208,
+     "19": 0.165,
+     "20": 0.13
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -3377,7 +3203,109 @@
       ]
      ]
     ],
-    "tot": 0.432
+    "tot": 0.503
+   }
+  },
+  "222": {
+   "name": "Strand Larsen",
+   "team": 8,
+   "yellow": 1,
+   "red": 0,
+   "minutes": 712,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "223": {
+   "name": "Mateta",
+   "team": 8,
+   "yellow": 0,
+   "red": 1,
+   "minutes": 489,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "588": {
+   "name": "Khalaili",
+   "team": 8,
+   "yellow": 4,
+   "red": 0,
+   "minutes": 904,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
+   },
+   "risk": {
+    "yc": 4,
+    "n": 5,
+    "need": 1,
+    "ban": 1,
+    "cut": 19,
+    "y90": 0.313,
+    "share": 0.15,
+    "pm": [
+     [
+      17,
+      0.046
+     ],
+     [
+      18,
+      0.046
+     ],
+     [
+      19,
+      0.046
+     ]
+    ],
+    "pb": {
+     "18": 0.046,
+     "19": 0.044,
+     "20": 0.042
+    },
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.133
    }
   },
   "643": {
@@ -3385,7 +3313,7 @@
    "team": 8,
    "yellow": 2,
    "red": 0,
-   "minutes": 235,
+   "minutes": 314,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3394,16 +3322,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "647": {
    "name": "Osorio",
    "team": 8,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 234,
+   "minutes": 279,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3412,7 +3340,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3430,7 +3358,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3439,7 +3367,7 @@
    "team": 9,
    "yellow": 3,
    "red": 0,
-   "minutes": 438,
+   "minutes": 444,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3448,7 +3376,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -3456,37 +3384,33 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.37,
-    "share": 0.04,
+    "y90": 0.368,
+    "share": 0.03,
     "pm": [
      [
-      16,
-      0.014
-     ],
-     [
       17,
-      0.014
+      0.011
      ],
      [
       18,
-      0.014
+      0.011
      ],
      [
       19,
-      0.014
+      0.011
      ]
     ],
     "pb": {},
     "ex": [],
-    "tot": 0.001
+    "tot": 0.0
    }
   },
-  "229": {
-   "name": "Tarkowski",
+  "226": {
+   "name": "Pickford",
    "team": 9,
-   "yellow": 2,
-   "red": 1,
-   "minutes": 1029,
+   "yellow": 1,
+   "red": 0,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3495,7 +3419,25 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "229": {
+   "name": "Tarkowski",
+   "team": 9,
+   "yellow": 2,
+   "red": 1,
+   "minutes": 1119,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3504,7 +3446,7 @@
    "team": 9,
    "yellow": 1,
    "red": 0,
-   "minutes": 1249,
+   "minutes": 1339,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3513,7 +3455,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3522,7 +3464,7 @@
    "team": 9,
    "yellow": 4,
    "red": 0,
-   "minutes": 1243,
+   "minutes": 1326,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3531,7 +3473,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -3539,39 +3481,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.253,
-    "share": 1.0,
+    "y90": 0.242,
+    "share": 0.97,
     "pm": [
      [
-      16,
-      0.224
-     ],
-     [
       17,
-      0.224
+      0.21
      ],
      [
       18,
-      0.224
+      0.21
      ],
      [
       19,
-      0.224
+      0.21
      ]
     ],
     "pb": {
-     "17": 0.224,
-     "18": 0.174,
-     "19": 0.135,
-     "20": 0.105
+     "18": 0.21,
+     "19": 0.166,
+     "20": 0.131
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -3591,7 +3522,7 @@
       ]
      ]
     ],
-    "tot": 0.637
+    "tot": 0.507
    }
   },
   "236": {
@@ -3599,7 +3530,7 @@
    "team": 9,
    "yellow": 2,
    "red": 0,
-   "minutes": 1321,
+   "minutes": 1411,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3608,7 +3539,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3617,7 +3548,7 @@
    "team": 9,
    "yellow": 3,
    "red": 0,
-   "minutes": 679,
+   "minutes": 724,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3626,7 +3557,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -3634,118 +3565,57 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.297,
-    "share": 0.9,
+    "y90": 0.286,
+    "share": 0.73,
     "pm": [
      [
-      16,
-      0.234
-     ],
-     [
       17,
-      0.234
+      0.188
      ],
      [
       18,
-      0.234
+      0.188
      ],
      [
       19,
-      0.234
+      0.188
      ]
     ],
     "pb": {
-     "18": 0.055,
-     "19": 0.084,
-     "20": 0.096
+     "19": 0.036,
+     "20": 0.058
     },
     "ex": [],
-    "tot": 0.234
+    "tot": 0.093
    }
   },
   "239": {
    "name": "Garner",
    "team": 9,
-   "yellow": 4,
+   "yellow": 5,
    "red": 0,
-   "minutes": 1222,
+   "minutes": 1312,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
+   "suspended": {
+    "until": "2026-12-29",
+    "news": "Suspended until 29 Dec"
+   },
    "pending_ban": null,
    "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
+    "n": 10,
+    "ban": 2,
+    "cutoff_matches": 32,
+    "cutoff_gw": 32,
+    "team_matches_played": 16
    },
-   "risk": {
-    "yc": 4,
-    "n": 5,
-    "need": 1,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.256,
-    "share": 1.0,
-    "pm": [
-     [
-      16,
-      0.226
-     ],
-     [
-      17,
-      0.226
-     ],
-     [
-      18,
-      0.226
-     ],
-     [
-      19,
-      0.226
-     ]
-    ],
-    "pb": {
-     "17": 0.226,
-     "18": 0.175,
-     "19": 0.135,
-     "20": 0.105
-    },
-    "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
-     [
-      17,
-      [
-       18
-      ]
-     ],
-     [
-      18,
-      [
-       19
-      ]
-     ],
-     [
-      19,
-      [
-       20
-      ]
-     ]
-    ],
-    "tot": 0.641
-   }
+   "risk": null
   },
   "242": {
    "name": "George",
    "team": 9,
    "yellow": 1,
    "red": 0,
-   "minutes": 732,
+   "minutes": 822,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3754,7 +3624,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3772,16 +3642,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "244": {
    "name": "Armstrong",
    "team": 9,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 1020,
+   "minutes": 1065,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3790,39 +3660,56 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.232,
-    "share": 0.2,
+    "y90": 0.281,
+    "share": 0.28,
     "pm": [
      [
-      16,
-      0.045
-     ],
-     [
       17,
-      0.045
+      0.076
      ],
      [
       18,
-      0.045
+      0.076
      ],
      [
       19,
-      0.045
+      0.076
      ]
     ],
     "pb": {
-     "20": 0.006
+     "18": 0.076,
+     "19": 0.07,
+     "20": 0.065
     },
-    "ex": [],
-    "tot": 0.012
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.212
    }
   },
   "245": {
@@ -3830,7 +3717,7 @@
    "team": 9,
    "yellow": 1,
    "red": 0,
-   "minutes": 366,
+   "minutes": 411,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3839,7 +3726,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3848,7 +3735,7 @@
    "team": 9,
    "yellow": 1,
    "red": 0,
-   "minutes": 923,
+   "minutes": 968,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3857,7 +3744,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3866,7 +3753,7 @@
    "team": 10,
    "yellow": 1,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3875,7 +3762,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3884,7 +3771,7 @@
    "team": 10,
    "yellow": 1,
    "red": 0,
-   "minutes": 213,
+   "minutes": 235,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3893,7 +3780,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3901,17 +3788,20 @@
    "name": "Robinson",
    "team": 10,
    "yellow": 1,
-   "red": 0,
-   "minutes": 1109,
+   "red": 1,
+   "minutes": 1157,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
+   "suspended": {
+    "until": "2026-12-30",
+    "news": "Suspended until 30 Dec"
+   },
    "pending_ban": null,
    "next_threshold": {
     "n": 5,
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3929,7 +3819,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3938,7 +3828,7 @@
    "team": 10,
    "yellow": 2,
    "red": 0,
-   "minutes": 511,
+   "minutes": 601,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3947,7 +3837,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3956,7 +3846,7 @@
    "team": 10,
    "yellow": 5,
    "red": 0,
-   "minutes": 1260,
+   "minutes": 1350,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3965,7 +3855,7 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3974,7 +3864,7 @@
    "team": 10,
    "yellow": 2,
    "red": 0,
-   "minutes": 836,
+   "minutes": 917,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -3983,7 +3873,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -3992,7 +3882,7 @@
    "team": 10,
    "yellow": 1,
    "red": 0,
-   "minutes": 1134,
+   "minutes": 1201,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4001,7 +3891,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4019,7 +3909,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4028,7 +3918,7 @@
    "team": 10,
    "yellow": 1,
    "red": 0,
-   "minutes": 1186,
+   "minutes": 1276,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4037,7 +3927,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4046,7 +3936,7 @@
    "team": 10,
    "yellow": 1,
    "red": 0,
-   "minutes": 114,
+   "minutes": 159,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4055,7 +3945,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4073,7 +3963,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -4082,12 +3972,8 @@
     "ban": 1,
     "cut": 19,
     "y90": 0.226,
-    "share": 0.36,
+    "share": 0.1,
     "pm": [
-     [
-      16,
-      0.0
-     ],
      [
       17,
       0.0
@@ -4120,7 +4006,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4129,7 +4015,7 @@
    "team": 10,
    "yellow": 2,
    "red": 0,
-   "minutes": 519,
+   "minutes": 586,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4138,7 +4024,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4156,93 +4042,37 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "580": {
    "name": "Charles",
    "team": 10,
-   "yellow": 4,
+   "yellow": 5,
    "red": 0,
-   "minutes": 1147,
+   "minutes": 1237,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
+   "suspended": {
+    "until": "2026-12-30",
+    "news": "Suspended until 30 Dec"
+   },
    "pending_ban": null,
    "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
+    "n": 10,
+    "ban": 2,
+    "cutoff_matches": 32,
+    "cutoff_gw": 32,
+    "team_matches_played": 16
    },
-   "risk": {
-    "yc": 4,
-    "n": 5,
-    "need": 1,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.268,
-    "share": 0.91,
-    "pm": [
-     [
-      16,
-      0.217
-     ],
-     [
-      17,
-      0.217
-     ],
-     [
-      18,
-      0.217
-     ],
-     [
-      19,
-      0.217
-     ]
-    ],
-    "pb": {
-     "17": 0.217,
-     "18": 0.17,
-     "19": 0.133,
-     "20": 0.104
-    },
-    "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
-     [
-      17,
-      [
-       18
-      ]
-     ],
-     [
-      18,
-      [
-       19
-      ]
-     ],
-     [
-      19,
-      [
-       20
-      ]
-     ]
-    ],
-    "tot": 0.623
-   }
+   "risk": null
   },
   "636": {
    "name": "Ángel",
    "team": 10,
    "yellow": 1,
    "red": 0,
-   "minutes": 32,
+   "minutes": 54,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4251,7 +4081,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4260,7 +4090,7 @@
    "team": 10,
    "yellow": 2,
    "red": 0,
-   "minutes": 1080,
+   "minutes": 1161,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4269,7 +4099,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4287,16 +4117,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "277": {
    "name": "Egan",
    "team": 11,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 1112,
+   "minutes": 1194,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4305,41 +4135,56 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.219,
-    "share": 0.67,
+    "y90": 0.261,
+    "share": 0.97,
     "pm": [
      [
-      16,
-      0.136
-     ],
-     [
       17,
-      0.136
+      0.223
      ],
      [
       18,
-      0.136
+      0.223
      ],
      [
       19,
-      0.136
+      0.223
      ]
     ],
     "pb": {
-     "18": 0.018,
-     "19": 0.032,
-     "20": 0.041
+     "18": 0.223,
+     "19": 0.173,
+     "20": 0.135
     },
-    "ex": [],
-    "tot": 0.092
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.532
    }
   },
   "279": {
@@ -4347,7 +4192,7 @@
    "team": 11,
    "yellow": 2,
    "red": 0,
-   "minutes": 1301,
+   "minutes": 1391,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4356,7 +4201,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4365,7 +4210,7 @@
    "team": 11,
    "yellow": 2,
    "red": 0,
-   "minutes": 982,
+   "minutes": 1027,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4374,7 +4219,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4392,7 +4237,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4401,7 +4246,7 @@
    "team": 11,
    "yellow": 1,
    "red": 0,
-   "minutes": 981,
+   "minutes": 1071,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4410,7 +4255,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4428,7 +4273,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4437,7 +4282,7 @@
    "team": 11,
    "yellow": 8,
    "red": 0,
-   "minutes": 695,
+   "minutes": 768,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4446,7 +4291,7 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 8,
@@ -4454,52 +4299,52 @@
     "need": 2,
     "ban": 2,
     "cut": 32,
-    "y90": 0.657,
-    "share": 0.87,
+    "y90": 0.621,
+    "share": 0.89,
     "pm": [
      [
-      16,
-      0.437
-     ],
-     [
       17,
-      0.437
+      0.424
      ],
      [
       18,
-      0.437
+      0.424
      ],
      [
       19,
-      0.437
+      0.424
      ],
      [
       20,
-      0.437
+      0.424
      ],
      [
       21,
-      0.437
+      0.424
      ],
      [
       22,
-      0.437
+      0.424
      ],
      [
       23,
-      0.437
+      0.424
+     ],
+     [
+      24,
+      0.424
      ]
     ],
     "pb": {
-     "18": 0.191,
-     "19": 0.406,
-     "20": 0.397,
-     "21": 0.318,
-     "22": 0.232,
-     "23": 0.161
+     "19": 0.18,
+     "20": 0.387,
+     "21": 0.386,
+     "22": 0.316,
+     "23": 0.236,
+     "24": 0.167
     },
     "ex": [],
-    "tot": 0.82
+    "tot": 0.802
    }
   },
   "290": {
@@ -4507,7 +4352,7 @@
    "team": 11,
    "yellow": 2,
    "red": 0,
-   "minutes": 1300,
+   "minutes": 1390,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4516,7 +4361,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4534,16 +4379,16 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "572": {
    "name": "Tzolakis",
    "team": 11,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4552,7 +4397,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4570,45 +4415,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
-   "risk": {
-    "yc": 3,
-    "n": 5,
-    "need": 2,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.292,
-    "share": 0.17,
-    "pm": [
-     [
-      16,
-      0.0
-     ],
-     [
-      17,
-      0.019
-     ],
-     [
-      18,
-      0.025
-     ],
-     [
-      19,
-      0.03
-     ]
-    ],
-    "pb": {},
-    "ex": [],
-    "tot": 0.002
-   }
+   "risk": null
   },
   "585": {
    "name": "Herrington",
    "team": 11,
    "yellow": 1,
    "red": 0,
-   "minutes": 455,
+   "minutes": 500,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4617,7 +4433,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4626,7 +4442,7 @@
    "team": 11,
    "yellow": 4,
    "red": 0,
-   "minutes": 969,
+   "minutes": 1059,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4635,7 +4451,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -4643,39 +4459,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.299,
+    "y90": 0.283,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.259
-     ],
-     [
       17,
-      0.259
+      0.246
      ],
      [
       18,
-      0.259
+      0.246
      ],
      [
       19,
-      0.259
+      0.246
      ]
     ],
     "pb": {
-     "17": 0.259,
-     "18": 0.192,
-     "19": 0.142,
-     "20": 0.105
+     "18": 0.246,
+     "19": 0.186,
+     "20": 0.14
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -4695,7 +4500,7 @@
       ]
      ]
     ],
-    "tot": 0.698
+    "tot": 0.572
    }
   },
   "589": {
@@ -4703,7 +4508,7 @@
    "team": 11,
    "yellow": 4,
    "red": 0,
-   "minutes": 522,
+   "minutes": 612,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4712,7 +4517,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -4720,39 +4525,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.425,
-    "share": 0.64,
+    "y90": 0.392,
+    "share": 0.9,
     "pm": [
      [
-      16,
-      0.239
-     ],
-     [
       17,
-      0.239
+      0.297
      ],
      [
       18,
-      0.239
+      0.297
      ],
      [
       19,
-      0.239
+      0.297
      ]
     ],
     "pb": {
-     "17": 0.239,
-     "18": 0.182,
-     "19": 0.138,
-     "20": 0.105
+     "18": 0.297,
+     "19": 0.209,
+     "20": 0.147
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -4772,15 +4566,15 @@
       ]
      ]
     ],
-    "tot": 0.664
+    "tot": 0.653
    }
   },
   "638": {
    "name": "Norton-Cuffy",
    "team": 11,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 369,
+   "minutes": 451,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4789,49 +4583,64 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.398,
-    "share": 0.39,
+    "y90": 0.456,
+    "share": 0.64,
     "pm": [
      [
-      16,
-      0.143
-     ],
-     [
       17,
-      0.143
+      0.253
      ],
      [
       18,
-      0.143
+      0.253
      ],
      [
       19,
-      0.143
+      0.253
      ]
     ],
     "pb": {
-     "18": 0.021,
-     "19": 0.035,
-     "20": 0.045
+     "18": 0.253,
+     "19": 0.189,
+     "20": 0.141
     },
-    "ex": [],
-    "tot": 0.101
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.584
    }
   },
   "642": {
    "name": "Thomas",
    "team": 11,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 620,
+   "minutes": 665,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4840,7 +4649,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -4849,7 +4658,7 @@
    "team": 12,
    "yellow": 4,
    "red": 0,
-   "minutes": 1305,
+   "minutes": 1395,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -4858,7 +4667,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -4866,39 +4675,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.245,
+    "y90": 0.233,
     "share": 0.83,
     "pm": [
      [
-      16,
-      0.185
-     ],
-     [
       17,
-      0.185
+      0.177
      ],
      [
       18,
-      0.185
+      0.177
      ],
      [
       19,
-      0.185
+      0.177
      ]
     ],
     "pb": {
-     "17": 0.185,
-     "18": 0.151,
-     "19": 0.123,
-     "20": 0.1
+     "18": 0.177,
+     "19": 0.146,
+     "20": 0.12
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -4918,7 +4716,7 @@
       ]
      ]
     ],
-    "tot": 0.558
+    "tot": 0.442
    }
   },
   "267": {
@@ -4935,7 +4733,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -4944,38 +4742,27 @@
     "ban": 1,
     "cut": 19,
     "y90": 0.32,
-    "share": 0.76,
+    "share": 0.44,
     "pm": [
      [
-      16,
-      0.214
-     ],
-     [
       17,
-      0.214
+      0.131
      ],
      [
       18,
-      0.214
+      0.131
      ],
      [
       19,
-      0.214
+      0.131
      ]
     ],
     "pb": {
-     "17": 0.214,
-     "18": 0.168,
-     "19": 0.132,
-     "20": 0.104
+     "18": 0.131,
+     "19": 0.114,
+     "20": 0.099
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -4995,15 +4782,15 @@
       ]
      ]
     ],
-    "tot": 0.619
+    "tot": 0.345
    }
   },
   "300": {
    "name": "Walton",
    "team": 12,
-   "yellow": 2,
+   "yellow": 3,
    "red": 0,
-   "minutes": 990,
+   "minutes": 1080,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5012,9 +4799,37 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
-   "risk": null
+   "risk": {
+    "yc": 3,
+    "n": 5,
+    "need": 2,
+    "ban": 1,
+    "cut": 19,
+    "y90": 0.18,
+    "share": 1.0,
+    "pm": [
+     [
+      17,
+      0.165
+     ],
+     [
+      18,
+      0.165
+     ],
+     [
+      19,
+      0.165
+     ]
+    ],
+    "pb": {
+     "19": 0.027,
+     "20": 0.045
+    },
+    "ex": [],
+    "tot": 0.072
+   }
   },
   "303": {
    "name": "Kipré",
@@ -5030,7 +4845,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5039,7 +4854,7 @@
    "team": 12,
    "yellow": 2,
    "red": 0,
-   "minutes": 1342,
+   "minutes": 1361,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5048,16 +4863,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "306": {
    "name": "Greaves",
    "team": 12,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 634,
+   "minutes": 724,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5066,7 +4881,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5075,7 +4890,7 @@
    "team": 12,
    "yellow": 2,
    "red": 0,
-   "minutes": 467,
+   "minutes": 495,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5084,7 +4899,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5093,7 +4908,7 @@
    "team": 12,
    "yellow": 3,
    "red": 1,
-   "minutes": 904,
+   "minutes": 974,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5102,7 +4917,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -5110,33 +4925,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.251,
-    "share": 0.9,
+    "y90": 0.239,
+    "share": 0.83,
     "pm": [
      [
-      16,
-      0.202
-     ],
-     [
       17,
-      0.202
+      0.179
      ],
      [
       18,
-      0.202
+      0.179
      ],
      [
       19,
-      0.202
+      0.179
      ]
     ],
     "pb": {
-     "18": 0.041,
-     "19": 0.065,
-     "20": 0.078
+     "19": 0.032,
+     "20": 0.053
     },
     "ex": [],
-    "tot": 0.184
+    "tot": 0.085
    }
   },
   "316": {
@@ -5153,7 +4963,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5162,7 +4972,7 @@
    "team": 12,
    "yellow": 4,
    "red": 0,
-   "minutes": 1230,
+   "minutes": 1309,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5171,7 +4981,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -5179,39 +4989,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.255,
-    "share": 0.83,
+    "y90": 0.244,
+    "share": 0.79,
     "pm": [
      [
-      16,
-      0.192
-     ],
-     [
       17,
-      0.192
+      0.176
      ],
      [
       18,
-      0.192
+      0.176
      ],
      [
       19,
-      0.192
+      0.176
      ]
     ],
     "pb": {
-     "17": 0.192,
-     "18": 0.155,
-     "19": 0.125,
-     "20": 0.101
+     "18": 0.176,
+     "19": 0.145,
+     "20": 0.12
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -5231,7 +5030,7 @@
       ]
      ]
     ],
-    "tot": 0.573
+    "tot": 0.441
    }
   },
   "592": {
@@ -5239,7 +5038,7 @@
    "team": 12,
    "yellow": 3,
    "red": 0,
-   "minutes": 987,
+   "minutes": 1077,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5248,7 +5047,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -5256,33 +5055,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.237,
-    "share": 0.97,
+    "y90": 0.224,
+    "share": 0.99,
     "pm": [
      [
-      16,
-      0.205
-     ],
-     [
       17,
-      0.205
+      0.198
      ],
      [
       18,
-      0.205
+      0.198
      ],
      [
       19,
-      0.205
+      0.198
      ]
     ],
     "pb": {
-     "18": 0.042,
-     "19": 0.067,
-     "20": 0.08
+     "19": 0.039,
+     "20": 0.063
     },
     "ex": [],
-    "tot": 0.188
+    "tot": 0.103
    }
   },
   "619": {
@@ -5299,7 +5093,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5308,7 +5102,7 @@
    "team": 12,
    "yellow": 2,
    "red": 0,
-   "minutes": 338,
+   "minutes": 400,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5317,7 +5111,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5326,7 +5120,7 @@
    "team": 13,
    "yellow": 2,
    "red": 0,
-   "minutes": 482,
+   "minutes": 569,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5335,7 +5129,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5344,7 +5138,7 @@
    "team": 13,
    "yellow": 5,
    "red": 0,
-   "minutes": 1165,
+   "minutes": 1255,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5353,7 +5147,7 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5362,7 +5156,7 @@
    "team": 13,
    "yellow": 2,
    "red": 0,
-   "minutes": 983,
+   "minutes": 1044,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5371,7 +5165,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5380,7 +5174,7 @@
    "team": 13,
    "yellow": 2,
    "red": 0,
-   "minutes": 1271,
+   "minutes": 1332,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5389,7 +5183,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5398,7 +5192,7 @@
    "team": 13,
    "yellow": 1,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5407,7 +5201,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5425,16 +5219,37 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "338": {
    "name": "Ampadu",
    "team": 13,
+   "yellow": 5,
+   "red": 0,
+   "minutes": 1440,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": {
+    "until": "2026-12-29",
+    "news": "Suspended until 29 Dec"
+   },
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 10,
+    "ban": 2,
+    "cutoff_matches": 32,
+    "cutoff_gw": 32,
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "339": {
+   "name": "Longstaff",
+   "team": 13,
    "yellow": 4,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 582,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5443,7 +5258,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -5451,39 +5266,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.239,
-    "share": 1.0,
+    "y90": 0.403,
+    "share": 0.9,
     "pm": [
      [
-      16,
-      0.213
-     ],
-     [
       17,
-      0.213
+      0.304
      ],
      [
       18,
-      0.213
+      0.304
      ],
      [
       19,
-      0.213
+      0.304
      ]
     ],
     "pb": {
-     "17": 0.213,
-     "18": 0.167,
-     "19": 0.132,
-     "20": 0.104
+     "18": 0.304,
+     "19": 0.212,
+     "20": 0.147
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -5503,58 +5307,7 @@
       ]
      ]
     ],
-    "tot": 0.616
-   }
-  },
-  "339": {
-   "name": "Longstaff",
-   "team": 13,
-   "yellow": 3,
-   "red": 0,
-   "minutes": 492,
-   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
-   "pending_ban": null,
-   "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
-   },
-   "risk": {
-    "yc": 3,
-    "n": 5,
-    "need": 2,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.351,
-    "share": 0.73,
-    "pm": [
-     [
-      16,
-      0.227
-     ],
-     [
-      17,
-      0.227
-     ],
-     [
-      18,
-      0.227
-     ],
-     [
-      19,
-      0.227
-     ]
-    ],
-    "pb": {
-     "18": 0.051,
-     "19": 0.079,
-     "20": 0.092
-    },
-    "ex": [],
-    "tot": 0.223
+    "tot": 0.663
    }
   },
   "345": {
@@ -5562,7 +5315,7 @@
    "team": 13,
    "yellow": 2,
    "red": 0,
-   "minutes": 986,
+   "minutes": 1047,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5571,7 +5324,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5580,7 +5333,7 @@
    "team": 13,
    "yellow": 3,
    "red": 0,
-   "minutes": 1299,
+   "minutes": 1389,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5589,7 +5342,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -5597,41 +5350,36 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.182,
+    "y90": 0.174,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.125
-     ],
-     [
       17,
-      0.152
+      0.159
      ],
      [
       18,
-      0.161
+      0.159
      ],
      [
       19,
-      0.165
+      0.159
      ]
     ],
     "pb": {
-     "18": 0.019,
-     "19": 0.039,
-     "20": 0.053
+     "19": 0.025,
+     "20": 0.043
     },
     "ex": [],
-    "tot": 0.11
+    "tot": 0.068
    }
   },
   "598": {
    "name": "Elvedi",
    "team": 13,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 1118,
+   "minutes": 1208,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5640,16 +5388,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "350": {
    "name": "A.Becker",
    "team": 14,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5658,7 +5406,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5676,7 +5424,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -5685,31 +5433,24 @@
     "ban": 1,
     "cut": 19,
     "y90": 0.201,
-    "share": 0.67,
+    "share": 0.33,
     "pm": [
      [
-      16,
-      0.031
-     ],
-     [
       17,
-      0.092
+      0.016
      ],
      [
       18,
-      0.114
+      0.048
      ],
      [
       19,
-      0.121
+      0.059
      ]
     ],
-    "pb": {
-     "19": 0.013,
-     "20": 0.025
-    },
+    "pb": {},
     "ex": [],
-    "tot": 0.041
+    "tot": 0.004
    }
   },
   "357": {
@@ -5717,7 +5458,7 @@
    "team": 14,
    "yellow": 2,
    "red": 0,
-   "minutes": 299,
+   "minutes": 311,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5726,16 +5467,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "358": {
    "name": "Kerkez",
    "team": 14,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 1209,
+   "minutes": 1299,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5744,41 +5485,56 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.207,
-    "share": 0.77,
+    "y90": 0.246,
+    "share": 1.0,
     "pm": [
      [
-      16,
-      0.147
-     ],
-     [
       17,
-      0.147
+      0.218
      ],
      [
       18,
-      0.147
+      0.218
      ],
      [
       19,
-      0.147
+      0.218
      ]
     ],
     "pb": {
-     "18": 0.022,
-     "19": 0.037,
-     "20": 0.047
+     "18": 0.218,
+     "19": 0.17,
+     "20": 0.133
     },
-    "ex": [],
-    "tot": 0.105
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.521
    }
   },
   "359": {
@@ -5786,7 +5542,7 @@
    "team": 14,
    "yellow": 1,
    "red": 0,
-   "minutes": 105,
+   "minutes": 107,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5795,16 +5551,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "362": {
    "name": "Jacquet",
    "team": 14,
-   "yellow": 2,
+   "yellow": 3,
    "red": 0,
-   "minutes": 1312,
+   "minutes": 1402,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5813,16 +5569,44 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
-   "risk": null
+   "risk": {
+    "yc": 3,
+    "n": 5,
+    "need": 2,
+    "ban": 1,
+    "cut": 19,
+    "y90": 0.186,
+    "share": 1.0,
+    "pm": [
+     [
+      17,
+      0.17
+     ],
+     [
+      18,
+      0.17
+     ],
+     [
+      19,
+      0.17
+     ]
+    ],
+    "pb": {
+     "19": 0.029,
+     "20": 0.048
+    },
+    "ex": [],
+    "tot": 0.077
+   }
   },
   "366": {
    "name": "Wirtz",
    "team": 14,
    "yellow": 1,
    "red": 0,
-   "minutes": 1231,
+   "minutes": 1321,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5831,7 +5615,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5840,7 +5624,7 @@
    "team": 14,
    "yellow": 1,
    "red": 0,
-   "minutes": 1021,
+   "minutes": 1098,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5849,7 +5633,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5867,7 +5651,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5876,7 +5660,7 @@
    "team": 14,
    "yellow": 5,
    "red": 0,
-   "minutes": 1007,
+   "minutes": 1097,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5885,7 +5669,7 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5894,7 +5678,7 @@
    "team": 14,
    "yellow": 2,
    "red": 0,
-   "minutes": 450,
+   "minutes": 540,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5903,7 +5687,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -5912,7 +5696,7 @@
    "team": 14,
    "yellow": 3,
    "red": 0,
-   "minutes": 718,
+   "minutes": 731,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5921,7 +5705,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -5929,33 +5713,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.288,
-    "share": 0.85,
+    "y90": 0.285,
+    "share": 0.61,
     "pm": [
      [
-      16,
-      0.216
-     ],
-     [
       17,
-      0.216
+      0.16
      ],
      [
       18,
-      0.216
+      0.16
      ],
      [
       19,
-      0.216
+      0.16
      ]
     ],
     "pb": {
-     "18": 0.047,
-     "19": 0.073,
-     "20": 0.086
+     "19": 0.025,
+     "20": 0.043
     },
     "ex": [],
-    "tot": 0.207
+    "tot": 0.068
    }
   },
   "379": {
@@ -5963,7 +5742,7 @@
    "team": 14,
    "yellow": 1,
    "red": 0,
-   "minutes": 1153,
+   "minutes": 1229,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -5972,93 +5751,37 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "579": {
    "name": "Araujo",
    "team": 14,
-   "yellow": 4,
+   "yellow": 5,
    "red": 0,
-   "minutes": 1019,
+   "minutes": 1109,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
+   "suspended": {
+    "until": "2026-12-30",
+    "news": "Suspended until 30 Dec"
+   },
    "pending_ban": null,
    "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
+    "n": 10,
+    "ban": 2,
+    "cutoff_matches": 32,
+    "cutoff_gw": 32,
+    "team_matches_played": 16
    },
-   "risk": {
-    "yc": 4,
-    "n": 5,
-    "need": 1,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.29,
-    "share": 0.95,
-    "pm": [
-     [
-      16,
-      0.24
-     ],
-     [
-      17,
-      0.24
-     ],
-     [
-      18,
-      0.24
-     ],
-     [
-      19,
-      0.24
-     ]
-    ],
-    "pb": {
-     "17": 0.24,
-     "18": 0.183,
-     "19": 0.139,
-     "20": 0.105
-    },
-    "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
-     [
-      17,
-      [
-       18
-      ]
-     ],
-     [
-      18,
-      [
-       19
-      ]
-     ],
-     [
-      19,
-      [
-       20
-      ]
-     ]
-    ],
-    "tot": 0.667
-   }
+   "risk": null
   },
   "627": {
    "name": "Barcola",
    "team": 14,
    "yellow": 4,
    "red": 1,
-   "minutes": 809,
+   "minutes": 897,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6067,7 +5790,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -6075,39 +5798,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.335,
-    "share": 0.32,
+    "y90": 0.314,
+    "share": 0.54,
     "pm": [
      [
-      16,
-      0.101
-     ],
-     [
       17,
-      0.101
+      0.157
      ],
      [
       18,
-      0.101
+      0.157
      ],
      [
       19,
-      0.101
+      0.157
      ]
     ],
     "pb": {
-     "17": 0.101,
-     "18": 0.091,
-     "19": 0.082,
-     "20": 0.073
+     "18": 0.157,
+     "19": 0.133,
+     "20": 0.112
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -6127,7 +5839,7 @@
       ]
      ]
     ],
-    "tot": 0.347
+    "tot": 0.402
    }
   },
   "155": {
@@ -6135,7 +5847,7 @@
    "team": 15,
    "yellow": 2,
    "red": 0,
-   "minutes": 927,
+   "minutes": 1004,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6144,7 +5856,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6153,7 +5865,7 @@
    "team": 15,
    "yellow": 1,
    "red": 0,
-   "minutes": 1079,
+   "minutes": 1156,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6162,7 +5874,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6171,7 +5883,7 @@
    "team": 15,
    "yellow": 2,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6180,7 +5892,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6189,7 +5901,7 @@
    "team": 15,
    "yellow": 1,
    "red": 0,
-   "minutes": 543,
+   "minutes": 555,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6198,7 +5910,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6207,7 +5919,7 @@
    "team": 15,
    "yellow": 2,
    "red": 0,
-   "minutes": 1170,
+   "minutes": 1260,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6216,16 +5928,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "390": {
    "name": "Rúben",
    "team": 15,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 1170,
+   "minutes": 1252,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6234,7 +5946,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6243,7 +5955,7 @@
    "team": 15,
    "yellow": 3,
    "red": 0,
-   "minutes": 1006,
+   "minutes": 1096,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6252,7 +5964,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -6260,33 +5972,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.234,
+    "y90": 0.221,
     "share": 0.76,
     "pm": [
      [
-      16,
-      0.162
-     ],
-     [
       17,
-      0.162
+      0.154
      ],
      [
       18,
-      0.162
+      0.154
      ],
      [
       19,
-      0.162
+      0.154
      ]
     ],
     "pb": {
-     "18": 0.026,
-     "19": 0.044,
-     "20": 0.055
+     "19": 0.024,
+     "20": 0.04
     },
     "ex": [],
-    "tot": 0.126
+    "tot": 0.064
    }
   },
   "393": {
@@ -6294,7 +6001,7 @@
    "team": 15,
    "yellow": 1,
    "red": 0,
-   "minutes": 912,
+   "minutes": 1002,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6303,7 +6010,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6312,7 +6019,7 @@
    "team": 15,
    "yellow": 1,
    "red": 1,
-   "minutes": 488,
+   "minutes": 494,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6321,7 +6028,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6330,7 +6037,7 @@
    "team": 15,
    "yellow": 2,
    "red": 0,
-   "minutes": 603,
+   "minutes": 686,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6339,7 +6046,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6348,7 +6055,7 @@
    "team": 15,
    "yellow": 3,
    "red": 0,
-   "minutes": 1220,
+   "minutes": 1302,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6357,7 +6064,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -6365,33 +6072,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.206,
-    "share": 0.94,
+    "y90": 0.196,
+    "share": 0.97,
     "pm": [
      [
-      16,
-      0.176
-     ],
-     [
       17,
-      0.176
+      0.174
      ],
      [
       18,
-      0.176
+      0.174
      ],
      [
       19,
-      0.176
+      0.174
      ]
     ],
     "pb": {
-     "18": 0.031,
-     "19": 0.051,
-     "20": 0.063
+     "19": 0.03,
+     "20": 0.05
     },
     "ex": [],
-    "tot": 0.145
+    "tot": 0.08
    }
   },
   "616": {
@@ -6399,7 +6101,7 @@
    "team": 15,
    "yellow": 1,
    "red": 0,
-   "minutes": 556,
+   "minutes": 563,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6408,7 +6110,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6426,7 +6128,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6435,7 +6137,7 @@
    "team": 16,
    "yellow": 1,
    "red": 0,
-   "minutes": 1025,
+   "minutes": 1049,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6444,16 +6146,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "162": {
    "name": "Andrey Santos",
    "team": 16,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 506,
+   "minutes": 571,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6462,41 +6164,56 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.346,
-    "share": 0.65,
+    "y90": 0.407,
+    "share": 0.84,
     "pm": [
      [
-      16,
-      0.202
-     ],
-     [
       17,
-      0.202
+      0.289
      ],
      [
       18,
-      0.202
+      0.289
      ],
      [
       19,
-      0.202
+      0.289
      ]
     ],
     "pb": {
-     "18": 0.041,
-     "19": 0.065,
-     "20": 0.078
+     "18": 0.289,
+     "19": 0.205,
+     "20": 0.146
     },
-    "ex": [],
-    "tot": 0.184
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.64
    }
   },
   "415": {
@@ -6504,7 +6221,7 @@
    "team": 16,
    "yellow": 2,
    "red": 0,
-   "minutes": 421,
+   "minutes": 466,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6513,7 +6230,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6531,7 +6248,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6540,7 +6257,7 @@
    "team": 16,
    "yellow": 2,
    "red": 0,
-   "minutes": 1083,
+   "minutes": 1173,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6549,7 +6266,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6558,7 +6275,7 @@
    "team": 16,
    "yellow": 5,
    "red": 0,
-   "minutes": 1179,
+   "minutes": 1269,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6567,7 +6284,7 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6585,7 +6302,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6603,7 +6320,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6621,7 +6338,25 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "422": {
+   "name": "Mazraoui",
+   "team": 16,
+   "yellow": 1,
+   "red": 0,
+   "minutes": 359,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6630,7 +6365,7 @@
    "team": 16,
    "yellow": 2,
    "red": 0,
-   "minutes": 695,
+   "minutes": 785,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6639,7 +6374,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6648,7 +6383,7 @@
    "team": 16,
    "yellow": 3,
    "red": 0,
-   "minutes": 1260,
+   "minutes": 1350,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6657,7 +6392,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -6665,33 +6400,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.201,
+    "y90": 0.191,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.182
-     ],
-     [
       17,
-      0.182
+      0.174
      ],
      [
       18,
-      0.182
+      0.174
      ],
      [
       19,
-      0.182
+      0.174
      ]
     ],
     "pb": {
-     "18": 0.033,
-     "19": 0.054,
-     "20": 0.067
+     "19": 0.03,
+     "20": 0.05
     },
     "ex": [],
-    "tot": 0.154
+    "tot": 0.08
    }
   },
   "427": {
@@ -6699,7 +6429,7 @@
    "team": 16,
    "yellow": 3,
    "red": 0,
-   "minutes": 1168,
+   "minutes": 1246,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6708,7 +6438,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -6716,41 +6446,36 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.212,
-    "share": 0.78,
+    "y90": 0.203,
+    "share": 0.9,
     "pm": [
      [
-      16,
-      0.152
-     ],
-     [
       17,
-      0.152
+      0.167
      ],
      [
       18,
-      0.152
+      0.167
      ],
      [
       19,
-      0.152
+      0.167
      ]
     ],
     "pb": {
-     "18": 0.023,
-     "19": 0.039,
-     "20": 0.05
+     "19": 0.028,
+     "20": 0.046
     },
     "ex": [],
-    "tot": 0.112
+    "tot": 0.074
    }
   },
-  "432": {
-   "name": "Mainoo",
+  "429": {
+   "name": "Rashford",
    "team": 16,
    "yellow": 1,
    "red": 0,
-   "minutes": 859,
+   "minutes": 487,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6759,7 +6484,43 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "430": {
+   "name": "Mount",
+   "team": 16,
+   "yellow": 1,
+   "red": 0,
+   "minutes": 421,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "432": {
+   "name": "Mainoo",
+   "team": 16,
+   "yellow": 1,
+   "red": 0,
+   "minutes": 937,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6768,7 +6529,7 @@
    "team": 16,
    "yellow": 1,
    "red": 0,
-   "minutes": 345,
+   "minutes": 346,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6777,16 +6538,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "405": {
    "name": "N.Gonzalez",
    "team": 17,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 682,
+   "minutes": 757,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6795,41 +6556,56 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.296,
-    "share": 0.46,
+    "y90": 0.348,
+    "share": 0.65,
     "pm": [
      [
-      16,
-      0.128
-     ],
-     [
       17,
-      0.128
+      0.202
      ],
      [
       18,
-      0.128
+      0.202
      ],
      [
       19,
-      0.128
+      0.202
      ]
     ],
     "pb": {
-     "18": 0.016,
-     "19": 0.029,
-     "20": 0.037
+     "18": 0.202,
+     "19": 0.161,
+     "20": 0.129
     },
-    "ex": [],
-    "tot": 0.082
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.492
    }
   },
   "445": {
@@ -6837,7 +6613,7 @@
    "team": 17,
    "yellow": 1,
    "red": 0,
-   "minutes": 1165,
+   "minutes": 1255,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6846,7 +6622,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6864,7 +6640,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6873,7 +6649,7 @@
    "team": 17,
    "yellow": 2,
    "red": 0,
-   "minutes": 633,
+   "minutes": 664,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6882,7 +6658,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6891,7 +6667,7 @@
    "team": 17,
    "yellow": 4,
    "red": 0,
-   "minutes": 719,
+   "minutes": 777,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6900,7 +6676,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -6908,39 +6684,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.359,
-    "share": 0.99,
+    "y90": 0.343,
+    "share": 0.87,
     "pm": [
      [
-      16,
-      0.299
-     ],
-     [
       17,
-      0.299
+      0.194
      ],
      [
       18,
-      0.299
+      0.236
      ],
      [
       19,
-      0.299
+      0.25
      ]
     ],
     "pb": {
-     "17": 0.299,
-     "18": 0.209,
-     "19": 0.147,
-     "20": 0.103
+     "18": 0.194,
+     "19": 0.19,
+     "20": 0.154
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -6960,7 +6725,7 @@
       ]
      ]
     ],
-    "tot": 0.758
+    "tot": 0.538
    }
   },
   "449": {
@@ -6968,7 +6733,7 @@
    "team": 17,
    "yellow": 2,
    "red": 0,
-   "minutes": 1349,
+   "minutes": 1439,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -6977,7 +6742,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -6995,7 +6760,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7004,7 +6769,7 @@
    "team": 17,
    "yellow": 1,
    "red": 0,
-   "minutes": 1321,
+   "minutes": 1411,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7013,7 +6778,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7022,7 +6787,7 @@
    "team": 17,
    "yellow": 2,
    "red": 0,
-   "minutes": 629,
+   "minutes": 636,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7031,187 +6796,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "456": {
    "name": "J.Ramsey",
    "team": 17,
-   "yellow": 3,
-   "red": 1,
-   "minutes": 455,
-   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
-   "pending_ban": null,
-   "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
-   },
-   "risk": {
-    "yc": 3,
-    "n": 5,
-    "need": 2,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.364,
-    "share": 0.85,
-    "pm": [
-     [
-      16,
-      0.266
-     ],
-     [
-      17,
-      0.266
-     ],
-     [
-      18,
-      0.266
-     ],
-     [
-      19,
-      0.266
-     ]
-    ],
-    "pb": {
-     "18": 0.071,
-     "19": 0.104,
-     "20": 0.115
-    },
-    "ex": [],
-    "tot": 0.29
-   }
-  },
-  "457": {
-   "name": "J.Murphy",
-   "team": 17,
-   "yellow": 3,
-   "red": 0,
-   "minutes": 621,
-   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
-   "pending_ban": null,
-   "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
-   },
-   "risk": {
-    "yc": 3,
-    "n": 5,
-    "need": 2,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.312,
-    "share": 0.46,
-    "pm": [
-     [
-      16,
-      0.133
-     ],
-     [
-      17,
-      0.133
-     ],
-     [
-      18,
-      0.133
-     ],
-     [
-      19,
-      0.133
-     ]
-    ],
-    "pb": {
-     "18": 0.018,
-     "19": 0.031,
-     "20": 0.04
-    },
-    "ex": [],
-    "tot": 0.089
-   }
-  },
-  "458": {
-   "name": "Joelinton",
-   "team": 17,
-   "yellow": 2,
-   "red": 0,
-   "minutes": 365,
-   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
-   "pending_ban": null,
-   "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
-   },
-   "risk": null
-  },
-  "459": {
-   "name": "L.Miley",
-   "team": 17,
-   "yellow": 3,
-   "red": 0,
-   "minutes": 1023,
-   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
-   "pending_ban": null,
-   "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
-   },
-   "risk": {
-    "yc": 3,
-    "n": 5,
-    "need": 2,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.231,
-    "share": 1.0,
-    "pm": [
-     [
-      16,
-      0.207
-     ],
-     [
-      17,
-      0.207
-     ],
-     [
-      18,
-      0.207
-     ],
-     [
-      19,
-      0.207
-     ]
-    ],
-    "pb": {
-     "18": 0.043,
-     "19": 0.068,
-     "20": 0.081
-    },
-    "ex": [],
-    "tot": 0.191
-   }
-  },
-  "464": {
-   "name": "Wissa",
-   "team": 17,
    "yellow": 4,
-   "red": 0,
-   "minutes": 763,
+   "red": 1,
+   "minutes": 545,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7220,7 +6814,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -7228,39 +6822,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.326,
-    "share": 0.1,
+    "y90": 0.416,
+    "share": 0.95,
     "pm": [
      [
-      16,
-      0.031
-     ],
-     [
       17,
-      0.031
+      0.326
      ],
      [
       18,
-      0.031
+      0.326
      ],
      [
       19,
-      0.031
+      0.326
      ]
     ],
     "pb": {
-     "17": 0.031,
-     "18": 0.03,
-     "19": 0.029,
-     "20": 0.028
+     "18": 0.326,
+     "19": 0.22,
+     "20": 0.148
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -7280,8 +6863,167 @@
       ]
      ]
     ],
-    "tot": 0.118
+    "tot": 0.694
    }
+  },
+  "457": {
+   "name": "J.Murphy",
+   "team": 17,
+   "yellow": 3,
+   "red": 0,
+   "minutes": 703,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
+   },
+   "risk": {
+    "yc": 3,
+    "n": 5,
+    "need": 2,
+    "ban": 1,
+    "cut": 19,
+    "y90": 0.291,
+    "share": 0.67,
+    "pm": [
+     [
+      17,
+      0.178
+     ],
+     [
+      18,
+      0.178
+     ],
+     [
+      19,
+      0.178
+     ]
+    ],
+    "pb": {
+     "19": 0.032,
+     "20": 0.052
+    },
+    "ex": [],
+    "tot": 0.084
+   }
+  },
+  "458": {
+   "name": "Joelinton",
+   "team": 17,
+   "yellow": 3,
+   "red": 0,
+   "minutes": 423,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
+   },
+   "risk": {
+    "yc": 3,
+    "n": 5,
+    "need": 2,
+    "ban": 1,
+    "cut": 19,
+    "y90": 0.376,
+    "share": 0.54,
+    "pm": [
+     [
+      17,
+      0.183
+     ],
+     [
+      18,
+      0.183
+     ],
+     [
+      19,
+      0.183
+     ]
+    ],
+    "pb": {
+     "19": 0.033,
+     "20": 0.055
+    },
+    "ex": [],
+    "tot": 0.088
+   }
+  },
+  "459": {
+   "name": "L.Miley",
+   "team": 17,
+   "yellow": 3,
+   "red": 0,
+   "minutes": 1113,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
+   },
+   "risk": {
+    "yc": 3,
+    "n": 5,
+    "need": 2,
+    "ban": 1,
+    "cut": 19,
+    "y90": 0.219,
+    "share": 1.0,
+    "pm": [
+     [
+      17,
+      0.197
+     ],
+     [
+      18,
+      0.197
+     ],
+     [
+      19,
+      0.197
+     ]
+    ],
+    "pb": {
+     "19": 0.039,
+     "20": 0.062
+    },
+    "ex": [],
+    "tot": 0.101
+   }
+  },
+  "464": {
+   "name": "Wissa",
+   "team": 17,
+   "yellow": 5,
+   "red": 0,
+   "minutes": 776,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": {
+    "until": "2026-12-30",
+    "news": "Suspended until 30 Dec"
+   },
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 10,
+    "ban": 2,
+    "cutoff_matches": 32,
+    "cutoff_gw": 32,
+    "team_matches_played": 16
+   },
+   "risk": null
   },
   "465": {
    "name": "Osula",
@@ -7297,7 +7039,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7306,7 +7048,7 @@
    "team": 17,
    "yellow": 1,
    "red": 0,
-   "minutes": 1350,
+   "minutes": 1440,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7315,7 +7057,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7333,7 +7075,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7342,7 +7084,7 @@
    "team": 18,
    "yellow": 5,
    "red": 0,
-   "minutes": 993,
+   "minutes": 1060,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7351,7 +7093,7 @@
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7360,7 +7102,7 @@
    "team": 18,
    "yellow": 2,
    "red": 0,
-   "minutes": 1077,
+   "minutes": 1167,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7369,7 +7111,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7378,7 +7120,7 @@
    "team": 18,
    "yellow": 1,
    "red": 0,
-   "minutes": 1302,
+   "minutes": 1308,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7387,7 +7129,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7396,7 +7138,7 @@
    "team": 18,
    "yellow": 2,
    "red": 0,
-   "minutes": 720,
+   "minutes": 810,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7405,7 +7147,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7416,17 +7158,14 @@
    "red": 0,
    "minutes": 1349,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": {
-    "until": "2026-12-27",
-    "news": "Suspended until 27 Dec"
-   },
+   "suspended": null,
    "pending_ban": null,
    "next_threshold": {
     "n": 10,
     "ban": 2,
     "cutoff_matches": 32,
     "cutoff_gw": 32,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7444,7 +7183,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7453,7 +7192,7 @@
    "team": 18,
    "yellow": 2,
    "red": 0,
-   "minutes": 1164,
+   "minutes": 1254,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7462,7 +7201,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7471,7 +7210,7 @@
    "team": 18,
    "yellow": 1,
    "red": 0,
-   "minutes": 97,
+   "minutes": 180,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7480,7 +7219,25 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "482": {
+   "name": "Hudson-Odoi",
+   "team": 18,
+   "yellow": 1,
+   "red": 0,
+   "minutes": 89,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7489,7 +7246,7 @@
    "team": 18,
    "yellow": 2,
    "red": 0,
-   "minutes": 804,
+   "minutes": 880,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7498,7 +7255,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7516,7 +7273,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7525,7 +7282,7 @@
    "team": 18,
    "yellow": 2,
    "red": 0,
-   "minutes": 231,
+   "minutes": 321,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7534,7 +7291,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7543,7 +7300,7 @@
    "team": 18,
    "yellow": 2,
    "red": 0,
-   "minutes": 526,
+   "minutes": 548,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7552,7 +7309,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7561,7 +7318,7 @@
    "team": 18,
    "yellow": 1,
    "red": 0,
-   "minutes": 1154,
+   "minutes": 1231,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7570,34 +7327,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "581": {
    "name": "Diomande",
    "team": 18,
-   "yellow": 2,
-   "red": 0,
-   "minutes": 613,
-   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
-   "suspended": null,
-   "pending_ban": null,
-   "next_threshold": {
-    "n": 5,
-    "ban": 1,
-    "cutoff_matches": 19,
-    "cutoff_gw": 19,
-    "team_matches_played": 15
-   },
-   "risk": null
-  },
-  "112": {
-   "name": "Van Hecke",
-   "team": 19,
    "yellow": 3,
    "red": 0,
-   "minutes": 1215,
+   "minutes": 703,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7606,7 +7345,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -7614,41 +7353,36 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.206,
-    "share": 0.5,
+    "y90": 0.291,
+    "share": 1.0,
     "pm": [
      [
-      16,
-      0.098
-     ],
-     [
       17,
-      0.098
+      0.253
      ],
      [
       18,
-      0.098
+      0.253
      ],
      [
       19,
-      0.098
+      0.253
      ]
     ],
     "pb": {
-     "18": 0.01,
-     "19": 0.017,
-     "20": 0.023
+     "19": 0.064,
+     "20": 0.095
     },
     "ex": [],
-    "tot": 0.05
+    "tot": 0.159
    }
   },
-  "455": {
-   "name": "Tonali",
+  "112": {
+   "name": "Van Hecke",
    "team": 19,
-   "yellow": 2,
+   "yellow": 3,
    "red": 0,
-   "minutes": 1147,
+   "minutes": 1305,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7657,7 +7391,53 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
+   },
+   "risk": {
+    "yc": 3,
+    "n": 5,
+    "need": 2,
+    "ban": 1,
+    "cut": 19,
+    "y90": 0.196,
+    "share": 0.67,
+    "pm": [
+     [
+      17,
+      0.123
+     ],
+     [
+      18,
+      0.123
+     ],
+     [
+      19,
+      0.123
+     ]
+    ],
+    "pb": {
+     "19": 0.015,
+     "20": 0.026
+    },
+    "ex": [],
+    "tot": 0.041
+   }
+  },
+  "455": {
+   "name": "Tonali",
+   "team": 19,
+   "yellow": 2,
+   "red": 0,
+   "minutes": 1237,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7675,7 +7455,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7684,7 +7464,7 @@
    "team": 19,
    "yellow": 2,
    "red": 0,
-   "minutes": 647,
+   "minutes": 735,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7693,7 +7473,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7702,7 +7482,7 @@
    "team": 19,
    "yellow": 4,
    "red": 0,
-   "minutes": 1096,
+   "minutes": 1186,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7711,7 +7491,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 4,
@@ -7719,39 +7499,28 @@
     "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.276,
+    "y90": 0.262,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.241
-     ],
-     [
       17,
-      0.241
+      0.23
      ],
      [
       18,
-      0.241
+      0.23
      ],
      [
       19,
-      0.241
+      0.23
      ]
     ],
     "pb": {
-     "17": 0.241,
-     "18": 0.183,
-     "19": 0.139,
-     "20": 0.105
+     "18": 0.23,
+     "19": 0.177,
+     "20": 0.136
     },
     "ex": [
-     [
-      16,
-      [
-       17
-      ]
-     ],
      [
       17,
       [
@@ -7771,7 +7540,7 @@
       ]
      ]
     ],
-    "tot": 0.669
+    "tot": 0.544
    }
   },
   "506": {
@@ -7779,7 +7548,7 @@
    "team": 19,
    "yellow": 1,
    "red": 0,
-   "minutes": 342,
+   "minutes": 361,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7788,16 +7557,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "512": {
    "name": "Kudus",
    "team": 19,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 922,
+   "minutes": 1012,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7806,7 +7575,25 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
+   },
+   "risk": null
+  },
+  "514": {
+   "name": "Tel",
+   "team": 19,
+   "yellow": 1,
+   "red": 0,
+   "minutes": 565,
+   "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
+   "suspended": null,
+   "pending_ban": null,
+   "next_threshold": {
+    "n": 5,
+    "ban": 1,
+    "cutoff_matches": 19,
+    "cutoff_gw": 19,
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7815,7 +7602,7 @@
    "team": 19,
    "yellow": 2,
    "red": 0,
-   "minutes": 475,
+   "minutes": 565,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7824,7 +7611,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7842,7 +7629,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7860,41 +7647,9 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
-   "risk": {
-    "yc": 3,
-    "n": 5,
-    "need": 2,
-    "ban": 1,
-    "cut": 19,
-    "y90": 0.358,
-    "share": 0.17,
-    "pm": [
-     [
-      16,
-      0.058
-     ],
-     [
-      17,
-      0.058
-     ],
-     [
-      18,
-      0.058
-     ],
-     [
-      19,
-      0.058
-     ]
-    ],
-    "pb": {
-     "19": 0.006,
-     "20": 0.009
-    },
-    "ex": [],
-    "tot": 0.019
-   }
+   "risk": null
   },
   "522": {
    "name": "Gray",
@@ -7910,16 +7665,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "525": {
    "name": "Fernandes",
    "team": 19,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 694,
+   "minutes": 784,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7928,41 +7683,56 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.293,
+    "y90": 0.341,
     "share": 0.33,
     "pm": [
      [
-      16,
-      0.093
-     ],
-     [
       17,
-      0.093
+      0.108
      ],
      [
       18,
-      0.093
+      0.108
      ],
      [
       19,
-      0.093
+      0.108
      ]
     ],
     "pb": {
-     "18": 0.009,
-     "19": 0.016,
-     "20": 0.021
+     "18": 0.108,
+     "19": 0.096,
+     "20": 0.086
     },
-    "ex": [],
-    "tot": 0.046
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.289
    }
   },
   "526": {
@@ -7970,7 +7740,7 @@
    "team": 19,
    "yellow": 1,
    "red": 0,
-   "minutes": 820,
+   "minutes": 908,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -7979,7 +7749,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -7997,7 +7767,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -8006,7 +7776,7 @@
    "team": 20,
    "yellow": 1,
    "red": 1,
-   "minutes": 646,
+   "minutes": 736,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -8015,7 +7785,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -8033,7 +7803,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -8042,7 +7812,7 @@
    "team": 20,
    "yellow": 3,
    "red": 0,
-   "minutes": 1130,
+   "minutes": 1220,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -8051,7 +7821,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -8059,33 +7829,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.217,
+    "y90": 0.206,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.194
-     ],
-     [
       17,
-      0.194
+      0.186
      ],
      [
       18,
-      0.194
+      0.186
      ],
      [
       19,
-      0.194
+      0.186
      ]
     ],
     "pb": {
-     "18": 0.038,
-     "19": 0.061,
-     "20": 0.073
+     "19": 0.035,
+     "20": 0.056
     },
     "ex": [],
-    "tot": 0.172
+    "tot": 0.091
    }
   },
   "534": {
@@ -8093,7 +7858,7 @@
    "team": 20,
    "yellow": 3,
    "red": 0,
-   "minutes": 1090,
+   "minutes": 1180,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -8102,7 +7867,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -8110,33 +7875,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.222,
+    "y90": 0.21,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.199
-     ],
-     [
       17,
-      0.199
+      0.19
      ],
      [
       18,
-      0.199
+      0.19
      ],
      [
       19,
-      0.199
+      0.19
      ]
     ],
     "pb": {
-     "18": 0.04,
-     "19": 0.063,
-     "20": 0.076
+     "19": 0.036,
+     "20": 0.058
     },
     "ex": [],
-    "tot": 0.179
+    "tot": 0.094
    }
   },
   "535": {
@@ -8153,7 +7913,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -8162,7 +7922,7 @@
    "team": 20,
    "yellow": 1,
    "red": 1,
-   "minutes": 1242,
+   "minutes": 1332,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -8171,7 +7931,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -8180,7 +7940,7 @@
    "team": 20,
    "yellow": 3,
    "red": 0,
-   "minutes": 817,
+   "minutes": 907,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -8189,7 +7949,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
     "yc": 3,
@@ -8197,33 +7957,28 @@
     "need": 2,
     "ban": 1,
     "cut": 19,
-    "y90": 0.267,
+    "y90": 0.25,
     "share": 1.0,
     "pm": [
      [
-      16,
-      0.234
-     ],
-     [
       17,
-      0.234
+      0.221
      ],
      [
       18,
-      0.234
+      0.221
      ],
      [
       19,
-      0.234
+      0.221
      ]
     ],
     "pb": {
-     "18": 0.055,
-     "19": 0.084,
-     "20": 0.096
+     "19": 0.049,
+     "20": 0.076
     },
     "ex": [],
-    "tot": 0.235
+    "tot": 0.125
    }
   },
   "541": {
@@ -8231,7 +7986,7 @@
    "team": 20,
    "yellow": 1,
    "red": 1,
-   "minutes": 635,
+   "minutes": 724,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -8240,7 +7995,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -8258,7 +8013,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -8276,7 +8031,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -8285,7 +8040,7 @@
    "team": 20,
    "yellow": 2,
    "red": 0,
-   "minutes": 1195,
+   "minutes": 1222,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -8294,7 +8049,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -8312,16 +8067,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "551": {
    "name": "N.Angulo",
    "team": 20,
-   "yellow": 3,
+   "yellow": 4,
    "red": 0,
-   "minutes": 667,
+   "minutes": 757,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -8330,41 +8085,56 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": {
-    "yc": 3,
+    "yc": 4,
     "n": 5,
-    "need": 2,
+    "need": 1,
     "ban": 1,
     "cut": 19,
-    "y90": 0.3,
-    "share": 0.44,
+    "y90": 0.348,
+    "share": 0.71,
     "pm": [
      [
-      16,
-      0.124
-     ],
-     [
       17,
-      0.124
+      0.22
      ],
      [
       18,
-      0.124
+      0.22
      ],
      [
       19,
-      0.124
+      0.22
      ]
     ],
     "pb": {
-     "18": 0.015,
-     "19": 0.027,
-     "20": 0.035
+     "18": 0.22,
+     "19": 0.172,
+     "20": 0.134
     },
-    "ex": [],
-    "tot": 0.077
+    "ex": [
+     [
+      17,
+      [
+       18
+      ]
+     ],
+     [
+      18,
+      [
+       19
+      ]
+     ],
+     [
+      19,
+      [
+       20
+      ]
+     ]
+    ],
+    "tot": 0.526
    }
   },
   "552": {
@@ -8381,7 +8151,7 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
@@ -8399,16 +8169,16 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   },
   "613": {
    "name": "Ahoka",
    "team": 20,
-   "yellow": 1,
+   "yellow": 2,
    "red": 0,
-   "minutes": 561,
+   "minutes": 651,
    "source": "API oficial da FPL (yellow_cards, red_cards, minutes)",
    "suspended": null,
    "pending_ban": null,
@@ -8417,10 +8187,10 @@
     "ban": 1,
     "cutoff_matches": 19,
     "cutoff_gw": 19,
-    "team_matches_played": 15
+    "team_matches_played": 16
    },
    "risk": null
   }
  },
- "updated": "2026-12-19T09:06:10Z"
+ "updated": "2026-12-22T08:03:37Z"
 }

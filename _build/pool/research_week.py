@@ -57,11 +57,11 @@ print(f'J{NEXT}: {len(fx)} jogos')
 P = {}
 s = get('https://www.fplform.com/fpl-predicted-points')
 for pid, row in re.findall(r"<tr class='(\d+) [^']*'>(.*?)</tr>", s, re.S):
-    pp = {int(k): float(v) for k, v in re.findall(r"class='pp pp(\d) [^']*'>([\d.]+)<", row)}
-    pr = re.search(r"class='prob[^']*'>([\d.]+)<", row)
+    pp = {int(k): float(v) for k, v in re.findall(r"class='pp pp(\d) [^']*'[^>]*>([\d.]+)<", row)}
+    pr = re.search(r"class='prob[^']*'[^>]*>([\d.]+)<", row)
     P.setdefault(pid, {})['fplform'] = {str(NEXT - 1 + k): v for k, v in pp.items() if k <= 5}
     P[pid]['fplform_prob_appearing'] = float(pr.group(1)) if pr else None
-assert len(P) > 300, 'FPL Form: formato mudou'
+assert sum(bool(v['fplform']) for v in P.values()) > 300, 'FPL Form: formato mudou'   # conta só quem tem pontos (a 22 dez 2026 a tabela mudou e vinham todos vazios)
 try:   # o Pundit às vezes recusa pedidos automáticos (403): segue sem ele, com as outras três fontes
     s = get('https://www.fantasyfootballpundit.com/fpl-points-predictor/').replace('\\"', '"')
 except RuntimeError as e:

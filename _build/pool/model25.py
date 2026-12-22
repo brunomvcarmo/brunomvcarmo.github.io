@@ -138,14 +138,15 @@ def external(pid, g, X):
     return sum(vals) / len(vals) if vals else None
 
 # ---- own reading for the next gameweek (availability / minutes), each with a reason shown in the app ----
-# J15 (10 dez 2026; deadline sáb 12 dez 13:30): fontes = API oficial (estado, minutos J12-J14), Sports Mole/This is
-# Anfield (Van Dijk, Iraola 9 dez), FF Scout (castigos, 8 dez). Estados de lesão ficam com a FPL (Van Dijk 75%).
+# J17 (22 dez 2026; deadline sáb 26 dez 11:00): fontes = API oficial (estado, minutos J14-J16), RotoWire (onzes prováveis,
+# 22 dez; Mateta, 20 dez), FF Scout (onze do Arsenal, 20 dez). Os outros estados de lesão ficam com a FPL.
 READING = {
-    'Alysson Edward Franco da Rocha dos Santos': (0.7, '45, 45 e 15 minutos nas J13-J15 (API oficial): tem saído cedo ou entrado do banco.'),
-    'Riccardo Calafiori': (0.8, '0, 60 e 70 minutos nas J13-J15 (API oficial): o Arsenal tem rodado a defesa.'),
+    'Alysson Edward Franco da Rocha dos Santos': (0.75, '45, 15 e 72 minutos nas J14-J16 (API oficial) e fora do onze provável do RotoWire (22 dez), apesar dos 2 golos ao Chelsea.'),
+    'Riccardo Calafiori': (0.65, '60, 70 e 0 minutos nas J14-J16 (API oficial): ficou no banco contra o United e o onze provável traz o Hincapié.'),
+    'Jean-Philippe Mateta': (0.6, 'saiu aos 90+ da J16 agarrado à coxa (já falhou oito jogos com o mesmo problema); o onze provável traz o Strand Larsen.'),
     'Martin Dubravka': (0.05, '2.º guarda-redes: só joga se o titular falhar.'),
 }
-READ_KIND = {'Martin Dubravka': 'role', 'Alysson Edward Franco da Rocha dos Santos': 'role', 'Riccardo Calafiori': 'role'}
+READ_KIND = {'Martin Dubravka': 'role', 'Alysson Edward Franco da Rocha dos Santos': 'role', 'Riccardo Calafiori': 'role', 'Jean-Philippe Mateta': 'inj'}
 # ---- V27 (15 out): descanso depois de jogos a meio da semana (Europa e Taça da Liga), para todas as jornadas ----
 # Substitui o antigo EURO_THU (só Palace/Sunderland/Bournemouth na J7). Fator por jogo da PL, conforme as horas
 # desde o jogo a meio da semana anterior da equipa: Europa <72 h ×0.95, 72-96 h ×0.98; Taça da Liga metade do

@@ -1,53 +1,67 @@
 {
  "sources": [
   {
-   "key": "copilot_captain16",
-   "url": "https://fplcopilot.com/blog/fpl-captain-gw16",
-   "page_date": "2026-12-15"
+   "key": "copilot_captain17",
+   "url": "https://fplcopilot.com/blog/fpl-captain-gw17",
+   "page_date": "2026-12-22"
   },
   {
-   "key": "onefpl_gw16",
-   "url": "https://onefpl.com/blog/fpl-gameweek-16-guide-2026",
-   "page_date": "2026-12-14"
+   "key": "copilot_transfers17",
+   "url": "https://fplcopilot.com/blog/fpl-transfers-gw17",
+   "page_date": "2026-12-22"
   },
   {
-   "key": "fpldave_gw16",
-   "url": "https://www.fpldave.com/gameweek/16",
-   "page_date": "2026-12-15"
+   "key": "fpldave_gw17",
+   "url": "https://www.fpldave.com/gameweek/17",
+   "page_date": "2026-12-22"
   },
   {
-   "key": "ffs_bks16",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/isak-jackson-odegaard-barnes-buy-keep-or-sell-in-gameweek-16",
-   "page_date": "2026-12-15"
+   "key": "beatfpl_gw17",
+   "url": "https://www.beatfpl.com/guides/fpl-gw17-guide-26-27",
+   "page_date": "2026-12-22"
   },
   {
-   "key": "rotowire_gw16",
-   "url": "https://www.rotowire.com/soccer/article/fpl-gw16-transfer-tips-best-players-to-buy-sell-and-hold-151528",
-   "page_date": "2026-12-15"
+   "key": "statz_gw17",
+   "url": "https://statz.ai/fpl/gameweek/17",
+   "page_date": "2026-12-22"
   },
   {
-   "key": "fplinfive_gw16",
-   "url": "https://www.fplinfive.com/fpl-transfers/gw16",
-   "page_date": "2026-12-15"
+   "key": "allaboutfpl_gw17",
+   "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/",
+   "page_date": "2026-12-22"
   },
   {
-   "key": "ffs_planning",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/11/planning-ahead-week-by-week-fpl-transfer-targets",
-   "page_date": "2026-12-11"
+   "key": "hub_gw17",
+   "url": "https://www.fantasyfootballhub.co.uk/articles/fantasy-premier-league-ultimate-guide-fpl-tips",
+   "page_date": "2026-12-22"
   }
  ],
  "captain_rankings": [
   {
-   "source": "copilot_captain16",
+   "source": "copilot_captain17",
    "order": [
     "Erling Haaland",
-    "Pascal Groß",
-    "Maxim De Cuyper",
-    "Cole Palmer"
+    "Bruno Borges Fernandes",
+    "Florian Wirtz",
+    "Igor Thiago Nascimento Rodrigues"
    ]
   },
   {
-   "source": "onefpl_gw16",
+   "source": "beatfpl_gw17",
+   "order": [
+    "Bruno Borges Fernandes",
+    "Erling Haaland"
+   ]
+  },
+  {
+   "source": "fpldave_gw17",
+   "order": [
+    "Erling Haaland",
+    "Bruno Borges Fernandes"
+   ]
+  },
+  {
+   "source": "statz_gw17",
    "order": [
     "Erling Haaland"
    ]
@@ -55,137 +69,123 @@
  ],
  "mentions": [
   {
-   "source": "copilot_captain16",
+   "source": "copilot_captain17",
    "id": 411,
    "name": "Erling Haaland",
    "stance": "captain",
-   "note": "Best captain for GW16: 8.4 xPts v Hull at home"
+   "note": "Best captain for GW17: 6.7 xPts at Newcastle"
   },
   {
-   "source": "onefpl_gw16",
+   "source": "fpldave_gw17",
    "id": 411,
    "name": "Erling Haaland",
    "stance": "captain",
-   "note": "Early captain v Hull, subject to fitness; Triple Captain option"
+   "note": "Captain pick, 5.7 projected points"
   },
   {
-   "source": "fpldave_gw16",
+   "source": "statz_gw17",
    "id": 411,
    "name": "Erling Haaland",
    "stance": "captain",
-   "note": "Captain pick, 6.4 projected points"
+   "note": "Top captain, 6.1 projected points"
   },
   {
-   "source": "copilot_captain16",
+   "source": "beatfpl_gw17",
+   "id": 426,
+   "name": "Bruno Borges Fernandes",
+   "stance": "captain",
+   "note": "6.3 at home to Forest, just ahead of Haaland (6.0)"
+  },
+  {
+   "source": "copilot_captain17",
+   "id": 426,
+   "name": "Bruno Borges Fernandes",
+   "stance": "captain",
+   "note": "Second captain option: 6.2 xPts"
+  },
+  {
+   "source": "copilot_captain17",
+   "id": 366,
+   "name": "Florian Wirtz",
+   "stance": "start",
+   "note": "5.8 xPts at Hull"
+  },
+  {
+   "source": "copilot_captain17",
+   "id": 106,
+   "name": "Igor Thiago Nascimento Rodrigues",
+   "stance": "captain",
+   "note": "Differential captain: 5.7 xPts, 8.8% owned"
+  },
+  {
+   "source": "allaboutfpl_gw17",
+   "id": 106,
+   "name": "Igor Thiago Nascimento Rodrigues",
+   "stance": "buy",
+   "note": "Buy: fixtures and goal threat"
+  },
+  {
+   "source": "copilot_transfers17",
+   "id": 367,
+   "name": "Cody Gakpo",
+   "stance": "buy",
+   "note": "5.4 xPts, best midfielders to buy"
+  },
+  {
+   "source": "copilot_transfers17",
    "id": 124,
    "name": "Pascal Groß",
-   "stance": "start",
-   "note": "Second captain option: 6.5 xPts"
+   "stance": "buy",
+   "note": "5.4 xPts, best midfielders to buy"
   },
   {
-   "source": "copilot_captain16",
-   "id": 566,
-   "name": "António João Pereira de Albuquerque Tavares da Silva",
-   "stance": "captain",
-   "note": "Differential captain, 5.5 xPts, 6.3% owned"
+   "source": "copilot_transfers17",
+   "id": 40,
+   "name": "Morgan Rogers",
+   "stance": "buy",
+   "note": "5.1 xPts, best midfielders to buy"
   },
   {
-   "source": "ffs_bks16",
+   "source": "copilot_transfers17",
+   "id": 230,
+   "name": "Jarrad Branthwaite",
+   "stance": "buy",
+   "note": "5.2 xPts v Sunderland, 2.3% owned"
+  },
+  {
+   "source": "copilot_transfers17",
+   "id": 229,
+   "name": "James Tarkowski",
+   "stance": "buy",
+   "note": "5.0 xPts v Sunderland"
+  },
+  {
+   "source": "copilot_transfers17",
+   "id": 115,
+   "name": "Maxim De Cuyper",
+   "stance": "buy",
+   "note": "5.0 xPts, best defenders to buy"
+  },
+  {
+   "source": "copilot_transfers17",
+   "id": 226,
+   "name": "Jordan Pickford",
+   "stance": "buy",
+   "note": "Best goalkeeper: 4.0 xPts"
+  },
+  {
+   "source": "copilot_transfers17",
+   "id": 598,
+   "name": "Nico Elvedi",
+   "stance": "buy",
+   "note": "Value: 4.9 xPts per £m over six GWs"
+  },
+  {
+   "source": "hub_gw17",
    "id": 379,
    "name": "Alexander Isak",
-   "stance": "start",
-   "note": "Keep for GW16, maybe sell soon; may be rested in the cup"
-  },
-  {
-   "source": "ffs_bks16",
-   "id": 166,
-   "name": "Nicolas Jackson",
-   "stance": "start",
-   "note": "Keep; GW17 may be the time to sell"
-  },
-  {
-   "source": "ffs_bks16",
-   "id": 453,
-   "name": "Harvey Barnes",
    "stance": "avoid",
-   "note": "Consider selling if you can pivot easily"
-  },
-  {
-   "source": "ffs_bks16",
-   "id": 31,
-   "name": "Ezri Konsa Ngoyo",
-   "stance": "avoid",
-   "note": "Minutes risk: easy sell"
-  },
-  {
-   "source": "ffs_bks16",
-   "id": 399,
-   "name": "Rayan Cherki",
-   "stance": "avoid",
-   "note": "Minutes risk: easy sell"
-  },
-  {
-   "source": "ffs_bks16",
-   "id": 94,
-   "name": "Kevin Schade",
-   "stance": "avoid",
-   "note": "Minutes risk: easy sell"
-  },
-  {
-   "source": "fpldave_gw16",
-   "id": 346,
-   "name": "Dominic Calvert-Lewin",
-   "stance": "buy",
-   "note": "Most transferred-in player of the week"
-  },
-  {
-   "source": "rotowire_gw16",
-   "id": 346,
-   "name": "Dominic Calvert-Lewin",
-   "stance": "buy",
-   "note": "Buy over Evanilson"
-  },
-  {
-   "source": "rotowire_gw16",
-   "id": 15,
-   "name": "Martin Ødegaard",
-   "stance": "buy",
-   "note": "Preferred over Rogers (£1.4m cheaper)"
-  },
-  {
-   "source": "rotowire_gw16",
-   "id": 334,
-   "name": "Tarik Muharemović",
-   "stance": "buy",
-   "note": "Value defender, Fulham at home"
-  },
-  {
-   "source": "fplinfive_gw16",
-   "id": 385,
-   "name": "James Trafford",
-   "stance": "buy",
-   "note": "Top buy for GW16-20"
-  },
-  {
-   "source": "fplinfive_gw16",
-   "id": 4,
-   "name": "Gabriel dos Santos Magalhães",
-   "stance": "buy",
-   "note": "Top buy for GW16-20"
-  },
-  {
-   "source": "fplinfive_gw16",
-   "id": 124,
-   "name": "Pascal Groß",
-   "stance": "buy",
-   "note": "Top buy for GW16-20"
-  },
-  {
-   "source": "ffs_planning",
-   "id": 346,
-   "name": "Dominic Calvert-Lewin",
-   "stance": "buy",
-   "note": "Good run over Christmas"
+   "note": "Sell: form has dipped, blanking"
   }
  ],
  "team_notes": [],

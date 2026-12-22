@@ -1,151 +1,161 @@
 {
  "_como": "Notícias da semana para Esta semana › Notícias (V61). Escritas à mão com pesquisa na web: o que os treinadores disseram, lesões, seleções, castigos, calendário. Só notícias; pontos e estados oficiais vêm da API da FPL. Campos: d (data da notícia, AAAA-MM-DD), tag (selecoes | lesao | treinador | castigo | calendario | mercado), imp (3 = pode mudar uma decisão desta jornada, 2 = importante, 1 = para saber), t (título), x (texto, simples), ids (ids da FPL dos jogadores), src (nome da fonte), url. Depois de mudar: py -X utf8 _build/pool/noticias.py (escreve a const NEWS no index.html; o gen25.py também a escreve).",
- "updated": "2026-12-15",
- "gw": 16,
+ "updated": "2026-12-22",
+ "gw": 17,
  "items": [
   {
-   "d": "2026-12-15",
+   "d": "2026-12-22",
    "tag": "calendario",
    "imp": 3,
-   "t": "Deadline da J16: sábado 19 dez às 11:00",
-   "x": "A J16 começa no sábado às 12:30 (Brentford-Newcastle). Às 15:00 há Man City-Hull, Bournemouth-Coventry e Leeds-Fulham, e o Liverpool-Tottenham é às 17:30. Domingo jogam Brighton, Forest, Sunderland e o Arsenal-United; o Chelsea-Villa fecha a jornada na segunda à noite.",
+   "t": "Deadline da J17: sábado 26 dez às 11:00",
+   "x": "A J17 começa às 12:30 com o Aston Villa-Leeds. Às 15:00 há Everton-Sunderland, Fulham-Brighton, Ipswich-Brentford e Tottenham-Bournemouth; o Hull-Liverpool é às 17:30 e o Newcastle-Man City às 20:00. No domingo jogam o Chelsea (em Coventry), o Man Utd e o Arsenal.",
    "ids": [],
    "src": "FPL (calendário oficial)",
    "url": "https://fantasy.premierleague.com/fixtures"
   },
   {
-   "d": "2026-12-15",
+   "d": "2026-12-22",
    "tag": "calendario",
    "imp": 3,
-   "t": "Taça da Liga a meio da semana: risco de rotação",
-   "x": "Os quartos de final são esta semana (16 dez): Palace-Sunderland, Fleetwood-Everton, Liverpool-Bournemouth e City-Bradford. O Liverpool e o City podem poupar titulares na taça — ou rodar no sábado. O FFS acha que o Isak pode descansar na taça, o que é bom para a J16.",
-   "ids": [
-    379,
-    366,
-    411
-   ],
-   "src": "Fantasy Football Scout",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/isak-jackson-odegaard-barnes-buy-keep-or-sell-in-gameweek-16"
+   "t": "Três jornadas em seis dias — e os chips acabam na J19",
+   "x": "A J17 é a 26-27 dez, a J18 fecha na terça 29 dez às 18:00 e a J19 na sexta 1 jan às 18:30. Free Hit, Wildcard, Bench Boost e Triple Captain da 1.ª metade perdem-se depois da J19 e só se usa um por jornada: quem tem três chips precisa de usar um já nesta.",
+   "ids": [],
+   "src": "FPL",
+   "url": "https://fantasy.premierleague.com/"
   },
   {
-   "d": "2026-12-15",
-   "tag": "mercado",
-   "imp": 3,
-   "t": "Haaland contra o Hull: o capitão de quase todos",
-   "x": "O Man City recebe o Hull. O FPL Copilot dá ≈8.4 pts esperados ao Haaland (o Groß vem a seguir, ≈6.5) e o OneFPL aponta-o como a jornada para quem ainda tem o Triple Captain — sempre a confirmar que joga.",
-   "ids": [
-    411,
-    124
-   ],
-   "src": "FPL Copilot / OneFPL",
-   "url": "https://fplcopilot.com/blog/fpl-captain-gw16"
-  },
-  {
-   "d": "2026-12-14",
+   "d": "2026-12-20",
    "tag": "lesao",
    "imp": 3,
-   "t": "Van Hecke com uma doença: 75% de jogar",
-   "x": "O defesa do Tottenham falhou a J15 com uma doença e a FPL dá-lhe 75% de jogar no Liverpool-Tottenham. Está no plantel do Bruno.",
+   "t": "Mateta saiu lesionado em Sunderland",
+   "x": "Saiu nos descontos agarrado à coxa, o mesmo problema que já o tirou de oito jogos esta época. O Thomas Frank ainda não sabe a gravidade. A FPL dá-lhe 75%, mas o onze provável já traz o Strand Larsen. Está no plantel do Marco e a seguir recebe o Arsenal.",
    "ids": [
-    112
+    223
+   ],
+   "src": "RotoWire",
+   "url": "https://www.rotowire.com/soccer/headlines/jean-philippe-mateta-injury-suffers-apparent-hamstring-injury-554627"
+  },
+  {
+   "d": "2026-12-20",
+   "tag": "treinador",
+   "imp": 3,
+   "t": "Calafiori outra vez no banco",
+   "x": "O Arteta deixou o Calafiori e o Saliba no banco contra o Man Utd; jogaram o Hincapié e o Konsa. O Calafiori não saiu do banco e é também o Hincapié que aparece no onze provável para o Palace. Está no plantel do Bruno.",
+   "ids": [
+    8
+   ],
+   "src": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2026/12/20/arsenal-v-man-utd-team-news-konsa-starts-saliba-calafiori-benched"
+  },
+  {
+   "d": "2026-12-21",
+   "tag": "lesao",
+   "imp": 2,
+   "t": "Palmer começou no banco por estar constipado",
+   "x": "O Xabi Alonso explicou que o Palmer falhou treinos com uma constipação; entrou e fez 28 minutos contra o Villa (0-2). Não é lesão e deve voltar ao onze em Coventry, no domingo.",
+   "ids": [
+    154
+   ],
+   "src": "Sports Illustrated",
+   "url": "https://www.si.com/soccer/cole-palmer-isnt-playing-chelsea-vs-aston-villa-premier-league-12-21-26"
+  },
+  {
+   "d": "2026-12-21",
+   "tag": "treinador",
+   "imp": 2,
+   "t": "Alysson: dois golos ao Chelsea",
+   "x": "O extremo do Villa marcou os dois golos da vitória em Stamford Bridge (15 pontos). Mesmo assim, há dúvidas sobre os minutos: o onze provável do RotoWire para o Leeds não o tem. Está no plantel do Bruno, com 4 amarelos (mais um = um jogo de castigo).",
+   "ids": [
+    52
+   ],
+   "src": "Premier League",
+   "url": "https://www.premierleague.com/en/news/4803232/chelsea-0-2-aston-villa"
+  },
+  {
+   "d": "2026-12-22",
+   "tag": "mercado",
+   "imp": 3,
+   "t": "Capitão: Haaland, com o Bruno Fernandes logo atrás",
+   "x": "O Haaland marcou dois ao Hull e joga em Newcastle, que não tem o Wissa e tem o Burn em dúvida. O FPL Copilot dá-lhe ≈6.7 contra ≈6.2 do Bruno Fernandes (recebe o Forest); o Beat FPL põe o Fernandes à frente por pouco (≈6.3 contra ≈6.0).",
+   "ids": [
+    411,
+    426
+   ],
+   "src": "FPL Copilot / Beat FPL",
+   "url": "https://fplcopilot.com/blog/fpl-captain-gw17"
+  },
+  {
+   "d": "2026-12-20",
+   "tag": "lesao",
+   "imp": 2,
+   "t": "Van Dijk perto, Araujo castigado",
+   "x": "O Iraola espera recuperar o Van Dijk para o jogo em Hull, mas não garante (25% na FPL). O Araujo viu o 5.º amarelo e falha a J17; o Szoboszlai saiu maldisposto contra o Tottenham, mas deve jogar.",
+   "ids": [
+    356,
+    579,
+    368
+   ],
+   "src": "Liverpool FC / Sports Mole",
+   "url": "https://www.liverpoolfc.com/news/ronald-araujo-suspended-for-hull-city-v-liverpool"
+  },
+  {
+   "d": "2026-12-20",
+   "tag": "lesao",
+   "imp": 2,
+   "t": "Saka: o Arteta não dá data",
+   "x": "Está perto de voltar aos treinos, mas o Arteta não se comprometeu com o jogo em casa do Palace (27 dez), que seria o mais cedo possível.",
+   "ids": [
+    12
+   ],
+   "src": "Yahoo Sports",
+   "url": "https://sports.yahoo.com/soccer/articles/don-t-know-arteta-gives-090000330.html"
+  },
+  {
+   "d": "2026-12-21",
+   "tag": "castigo",
+   "imp": 2,
+   "t": "Nove castigados para a J17",
+   "x": "Falham a jornada: Araujo (Liverpool), Kelleher (Brentford), Wissa (Newcastle), Colwill (Chelsea), Robinson e Charles (Fulham), Ampadu (Leeds) e Garner (Everton). No Villa, o João Gomes foi expulso contra o Chelsea e fica fora até 2 de janeiro.",
+   "ids": [
+    579,
+    82,
+    464,
+    149,
+    254,
+    580,
+    338,
+    239,
+    54
    ],
    "src": "FPL (estado oficial)",
    "url": "https://fantasy.premierleague.com/"
   },
   {
-   "d": "2026-12-12",
-   "tag": "lesao",
-   "imp": 2,
-   "t": "Van Dijk falhou o Leeds com o joelho",
-   "x": "Primeira jornada que perde desde maio de 2025. O Liverpool não deu prazo nem falou em exames; é dúvida dia a dia para a taça (16 dez) e para a J16.",
-   "ids": [
-    356
-   ],
-   "src": "The False 9",
-   "url": "https://thefalse9.com/2026/12/virgil-van-dijk-injury-update-leeds-knee-12-december.html"
-  },
-  {
-   "d": "2026-12-11",
-   "tag": "treinador",
-   "imp": 2,
-   "t": "Saka: «uma semana a dez dias» para treinar",
-   "x": "O Arteta disse que o Saka ainda está a uma semana ou dez dias de voltar a treinar com a equipa. O regresso mais provável é contra o Palace a 27 dez (J17), não já contra o United.",
-   "ids": [
-    12
-   ],
-   "src": "The False 9",
-   "url": "https://thefalse9.com/2026/12/bukayo-saka-injury-update-training-week-10-days-11-december.html"
-  },
-  {
-   "d": "2026-12-14",
-   "tag": "lesao",
-   "imp": 2,
-   "t": "Sunderland e Villa com lesões novas",
-   "x": "No Sunderland, o Talbi e o Isidor saíram com problemas na coxa contra o Forest. No Villa, o Lindelöf (coxa, «lesão pequena», segundo o Emery) e o Goretzka (pancada) apontam ao fim de dezembro. No Chelsea, o Emegha (coxa) deve ficar fora até meados de janeiro.",
-   "ids": [
-    549,
-    553,
-    37,
-    618,
-    170
-   ],
-   "src": "Champsquads",
-   "url": "https://champsquads.com/injury-updates/"
-  },
-  {
-   "d": "2026-12-15",
+   "d": "2026-12-22",
    "tag": "mercado",
    "imp": 2,
-   "t": "Calvert-Lewin, o mais comprado da semana",
-   "x": "O avançado do Leeds (recebe o Fulham) é o mais comprado antes da J16, e o FFS e a RotoWire dão-no como boa compra para o Natal. O Marco já o tem (no banco).",
+   "t": "As compras da semana: Barnes, Thiago e o Everton",
+   "x": "O Barnes é dos mais comprados depois dos 18 pontos ao Brentford. O AllAboutFPL manda comprar o Igor Thiago (vai a Ipswich) e o FPL Copilot gosta da defesa do Everton (Branthwaite, Tarkowski e Pickford), que recebe o Sunderland. Para vender, o Fantasy Football Hub aponta o Isak.",
    "ids": [
-    346
-   ],
-   "src": "FPL Dave / RotoWire",
-   "url": "https://www.fpldave.com/gameweek/16"
-  },
-  {
-   "d": "2026-12-15",
-   "tag": "mercado",
-   "imp": 2,
-   "t": "FFS: manter Isak e Jackson; Barnes a vender se der jeito",
-   "x": "No «comprar, manter ou vender» da J16, o Fantasy Football Scout manda manter o Isak (talvez vender depois) e o Jackson (a J17 pode ser a altura de sair), e diz que, se for fácil, vale a pena trocar o Barnes. Konsa, Cherki e Schade são vendas fáceis pelo risco de minutos.",
-   "ids": [
-    379,
-    166,
     453,
-    31,
-    399,
-    94
+    106,
+    230,
+    229,
+    226,
+    379
    ],
-   "src": "Fantasy Football Scout",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/15/isak-jackson-odegaard-barnes-buy-keep-or-sell-in-gameweek-16"
+   "src": "AllAboutFPL / FPL Copilot",
+   "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-17-transfer-tips-players-to-buy-avoid-sell-hold/"
   },
   {
-   "d": "2026-12-15",
-   "tag": "mercado",
-   "imp": 1,
-   "t": "Compras baratas: Ødegaard e Muharemović",
-   "x": "A RotoWire prefere o Ødegaard ao Rogers (custa menos £1,4M) e aponta o Muharemović (Leeds, recebe o Fulham) como defesa barato. O FPL in Five junta Trafford, Gabriel e Groß como as melhores compras para as J16-J20.",
-   "ids": [
-    15,
-    334,
-    385,
-    4,
-    124
-   ],
-   "src": "RotoWire / FPL in Five",
-   "url": "https://www.rotowire.com/soccer/article/fpl-gw16-transfer-tips-best-players-to-buy-sell-and-hold-151528"
-  },
-  {
-   "d": "2026-12-15",
+   "d": "2026-12-17",
    "tag": "calendario",
-   "imp": 2,
-   "t": "Chips da 1.ª metade acabam na J19",
-   "x": "Free Hit, Wildcard, Bench Boost e Triple Captain da 1.ª metade têm de ser usados até ao deadline da J19 (sex 1 jan, 18:30). Antes disso há a J16 (19 dez), a J17 (26 dez) e a J18 (29 dez).",
+   "imp": 1,
+   "t": "Taça da Liga: Everton-City e Liverpool-Palace nas meias",
+   "x": "Os quartos acabaram com City 5-0 Bradford, Palace 1-0 Sunderland, Liverpool 4-2 Bournemouth e Fleetwood 0-4 Everton. As meias são a duas mãos, nas semanas de 11 de janeiro e 1 de fevereiro. Não há taças nem Europa até à J19.",
    "ids": [],
-   "src": "FPL",
-   "url": "https://fantasy.premierleague.com/"
+   "src": "Wikipedia (EFL Cup)",
+   "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Cup"
   }
  ]
 }
