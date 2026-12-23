@@ -2848,6 +2848,7 @@
 .v96 summary { cursor: pointer; font-size: 14px; font-weight: 500; color: var(--accent); padding: 12px 2px; } .v96 details .note { margin: 0 0 8px; }
 .v96 table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; } .v96 th { font-size: 12px; font-weight: 500; color: var(--muted); }
 .v96 th, .v96 td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; } .v96 th:first-child, .v96 td:first-child { text-align: left; } .v96 td[data-pid] { cursor: pointer; font-weight: 500; }
+.v96 tfoot td { color: var(--muted); } .v96 tfoot .t td { color: var(--ink); font-weight: 600; border-bottom: 0; }
 .v96 td.up { color: var(--good); } .v96 td.dn { color: var(--bad); }
 </style>
 </head>
@@ -12391,7 +12392,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     ]},
     {id: 'semana', t: 'Esta jornada', steps: [
       {id: 'simples72', ix: 'semana/resumo', since: 'V72', sel: '#ask-row', t: 'Mais simples', d: () => 'A app ficou mais arrumada: menos separadores, e dentro de cada um uma fila de botões que mostra uma coisa de cada vez. O que é comprido (tabelas jogador a jogador, opiniões dos sites, jornadas antigas) fica fechado, a um toque. Aqui em cima, quatro perguntas levam-te direto ao sítio certo.'},
-      {id: 'valores96', ix: 'competicao/classificacao', since: 'V96', sel: '#liga-standings-body', t: 'Quanto vale cada plantel', d: () => 'Toca num gestor: por cima da equipa vês por quanto a comprou, quanto custa hoje e por quanto a vende. Em «Os 15, um a um» estão os três preços de cada jogador.'},
+      {id: 'valores96', ix: 'competicao/classificacao', since: 'V96', sel: '#liga-standings-body', t: 'Quanto vale cada plantel', d: () => 'Toca num gestor: por cima da equipa vês por quanto a comprou, quanto custa hoje e por quanto a vende. Os três já com o banco. Em «Ver a conta, jogador a jogador» estão os preços de cada um e a soma.'},
       {id: 'top300', ix: 'mercado/top300', since: 'V95', sel: '#t300-root', t: 'Os 300 melhores do mundo', d: () => 'Que percentagem dos 300 primeiros da classificação mundial tem cada jogador, quem escolhem para capitão e quem andam a comprar e a vender. O campo mostra o onze mais usado; com contorno amarelo, os que não tens.'},
       {id: 'visual94', ix: 'semana/resumo', since: 'V94', sel: '#sug-hero', t: 'Um aspeto novo', d: () => 'O Resumo começa com a resposta numa frase, o teu onze em campo e três linhas: a troca, o capitão e a chip. As camisolas têm agora o desenho de cada clube, os Jogos estão por dia e hora com os teus jogadores, e a Pesquisa tem uma linha por jogador.'},
       {id: 'plano93', ix: 'semana/chips', since: 'V93', sel: '#pl93', t: 'Trocas e chips num só plano', d: () => 'A app experimenta todas as ordens possíveis das tuas chips e, em cada uma, as melhores trocas das próximas 5 jornadas. Aqui vês o plano jornada a jornada, a equipa de cada chip em campo e quanto perdias por outra ordem. É daqui que saem agora a troca sugerida, a chip e o «Usar ou guardar?».'},
@@ -18013,11 +18014,11 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     return {market: +s(x => x.p.price).toFixed(1), real: +s(x => x.sell).toFixed(1), bank: V.bank, exact: true, stuck};
   };
   function v96Html(e) {
-    const V = v96Vals(e), M = v => `£${v.toFixed(1)}M`, d = V.now - V.buy, cell = (l, v, s) => `<div><span class="l">${l}</span><b>${M(v)}</b><span class="c">${s}</span></div>`;
+    const V = v96Vals(e), bk = V.bank, F = v => v.toFixed(1), cell = (l, v) => `<div><span class="l">${l}</span><b>£${F(v + bk)}M</b><span class="c">${F(v)} + ${F(bk)} banco</span></div>`, at = window.__LIVE && window.__LIVE.generated;
     const L = V.items.slice().sort((a, b) => POS_ORDER[a.p.cls] - POS_ORDER[b.p.cls] || b.now - a.now);
-    return `<div class="v96"><div class="v96-3">${cell('Comprou por', V.buy, 'o que pagou')}${cell('Custa hoje', V.now, `${d >= 0 ? '+' : '−'}£${Math.abs(d).toFixed(1)}M`)}${cell('Vende por', V.sell, 'o que recebe')}</div>
-      <details><summary>Os 15, um a um</summary><p class="note">Com £${V.bank.toFixed(1)}M no banco, tem ${M(V.sell + V.bank)} para gastar se vender tudo. Ao vender, a FPL só devolve metade da subida de preço.${V.exact ? '' : ' Valores aproximados: faltam os preços a que comprou.'}</p>
-      <table><thead><tr><th>Jogador</th><th>Comprou</th><th>Hoje</th><th>Vende</th></tr></thead><tbody>${L.map(x => `<tr><td data-pid="${x.p.id}">${nwEsc(shortName(x.p.name))}</td><td>${x.buy.toFixed(1)}</td><td class="${x.now > x.buy + .01 ? 'up' : x.now < x.buy - .01 ? 'dn' : ''}">${x.now.toFixed(1)}</td><td>${x.sell.toFixed(1)}</td></tr>`).join('')}</tbody></table></details></div>`;
+    return `<div class="v96"><div class="v96-3">${cell('Comprou por', V.buy)}${cell('Custa hoje', V.now)}${cell('Vende por', V.sell)}</div>
+      <details><summary>Ver a conta, jogador a jogador</summary><p class="note">«Custa hoje» é o valor de equipa que a FPL mostra. «Vende por» é o que tem para gastar se vender tudo: a FPL só devolve metade da subida de preço.${at ? ` Preços de ${fmtQuando(at)}.` : ''}${V.exact ? '' : ' Valores aproximados: faltam os preços a que comprou.'}</p>
+      <table><thead><tr><th>Jogador</th><th>Comprou</th><th>Hoje</th><th>Vende</th></tr></thead><tbody>${L.map(x => `<tr><td data-pid="${x.p.id}">${nwEsc(shortName(x.p.name))}</td><td>${x.buy.toFixed(1)}</td><td class="${x.now > x.buy + .01 ? 'up' : x.now < x.buy - .01 ? 'dn' : ''}">${x.now.toFixed(1)}</td><td>${x.sell.toFixed(1)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Os 15</td><td>${F(V.buy)}</td><td>${F(V.now)}</td><td>${F(V.sell)}</td></tr><tr><td>Banco</td><td>${F(bk)}</td><td>${F(bk)}</td><td>${F(bk)}</td></tr><tr class="t"><td>Total</td><td>${F(V.buy + bk)}</td><td>${F(V.now + bk)}</td><td>${F(V.sell + bk)}</td></tr></tfoot></table></details></div>`;
   }
   var v96H = v78Html;
   v78Html = function (e) { const h = v96H(e); try { return h.replace('<div class="seg v78-tabs"', () => v96Html(+e) + '<div class="seg v78-tabs"'); } catch (err) { console.error(err); return h; } };

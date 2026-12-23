@@ -64,7 +64,7 @@ async def um(b, m, w):
     out += await pg.evaluate("""R => { const bad = []; RIVF.data = R; Object.keys(LEAGUE_SQUADS).forEach(e => { const V = v96Vals(+e), h = R.entries[e].history.at(-1), n = LEAGUE_SQUADS[e].m;
         if (!V.exact || V.items.length !== 15) bad.push('valores: ' + n + ' sem os 15 exatos'); if (Math.abs(V.now + V.bank - h[6] / 10) > 1.5) bad.push(`valores: ${n} £${(V.now + V.bank).toFixed(1)}M e a FPL diz £${h[6] / 10}M`);
         V.items.forEach(x => { if (x.sell > x.now + .01 || (x.now > x.buy ? x.sell < x.buy - .01 : Math.abs(x.sell - x.now) > .01)) bad.push('valores: venda errada ' + x.p.name); });
-        v78Open(+e); const t = document.querySelector('#v78-ms .v96'); if (!t || t.querySelectorAll('tbody tr').length !== 15 || !t.textContent.includes(V.sell.toFixed(1)) || /undefined|NaN/.test(t.textContent)) bad.push('valores: folha de ' + n); });
+        v78Open(+e); const t = document.querySelector('#v78-ms .v96'); if (!t || t.querySelectorAll('tbody tr').length !== 15 || ![V.buy, V.now, V.sell].every(v => t.querySelector('.v96-3').textContent.includes('£' + (v + V.bank).toFixed(1) + 'M')) || /undefined|NaN/.test(t.textContent)) bad.push('valores: folha de ' + n); });
       return bad; }""", RIVAIS)
     await ctx.close(); return f'{m} {w}', out
 

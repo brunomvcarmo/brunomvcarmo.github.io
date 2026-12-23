@@ -28,11 +28,11 @@
     return {market: +s(x => x.p.price).toFixed(1), real: +s(x => x.sell).toFixed(1), bank: V.bank, exact: true, stuck};
   };
   function v96Html(e) {
-    const V = v96Vals(e), M = v => `£${v.toFixed(1)}M`, d = V.now - V.buy, cell = (l, v, s) => `<div><span class="l">${l}</span><b>${M(v)}</b><span class="c">${s}</span></div>`;
+    const V = v96Vals(e), bk = V.bank, F = v => v.toFixed(1), cell = (l, v) => `<div><span class="l">${l}</span><b>£${F(v + bk)}M</b><span class="c">${F(v)} + ${F(bk)} banco</span></div>`, at = window.__LIVE && window.__LIVE.generated;
     const L = V.items.slice().sort((a, b) => POS_ORDER[a.p.cls] - POS_ORDER[b.p.cls] || b.now - a.now);
-    return `<div class="v96"><div class="v96-3">${cell('Comprou por', V.buy, 'o que pagou')}${cell('Custa hoje', V.now, `${d >= 0 ? '+' : '−'}£${Math.abs(d).toFixed(1)}M`)}${cell('Vende por', V.sell, 'o que recebe')}</div>
-      <details><summary>Os 15, um a um</summary><p class="note">Com £${V.bank.toFixed(1)}M no banco, tem ${M(V.sell + V.bank)} para gastar se vender tudo. Ao vender, a FPL só devolve metade da subida de preço.${V.exact ? '' : ' Valores aproximados: faltam os preços a que comprou.'}</p>
-      <table><thead><tr><th>Jogador</th><th>Comprou</th><th>Hoje</th><th>Vende</th></tr></thead><tbody>${L.map(x => `<tr><td data-pid="${x.p.id}">${nwEsc(shortName(x.p.name))}</td><td>${x.buy.toFixed(1)}</td><td class="${x.now > x.buy + .01 ? 'up' : x.now < x.buy - .01 ? 'dn' : ''}">${x.now.toFixed(1)}</td><td>${x.sell.toFixed(1)}</td></tr>`).join('')}</tbody></table></details></div>`;
+    return `<div class="v96"><div class="v96-3">${cell('Comprou por', V.buy)}${cell('Custa hoje', V.now)}${cell('Vende por', V.sell)}</div>
+      <details><summary>Ver a conta, jogador a jogador</summary><p class="note">«Custa hoje» é o valor de equipa que a FPL mostra. «Vende por» é o que tem para gastar se vender tudo: a FPL só devolve metade da subida de preço.${at ? ` Preços de ${fmtQuando(at)}.` : ''}${V.exact ? '' : ' Valores aproximados: faltam os preços a que comprou.'}</p>
+      <table><thead><tr><th>Jogador</th><th>Comprou</th><th>Hoje</th><th>Vende</th></tr></thead><tbody>${L.map(x => `<tr><td data-pid="${x.p.id}">${nwEsc(shortName(x.p.name))}</td><td>${x.buy.toFixed(1)}</td><td class="${x.now > x.buy + .01 ? 'up' : x.now < x.buy - .01 ? 'dn' : ''}">${x.now.toFixed(1)}</td><td>${x.sell.toFixed(1)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Os 15</td><td>${F(V.buy)}</td><td>${F(V.now)}</td><td>${F(V.sell)}</td></tr><tr><td>Banco</td><td>${F(bk)}</td><td>${F(bk)}</td><td>${F(bk)}</td></tr><tr class="t"><td>Total</td><td>${F(V.buy + bk)}</td><td>${F(V.now + bk)}</td><td>${F(V.sell + bk)}</td></tr></tfoot></table></details></div>`;
   }
   var v96H = v78Html;
   v78Html = function (e) { const h = v96H(e); try { return h.replace('<div class="seg v78-tabs"', () => v96Html(+e) + '<div class="seg v78-tabs"'); } catch (err) { console.error(err); return h; } };
