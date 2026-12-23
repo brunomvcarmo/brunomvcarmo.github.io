@@ -644,3 +644,6 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - O que pesava: caixas grandes a dizer «nenhuma troca / nenhum chip», 200 px por jogador na Pesquisa (agora ~70), a data repetida em cada jogo e a mesma sugestão escrita três vezes nas Transferências.
 - **Lição:** mostrar a ideia com os dados do utilizador ao lado do que existe hoje dá uma decisão numa palavra; propor por escrito não dava.
 - **Lição:** a regra `@media (pointer: coarse)` da V90 dá `display` às etiquetas com caixas de marcar; para as esconder no telemóvel é preciso um seletor com `#id`.
+
+## V95 (23 dez 2026) — Top 300 do mundo
+- Ver a secção «Top 300 do mundo (V95)» do CLAUDE.md. J16: 300 plantéis (1136-1182 pts); Haaland 100% (capitão de 93%), De Cuyper 87%, Groß 86%, Muharemović 84%, Calvert-Lewin 83%. O ficheiro fica em `history/` porque a Action já grava essa pasta (sem mexer no workflow).

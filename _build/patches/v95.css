@@ -1,0 +1,11 @@
+/* ===== V95: top 300 do mundo ===== */
+#t300-root > .card + .card { margin-top: 16px; }
+.t300-r { font-size: 18px; margin: 14px 0 6px; } .t300-2 .note { margin: 6px 0 0; } .t300-2 .note b { color: var(--ink); font-weight: 600; }
+.t300-c .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; } .t300-c .seg-btn { white-space: nowrap; }
+.t300-c .v94-pos { flex-wrap: wrap; }
+@media (max-width: 420px) { .t300-c .seg { display: flex; } .t300-c .seg-btn { flex: 1 1 auto; padding-left: 8px; padding-right: 8px; } }
+#t300-list { margin-top: 8px; }
+.t300-b { display: block; height: 6px; border-radius: 3px; background: var(--lilas); margin: 6px 0 4px; overflow: hidden; } .t300-b i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.t300-s { display: block; font-size: 12px; color: var(--muted); }
+.t300-v { flex: none; min-width: 58px; text-align: right; } .t300-v .v94-rv { display: block; } .t300-v small { font-size: 12px; color: var(--muted); } .t300-v small.up { color: var(--good); } .t300-v small.dn { color: var(--bad); }
+@media (min-width: 1000px) { .t300-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; } .t300-r { margin-top: 4px; } }

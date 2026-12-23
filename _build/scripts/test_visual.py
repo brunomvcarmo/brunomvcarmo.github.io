@@ -1,10 +1,12 @@
 """Testes do aspeto (V94): camisolas, Resumo (resposta, campo, três linhas, confirmar o capitão), Jogos por dia e hora com os teus
-jogadores, Pesquisa (filtros, ordem, comparar vários). Uso: python3 _build/scripts/test_visual.py → tem de dar ERRORS 0."""
+jogadores, Pesquisa (filtros, ordem, comparar vários) e Top 300 (V95). Uso: python3 _build/scripts/test_visual.py → tem de dar ERRORS 0."""
 import asyncio, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
+
+TOP = (ROOT / 'history' / 'top300.json').read_text(encoding='utf-8')
 
 DADOS = """m => { const bad = [], T = (s, e) => ((e || document).querySelector(s) || {textContent: ''}).textContent, g = GW_META.next, sq = squadOf(m).filter(Boolean);
   const K = Object.keys(TEAMS).map(t => shirtSvg(+t, 'mid')); if (K.some(x => /undefined|#999999/.test(x))) bad.push('clube sem camisola'); if (new Set(K).size < 17) bad.push('camisolas repetidas: ' + new Set(K).size);
@@ -24,7 +26,7 @@ DADOS = """m => { const bad = [], T = (s, e) => ((e || document).querySelector(s
 async def um(b, m, w):
     out = []; ctx = await b.new_context(viewport={'width': w, 'height': 850}, has_touch=w < 900, reduced_motion='reduce'); pg = await ctx.new_page()
     pg.on('pageerror', lambda e: out.append('JS: ' + str(e)[:160])); pg.on('console', lambda c: out.append('consola: ' + c.text[:160]) if c.type == 'error' and 'ERR_' not in c.text and 'Failed to load' not in c.text else None)
-    await pg.add_init_script("try{localStorage.setItem('fpl-tour-done','\"off\"');localStorage.setItem('fpl-mgr','%s')}catch(e){}" % m)
+    await pg.add_init_script("try{localStorage.setItem('fpl-tour-done','\"off\"');localStorage.setItem('fpl-mgr','%s')}catch(e){}" % m + ';window.__TOP300 = ' + TOP)
     await pg.goto((ROOT / 'index.html').as_uri()); await pg.wait_for_timeout(2000)
     out += await pg.evaluate(DADOS, m)
     txt = lambda s: pg.evaluate("s => (document.querySelector(s) || {textContent: ''}).textContent.trim()", s)
@@ -46,6 +48,17 @@ async def um(b, m, w):
     if r[0] != r[1] or not r[2] or r[3] != 'Filtros · 2': out.append(f'Pesquisa: filtros {r}')
     await pg.click('#v94-cmp'); await pg.check('#pl-body [data-sel] >> nth=0'); await pg.check('#pl-body [data-sel] >> nth=1'); await pg.click('#v94-cmp'); await pg.wait_for_timeout(300)
     if 'Comparador' not in await txt('#crumbs'): out.append('Comparar vários não abre o comparador')
+    # V95: top 300 — as percentagens batem com o ficheiro, os filtros e a ordem funcionam
+    await ve('mercado', 'top300')
+    out += await pg.evaluate("""m => { const bad = [], d = T300.d, R = () => [...document.querySelectorAll('#t300-list .v94-rb')], go = s => document.querySelector(s).click(); if (!d) return ['top 300 sem dados'];
+      const S = k => Object.values(d.el).reduce((a, e) => a + e[k], 0); if (S(0) !== 15 * d.n || S(1) !== 11 * d.n || S(2) !== d.n || (d.prev && S(3) !== 15 * d.nPrev)) bad.push('top 300: contagens erradas');
+      const fora = Object.keys(d.el).filter(i => !FULL_POOL_BY_ID[i]); if (fora.length > 3) bad.push('top 300: jogadores desconhecidos ' + fora);
+      if (document.querySelectorAll('#t300-root .dp-pitch .dp').length !== 11) bad.push('top 300: campo sem 11');
+      R().forEach(b => { const w = Math.round(d.el[b.dataset.pid][0] / d.n * 100) + '%'; if (b.querySelector('.v94-rv').textContent !== w) bad.push('top 300: ' + b.textContent.slice(0, 40)); });
+      go('[data-t3pos="def"]'); if (R().some(b => FULL_POOL_BY_ID[b.dataset.pid].cls !== 'def')) bad.push('top 300: posição');
+      go('[data-t3falta]'); const my = mineIds(); if (!R().length || R().some(b => my.has(+b.dataset.pid))) bad.push('top 300: os que não tenho');
+      go('[data-t3by="up"]'); const D = R().map(b => t300Of(+b.dataset.pid).dif); if (D.some((v, i) => v <= 0 || (i && D[i - 1] < v))) bad.push('top 300: ordem dos comprados');
+      if (/undefined|NaN|null/.test(document.getElementById('t300-root').textContent)) bad.push('top 300 com texto partido'); return bad; }""", m)
     await ctx.close(); return f'{m} {w}', out
 
 

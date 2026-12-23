@@ -297,5 +297,12 @@ def write_rivals(stamp, events, cur, last_finished, boot, raw):
           f'{sum(len(v["transfers"]) for v in out_e.values())} transferências, mercado da J{nxt}' + (f', {len(bad)} com contagem diferente' if bad else ''))
 
 
+
 if __name__ == '__main__':
     main()
+    if 'historico' not in sys.argv[1:]:   # V95: posse nos 300 melhores do mundo (se falhar fica a da última vez)
+        try:
+            import fpl_top
+            fpl_top.main()
+        except Exception as e:
+            print(f'aviso: sem o top 300 ({e})', file=sys.stderr)
