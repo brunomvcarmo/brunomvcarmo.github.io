@@ -1,12 +1,13 @@
 """Testes do aspeto (V94): camisolas, Resumo (resposta, campo, três linhas, confirmar o capitão), Jogos por dia e hora com os teus
 jogadores, Pesquisa (filtros, ordem, comparar vários) e Top 300 (V95). Uso: python3 _build/scripts/test_visual.py → tem de dar ERRORS 0."""
-import asyncio, sys
+import asyncio, json, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 
 TOP = (ROOT / 'history' / 'top300.json').read_text(encoding='utf-8')
+RIVAIS = json.loads((ROOT / 'rivals.json').read_text(encoding='utf-8'))
 
 DADOS = """m => { const bad = [], T = (s, e) => ((e || document).querySelector(s) || {textContent: ''}).textContent, g = GW_META.next, sq = squadOf(m).filter(Boolean);
   const K = Object.keys(TEAMS).map(t => shirtSvg(+t, 'mid')); if (K.some(x => /undefined|#999999/.test(x))) bad.push('clube sem camisola'); if (new Set(K).size < 17) bad.push('camisolas repetidas: ' + new Set(K).size);
@@ -59,6 +60,12 @@ async def um(b, m, w):
       go('[data-t3falta]'); const my = mineIds(); if (!R().length || R().some(b => my.has(+b.dataset.pid))) bad.push('top 300: os que não tenho');
       go('[data-t3by="up"]'); const D = R().map(b => t300Of(+b.dataset.pid).dif); if (D.some((v, i) => v <= 0 || (i && D[i - 1] < v))) bad.push('top 300: ordem dos comprados');
       if (/undefined|NaN|null/.test(document.getElementById('t300-root').textContent)) bad.push('top 300 com texto partido'); return bad; }""", m)
+    # V96: os três valores do plantel de cada gestor, com os preços de compra oficiais, contra o valor de equipa da FPL
+    out += await pg.evaluate("""R => { const bad = []; RIVF.data = R; Object.keys(LEAGUE_SQUADS).forEach(e => { const V = v96Vals(+e), h = R.entries[e].history.at(-1), n = LEAGUE_SQUADS[e].m;
+        if (!V.exact || V.items.length !== 15) bad.push('valores: ' + n + ' sem os 15 exatos'); if (Math.abs(V.now + V.bank - h[6] / 10) > 1.5) bad.push(`valores: ${n} £${(V.now + V.bank).toFixed(1)}M e a FPL diz £${h[6] / 10}M`);
+        V.items.forEach(x => { if (x.sell > x.now + .01 || (x.now > x.buy ? x.sell < x.buy - .01 : Math.abs(x.sell - x.now) > .01)) bad.push('valores: venda errada ' + x.p.name); });
+        v78Open(+e); const t = document.querySelector('#v78-ms .v96'); if (!t || t.querySelectorAll('tbody tr').length !== 15 || !t.textContent.includes(V.sell.toFixed(1)) || /undefined|NaN/.test(t.textContent)) bad.push('valores: folha de ' + n); });
+      return bad; }""", RIVAIS)
     await ctx.close(); return f'{m} {w}', out
 
 

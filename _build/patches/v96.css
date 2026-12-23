@@ -1,0 +1,9 @@
+/* ===== V96: os três valores do plantel na folha do gestor ===== */
+.v96 { margin: 0 0 14px; }
+.v96-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.v96-3 > div { background: var(--surface-2); border-radius: 10px; padding: 9px 10px; min-width: 0; }
+.v96-3 .l, .v96-3 .c { display: block; font-size: 12px; color: var(--muted); } .v96-3 b { display: block; font-size: 16px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.v96 summary { cursor: pointer; font-size: 14px; font-weight: 500; color: var(--accent); padding: 12px 2px; } .v96 details .note { margin: 0 0 8px; }
+.v96 table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; } .v96 th { font-size: 12px; font-weight: 500; color: var(--muted); }
+.v96 th, .v96 td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; } .v96 th:first-child, .v96 td:first-child { text-align: left; } .v96 td[data-pid] { cursor: pointer; font-weight: 500; }
+.v96 td.up { color: var(--good); } .v96 td.dn { color: var(--bad); }

@@ -647,3 +647,6 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 
 ## V95 (23 dez 2026) — Top 300 do mundo
 - Ver a secção «Top 300 do mundo (V95)» do CLAUDE.md. J16: 300 plantéis (1136-1182 pts); Haaland 100% (capitão de 93%), De Cuyper 87%, Groß 86%, Muharemović 84%, Calvert-Lewin 83%. O ficheiro fica em `history/` porque a Action já grava essa pasta (sem mexer no workflow).
+
+## V96 (23 dez 2026) — comprou por, custa hoje, vende por
+- Ver a secção «Os três valores do plantel (V96)» do CLAUDE.md. As transferências públicas trazem o preço pago (`element_in_cost`), por isso os 20 são exatos: plantel a preços de hoje + banco bate com o valor de equipa da FPL. A estimativa antiga dos orçamentos contava as compras do Free Hit.
