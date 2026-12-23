@@ -1,0 +1,53 @@
+/* ===== V97: melhorar o que já existe ===== */
+/* linha de jogador */
+.pc-list:has(> .v97) { gap: 0; }
+.pcard.v97 { container-type: normal; display: flex; align-items: center; gap: 12px; padding: 10px 4px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.pcard.v97:last-child { border-bottom: 0; } .pcard.v97:hover { background: var(--accent-wash); } .pcard.v97.is-out > svg { opacity: .55; }
+.pcard.v97 > svg { flex: none; width: 36px; height: 36px; }
+.v97-i { flex: 1; min-width: 0; } .v97-n { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-size: 15px; } .v97-n b { font-weight: 600; color: var(--ink); }
+.v97-i .v94-fx { margin-top: 5px; } .v97-t { font-size: 13px; line-height: 1.4; color: var(--muted); margin-top: 4px; } .v97-t b { color: var(--ink-2); font-weight: 600; }
+.v97-m { margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.45; } .v97-m summary { cursor: pointer; color: var(--accent); font-weight: 500; padding: 4px 0; } .v97-x { margin-top: 6px; }
+.v97-v { flex: none; min-width: 46px; text-align: right; } .v97-v b { display: block; font-family: Sora, Inter, sans-serif; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); } .v97-v small { font-size: 12px; color: var(--muted); }
+.v97-v.txt b { font-family: inherit; font-size: 14px; } .v97-v .up { color: var(--good); } .v97-v .dn { color: var(--bad); }
+.v97-h { font-size: 16px; margin: 18px 0 2px; }
+/* calendário das equipas */
+#v97-cal { display: grid; grid-template-columns: 72px repeat(var(--n, 6), minmax(0, 1fr)); gap: 3px; align-items: stretch; margin-top: 10px; }
+#v97-cal .h { font-size: 12px; color: var(--muted); text-align: center; } #v97-cal .n { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; white-space: nowrap; min-width: 0; } #v97-cal .n.me { color: var(--accent); font-weight: 600; }
+#v97-cal .n svg { width: 22px; height: 22px; flex: none; } #v97-cal .l { display: none; }
+#v97-cal i { font-style: normal; font-size: 12px; font-weight: 600; text-align: center; border-radius: 4px; padding: 7px 0; overflow: hidden; background: var(--surface-2); color: var(--muted); }
+#v97-cal .k1 { background: var(--fdr-1); color: var(--fdr-1-ink); } #v97-cal .k2 { background: var(--fdr-2); color: var(--fdr-2-ink); } #v97-cal .k3 { background: var(--fdr-3); color: var(--fdr-3-ink); } #v97-cal .k4 { background: var(--fdr-4); color: var(--fdr-4-ink); } #v97-cal .k5 { background: var(--fdr-5); color: var(--fdr-5-ink); }
+@media (min-width: 900px) { #v97-cal { grid-template-columns: 170px repeat(var(--n, 6), minmax(0, 1fr)); } #v97-cal .l { display: inline; } #v97-cal .s { display: none; } }
+/* partes num só botão (telemóvel) */
+.v97-sel { display: none; }
+@media (max-width: 960px) {
+  .v97-many .v72-seg { display: none !important; }
+  .v97-many .v97-sel { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); padding: 0 12px; }
+  .v97-sel span { font-size: 14px; color: var(--muted); white-space: nowrap; } .v97-sel select { flex: 1; min-width: 0; min-height: 44px; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); background: transparent; border: 0; } .v97-sel select option { color: var(--ink); background: var(--surface); }
+  .v97-sel:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; } .v97-sel select:focus { outline: none; }
+}
+table.squad { min-width: 0 !important; }
+#v97-eu table th, #v97-eu table td { padding-left: 5px; padding-right: 5px; }
+/* explicações num «?» */
+.v97-f { max-width: none !important; font-size: 0 !important; line-height: 0; cursor: pointer; display: inline-flex !important; align-items: center; gap: 6px; padding: 5px 0 !important; min-height: 0; background: none !important; border: 0 !important; margin-top: 0; }
+.v97-f > * { display: none !important; }
+.v97-f::before { content: '?'; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: 1px solid var(--line-strong); font-size: 12px; font-weight: 600; line-height: 1; color: var(--accent); }
+.v97-f { white-space: nowrap; margin-right: 14px; } .v97-f::before { flex: none; } .v97-f::after { content: attr(data-lab); font-size: 13px; line-height: 1.3; font-weight: 500; color: var(--accent); }
+/* no título: só o «?», ao lado (zona de toque maior do que o desenho) */
+h2:has(+ .card-sub.v97-f) { display: inline; } h2 + .card-sub.v97-f { margin: -10px 0 -4px -2px !important; padding: 10px 8px 10px 6px !important; vertical-align: middle; } h2 + .card-sub.v97-f::after { content: none; }
+/* tabelas inteiras no telemóvel */
+@media (max-width: 600px) {
+  .table-scroll > table:not(.rules) { min-width: 0 !important; }
+  .table-scroll > table.form:not(.cardify) td, .table-scroll > table.form:not(.cardify) th, .table-scroll > table.squad td, .table-scroll > table.squad th { padding-left: 5px; padding-right: 5px; overflow-wrap: break-word; }
+  #liga-budgets .hm { display: none; } #liga-budgets .tag { margin-left: 4px; } #liga-budgets td.num, #liga-budgets th.num { white-space: nowrap; }
+  #liga-captains thead { display: none; } #liga-captains tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); padding: 8px 0; } #liga-captains td { border: 0; padding: 2px 0 !important; } #liga-captains td.note { grid-column: 1 / -1; }
+  table.cmp thead tr, table.cmp tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--line); padding: 8px 0; }
+  table.cmp tr > :first-child { grid-column: 2; grid-row: 1; text-align: center; font-size: 13px; color: var(--muted); } table.cmp tr > :nth-child(2) { grid-column: 1; grid-row: 1; text-align: left; } table.cmp tr > :nth-child(3) { grid-column: 3; grid-row: 1; text-align: right; }
+  table.cmp td, table.cmp th { border: 0 !important; padding: 0 4px !important; min-width: 0; white-space: normal; background: none; }
+  table.av-xi td, table.av-xi th { padding-left: 4px; padding-right: 4px; } table.av-xi td:first-child { overflow-wrap: break-word; }
+  .hm-grid { grid-template-columns: 76px repeat(var(--k, 2), minmax(0, 1fr)) minmax(0, 1fr) !important; min-width: 0 !important; } .hm-grid .hd { font-size: 11px; overflow-wrap: break-word; } .hm-grid .hm-cell { padding-left: 0; padding-right: 0; min-width: 0; } .hm-grid .hm-cell span { font-size: 11px; }
+  .pos-group .player-club { display: none; } .pos-group .price, .pos-group .squad .note { white-space: nowrap; }
+  .hm-sum td { font-size: 11px !important; padding: 6px 0 !important; } .pcard.v97 .av58-strip { display: flex; flex-wrap: nowrap; } .pcard.v97 .av58-c { flex: 1; min-width: 0; padding-left: 0; padding-right: 0; text-align: center; font-size: 11px; }
+  .hm-tab { width: 100%; table-layout: fixed; border-spacing: 2px; } .hm-tab th:first-child { width: 88px; } .hm-tab th, .hm-tab td, .hm-tab td.hm { padding: 4px 1px; min-width: 0; } .hm-tab .hm-p .note { display: block; font-size: 11px; } .hm-tab .hm-p button { font-size: 13px; text-align: left; } .hm-o { font-size: 10px; display: block; white-space: nowrap; overflow: hidden; } .hm-tab .num { font-size: 13px; text-align: center; }
+}
+.budget-bar .seg { padding: 0; min-width: 48px; font-size: 11px; }
+#liga-budgets .bud-c { display: none; } @media (max-width: 600px) { #liga-budgets .bud-c { display: block; font-size: 12px; color: var(--muted); } }

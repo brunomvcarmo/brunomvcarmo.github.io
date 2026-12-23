@@ -2850,6 +2850,59 @@
 .v96 th, .v96 td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; } .v96 th:first-child, .v96 td:first-child { text-align: left; } .v96 td[data-pid] { cursor: pointer; font-weight: 500; }
 .v96 tfoot td { color: var(--muted); } .v96 tfoot .t td { color: var(--ink); font-weight: 600; border-bottom: 0; }
 .v96 td.up { color: var(--good); } .v96 td.dn { color: var(--bad); }
+/* ===== V97: melhorar o que já existe ===== */
+/* linha de jogador */
+.pc-list:has(> .v97) { gap: 0; }
+.pcard.v97 { container-type: normal; display: flex; align-items: center; gap: 12px; padding: 10px 4px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.pcard.v97:last-child { border-bottom: 0; } .pcard.v97:hover { background: var(--accent-wash); } .pcard.v97.is-out > svg { opacity: .55; }
+.pcard.v97 > svg { flex: none; width: 36px; height: 36px; }
+.v97-i { flex: 1; min-width: 0; } .v97-n { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-size: 15px; } .v97-n b { font-weight: 600; color: var(--ink); }
+.v97-i .v94-fx { margin-top: 5px; } .v97-t { font-size: 13px; line-height: 1.4; color: var(--muted); margin-top: 4px; } .v97-t b { color: var(--ink-2); font-weight: 600; }
+.v97-m { margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.45; } .v97-m summary { cursor: pointer; color: var(--accent); font-weight: 500; padding: 4px 0; } .v97-x { margin-top: 6px; }
+.v97-v { flex: none; min-width: 46px; text-align: right; } .v97-v b { display: block; font-family: Sora, Inter, sans-serif; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); } .v97-v small { font-size: 12px; color: var(--muted); }
+.v97-v.txt b { font-family: inherit; font-size: 14px; } .v97-v .up { color: var(--good); } .v97-v .dn { color: var(--bad); }
+.v97-h { font-size: 16px; margin: 18px 0 2px; }
+/* calendário das equipas */
+#v97-cal { display: grid; grid-template-columns: 72px repeat(var(--n, 6), minmax(0, 1fr)); gap: 3px; align-items: stretch; margin-top: 10px; }
+#v97-cal .h { font-size: 12px; color: var(--muted); text-align: center; } #v97-cal .n { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; white-space: nowrap; min-width: 0; } #v97-cal .n.me { color: var(--accent); font-weight: 600; }
+#v97-cal .n svg { width: 22px; height: 22px; flex: none; } #v97-cal .l { display: none; }
+#v97-cal i { font-style: normal; font-size: 12px; font-weight: 600; text-align: center; border-radius: 4px; padding: 7px 0; overflow: hidden; background: var(--surface-2); color: var(--muted); }
+#v97-cal .k1 { background: var(--fdr-1); color: var(--fdr-1-ink); } #v97-cal .k2 { background: var(--fdr-2); color: var(--fdr-2-ink); } #v97-cal .k3 { background: var(--fdr-3); color: var(--fdr-3-ink); } #v97-cal .k4 { background: var(--fdr-4); color: var(--fdr-4-ink); } #v97-cal .k5 { background: var(--fdr-5); color: var(--fdr-5-ink); }
+@media (min-width: 900px) { #v97-cal { grid-template-columns: 170px repeat(var(--n, 6), minmax(0, 1fr)); } #v97-cal .l { display: inline; } #v97-cal .s { display: none; } }
+/* partes num só botão (telemóvel) */
+.v97-sel { display: none; }
+@media (max-width: 960px) {
+  .v97-many .v72-seg { display: none !important; }
+  .v97-many .v97-sel { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); padding: 0 12px; }
+  .v97-sel span { font-size: 14px; color: var(--muted); white-space: nowrap; } .v97-sel select { flex: 1; min-width: 0; min-height: 44px; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); background: transparent; border: 0; } .v97-sel select option { color: var(--ink); background: var(--surface); }
+  .v97-sel:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; } .v97-sel select:focus { outline: none; }
+}
+table.squad { min-width: 0 !important; }
+#v97-eu table th, #v97-eu table td { padding-left: 5px; padding-right: 5px; }
+/* explicações num «?» */
+.v97-f { max-width: none !important; font-size: 0 !important; line-height: 0; cursor: pointer; display: inline-flex !important; align-items: center; gap: 6px; padding: 5px 0 !important; min-height: 0; background: none !important; border: 0 !important; margin-top: 0; }
+.v97-f > * { display: none !important; }
+.v97-f::before { content: '?'; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: 1px solid var(--line-strong); font-size: 12px; font-weight: 600; line-height: 1; color: var(--accent); }
+.v97-f { white-space: nowrap; margin-right: 14px; } .v97-f::before { flex: none; } .v97-f::after { content: attr(data-lab); font-size: 13px; line-height: 1.3; font-weight: 500; color: var(--accent); }
+/* no título: só o «?», ao lado (zona de toque maior do que o desenho) */
+h2:has(+ .card-sub.v97-f) { display: inline; } h2 + .card-sub.v97-f { margin: -10px 0 -4px -2px !important; padding: 10px 8px 10px 6px !important; vertical-align: middle; } h2 + .card-sub.v97-f::after { content: none; }
+/* tabelas inteiras no telemóvel */
+@media (max-width: 600px) {
+  .table-scroll > table:not(.rules) { min-width: 0 !important; }
+  .table-scroll > table.form:not(.cardify) td, .table-scroll > table.form:not(.cardify) th, .table-scroll > table.squad td, .table-scroll > table.squad th { padding-left: 5px; padding-right: 5px; overflow-wrap: break-word; }
+  #liga-budgets .hm { display: none; } #liga-budgets .tag { margin-left: 4px; } #liga-budgets td.num, #liga-budgets th.num { white-space: nowrap; }
+  #liga-captains thead { display: none; } #liga-captains tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); padding: 8px 0; } #liga-captains td { border: 0; padding: 2px 0 !important; } #liga-captains td.note { grid-column: 1 / -1; }
+  table.cmp thead tr, table.cmp tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--line); padding: 8px 0; }
+  table.cmp tr > :first-child { grid-column: 2; grid-row: 1; text-align: center; font-size: 13px; color: var(--muted); } table.cmp tr > :nth-child(2) { grid-column: 1; grid-row: 1; text-align: left; } table.cmp tr > :nth-child(3) { grid-column: 3; grid-row: 1; text-align: right; }
+  table.cmp td, table.cmp th { border: 0 !important; padding: 0 4px !important; min-width: 0; white-space: normal; background: none; }
+  table.av-xi td, table.av-xi th { padding-left: 4px; padding-right: 4px; } table.av-xi td:first-child { overflow-wrap: break-word; }
+  .hm-grid { grid-template-columns: 76px repeat(var(--k, 2), minmax(0, 1fr)) minmax(0, 1fr) !important; min-width: 0 !important; } .hm-grid .hd { font-size: 11px; overflow-wrap: break-word; } .hm-grid .hm-cell { padding-left: 0; padding-right: 0; min-width: 0; } .hm-grid .hm-cell span { font-size: 11px; }
+  .pos-group .player-club { display: none; } .pos-group .price, .pos-group .squad .note { white-space: nowrap; }
+  .hm-sum td { font-size: 11px !important; padding: 6px 0 !important; } .pcard.v97 .av58-strip { display: flex; flex-wrap: nowrap; } .pcard.v97 .av58-c { flex: 1; min-width: 0; padding-left: 0; padding-right: 0; text-align: center; font-size: 11px; }
+  .hm-tab { width: 100%; table-layout: fixed; border-spacing: 2px; } .hm-tab th:first-child { width: 88px; } .hm-tab th, .hm-tab td, .hm-tab td.hm { padding: 4px 1px; min-width: 0; } .hm-tab .hm-p .note { display: block; font-size: 11px; } .hm-tab .hm-p button { font-size: 13px; text-align: left; } .hm-o { font-size: 10px; display: block; white-space: nowrap; overflow: hidden; } .hm-tab .num { font-size: 13px; text-align: center; }
+}
+.budget-bar .seg { padding: 0; min-width: 48px; font-size: 11px; }
+#liga-budgets .bud-c { display: none; } @media (max-width: 600px) { #liga-budgets .bud-c { display: block; font-size: 12px; color: var(--muted); } }
 </style>
 </head>
 <body>
@@ -3451,7 +3504,7 @@
       </div>
       <div class="subview" data-sub="precos" hidden>
 
-        <div class="callout info"><div class="icon">i</div><div class="body"><p>Preços, posse e transferências de <span class="gw-date">13 out 2026</span>, de uma cópia pública da API oficial da FPL, validada contra a API jogador a jogador.</p></div></div>
+        <div class="callout info"><div class="icon">i</div><div class="body"><p>Preços, posse e transferências de <span class="gw-date">13 out 2026</span>, dos dados oficiais da FPL.</p></div></div>
         <section class="card">
           <h2>Vai subir ou descer?</h2>
           <div class="card-sub">A FPL muda preços pelo saldo de transferências (compras menos vendas), não pelos pontos. Passos de £0.1M, de madrugada no Reino Unido.</div>
@@ -3461,7 +3514,7 @@
           <div class="mgr-view" data-mgr="marco">
             <div id="price-body-marco"></div>
           </div>
-          <p class="note">"Transf. (J)" é o saldo de transferências da jornada entre todos os gestores da FPL. "Desde o início" é quanto o preço mudou desde o arranque da época. O sinal lê o saldo de transferências: muita procura costuma anteceder uma subida.</p>
+          <p class="note">O sinal compara as compras e as vendas da jornada entre todos os gestores da FPL com a posse do jogador: muita procura costuma dar uma subida, muitas vendas uma descida. «Deve» é um sinal forte, «pode» é um sinal mais fraco.</p>
         </section>
       
 <div class="sec-div">Alternativas</div>
@@ -3625,7 +3678,7 @@
               <div class="budget-bar" id="budget-bar"></div>
               <div class="budget-legend" id="budget-legend"></div>
               <div class="budget-line total"><span><b>Total da equipa</b></span><span class="value" id="current-squad-total">—</span></div>
-              <p class="prose" style="margin-top:12px">Três jogadores premium (Haaland, Palmer, Saka) levam £34.9M, mais de um terço do orçamento. Cabem porque quatro lugares baratos (Mitchell, Slater, van Ewijk e Dubravka, £17.0M juntos) seguram o resto.</p>
+              <p class="prose" style="margin-top:12px" id="v97-bud"></p>
             </section>
             <section class="card">
               <h2>Jogadores baratos que libertam orçamento</h2>
@@ -3636,7 +3689,7 @@
         </div>
         <div class="mgr-view" data-mgr="marco">
           <section class="card">
-            <h2>Orçamento do Marco</h2>
+            <h2 style="margin-bottom:12px">Orçamento do Marco</h2>
             <div class="hero-stats" id="marco-budget-stats"></div>
           </section>
         </div>
@@ -3701,8 +3754,8 @@
       <div class="subview" data-sub="lacunas" hidden>
 
         <section class="card">
-          <h2>Picks populares que o Bruno não tem</h2>
-          <div class="card-sub">Os jogadores mais comuns na liga fora do plantel do Brunorussia FC</div>
+          <h2>O que a liga tem e tu não</h2>
+          <div class="card-sub">Os mais usados pelos 20 gestores que não estão no teu plantel</div>
           <div id="liga-template-gaps"></div>
         </section>
       
@@ -3770,20 +3823,12 @@
           </div>
         </section>
       
-<div class="sec-div">Calendário J<span class="gw-n">8</span>-J<span class="gw-n5">13</span></div>
-
-        <section class="card">
-          <h2>Calendário das próximas 6 jornadas</h2>
-          <div class="card-sub">Ordenado do mais fácil para o mais difícil. Clubes com jogadores do Bruno ou do Marco destacados.</div>
-          <div class="table-scroll">
-            <table class="form">
-              <thead><tr id="fixture-swing-head"><th>Equipa</th><th>Média</th></tr></thead>
-              <tbody id="fixture-swing-body"></tbody>
-            </table>
-          </div>
-          <div class="fdr-legend" id="fdr-legend-2"></div>
+        <section class="card" id="v97-calc">
+          <h2>Quem tem o calendário mais fácil</h2>
+          <p class="note" style="margin:4px 0 0">Do mais fácil para o mais difícil. A roxo, clubes com jogadores teus. MAIÚSCULAS = em casa.</p>
+          <div id="v97-cal"></div>
+          <div class="fdr-legend" id="fdr-legend-2" style="margin-top:12px"></div>
         </section>
-      
 <div class="sec-div">Perfil do capitão</div>
 
         <section class="card">
@@ -4786,7 +4831,8 @@ const DISAGREE = {"gws":[17,18,19,20,21],"next":17,"gen":"2026-12-22T16:16:19Z",
   function v72Tab(v, s) { const T = (V64_TABS[v] || []).find(t => t[0] === s); return T && T[3] ? T : null; }
   function v72SegBar(v, s, seg) {
     const cur = V72.sel[v + '/' + s] || 0;
-    return `<div class="v72-segwrap"><div class="seg v72-seg" role="group" aria-label="Nesta página">${seg.map(([lab], i) => `<button type="button" class="seg-btn" data-v72="${v}/${s}" data-g="${i}" aria-pressed="${i === cur}">${lab}</button>`).join('')}</div></div>`;
+    const many = seg.length > 3 || seg.reduce((n, x) => n + x[0].length, 0) > 34;   // V97
+    return `<div class="v72-segwrap${many ? ' v97-many' : ''}">${many ? `<label class="v97-sel"><span>A ver</span><select data-v97="${v}/${s}">${seg.map(([lab], i) => `<option value="${i}"${i === cur ? ' selected' : ''}>${lab}</option>`).join('')}</select></label>` : ''}<div class="seg v72-seg" role="group" aria-label="Nesta página">${seg.map(([lab], i) => `<button type="button" class="seg-btn" data-v72="${v}/${s}" data-g="${i}" aria-pressed="${i === cur}">${lab}</button>`).join('')}</div></div>`;
   }
   function v72Select(v, s, g, quiet) {
     const T = v72Tab(v, s); if (!T) return;
@@ -4794,6 +4840,7 @@ const DISAGREE = {"gws":[17,18,19,20,21],"next":17,"gen":"2026-12-22T16:16:19Z",
     const keys = new Set(seg[g][1]), sv = document.querySelector(`.view[data-view="${v}"] > .subview[data-sub="${s}"]`); if (!sv) return;
     sv.querySelectorAll(':scope > [data-part]').forEach(pe => { const on = keys.has(pe.dataset.part), was = !pe.hidden; pe.hidden = !on; if (on && !was && !quiet) v64PartOpened(pe.dataset.part); });
     sv.querySelectorAll('[data-v72]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.g === g)));
+    sv.querySelectorAll('[data-v97]').forEach(x => { x.value = String(g); });
     if (!quiet) { sv.querySelectorAll(':scope > [data-part]').forEach(pe => { if (!pe.hidden) v64PartOpened(pe.dataset.part); }); v72Crumb(v, s); }
   }
   function v72Pick(R, quiet) {
@@ -5194,8 +5241,8 @@ const DISAGREE = {"gws":[17,18,19,20,21],"next":17,"gen":"2026-12-22T16:16:19Z",
     return Lu.ps.map(p => ({name: p.name, pct: v52Pct(p.id), note: `${p.name === Lu.cap ? 'capitão' : p.name === Lu.vice ? 'vice' : Lu.xi.has(p.id) ? 'titular' : 'banco'} · ≈${v52Ep(p).toFixed(1)} pts esp.`}))
       .sort((a, b) => b.pct - a.pct);
   }
-  function v52Gaps() {
-    const mine = new Set(SQUAD_STATE.bruno.players.map(x => x.id)), ids = new Set(v52Entries().flatMap(e => [...LEAGUE_SQUADS[e].s, ...LEAGUE_SQUADS[e].b]));
+  function v52Gaps(mgr) {
+    const mine = new Set(SQUAD_STATE[mgr || 'bruno'].players.map(x => x.id)), ids = new Set(v52Entries().flatMap(e => [...LEAGUE_SQUADS[e].s, ...LEAGUE_SQUADS[e].b]));
     return [...ids].filter(id => !mine.has(id) && FULL_POOL_BY_ID[id]).map(id => FULL_POOL_BY_ID[id]).map(p => ({p, pct: v52Pct(p.id)})).filter(x => x.pct >= 25)
       .sort((a, b) => b.pct - a.pct).slice(0, 10).map(({p, pct}) => ({name: p.name, club: TEAMS[p.team], pos: {gk: 'GR', def: 'DEF', mid: 'MED', fwd: 'AV'}[p.cls], price: p.price, pct,
         note: `≈${v52Ep(p).toFixed(1)} pts esp. na J${GW_META.next}; ${(p.epH || []).reduce((s, v) => s + v, 0).toFixed(1)} nas próximas 5.`}));
@@ -7003,24 +7050,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
         </table>
       </div>
     `;
-    document.getElementById('liga-template-gaps').innerHTML = `
-      <div class="table-scroll">
-        <table class="form">
-          <thead><tr><th>Jogador</th><th>Clube</th><th>Preço</th><th>% da liga</th><th>Nota</th></tr></thead>
-          <tbody>
-            ${TEMPLATE_GAPS.map(p => `
-              <tr>
-                <td><b>${p.name}</b></td>
-                <td class="player-club">${p.club}</td>
-                <td class="price">£${p.price.toFixed(1)}M</td>
-                <td class="mono">${p.pct}%</td>
-                <td class="note">${p.note}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-    `;
+    // V97: #liga-template-gaps é o v97Gaps (para o gestor escolhido)
     document.getElementById('liga-captains').innerHTML = `
       <div class="table-scroll">
         <table class="form">
@@ -7028,7 +7058,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
           <tbody>
             ${CAPTAIN_DIST.map(c => `
               <tr>
-                <td><b>${c.name}</b></td>
+                <td><b>${shortName(c.name)}</b></td>
                 <td class="mono">${c.count}/20 (${(c.count/20*100).toFixed(0)}%)</td>
                 <td class="note">${c.note}</td>
               </tr>
@@ -7119,18 +7149,18 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     const ex = meR.bud && meR.bud.stuck.find(x => x.lost > 0);
     document.getElementById('liga-budgets').innerHTML = `
       <div class="table-scroll">
-        <table class="form">
-          <thead><tr><th>Gestor</th><th class="num">Valor de mercado</th><th class="num">Orçamento real</th><th class="num">Lucro preso</th><th class="num">No banco</th><th>Chips usados</th><th>Chips disponíveis (1.ª metade)</th></tr></thead>
+        <table class="form no-cards">
+          <thead><tr><th>Gestor</th><th class="num">Custa hoje</th><th class="num">Vende por</th><th class="num hm">Lucro preso</th><th class="num">Banco</th><th class="hm">Chips usados</th><th class="hm">Chips disponíveis (1.ª metade)</th></tr></thead>
           <tbody>
             ${rows.map(r => `
               <tr${r.mine ? ' style="background:var(--accent-wash)"' : ''}>
-                <td>${r.manager}${r.mine ? ' <span class="tag mine">tu</span>' : ''}</td>
+                <td>${r.manager}${r.mine ? ' <span class="tag mine">tu</span>' : ''}<span class="bud-c">${r.available.length ? 'por usar: ' + r.available.join(', ') : 'chips todas usadas'}</span></td>
                 <td class="mono num">£${r.bud ? r.bud.market.toFixed(1) : r.value.toFixed(1)}M</td>
                 <td class="mono num"><b>${r.bud ? (r.bud.exact ? '' : '≈') + '£' + r.bud.real.toFixed(1) + 'M' : '—'}</b></td>
-                <td class="mono num">${r.bud ? (r.bud.market - r.bud.real > 0.05 ? '£' + (r.bud.market - r.bud.real).toFixed(1) + 'M' : '—') : '—'}</td>
+                <td class="mono num hm">${r.bud ? (r.bud.market - r.bud.real > 0.05 ? '£' + (r.bud.market - r.bud.real).toFixed(1) + 'M' : '—') : '—'}</td>
                 <td class="mono num">£${r.bank.toFixed(1)}M</td>
-                <td class="note">${r.used.length ? r.used.join(', ') : '—'}</td>
-                <td class="note">${r.available.join(', ')}</td>
+                <td class="note hm">${r.used.length ? r.used.join(', ') : '—'}</td>
+                <td class="note hm">${r.available.join(', ')}</td>
               </tr>
             `).join('')}
           </tbody>
@@ -7139,8 +7169,8 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       <div class="bud-explain">
         <b>O que quer dizer cada valor</b>
         <ul>
-          <li><b>Valor de mercado</b> — os 15 jogadores aos preços de hoje mais o banco. É o "valor da equipa" que a FPL mostra, mas <b>não é</b> o que o gestor pode gastar.</li>
-          <li><b>Orçamento real</b> — o que teria para gastar se vendesse os 15 hoje: o preço de venda de cada um mais o banco. Ao vender, a FPL só devolve <b>metade de cada subida</b> (arredondada para baixo a £0,1M); se o jogador desceu, devolve o preço atual.${ex ? ` Exemplo: o teu ${shortName(ex.p.name)} foi comprado a £${ex.buy.toFixed(1)}M e vale hoje £${ex.p.price.toFixed(1)}M, mas se o venderes recebes £${ex.sell.toFixed(1)}M.` : ''}</li>
+          <li><b>Custa hoje</b> (valor de mercado) — os 15 jogadores aos preços de hoje mais o banco. É o "valor da equipa" que a FPL mostra, mas <b>não é</b> o que o gestor pode gastar.</li>
+          <li><b>Vende por</b> (orçamento real) — o que teria para gastar se vendesse os 15 hoje: o preço de venda de cada um mais o banco. Ao vender, a FPL só devolve <b>metade de cada subida</b> (arredondada para baixo a £0,1M); se o jogador desceu, devolve o preço atual.${ex ? ` Exemplo: o teu ${shortName(ex.p.name)} foi comprado a £${ex.buy.toFixed(1)}M e vale hoje £${ex.p.price.toFixed(1)}M, mas se o venderes recebes £${ex.sell.toFixed(1)}M.` : ''}</li>
           <li><b>Lucro preso</b> — a diferença entre os dois: dinheiro que aparece no valor da equipa mas não se pode usar.</li>
         </ul>
         <span class="note">${rows.every(r => r.bud && r.bud.exact) ? 'O orçamento real é exato para os 20: usa o preço a que cada um comprou cada jogador (dados oficiais da FPL).' : 'Para ti e para o Marco o orçamento real é exato. Onde aparece ≈ é uma estimativa: faltam os preços de compra.'} Na Classificação, toca num gestor para ver por quanto comprou, quanto custa hoje e por quanto vende cada jogador.</span>
@@ -7368,18 +7398,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
   FIXTURE_SWING.sort((a, b) => a.avg - b.avg);
   const RELEVANT_CLUBS = new Set([1,2,4,5,6,7,8,11,14,15,16,17,18,19]); // clubes com jogadores do Bruno ou do Marco
 
-  function renderFixtureSwing() {
-    // 24 nov: cabeçalho com as jornadas que a tabela mostra (era escrito à mão, J7-J12) e clubes dos dois plantéis atuais
-    const hd = document.getElementById('fixture-swing-head'); if (hd) hd.innerHTML = `<th>Equipa</th>${Object.keys(FIX_AHEAD).map(Number).sort((a, b) => a - b).map(g => `<th>J${g}</th>`).join('')}<th>Média</th>`;
-    let RC = RELEVANT_CLUBS; try { RC = new Set([...squadOf('bruno'), ...squadOf('marco')].filter(Boolean).map(p => p.team)); } catch (e) {}
-    document.getElementById('fixture-swing-body').innerHTML = FIXTURE_SWING.map(t => `
-      <tr${RC.has(t.id) ? ' style="background:var(--accent-wash)"' : ''}>
-        <td>${TEAMS[t.id]}${RC.has(t.id) ? ' <span class="tag mine">teu/Marco</span>' : ''}</td>
-        ${t.seq.map((d, i) => `<td>${pill(d, t.exact ? t.exact[i] : null)}</td>`).join('')}
-        <td class="mono">${t.avg.toFixed(1)}</td>
-      </tr>
-    `).join('');
-  }
+  function renderFixtureSwing() {}   // V97: v97Cal
   renderFixtureSwing();
 
   // V93: as leituras do capitão estão em _build/research/notas_jornada.json («risco»)
@@ -7433,7 +7452,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
   const BUDGET_TIERS = [
     {key:'premium', label:'Premium', sub:'≥ £8.0M', min:8.0, max:Infinity, color:'var(--pos-gk)'},
     {key:'mid',     label:'Meio-termo', sub:'£5.0M – £7.9M', min:5.0, max:7.99, color:'var(--pos-def)'},
-    {key:'budget',  label:'Budget', sub:'≤ £4.9M', min:0, max:4.99, color:'var(--pos-mid)'},
+    {key:'budget',  label:'Baratos', sub:'≤ £4.9M', min:0, max:4.99, color:'var(--pos-mid)'},
   ];
   const totalPrice = SQUAD_TOTAL;
   BUDGET_TIERS.forEach(t => {
@@ -7649,7 +7668,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
         <div class="pos-group">
           <div class="pos-head"><span class="pos-badge ${cls}">${labels[cls]}</span></div>
           ${playerCards(ps, p => { const h = list.find(x => x.name === p.name), pts = h.recentGwPoints.slice(-3);
-            return {mine: MINE_NAMES.has(p.name), note: h.note || '', extra: `<b>${sumRecent(h.recentGwPoints, 3)}</b> pts<br><span class="note">J${lastGw - 2}-J${lastGw}: ${pts.join('+')}</span>`}; })}
+            return {big: [sumRecent(h.recentGwPoints, 3), 'pts'], note: `${pts.join(' + ')} nas J${lastGw - 2}-J${lastGw}`}; })}
         </div>`;
     }).join('');
   }
@@ -7673,12 +7692,11 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     if (!PC_READY) return;   // V43: cartões de jogador
     const el = document.getElementById(elId); if (!el) return;
     const ps = names.map(n => FULL_POOL_BY_NAME[n]).filter(Boolean);
-    el.innerHTML = playerCards(ps, fp => {
-      const {sig, label} = priceSignalFor(fp), net = fp.tin - fp.tout;
-      const proj = fp.ccs ? `${fp.ccs > 0 ? '+' : '−'}£${(Math.abs(fp.ccs) / 10).toFixed(1)}M` : '—';
-      return {mine: false, note: `${label} · ${fp.tin.toLocaleString('pt-PT')} entradas, ${fp.tout.toLocaleString('pt-PT')} saídas nesta jornada · posse ${fp.own.toFixed(1)}% · desde o início ${proj}`,
-              extra: `<span class="status-chip ${sig}">${SIGNAL_LABEL[sig]}</span><br><span class="note">saldo ${(net >= 0 ? '+' : '') + net.toLocaleString('pt-PT')}</span>`};
-    });
+    const X = ps.map(p => ({p, x: pricePressure(p)})).sort((a, b) => Math.abs(b.x.per1) - Math.abs(a.x.per1));
+    const sec = (t, f) => { const L = X.filter(f); return L.length ? `<h3 class="v97-h">${t}</h3>` + playerCards(L.map(o => o.p), (p, i) => { const x = L[i].x, st = Math.abs(x.lvl) === 2 ? 'deve' : 'pode';
+      return {mine: false, fx: false, big: x.lvl > 0 ? [`<span class="up">▲ ${st} subir</span>`, '', 'txt'] : x.lvl < 0 ? [`<span class="dn">▼ ${st} descer</span>`, '', 'txt'] : ['<small>estável</small>', '', 'txt'],
+        note: p.cch ? `já ${p.cch > 0 ? 'subiu' : 'desceu'} £${Math.abs(p.cch / 10).toFixed(1)}M nesta jornada` : '', more: `${p.tin.toLocaleString('pt-PT')} compras e ${p.tout.toLocaleString('pt-PT')} vendas nesta jornada. Posse na FPL: ${p.own.toFixed(1)}%. Desde o início da época: ${p.ccs ? `${p.ccs > 0 ? '+' : '−'}£${(Math.abs(p.ccs) / 10).toFixed(1)}M` : 'igual'}.`}; }) : ''; };
+    el.innerHTML = sec('Podem descer', o => o.x.lvl < 0) + sec('Podem subir', o => o.x.lvl > 0) + sec('Estáveis', o => !o.x.lvl);
   }
   renderPriceSignals('price-body', ALL_PLAYERS.map(p => p.name));
 
@@ -9329,9 +9347,9 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
           ${cmpRow('No banco', A.bank, B.bank, v => '£' + v.toFixed(1) + 'M', null)}
           ${cmpRow('Chips usados', chips(A), chips(B), null, null)}
           ${cmpRow('Chips por usar (1.ª metade)', left(A), left(B), null, null)}
-          ${cmpRow(`Capitão na J${GW_META.squadsGw || GW_META.last}`, A.c, B.c, null, null)}
+          ${cmpRow(`Capitão na J${GW_META.squadsGw || GW_META.last}`, shortName(A.c), shortName(B.c), null, null)}
           ${cmpRow(`Pts esperados J${HZ[0]} (melhor onze)`, +pa.g1.total.toFixed(1), +pb.g1.total.toFixed(1), f1, true)}
-          ${cmpRow(`Capitão sugerido J${HZ[0]}`, pa.g1.cap.name, pb.g1.cap.name, null, null)}
+          ${cmpRow(`Capitão sugerido J${HZ[0]}`, shortName(pa.g1.cap.name), shortName(pb.g1.cap.name), null, null)}
           ${cmpRow(`Pts esperados J${HZ[0]}-J${HZ[HZ.length - 1]}`, +pa.g5.toFixed(1), +pb.g5.toFixed(1), f1, true)}
           ${cmpRow(`Dificuldade média J${HZ[0]}-J${HZ[HZ.length - 1]}`, +pa.diff.toFixed(2), +pb.diff.toFixed(2), v => v.toFixed(1), false)}
         </tbody></table></div>
@@ -9789,7 +9807,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     const cellColor = p => { const k = p >= 0.6 ? 1 : p >= 0.53 ? 2 : p >= 0.47 ? 3 : p >= 0.4 ? 4 : 5; return `background:var(--fdr-${k});color:var(--fdr-${k}-ink)`; };
     grid.innerHTML = `
       <div class="card-head"><div><h2>E se ele escolher outro capitão?</h2><div class="card-sub">Probabilidade de ganhares para cada par de capitães. A moldura marca a sugestão.</div></div></div>
-      <div class="table-scroll"><div class="hm-grid" style="grid-template-columns:minmax(110px,1.2fr) repeat(${oppCaps.length}, minmax(86px,1fr)) minmax(70px,.8fr);min-width:${200 + oppCaps.length * 95}px">
+      <div class="table-scroll"><div class="hm-grid" style="--k:${oppCaps.length};grid-template-columns:minmax(110px,1.2fr) repeat(${oppCaps.length}, minmax(86px,1fr)) minmax(70px,.8fr);min-width:${200 + oppCaps.length * 95}px">
         <div class="hd" style="text-align:left">O teu capitão ↓ · dele →</div>
         ${oppCaps.map(c => `<div class="hd">${shortName(c.p.name)}<br><span style="font-weight:400">${c.why} · ${Math.round(c.w * 100)}%</span></div>`).join('')}
         <div class="hd">Média</div>
@@ -10163,14 +10181,12 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     const fx = `<div class="pc-fx">${HZ.map((_, k) => pcFixCell(p, k, full)).join('')}</div>`;
     const label = `${p.name}, ${TEAMS[p.team]}, ${POS_SHORT[p.cls]}, £${p.price.toFixed(1)}M, ${f1(ep)} pontos esperados na J${HZ[gi]}${o.cap ? ', capitão' : o.vice ? ', vice-capitão' : ''}${PC_STATUS[p.status] ? ', ' + PC_STATUS[p.status][1] : ''}`;
     const cls = `pcard${full ? ' full' : ''}${o.mine ? ' is-mine' : ''}${out ? ' is-out' : ''}`;
-    if (!full) {
-      return `<article class="${cls}" data-pid="${p.id}" tabindex="0" role="button" aria-label="${label}"><div class="pc-in${o.extra ? ' has-extra' : ''}">
-        <div class="pc-shirt">${shirtSvg(p.team, p.cls)}</div>
-        <div class="pc-id"><div class="pc-name"><span class="pc-nm">${shortName(p.name)}</span>${tags}</div><div class="pc-meta">${meta}</div>${o.note ? `<div class="pc-note">${o.note}</div>` : ''}${o.acts === false ? '' : pcActs(p, o.mine)}</div>
-        ${fx}
-        <div class="pc-form"><span class="lbl">Forma</span>${sparkline(pts, {w: 60, h: 20})}</div>
-        ${epBlock}${o.extra ? `<div class="pc-extra">${o.extra}</div>` : ''}
-      </div></article>`;
+    if (!full) {   // V97: a mesma linha da Pesquisa. big = [valor, rótulo, classe]; fx: false esconde os jogos; more = texto que abre em «Porquê»
+      const pr = pricePressure(p), plain = String(o.note || '').replace(/<[^>]+>/g, ''), long = plain.length > 90, more = o.more || (long ? o.note : ''), big = o.big || [f1(ep), `pts J${HZ[gi]}`];
+      const fxs = o.fx === false ? '' : `<span class="v94-fx">${HZ.map(g => { const x = fxLabel(p, g); return `<span class="k${x.d}" title="J${g}: ${x.txt}">${x.txt === 'sem jogo' ? '—' : x.txt.split(' + ').map(t => t.slice(0, 3)).join('+')}</span>`; }).join('')}</span>`;
+      return `<article class="${cls} v97" data-pid="${p.id}" tabindex="0" role="button" aria-label="${label}">${shirtSvg(p.team, p.cls)}<div class="v97-i"><div class="v97-n"><b class="pc-nm">${shortName(p.name)}</b>${tags.replace('>no plantel<', '>teu<')}<span class="v94-rp">£${p.price.toFixed(1)}M${pr.lvl ? `<i class="v94-pr ${pr.lvl > 0 ? 'up' : 'dn'}">${pr.lvl > 0 ? '▲' : '▼'}</i>` : ''}</span></div>
+        ${fxs}${o.note && !long ? `<div class="v97-t">${o.note}</div>` : ''}${o.extra ? `<div class="v97-x">${o.extra}</div>` : ''}${more ? `<details class="v97-m"><summary>Porquê</summary>${more}</details>` : ''}</div>
+        <div class="v97-v ${big[2] || ''}"><b>${big[0]}</b>${big[1] ? `<small>${big[1]}</small>` : ''}</div></article>`;
     }
     const [lo, hi] = range80(p, gi), sum = HZ.reduce((s, _, k) => s + epAt(p, k), 0);
     const first = GW_META.last - pts.length + 1;
@@ -10358,12 +10374,13 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       return nt && nt.need <= (AV58L.who === 'all' ? 1 : 2) && (AV58L.who !== 'all' || rel(p));
     }).sort((a, b) => ((b.status === 's' || (av58(b) || {}).pend) ? 1 : 0) - ((a.status === 's' || (av58(a) || {}).pend) ? 1 : 0)
       || (av58Next(a) || {need: 9}).need - (av58Next(b) || {need: 9}).need || score(b) - score(a));
-    const lim = AV58L.more ? 400 : 24;
-    const injCard = p => ({note: `${av58RetTxt(p)}${(av58(p) || {}).inj ? ` · ${(AVAIL_PRED.tpt || {})[av58(p).inj.ty] || ''}` : ''}${(av58(p) || {}).web ? ' · com notícias da semana' : ''}${mine.has(p.id) && av58Verdict(p, curMgr()) ? ` · <b>${av58Verdict(p, curMgr()).txt}</b>` : ''}`, extra: av58Strip(p)});
+    const lim = AV58L.more ? 400 : 10;
+    const injCard = p => { const a = av58(p) || {}, v = mine.has(p.id) && av58Verdict(p, curMgr()), m = [a.inj ? (AVAIL_PRED.tpt || {})[a.inj.ty] : '', a.web ? 'com notícias da semana' : ''].filter(Boolean).join(' · ');
+      return {fx: false, note: `${av58RetTxt(p)}${m ? ' · ' + m : ''}`, more: v ? v.txt : '', extra: av58Strip(p)}; };
     const disCard = p => {
       const r = av58(p) || {};
       const head = p.status === 's' ? av58RetTxt(p) : r.pend ? av58RetTxt(p) : av58YcTxt(p, false);
-      return {note: `${head}${p.status !== 's' && !r.pend && av58RiskTxt(p) ? ' · ' + av58RiskTxt(p) : ''}`, extra: p.status === 's' || r.pend ? av58Strip(p) : av58Strip(p, 'ban')};
+      return {fx: false, note: `${head}${p.status !== 's' && !r.pend && av58RiskTxt(p) ? ' · ' + av58RiskTxt(p) : ''}`, extra: p.status === 's' || r.pend ? av58Strip(p) : av58Strip(p, 'ban')};
     };
     const sec = (title, sub, list, f) => `<section class="card"><div class="card-head"><div><h2>${title} <span class="note">(${list.length})</span></h2><div class="card-sub">${sub}</div></div></div>${list.length ? playerCards(list.slice(0, lim), f) : '<p class="note">Ninguém nesta lista.</p>'}</section>`;
     const S = av58Show();
@@ -10499,7 +10516,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     const more = L.filter(d => d.gap > 0).sort((a, b) => b.gap - a.gap), less = L.filter(d => d.gap < 0).sort((a, b) => a.gap - b.gap);
     const lim = DIS59.more ? 60 : 12, gi = s0;
     const lbl = DIS59.span === 'one' ? `J${HZ[s0]}` : `J${HZ[s0]}-J${HZ[HZ.length - 1]}`;
-    const card = d => ({gi, note: dis59Note(d), tags: dis59Tags(d)});
+    const card = d => ({gi, fx: false, big: [d59(d.mine), `sites ${d59(d.cons)}`], more: dis59Note(d), tags: dis59Tags(d)});   // V97
     const sec = (title, sub, list) => `<section class="card"><div class="card-head"><div><h2>${title} <span class="note">(${list.length})</span></h2><div class="card-sub">${sub}</div></div></div>${list.length ? playerCards(list.slice(0, lim).map(d => d.p), (p, i) => card(list[i])) : '<p class="note">Ninguém nesta lista.</p>'}</section>`;
     const offs = (DISAGREE.off || []).map((o, k) => [HZ[k], o]).filter(([, o]) => o && Math.abs(o) >= 0.25);
     const head = document.getElementById('dis59-head');
@@ -10521,7 +10538,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     el.hidden = false;
     const H = DISAGREE.hist || {}, A = H.all || [0, 0], mais = (H.dir || {}).mais;
     el.innerHTML = `<div class="card-head"><div><h2>Super diferenciais da J${HZ[s0]}</h2><div class="card-sub">A app gosta muito mais do que a FPL e os sites, e quase nenhum rival os tem</div></div></div>
-      ${playerCards(L.map(d => d.p), (p, i) => ({gi: s0, note: dis59Note(L[i]), tags: dis59Tags(L[i])}))}
+      ${playerCards(L.map(d => d.p), (p, i) => ({gi: s0, fx: false, big: [d59(L[i].mine), `sites ${d59(L[i].cons)}`], more: dis59Note(L[i]), tags: dis59Tags(L[i])}))}
       <p class="note">${A[0] ? `Até agora, nas discordâncias medidas, a parte só da app ficou mais perto dos pontos reais em ${d59pct(A[1], A[0])} dos casos${mais && mais[0] ? ` (quando a app gosta mais: ${d59pct(mais[1], mais[0])})` : ''}. ` : ''}<button type="button" class="linklike" data-dis59go>Ver onde a app discorda</button></p>`;
     const b = el.querySelector('[data-dis59go]'); if (b) b.addEventListener('click', () => showView('mercado', 'discorda'));
   }
@@ -11322,7 +11339,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     const kpi = (label, value, hint) => `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="hint">${hint}</div></div>`;
     const lead = ot ? t.net - ot.net : 0;
     const row = (p, off) => `<tr class="${off ? 'off' : ''}">
-        <td><span class="pos-badge ${p.cls}">${AV_CLS_PT[p.cls]}</span> <span class="player-name" data-pid="${p.id}">${p.name}</span>${p === t.active ? `<span class="tag cap">${t.capMult === 3 ? 'TC' : 'C'}</span>` : p.c ? '<span class="tag bench">C</span>' : p.v ? '<span class="tag vc">V</span>' : ''}${p.inFor ? `<span class="note"> · entra por ${p.inFor.name}</span>` : ''}${p.outFor ? '<span class="note"> · não jogou, saiu</span>' : ''}</td>
+        <td><span class="pos-badge ${p.cls}">${AV_CLS_PT[p.cls]}</span> <span class="player-name" data-pid="${p.id}">${shortName(p.name)}</span>${p === t.active ? `<span class="tag cap">${t.capMult === 3 ? 'TC' : 'C'}</span>` : p.c ? '<span class="tag bench">C</span>' : p.v ? '<span class="tag vc">V</span>' : ''}${p.inFor ? `<span class="note"> · entra por ${p.inFor.name}</span>` : ''}${p.outFor ? '<span class="note"> · não jogou, saiu</span>' : ''}</td>
         <td>${avPlayerFx(p)}</td><td class="num hm">${p.min}'</td>
         <td class="num"><span class="av-pts">${off ? p.pts + p.bp : (p.pts + p.bp) * p.x}</span>${p.bp ? `<span class="av-bp">+${p.bp}b</span>` : ''}</td></tr>`;
     const owners = id => L.filter(r => r.t.count.some(p => p.id === id)).length;
@@ -11351,7 +11368,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       <section class="card">
         <div class="card-head"><div><h2>Os melhores da jornada</h2><div class="card-sub">Quantos dos ${L.length} gestores os têm a contar (titular ou substituto que entrou).</div></div></div>
         <table class="av-xi no-cards"><thead><tr><th>Jogador</th><th>Jogo</th><th class="num hm">Na liga</th><th class="num">Pts</th></tr></thead>
-          <tbody>${(AV.d.top || []).map(avEl).sort((a, b) => (b.pts + b.bp) - (a.pts + a.bp)).slice(0, 8).map(({id}) => { const p = avEl(id), mine = t.count.some(q => q.id === id); return `<tr><td><span class="pos-badge ${p.cls}">${AV_CLS_PT[p.cls]}</span> <span class="player-name" data-pid="${p.id}">${p.name}</span>${mine ? ' <span class="tag mine">tens</span>' : ''}</td><td>${avPlayerFx(p)}</td><td class="num hm">${owners(id)}/${L.length}</td><td class="num"><span class="av-pts">${p.pts + p.bp}</span>${p.bp ? `<span class="av-bp">+${p.bp}b</span>` : ''}</td></tr>`; }).join('')}</tbody></table>
+          <tbody>${(AV.d.top || []).map(avEl).sort((a, b) => (b.pts + b.bp) - (a.pts + a.bp)).slice(0, 8).map(({id}) => { const p = avEl(id), mine = t.count.some(q => q.id === id); return `<tr><td><span class="pos-badge ${p.cls}">${AV_CLS_PT[p.cls]}</span> <span class="player-name" data-pid="${p.id}">${shortName(p.name)}</span>${mine ? ' <span class="tag mine">tens</span>' : ''}</td><td>${avPlayerFx(p)}</td><td class="num hm">${owners(id)}/${L.length}</td><td class="num"><span class="av-pts">${p.pts + p.bp}</span>${p.bp ? `<span class="av-bp">+${p.bp}b</span>` : ''}</td></tr>`; }).join('')}</tbody></table>
       </section>`;
   }
   function renderAvH2h(el) {
@@ -12245,7 +12262,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       <h3 style="margin-top:16px">O teu plantel, jornada a jornada</h3>
       ${squadRows ? `<div class="table-scroll"><table class="form"><thead><tr><th>Jornada</th><th class="num">Sem jogo (esperado)</th><th class="num">Com dois jogos</th><th>Quem</th></tr></thead><tbody>${squadRows}</tbody></table></div>`
         : '<p class="prose">Nenhum jogador do plantel tem uma probabilidade relevante de branca ou dupla.</p>'}
-      <p class="note">Atualizado com os dados das taças a ${D.updated} (sorteios, quem continua em prova). Fontes: calendário oficial da FPL, datas das rondas da FA Cup, Taça da Liga e UEFA (research/cups.json). Os números mexem com cada sorteio e resultado.</p>`;
+      <p class="note">Atualizado com os dados das taças a ${D.updated} (sorteios, quem continua em prova). Fontes: calendário oficial da FPL, datas das rondas da FA Cup, Taça da Liga e UEFA. Os números mexem com cada sorteio e resultado.</p>`;
     renderDgwPlan();
     const sum = document.getElementById('dgw-jogos-sum');
     if (sum) {
@@ -12362,7 +12379,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     } catch (e) { console.error(e); }
   }
   v53Texts();
-  var APP_VERSION = 'V96';
+  var APP_VERSION = 'V97';
   var TUT = {list: [], i: 0, mode: 'full', active: false, miss: []};
   const tutN = v => +(String(v || '').replace(/\D/g, '')) || 0;
   const tutSleep = ms => new Promise(r => setTimeout(r, ms));
@@ -12392,6 +12409,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     ]},
     {id: 'semana', t: 'Esta jornada', steps: [
       {id: 'simples72', ix: 'semana/resumo', since: 'V72', sel: '#ask-row', t: 'Mais simples', d: () => 'A app ficou mais arrumada: menos separadores, e dentro de cada um uma fila de botões que mostra uma coisa de cada vez. O que é comprido (tabelas jogador a jogador, opiniões dos sites, jornadas antigas) fica fechado, a um toque. Aqui em cima, quatro perguntas levam-te direto ao sítio certo.'},
+      {id: 'simples97', ix: 'avancado/equipas', since: 'V97', sel: '#v97-calc', t: 'Mais fácil de encontrar', d: () => 'O calendário dos 20 clubes cabe num ecrã. No telemóvel, as partes de cada separador estão num só botão («A ver»), as listas de jogadores são todas iguais e as explicações abrem no «?».'},
       {id: 'valores96', ix: 'competicao/classificacao', since: 'V96', sel: '#liga-standings-body', t: 'Quanto vale cada plantel', d: () => 'Toca num gestor: por cima da equipa vês por quanto a comprou, quanto custa hoje e por quanto a vende. Os três já com o banco. Em «Ver a conta, jogador a jogador» estão os preços de cada um e a soma.'},
       {id: 'top300', ix: 'mercado/top300', since: 'V95', sel: '#t300-root', t: 'Os 300 melhores do mundo', d: () => 'Que percentagem dos 300 primeiros da classificação mundial tem cada jogador, quem escolhem para capitão e quem andam a comprar e a vender. O campo mostra o onze mais usado; com contorno amarelo, os que não tens.'},
       {id: 'visual94', ix: 'semana/resumo', since: 'V94', sel: '#sug-hero', t: 'Um aspeto novo', d: () => 'O Resumo começa com a resposta numa frase, o teu onze em campo e três linhas: a troca, o capitão e a chip. As camisolas têm agora o desenho de cada clube, os Jogos estão por dia e hora com os teus jogadores, e a Pesquisa tem uma linha por jogador.'},
@@ -14756,7 +14774,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       <div class="card-head"><div><h2>Equipas fantasma</h2><div class="card-sub">Liga «Seguir» numa experiência e a app soma os pontos reais que essa equipa faria em cada jornada, com as regras da FPL: substituições automáticas pela ordem do banco, capitão a dobrar (ou o vice, se o capitão não jogar) e −4 por cada transferência a mais.</div></div></div>
       ${set}
       ${runs.length ? `<h3 class="lab-h3">As tuas fantasmas contra a tua equipa real</h3>${sum}${labGhostChart(runs, real)}${played.length ? '<p class="note">Acumulado desde que cada fantasma começou a ser seguida. Uma fantasma que começou mais tarde parte dos pontos que a tua equipa real tinha nessa jornada: a distância entre as duas linhas é o que ganhaste ou perdeste.</p>' : ''}${table}${detail}` : '<p class="note">Ainda não segues nenhuma experiência.</p>'}
-      <p class="note">Pontos e minutos oficiais da FPL, guardados jornada a jornada (history/points-J…). Uma jornada ainda por fechar aparece como provisória e sem substituições automáticas. Transferências grátis: 1 por jornada (acumulam até 5); os preços das trocas são os do dia em que foram marcadas ou aconselhadas.</p>`;
+      <p class="note">Pontos e minutos oficiais da FPL, guardados jornada a jornada. Uma jornada ainda por fechar aparece como provisória e sem substituições automáticas. Transferências grátis: 1 por jornada (acumulam até 5); os preços das trocas são os do dia em que foram marcadas ou aconselhadas.</p>`;
   }
   function labPlanHtml(x, run) {
     const G = x.ghost, next = GW_META.next, g = Math.min(38, Math.max(G.from, LAB.ui.plgw || Math.max(G.from, next)));
@@ -15099,7 +15117,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
         <div class="table-scroll"><table class="pg-tab"><thead><tr><th>Jornada</th><th class="num">Bruno</th><th class="num">Marco</th></tr></thead><tbody>${rowsF.slice().reverse().map(r => `<tr><td>J${r.g}</td><td class="num">${r.b ? r.b.tot : '—'}</td><td class="num">${r.m ? r.m.tot : '—'}</td></tr>`).join('')}</tbody></table></div>`
         : `<p class="note">Ainda não há jornadas corrigidas. A primeira conta quando a J${tg || g} acabar.</p>`}</section>`;
     // diferenças
-    h += `<section class="card"><div class="card-head"><div><h2>O que decide o duelo da J${g}</h2><div class="card-sub">${P.both} jogadores em comum (esses anulam-se). Os 3 de cada lado que só um tem, por pontos esperados:</div></div></div>
+    h += `<section class="card"><div class="card-head"><div><h2>O que decide o duelo da J${g}</h2><div class="card-sub">${P.both === 1 ? '1 jogador em comum (anula-se)' : `${P.both} jogadores em comum (anulam-se)`}. Os 3 de cada lado que só um tem, por pontos esperados:</div></div></div>
       <div class="duel-cols"><div><h3>Só o Bruno tem</h3>${cards(P.onlyA, xiA)}</div><div><h3>Só o Marco tem</h3>${cards(P.onlyB, xiB)}</div></div></section>`;
     // a época
     h += `<section class="card"><div class="card-head"><div><h2>O duelo na época</h2><div class="card-sub">Pontos de cada jornada, menos hits. Bruno ${S.w.bruno} · Marco ${S.w.marco}${S.w.empate ? ` · ${S.w.empate} empate${S.w.empate > 1 ? 's' : ''}` : ''} · total ${S.totB}-${S.totM}</div></div></div>
@@ -15125,6 +15143,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     try { if (typeof V94_READY !== 'undefined' && V94_READY) v94Refresh(); } catch (e) { console.error(e); }   // V94
     try { if (typeof V95_READY !== 'undefined' && V95_READY) v95Refresh(); } catch (e) { console.error(e); }   // V95
     try { if (typeof V96_READY !== 'undefined' && V96_READY) v96Refresh(); } catch (e) { console.error(e); }   // V96
+    try { if (typeof V97_READY !== 'undefined' && V97_READY) v97Refresh(); } catch (e) { console.error(e); }   // V97
     try { if (typeof V86_READY !== 'undefined' && V86_READY) v86Refresh(); } catch (e) { console.error(e); }   // V86
   }
   // gravar os palpites (sem botão: guarda à medida que se escolhe)
@@ -15309,7 +15328,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     const tok = (p, X, other) => `<button type="button" class="dp${other.has(p.id) ? ' same' : ''}" data-pid="${p.id}" aria-label="${nwEsc(p.name)}">${p === X.cap ? '<i class="dp-c">C</i>' : ''}${shirtSvg(p.team, p.cls)}<span class="dp-n">${nwEsc(shortName(p.name))}</span><span class="dp-v">${val(p, X)}</span></button>`;
     const field = (X, other, who) => `<div class="dp-side ${who}"><div class="dp-h">${PG_NM[who]}</div><div class="dp-pitch">${['fwd', 'mid', 'def', 'gk'].map(c => `<div class="dp-row">${X.xi.filter(p => p.cls === c).map(p => tok(p, X, other)).join('')}</div>`).join('')}</div>
       <div class="dp-bench">${[...X.benchGk, ...X.benchOut].map(p => tok(p, X, other)).join('')}</div></div>`;
-    return `<section class="card" id="duel-pitches"><div class="card-head"><div><h2>Frente a frente</h2><div class="card-sub">${live ? 'Pontos ao vivo (o capitão já a dobrar).' : `Pontos esperados na J${g}.`} Esbatidos: os ${P.both} que os dois têm (anulam-se). A cores: os que fazem a diferença.</div></div></div>
+    return `<section class="card" id="duel-pitches"><div class="card-head"><div><h2>Frente a frente</h2><div class="card-sub">${live ? 'Pontos ao vivo (o capitão já a dobrar).' : `Pontos esperados na J${g}.`} Esbatidos: ${P.both === 1 ? 'o jogador' : `os ${P.both}`} que os dois têm (${P.both === 1 ? 'anula-se' : 'anulam-se'}). A cores: os que fazem a diferença.</div></div></div>
       <div class="dp-wrap">${field(P.XA, ib, 'bruno')}${field(P.XB, ia, 'marco')}</div></section>`;
   }
   // ---------- 5. antes e depois de uma troca ----------
@@ -15380,7 +15399,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
       ${ps.map(p => `<tr><td class="hm-p"><button type="button" class="linkish" data-pid="${p.id}">${nwEsc(shortName(p.name))}</button><span class="note"> ${POS_SHORT[p.cls]} · ${SHORT(p.team)}</span></td>${HZ.map((g, k) => cell(p, g, k)).join('')}<td class="num"><b>${f1(p.epH.reduce((x, y) => x + y, 0))}</b></td></tr>`).join('')}
       <tr class="hm-sum"><td><b>O teu melhor onze</b></td>${HZ.map((g, k) => `<td class="num"><b>≈${f1(xiValueW(sq, k))}</b></td>`).join('')}<td class="num"><b>≈${f1(HZ.reduce((s, g, k) => s + xiValueW(sq, k), 0))}</b></td></tr>
       </tbody></table></div>
-      <div class="hm-leg"><span class="hm h1">&lt;1,5</span><span class="hm h2">1,5-2,5</span><span class="hm h3">2,5-3,5</span><span class="hm h4">3,5-4,5</span><span class="hm h5">4,5+</span><span class="note">pontos esperados</span></div>`;
+      <div class="hm-leg"><span class="hm h1">&lt;1.5</span><span class="hm h2">1.5-2.5</span><span class="hm h3">2.5-3.5</span><span class="hm h4">3.5-4.5</span><span class="hm h5">4.5+</span><span class="note">pontos esperados</span></div>`;
   }
   function v71Refresh() {
     try { renderDecLine(); } catch (e) { console.error(e); }
@@ -18025,6 +18044,63 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
   function v96Refresh() { try { renderLigaBudgets(); } catch (e) { console.error(e); } }
   var V96_READY = true;
   v96Refresh();
+  // ===================================================================
+  // V97 (23 dez 2026): melhorar o que já existe (pedido do Bruno): tabelas inteiras no telemóvel, calendário das equipas numa grelha,
+  // a mesma linha de jogador em todas as listas (playerCard), as partes num só botão no telemóvel e as explicações fechadas num «?».
+  // ===================================================================
+  function v97Cal() {
+    const el = document.getElementById('v97-cal'); if (!el) return;
+    const G = Object.keys(FIX_AHEAD).map(Number).sort((a, b) => a - b), my = new Set(squadOf(curMgr()).filter(Boolean).map(p => p.team)), F = (id, g) => fixturesFor(id, g);
+    const av = id => { const x = G.flatMap(g => F(id, g)).map(f => f.d); return x.length ? x.reduce((a, b) => a + b, 0) / x.length : 9; };
+    el.style.setProperty('--n', G.length);
+    el.innerHTML = `<span></span>${G.map(g => `<span class="h">J${g}</span>`).join('')}` + Object.keys(TEAMS).map(Number).sort((a, b) => av(a) - av(b)).map(id => `<span class="n${my.has(id) ? ' me' : ''}" title="${TEAMS[id]}, dificuldade média ${av(id).toFixed(1)}">${shirtSvg(id, 'def')}<span class="s">${SHORT(id)}</span><span class="l">${TEAMS[id]}</span></span>`
+      + G.map(g => { const L = F(id, g); if (!L.length) return '<i class="k0" title="sem jogo">–</i>'; const n = Math.max(1, Math.min(5, Math.round(L.reduce((s, f) => s + f.d, 0) / L.length)));
+        return `<i class="k${n}" title="J${g}: ${L.map(f => `${TEAMS[f.opp]} (${f.home ? 'casa' : 'fora'}), dificuldade ${f.d.toFixed(1)}`).join(' e ')}">${L.map(f => f.home ? SHORT(f.opp) : SHORT(f.opp).toLowerCase()).join('+')}</i>`; }).join('')).join('');
+  }
+  // «O que a liga tem e tu não» era sempre a lista do Bruno: agora é a do gestor escolhido
+  function v97Gaps() {
+    const el = document.getElementById('liga-template-gaps'); if (!el) return;
+    const G = v52Gaps(curMgr()).map(g => ({g, p: FULL_POOL_BY_NAME[g.name]})).filter(x => x.p);
+    el.innerHTML = G.length ? playerCards(G.map(x => x.p), (p, i) => ({mine: false, big: [G[i].g.pct + '%', 'da liga'], note: G[i].g.note})) : '<p class="note">Tens todos os mais usados.</p>';
+  }
+  // o texto do orçamento era escrito à mão (e ficou parado na J6): passa a sair do plantel
+  function v97Budget() {
+    const el = document.getElementById('v97-bud'); if (!el) return;
+    const sq = squadOf('bruno').filter(Boolean).slice().sort((a, b) => b.price - a.price), T = sq.reduce((s, p) => s + p.price, 0), A = sq.slice(0, 3), B = sq.slice(-4), s = L => L.reduce((t, p) => t + p.price, 0), nm = L => pl93And(L.map(p => shortName(p.name)));
+    el.textContent = `Os três mais caros (${nm(A)}) levam £${s(A).toFixed(1)}M, ${Math.round(s(A) / T * 100)}% do plantel. Os quatro mais baratos (${nm(B)}) custam £${s(B).toFixed(1)}M juntos.`;
+  }
+  // explicações compridas: ficam num «?» e abrem ao tocar (só CSS e uma classe, para não estragar o que se redesenha)
+  var V97_NO = '.sug-hero, [data-part="avancado/regras"], #news-root, #t300-root, #todo, #alerts, #pl93, #v89-chipv, #pl-body, .pcard, .v96, [role="dialog"], .v88-wc, .nuvem-faixa';
+  // o que traz dados (de quem é, contra quem, o que falta) fica sempre à vista
+  var V97_DATA = /^(Brunorussia FC|Xarola Team|Nada oficial|Triple Captain|Bench Boost|Free Hit|Wildcard|Distância agora)|Plano: /;
+  // nomes completos da FPL («Alysson Edward Franco da Rocha dos Santos») nos textos d'A minha época
+  var V97_LONG = (() => { try { const k = Object.keys(SHORT_NAME).filter(n => n.length > 21); return k.length ? new RegExp(k.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g') : null; } catch (e) { return null; } })();
+  function v97Names() {
+    if (!V97_LONG) return;
+    document.querySelectorAll('.main [data-part^="epoca/"]').forEach(r => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) { V97_LONG.lastIndex = 0; if (t.data.length > 21 && V97_LONG.test(t.data)) t.data = t.data.replace(V97_LONG, n => shortName(n)); } });
+  }
+  function v97Quiet() {
+    document.querySelectorAll('.main .card .card-sub:not([data-q97]), .main .card p.note:not([data-q97]), .main .card div.note:not([data-q97]), .main .callout.info:not([data-q97])').forEach(el => {
+      const T = el.textContent.trim(), n = T.length; if (!n) return;
+      const sub = el.classList.contains('card-sub'), on = n > (sub ? 85 : 150) && !el.closest(V97_NO) && !V97_DATA.test(T) && !el.parentElement.closest('[data-q97="1"]') && !el.querySelector('button:not(.qbtn), a, input, select, ul, table');
+      el.dataset.q97 = on ? '1' : '0'; if (!on) return;
+      el.classList.add('v97-f'); el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-expanded', 'false');
+      const b = el.classList.contains('callout') && el.querySelector('b'), lab = sub ? 'O que é isto' : b && b.textContent.length < 40 ? b.textContent.trim() : ((T.match(/^"([^"]{3,28})"/) || [])[1] || 'Como se lê') .replace(/^(?!Como se lê)(.+)$/, '«$1»?'); el.dataset.lab = lab; el.setAttribute('aria-label', lab);
+    });
+  }
+  function v97Open(el) { el.classList.remove('v97-f'); el.removeAttribute('role'); el.removeAttribute('tabindex'); el.removeAttribute('aria-label'); el.setAttribute('aria-expanded', 'true'); }
+  document.addEventListener('click', ev => { const e = ev.target.closest('.v97-f'); if (e) { ev.preventDefault(); v97Open(e); } });
+  document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('v97-f')) { ev.preventDefault(); v97Open(ev.target); } });
+  document.addEventListener('change', ev => { const s = ev.target.closest('[data-v97]'); if (!s) return; const [v, p] = s.dataset.v97.split('/'); v72Select(v, p, +s.value); window.scrollTo({top: 0}); });
+  // «Porquê» dentro de uma linha de jogador não abre a folha
+  document.addEventListener('click', ev => { if (ev.target.closest('.v97-m')) ev.stopPropagation(); }, true);
+  try { const e = document.querySelector('[data-part="avancado/equipas"] > .subview'), c = document.getElementById('v97-calc'); if (e && c) { const rest = [...e.children].filter(x => x !== c); e.prepend(c); v72Wrap(rest, 'v97-eq', 'Ataque, defesa e quem cria mais', 'Golos esperados, forma das equipas e o perfil dos capitães'); } } catch (e) { console.error(e); }
+  // Europa: a tabela de cada clube (11 ecrãs no telemóvel) fica fechada
+  try { const h = [...document.querySelectorAll('.sec-div')].find(x => x.textContent.trim() === 'Europa por equipa'), n = h && h.nextElementSibling; if (n) { v72Wrap([n], 'v97-eu', 'Calendário europeu de cada clube', 'Todos os jogos a meio da semana e os dias de descanso'); h.remove(); } } catch (e) { console.error(e); }
+  function v97Refresh() { [v97Cal, v97Gaps, v97Budget, v97Quiet, v97Names].forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
+  (function () { let t = 0; const m = document.querySelector('.main'); if (m) new MutationObserver(() => { if (!t) t = requestAnimationFrame(() => { t = 0; v97Quiet(); v97Names(); }); }).observe(m, {childList: true, subtree: true}); })();
+  var V97_READY = true;
+  v97Refresh();
   // ===== Navegação: menu lateral (áreas) + sub-abas (temas dentro de cada área) =====
   const views = [...document.querySelectorAll('.view[data-view]')];
   const viewNames = views.map(v => v.dataset.view);

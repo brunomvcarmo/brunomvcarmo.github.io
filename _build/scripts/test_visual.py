@@ -66,6 +66,26 @@ async def um(b, m, w):
         V.items.forEach(x => { if (x.sell > x.now + .01 || (x.now > x.buy ? x.sell < x.buy - .01 : Math.abs(x.sell - x.now) > .01)) bad.push('valores: venda errada ' + x.p.name); });
         v78Open(+e); const t = document.querySelector('#v78-ms .v96'); if (!t || t.querySelectorAll('tbody tr').length !== 15 || ![V.buy, V.now, V.sell].every(v => t.querySelector('.v96-3').textContent.includes('£' + (v + V.bank).toFixed(1) + 'M')) || /undefined|NaN/.test(t.textContent)) bad.push('valores: folha de ' + n); });
       return bad; }""", RIVAIS)
+    # V97: calendário dos 20 clubes, lista «A ver» no telemóvel, «?» que abre, linhas de jogador iguais, tabelas inteiras no telemóvel
+    await pg.evaluate("document.querySelectorAll('[role=dialog] [aria-label=\"Fechar\"], .v78-x').forEach(b => b.offsetParent && b.click())")
+    await ve('avancado', 'equipas')
+    out += await pg.evaluate("""() => { const bad = [], c = document.getElementById('v97-cal'), G = Object.keys(FIX_AHEAD).length; if (c.querySelectorAll('.n').length !== 20 || c.querySelectorAll('i').length !== 20 * G) bad.push('calendário: não tem os 20 clubes');
+      const my = new Set(squadOf(curMgr()).filter(Boolean).map(p => p.team)); if (c.querySelectorAll('.n.me').length !== my.size) bad.push('calendário: clubes com jogadores teus'); if (c.scrollWidth > c.clientWidth + 1) bad.push('calendário mais largo do que o ecrã'); return bad; }""")
+    await ve('mercado', 'precos')
+    if w < 961:
+        await pg.select_option('.view:not([hidden]) [data-v97="mercado/pesquisa"]', label='Lesões'); await pg.wait_for_timeout(300)
+        if not await pg.is_visible('#av58-list'): out.append('«A ver» não muda de parte')
+    elif await pg.locator('.v97-sel:visible').count(): out.append('«A ver» à vista no computador')
+    await ve('mercado', 'lesoes'); await pg.wait_for_timeout(200)
+    q = pg.locator('.v97-f:visible').first; await q.click(); await pg.wait_for_timeout(100)
+    if await pg.evaluate("[...document.querySelectorAll('.view:not([hidden]) [data-q97=\"1\"]')].filter(e => e.offsetParent && !e.classList.contains('v97-f') && e.getBoundingClientRect().height > 14).length") != 1: out.append('«?» não abre a explicação')
+    out += await pg.evaluate("""async () => { const bad = [], z = ms => new Promise(r => setTimeout(r, ms));
+      for (const [v, s, id] of [['mercado', 'precos', 'price-body'], ['mercado', 'forma', 'hot-players-body'], ['mercado', 'lesoes', 'av58-list'], ['mercado', 'discorda', 'dis59-list'], ['avancado', 'lacunas', 'liga-template-gaps'], ['competicao', 'comparar', ''], ['competicao', 'orcamentos', ''], ['semana', 'capitao', ''], ['jogos', 'plantelcal', ''], ['epoca', 'jornada', ''], ['epoca', 'orcamento', '']]) {
+        showView(v, s); await z(350); const e = id && document.getElementById(id === 'price-body' && curMgr() === 'marco' ? 'price-body-marco' : id);
+        if (id && (!e.querySelector('.pcard.v97') || [...e.querySelectorAll('.pcard:not(.v97)')].length)) bad.push(`${v}/${s}: linhas de jogador diferentes`);
+        const T = [...document.querySelectorAll('.view:not([hidden]) .subview:not([hidden])')].filter(x => x.offsetParent); if (T.some(x => /undefined|NaN/.test(x.innerText))) bad.push(`${v}/${s}: texto partido`);
+        if (innerWidth < 600) document.querySelectorAll('.view:not([hidden]) .table-scroll').forEach(x => { if (x.offsetParent && x.scrollWidth > x.clientWidth + 8) bad.push(`${v}/${s}: tabela cortada (${x.scrollWidth}/${x.clientWidth})`); }); }
+      const my = mineIds(); if ([...document.querySelectorAll('#liga-template-gaps .pcard')].some(c => my.has(+c.dataset.pid))) bad.push('o que a liga tem e tu não: mostra jogadores teus'); return bad; }""")
     await ctx.close(); return f'{m} {w}', out
 
 

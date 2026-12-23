@@ -650,3 +650,8 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 
 ## V96 (23 dez 2026) — comprou por, custa hoje, vende por
 - Ver a secção «Os três valores do plantel (V96)» do CLAUDE.md. As transferências públicas trazem o preço pago (`element_in_cost`), por isso os 20 são exatos: plantel a preços de hoje + banco bate com o valor de equipa da FPL. A estimativa antiga dos orçamentos contava as compras do Free Hit.
+
+## V97 (23 dez 2026) — melhorar o que já existe
+- Ver a secção «Melhorar o que já existe (V97)» do CLAUDE.md. Medido a 390 px em todos os ecrãs, antes e depois: Lesões 18.6 → 5.3 alturas de ecrã, Preços 8.7 → 4.2, Orçamentos 7.4 → 3.3, Em forma 6.0 → 2.7, Vigiar rivais 11.5 → 7.1; de 14 tabelas cortadas para nenhuma (ficam a deslizar só as jornadas da Europa e o gráfico dos pontos).
+- **Lição:** um elemento com `font-size: 0` e `max-width` em `ch` fica com largura zero (o `ch` mede-se na letra dele).
+- **Lição:** fotografar todos os ecrãs mostrou o que ninguém tinha dito: tabelas sem a coluna dos valores no telemóvel, um texto do Orçamento parado na J6 e uma lista do Marco que era a do Bruno.

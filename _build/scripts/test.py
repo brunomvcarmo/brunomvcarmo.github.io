@@ -45,11 +45,15 @@ SEARCH = [('braçadeira', 'Capitão'), ('dinheiro', 'Orçamentos e chips'), ('wi
           ('melhor equipa', 'Equipa ideal'), ('budget', 'Orçamentos e chips'), ('haala', 'Erling Haaland'), ('bengalinha', 'Pedro Bengalinha'),
           ('dupla', 'Duplas e brancas (J20-J38)'), ('bgw', 'Duplas e brancas (J20-J38)'), ('chips segunda metade', 'Duplas e brancas (J20-J38)')]
 
+async def parte(pg, v, s, g):   # V97: no telemóvel os separadores com muitas partes têm uma lista «A ver» em vez dos botões
+    base = f'.view[data-view="{v}"] > .subview[data-sub="{s}"] '
+    if await pg.is_visible(base + '[data-v97]'): await pg.select_option(base + '[data-v97]', str(g))
+    else: await pg.click(base + f'[data-v72][data-g="{g}"]')
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for mode in ('completo', 'simples'):
-          for w,h in [(1280,900),(390,844)]:
+        async def um(mode, w, h):   # V97: os quatro (modo × ecrã) correm ao mesmo tempo
             pg = await b.new_page(viewport={'width':w,'height':h})
             await pg.add_init_script(TOUR_OFF + f"try{{localStorage.setItem('fpl-mode', JSON.stringify('{mode}'))}}catch(e){{}}")
             errs = []
@@ -77,13 +81,13 @@ async def main():
                         # V72: cada botão dos separadores com botões (uma parte de cada vez)
                         segs = await pg.eval_on_selector_all(f'.view[data-view="{v}"] > .subview[data-sub="{s}"] [data-v72]', 'els => els.map(e => e.dataset.g)') if s else []
                         for g in segs[1:]:
-                            await pg.click(f'.view[data-view="{v}"] > .subview[data-sub="{s}"] [data-v72][data-g="{g}"]'); await pg.wait_for_timeout(250)
+                            await parte(pg, v, s, g); await pg.wait_for_timeout(250)
                             r = await pg.evaluate(CHECK); n += 1
                             parts = await pg.evaluate(f'[...document.querySelectorAll(\'.view[data-view="{v}"] > .subview[data-sub="{s}"] > [data-part]\')].filter(e => !e.hidden).length')
                             if parts < 1: errs.append(f'SEG {mode} {w} {mgr} {v}/{s}#{g}: nenhuma parte à vista')
                             if r['overflow']: errs.append(f'OVERFLOW {mode} {w} {mgr} {v}/{s}#{g}')
                             if r['empties']: errs.append(f'EMPTY {mode} {w} {mgr} {v}/{s}#{g} {r["empties"]}')
-                        if segs: await pg.click(f'.view[data-view="{v}"] > .subview[data-sub="{s}"] [data-v72][data-g="0"]'); await pg.wait_for_timeout(80)
+                        if segs: await parte(pg, v, s, 0); await pg.wait_for_timeout(80)
             extra = []
             if mode == 'completo':
                 # onzes picker
@@ -162,5 +166,6 @@ async def main():
             print(mode, w, 'states checked:', n, '|', ' | '.join(extra))
             print('ERRORS', len(errs)); [print('  ', e) for e in errs[:40]]
             await pg.close()
+        await asyncio.gather(*[um(m, w, h) for m in ('completo', 'simples') for w, h in [(1280, 900), (390, 844)]])
         await b.close()
 asyncio.run(main())
