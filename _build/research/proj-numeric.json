@@ -3,40 +3,40 @@
 {
 "key": "fplform",
 "url": "https://www.fplform.com/fpl-predicted-points",
-"page_date": "lido a 2026-12-22 (J17-J21; pontos se jogar)"
+"page_date": "lido a 2026-12-24 (J17-J21; pontos se jogar)"
 },
 {
 "key": "fplcopilot",
 "url": "https://fplcopilot.com/expected-points",
-"page_date": "lido a 2026-12-22 (top 25, já com minutos)"
+"page_date": "lido a 2026-12-24 (top 25, já com minutos)"
 },
 {
 "key": "onside",
 "url": "https://onsidearena.com/fpl/predicted-points?gw=17",
-"page_date": "lido a 2026-12-22 (J17)"
+"page_date": "lido a 2026-12-24 (J17)"
 },
 {
 "key": "pundit",
 "url": "https://www.fantasyfootballpundit.com/fpl-points-predictor/",
-"page_date": "lido a 2026-12-22 (odds + estimativa)"
+"page_date": "lido a 2026-12-24 (odds + estimativa)"
 }
 ],
 "players": {
 "426": {
 "fplform": {
-"17": 5.9,
-"18": 6.1,
-"19": 5.1,
-"20": 5.8,
-"21": 5.2
-},
-"fplform_prob_appearing": 0.93,
-"fplcopilot": {
-"17": 6.2,
+"17": 6.5,
 "18": 6.8,
+"19": 5.4,
+"20": 6.1,
+"21": 5.6
+},
+"fplform_prob_appearing": 0.97,
+"fplcopilot": {
+"17": 6.4,
+"18": 7.0,
 "19": 5.1,
 "20": 6.3,
-"21": 5.3
+"21": 5.4
 },
 "onside": {
 "17": 4.9
@@ -45,18 +45,18 @@
 },
 "411": {
 "fplform": {
-"17": 5.3,
-"18": 5.2,
-"19": 5.9,
-"20": 5.0,
-"21": 6.0
+"17": 6.3,
+"18": 6.1,
+"19": 6.7,
+"20": 5.5,
+"21": 6.9
 },
-"fplform_prob_appearing": 0.94,
+"fplform_prob_appearing": 0.98,
 "fplcopilot": {
-"17": 6.7,
+"17": 6.2,
 "18": 6.8,
 "19": 6.7,
-"20": 5.8,
+"20": 5.7,
 "21": 6.7
 },
 "onside": {
@@ -64,20 +64,34 @@
 },
 "name": "Erling Haaland"
 },
+"427": {
+"fplform": {
+"17": 5.3,
+"18": 5.6,
+"19": 4.4,
+"20": 5.0,
+"21": 4.6
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 4.4
+},
+"name": "Bryan Mbeumo"
+},
 "366": {
 "fplform": {
-"17": 4.8,
-"18": 4.4,
-"19": 5.2,
-"20": 4.4,
-"21": 4.9
+"17": 5.3,
+"18": 4.7,
+"19": 5.9,
+"20": 4.8,
+"21": 5.3
 },
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.98,
 "fplcopilot": {
-"17": 5.8,
+"17": 5.7,
 "18": 5,
 "19": 6.2,
-"20": 5.2,
+"20": 5.1,
 "21": 5.8
 },
 "onside": {
@@ -85,200 +99,91 @@
 },
 "name": "Florian Wirtz"
 },
-"12": {
-"fplform": {
-"17": 4.7,
-"18": 4.7,
-"19": 5.6,
-"20": 5.2,
-"21": 5.1
-},
-"fplform_prob_appearing": 0.49,
-"fplcopilot": {
-"17": 0,
-"18": 3.0,
-"19": 5.3,
-"20": 4.7,
-"21": 6.4
-},
-"name": "Bukayo Saka"
-},
-"124": {
-"fplform": {
-"17": 4.6,
-"18": 4.7,
-"19": 5.1,
-"20": 5.1,
-"21": 4.6
-},
-"fplform_prob_appearing": 0.92,
-"fplcopilot": {
-"17": 5.4,
-"18": 4.1,
-"19": 4.9,
-"20": 4.6,
-"21": 4.7
-},
-"onside": {
-"17": 5.2
-},
-"name": "Pascal Groß"
-},
-"480": {
-"fplform": {
-"17": 4.5,
-"18": 4.6,
-"19": 5.1,
-"20": 5.3,
-"21": 4.3
-},
-"fplform_prob_appearing": 0.95,
-"fplcopilot": {
-"17": 4.8,
-"18": 4.8,
-"19": 5.4,
-"20": 6,
-"21": 4.0
-},
-"onside": {
-"17": 4.8
-},
-"name": "Morgan Gibbs-White"
-},
-"427": {
-"fplform": {
-"17": 4.5,
-"18": 4.7,
-"19": 3.8,
-"20": 4.4,
-"21": 4.0
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 4.4
-},
-"name": "Bryan Mbeumo"
-},
-"368": {
-"fplform": {
-"17": 4.4,
-"18": 4.1,
-"19": 4.8,
-"20": 4.2,
-"21": 4.5
-},
-"fplform_prob_appearing": 0.94,
-"fplcopilot": {
-"17": 4.9,
-"18": 4.3,
-"19": 5.3,
-"20": 4.5,
-"21": 5.0
-},
-"onside": {
-"17": 4.9
-},
-"name": "Dominik Szoboszlai"
-},
-"453": {
-"fplform": {
-"17": 4.4,
-"18": 4.7,
-"19": 4.2,
-"20": 4.2,
-"21": 4.7
-},
-"fplform_prob_appearing": 0.95,
-"fplcopilot": {
-"17": 4.7,
-"18": 5.3,
-"19": 4.6,
-"20": 4.8,
-"21": 5.2
-},
-"onside": {
-"17": 4.0
-},
-"name": "Harvey Barnes"
-},
-"68": {
-"fplform": {
-"17": 4.3,
-"18": 4.2,
-"19": 4.8,
-"20": 4.0,
-"21": 5.2
-},
-"fplform_prob_appearing": 0.95,
-"fplcopilot": {
-"17": 4.0,
-"18": 4.1,
-"19": 3.8,
-"20": 3.3,
-"21": 5.4
-},
-"onside": {
-"17": 3.9
-},
-"name": "Marcus Tavernier"
-},
-"236": {
-"fplform": {
-"17": 4.3,
-"18": 3.9,
-"19": 3.7,
-"20": 4.2,
-"21": 4.0
-},
-"fplform_prob_appearing": 0.95,
-"fplcopilot": {
-"17": 4.9,
-"18": 3.9,
-"19": 4.0,
-"20": 4.4,
-"21": 4.7
-},
-"onside": {
-"17": 4.2
-},
-"name": "Kiernan Dewsbury-Hall"
-},
 "346": {
 "fplform": {
-"17": 4.2,
-"18": 4.7,
-"19": 4.8,
-"20": 4.5,
-"21": 4.4
+"17": 5.1,
+"18": 5.7,
+"19": 5.6,
+"20": 5.3,
+"21": 5.4
 },
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.98,
 "fplcopilot": {
-"17": 4.6,
-"18": 5.4,
+"17": 4.4,
+"18": 5.3,
 "19": 5.1,
-"20": 4.5,
-"21": 4.2
+"20": 4.4,
+"21": 4.4
 },
 "onside": {
 "17": 2.9
 },
 "name": "Dominic Calvert-Lewin"
 },
-"379": {
+"106": {
 "fplform": {
-"17": 4.2,
-"18": 3.7,
-"19": 4.4,
+"17": 5.0,
+"18": 5.0,
+"19": 5.0,
 "20": 3.7,
-"21": 4.2
+"21": 4.8
+},
+"fplform_prob_appearing": 0.97,
+"fplcopilot": {
+"17": 5.5,
+"18": 4.5,
+"19": 4.7,
+"20": 3.3,
+"21": 4.6
+},
+"onside": {
+"17": 5.3
+},
+"name": "Igor Thiago Nascimento Rodrigues"
+},
+"249": {
+"fplform": {
+"17": 4.9,
+"18": 4.3,
+"19": 3.8,
+"20": 4.8,
+"21": 4.7
+},
+"fplform_prob_appearing": 0.98,
+"onside": {
+"17": 4.3
+},
+"name": "Thierno Barry"
+},
+"166": {
+"fplform": {
+"17": 4.8,
+"18": 4.4,
+"19": 4.1,
+"20": 4.4,
+"21": 4.8
 },
 "fplform_prob_appearing": 0.94,
-"fplcopilot": {
-"17": 4.6,
+"onside": {
+"17": 4.1
+},
+"name": "Nicolas Jackson"
+},
+"379": {
+"fplform": {
+"17": 4.8,
 "18": 4.2,
-"19": 4.7,
-"20": 3.8,
-"21": 4.8
+"19": 5.3,
+"20": 4.2,
+"21": 4.9
+},
+"fplform_prob_appearing": 0.98,
+"fplcopilot": {
+"17": 4.7,
+"18": 4.1,
+"19": 4.8,
+"20": 3.9,
+"21": 4.7
 },
 "onside": {
 "17": 4.5
@@ -287,171 +192,115 @@
 },
 "367": {
 "fplform": {
-"17": 4.1,
-"18": 3.8,
-"19": 4.4,
-"20": 3.8,
-"21": 4.2
+"17": 4.8,
+"18": 4.2,
+"19": 5.2,
+"20": 4.3,
+"21": 4.8
 },
-"fplform_prob_appearing": 0.85,
+"fplform_prob_appearing": 0.93,
 "fplcopilot": {
-"17": 5.4,
-"18": 4.5,
-"19": 5.6,
-"20": 4.6,
-"21": 5.1
+"17": 4.8,
+"18": 4.1,
+"19": 5.3,
+"20": 4.4,
+"21": 4.8
 },
 "onside": {
 "17": 4.1
 },
 "name": "Cody Gakpo"
 },
-"249": {
+"480": {
 "fplform": {
-"17": 4.1,
-"18": 3.8,
-"19": 3.5,
-"20": 4.1,
-"21": 3.9
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 4.3
-},
-"name": "Thierno Barry"
-},
-"166": {
-"fplform": {
-"17": 4.1,
-"18": 3.9,
-"19": 3.6,
-"20": 3.8,
-"21": 4.1
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 4.1
-},
-"name": "Nicolas Jackson"
-},
-"566": {
-"fplform": {
-"17": 4.1,
-"18": 4.0,
-"19": 4.5,
-"20": 3.9,
-"21": 4.8
-},
-"fplform_prob_appearing": 0.9,
-"fplcopilot": {
-"17": 4.0,
-"18": 4,
-"19": 3.9,
-"20": 3.4,
-"21": 5.5
-},
-"onside": {
-"17": 3.7
-},
-"name": "António João Pereira de Albuquerque Tavares da Silva"
-},
-"154": {
-"fplform": {
-"17": 4.1,
-"18": 4.1,
-"19": 4.3,
-"20": 3.9,
-"21": 4.5
-},
-"fplform_prob_appearing": 0.95,
-"fplcopilot": {
-"17": 5.0,
+"17": 4.7,
 "18": 4.8,
-"19": 4.7,
-"20": 4.5,
-"21": 4.8
-},
-"onside": {
-"17": 4.5
-},
-"name": "Cole Palmer"
-},
-"106": {
-"fplform": {
-"17": 4.0,
-"18": 4.1,
-"19": 4.2,
-"20": 3.5,
+"19": 5.3,
+"20": 5.5,
 "21": 4.2
 },
-"fplform_prob_appearing": 0.94,
+"fplform_prob_appearing": 0.98,
 "fplcopilot": {
-"17": 5.7,
-"18": 4.5,
-"19": 4.8,
-"20": 3.3,
-"21": 4.4
+"17": 4.9,
+"18": 4.8,
+"19": 5.4,
+"20": 5.8,
+"21": 4.0
 },
-"onside": {
-"17": 5.3
-},
-"name": "Igor Thiago Nascimento Rodrigues"
-},
-"542": {
-"fplform": {
-"17": 4.0,
-"18": 4.0,
-"19": 4.5,
-"20": 4.2,
-"21": 3.9
-},
-"fplform_prob_appearing": 0.27,
-"onside": {
-"17": 1.3
-},
-"name": "Enzo Le Fée"
-},
-"13": {
-"fplform": {
-"17": 4.0,
-"18": 4.0,
-"19": 4.5,
-"20": 4.3,
-"21": 4.2
-},
-"fplform_prob_appearing": 0.9,
 "onside": {
 "17": 4.8
 },
-"name": "Declan Rice"
+"name": "Morgan Gibbs-White"
 },
-"127": {
+"124": {
 "fplform": {
-"17": 4.0,
-"18": 4.1,
-"19": 4.3,
-"20": 4.3,
-"21": 4.0
+"17": 4.7,
+"18": 4.9,
+"19": 5.2,
+"20": 5.4,
+"21": 4.8
 },
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.96,
+"fplcopilot": {
+"17": 5.3,
+"18": 4.2,
+"19": 4.8,
+"20": 4.6,
+"21": 4.7
+},
 "onside": {
-"17": 4.2
+"17": 5.2
 },
-"name": "Diego Gómez Amarilla"
+"name": "Pascal Groß"
+},
+"53": {
+"fplform": {
+"17": 4.7,
+"18": 4.2,
+"19": 4.0,
+"20": 4.3,
+"21": 4.6
+},
+"fplform_prob_appearing": 0.91,
+"onside": {
+"17": 3.2
+},
+"name": "Johan Manzambi"
+},
+"453": {
+"fplform": {
+"17": 4.7,
+"18": 5.1,
+"19": 4.6,
+"20": 4.7,
+"21": 5.1
+},
+"fplform_prob_appearing": 0.98,
+"fplcopilot": {
+"17": 4.6,
+"18": 5.3,
+"19": 4.6,
+"20": 4.7,
+"21": 5.4
+},
+"onside": {
+"17": 4.0
+},
+"name": "Harvey Barnes"
 },
 "230": {
 "fplform": {
-"17": 3.9,
-"18": 3.6,
-"19": 3.4,
-"20": 3.8,
-"21": 3.6
+"17": 4.6,
+"18": 3.4,
+"19": 3.6,
+"20": 4.0,
+"21": 4.1
 },
-"fplform_prob_appearing": 0.93,
+"fplform_prob_appearing": 0.96,
 "fplcopilot": {
 "17": 5.2,
 "18": 3.4,
-"19": 4.0,
+"19": 4,
 "20": 4.1,
 "21": 4.5
 },
@@ -460,88 +309,137 @@
 },
 "name": "Jarrad Branthwaite"
 },
-"356": {
+"156": {
 "fplform": {
-"17": 3.9,
-"18": 3.7,
-"19": 4.4,
-"20": 3.8,
-"21": 4.1
+"17": 4.6,
+"18": 4.6,
+"19": 4.3,
+"20": 4.2,
+"21": 4.8
 },
-"fplform_prob_appearing": 0.08,
-"onside": {
-"17": 1.1
-},
-"name": "Virgil van Dijk"
-},
-"53": {
-"fplform": {
-"17": 3.9,
-"18": 3.7,
-"19": 3.5,
-"20": 3.7,
-"21": 3.8
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 3.2
-},
-"name": "Johan Manzambi"
-},
-"112": {
-"fplform": {
-"17": 3.9,
-"18": 3.9,
-"19": 3.3,
-"20": 3.5,
-"21": 4.1
-},
-"fplform_prob_appearing": 0.83,
-"onside": {
-"17": 2.3
-},
-"name": "Jan Paul van Hecke"
-},
-"481": {
-"fplform": {
-"17": 3.9,
-"18": 3.9,
-"19": 4.1,
-"20": 3.8,
-"21": 4.1
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.7
-},
-"name": "Elliot Anderson"
-},
-"183": {
-"fplform": {
-"17": 3.9,
+"fplform_prob_appearing": 0.97,
+"fplcopilot": {
+"17": 4.8,
 "18": 4.0,
-"19": 3.5,
-"20": 3.7,
-"21": 3.9
+"19": 3.8,
+"20": 3.8,
+"21": 4.6
 },
-"fplform_prob_appearing": 0.94,
 "onside": {
-"17": 4.6
+"17": 4.3
 },
-"name": "Jack Rudoni"
+"name": "Pedro Lomba Neto"
 },
-"40": {
+"368": {
 "fplform": {
-"17": 3.9,
+"17": 4.5,
+"18": 4.1,
+"19": 5.0,
+"20": 4.2,
+"21": 4.6
+},
+"fplform_prob_appearing": 0.97,
+"fplcopilot": {
+"17": 4.8,
+"18": 4.3,
+"19": 5.2,
+"20": 4.5,
+"21": 5.2
+},
+"onside": {
+"17": 4.9
+},
+"name": "Dominik Szoboszlai"
+},
+"127": {
+"fplform": {
+"17": 4.5,
+"18": 4.7,
+"19": 4.9,
+"20": 5.0,
+"21": 4.6
+},
+"fplform_prob_appearing": 0.98,
+"onside": {
+"17": 4.2
+},
+"name": "Diego Gómez Amarilla"
+},
+"236": {
+"fplform": {
+"17": 4.5,
+"18": 3.8,
+"19": 3.6,
+"20": 4.3,
+"21": 4.3
+},
+"fplform_prob_appearing": 0.98,
+"fplcopilot": {
+"17": 4.8,
 "18": 3.9,
 "19": 3.9,
-"20": 3.7,
-"21": 4.2
+"20": 4.4,
+"21": 4.7
+},
+"onside": {
+"17": 4.2
+},
+"name": "Kiernan Dewsbury-Hall"
+},
+"165": {
+"fplform": {
+"17": 4.5,
+"18": 4.5,
+"19": 4.2,
+"20": 4.1,
+"21": 4.7
+},
+"fplform_prob_appearing": 0.81,
+"fplcopilot": {
+"17": 4.7,
+"18": 4.5,
+"19": 4.5,
+"20": 4.1,
+"21": 4.5
+},
+"onside": {
+"17": 0.9
+},
+"name": "João Pedro Junqueira de Jesus"
+},
+"154": {
+"fplform": {
+"17": 4.4,
+"18": 4.4,
+"19": 4.3,
+"20": 4.0,
+"21": 4.7
 },
 "fplform_prob_appearing": 0.95,
 "fplcopilot": {
+"17": 5.6,
+"18": 5.7,
+"19": 5.3,
+"20": 5.3,
+"21": 5.4
+},
+"onside": {
+"17": 4.5
+},
+"name": "Cole Palmer"
+},
+"40": {
+"fplform": {
+"17": 4.4,
+"18": 4.4,
+"19": 4.1,
+"20": 4.0,
+"21": 4.6
+},
+"fplform_prob_appearing": 0.98,
+"fplcopilot": {
 "17": 5.1,
-"18": 5,
+"18": 5.1,
 "19": 4.7,
 "20": 4.6,
 "21": 4.8
@@ -551,67 +449,305 @@
 },
 "name": "Morgan Rogers"
 },
-"4": {
+"526": {
 "fplform": {
-"17": 3.8,
-"18": 3.9,
-"19": 4.9,
-"20": 4.6,
+"17": 4.4,
+"18": 4.1,
+"19": 3.6,
+"20": 3.9,
 "21": 4.2
 },
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.6
+},
+"name": "Dominic Solanke-Mitchell"
+},
+"45": {
+"fplform": {
+"17": 4.4,
+"18": 4.0,
+"19": 3.8,
+"20": 3.9,
+"21": 4.3
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 4.0
+},
+"name": "John McGinn"
+},
+"229": {
+"fplform": {
+"17": 4.3,
+"18": 3.2,
+"19": 3.4,
+"20": 3.8,
+"21": 3.9
+},
 "fplform_prob_appearing": 0.95,
+"onside": {
+"17": 3.9
+},
+"name": "James Tarkowski"
+},
+"362": {
+"fplform": {
+"17": 4.3,
+"18": 3.9,
+"19": 5.0,
+"20": 4.4,
+"21": 4.3
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 4.3
+},
+"name": "Jeremy Jacquet"
+},
+"95": {
+"fplform": {
+"17": 4.3,
+"18": 4.3,
+"19": 4.3,
+"20": 3.2,
+"21": 4.1
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.5
+},
+"name": "Dango Ouattara"
+},
+"566": {
+"fplform": {
+"17": 4.3,
+"18": 4.0,
+"19": 5.2,
+"20": 3.8,
+"21": 5.8
+},
+"fplform_prob_appearing": 0.94,
+"fplcopilot": {
+"17": 4.0,
+"18": 4.0,
+"19": 3.9,
+"20": 3.4,
+"21": 5.5
+},
+"onside": {
+"17": 3.7
+},
+"name": "António João Pereira de Albuquerque Tavares da Silva"
+},
+"4": {
+"fplform": {
+"17": 4.3,
+"18": 4.4,
+"19": 5.5,
+"20": 4.9,
+"21": 4.8
+},
+"fplform_prob_appearing": 0.97,
 "fplcopilot": {
 "17": 5.2,
 "18": 5.2,
-"19": 5.9,
-"20": 5.0,
-"21": 5.7
+"19": 6.0,
+"20": 5.1,
+"21": 5.8
 },
 "onside": {
 "17": 4.7
 },
 "name": "Gabriel dos Santos Magalhães"
 },
-"36": {
+"115": {
 "fplform": {
-"17": 3.8,
-"18": 3.6,
-"19": 3.3,
-"20": 3.4,
-"21": 3.7
+"17": 4.3,
+"18": 4.4,
+"19": 5.0,
+"20": 4.9,
+"21": 3.9
+},
+"fplform_prob_appearing": 0.97,
+"fplcopilot": {
+"17": 5.4,
+"18": 3.5,
+"19": 4.7,
+"20": 4.3,
+"21": 4.4
+},
+"onside": {
+"17": 4.1
+},
+"name": "Maxim De Cuyper"
+},
+"627": {
+"fplform": {
+"17": 4.3,
+"18": 3.8,
+"19": 4.8,
+"20": 3.8,
+"21": 4.3
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 2.2
+},
+"name": "Bradley Barcola"
+},
+"87": {
+"fplform": {
+"17": 4.2,
+"18": 4.0,
+"19": 3.9,
+"20": 3.0,
+"21": 3.6
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 2.9
+},
+"name": "Kristoffer Ajer"
+},
+"105": {
+"fplform": {
+"17": 4.2,
+"18": 4.2,
+"19": 4.2,
+"20": 3.2,
+"21": 4.0
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 4.2
+},
+"name": "Jaidon Anthony"
+},
+"385": {
+"fplform": {
+"17": 4.2,
+"18": 4.6,
+"19": 4.7,
+"20": 3.8,
+"21": 4.4
 },
 "fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.2
+},
+"name": "James Trafford"
+},
+"36": {
+"fplform": {
+"17": 4.2,
+"18": 3.4,
+"19": 3.2,
+"20": 3.6,
+"21": 3.8
+},
+"fplform_prob_appearing": 0.97,
 "onside": {
 "17": 2.9
 },
 "name": "Ian Maatsen"
 },
-"449": {
+"68": {
 "fplform": {
-"17": 3.8,
-"18": 4.1,
-"19": 3.6,
+"17": 4.1,
+"18": 4.0,
+"19": 4.6,
 "20": 3.7,
-"21": 4.1
+"21": 5.3
 },
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.97,
+"fplcopilot": {
+"17": 4.1,
+"18": 4.2,
+"19": 3.8,
+"20": 3.3,
+"21": 5.4
+},
 "onside": {
-"17": 3.3
+"17": 3.9
 },
-"name": "Lewis Hall"
+"name": "Marcus Tavernier"
+},
+"79": {
+"fplform": {
+"17": 4.1,
+"18": 4.1,
+"19": 4.4,
+"20": 3.7,
+"21": 5.0
+},
+"fplform_prob_appearing": 0.98,
+"onside": {
+"17": 3.6
+},
+"name": "Francisco Evanilson de Lima Barbosa"
+},
+"183": {
+"fplform": {
+"17": 4.1,
+"18": 4.2,
+"19": 3.6,
+"20": 4.2,
+"21": 4.2
+},
+"fplform_prob_appearing": 0.61,
+"onside": {
+"17": 4.6
+},
+"name": "Jack Rudoni"
+},
+"13": {
+"fplform": {
+"17": 4.1,
+"18": 4.0,
+"19": 4.8,
+"20": 4.3,
+"21": 4.4
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 4.8
+},
+"name": "Declan Rice"
+},
+"533": {
+"fplform": {
+"17": 4.1,
+"18": 3.5,
+"19": 5.1,
+"20": 3.9,
+"21": 3.5
+},
+"fplform_prob_appearing": 0.96,
+"fplcopilot": {
+"17": 4.2,
+"18": 3.6,
+"19": 5.4,
+"20": 3.6,
+"21": 3.4
+},
+"onside": {
+"17": 3.9
+},
+"name": "Nordi Mukiele"
 },
 "60": {
 "fplform": {
-"17": 3.8,
-"18": 3.7,
-"19": 4.1,
-"20": 3.6,
-"21": 4.4
+"17": 4.1,
+"18": 3.8,
+"19": 4.9,
+"20": 3.5,
+"21": 5.5
 },
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.97,
 "fplcopilot": {
-"17": 3.8,
-"18": 4.6,
+"17": 3.9,
+"18": 4.5,
 "19": 4.4,
 "20": 3.6,
 "21": 5.3
@@ -623,519 +759,46 @@
 },
 "334": {
 "fplform": {
-"17": 3.8,
-"18": 4.0,
-"19": 4.5,
-"20": 4.0,
-"21": 3.9
+"17": 4.1,
+"18": 4.6,
+"19": 5.1,
+"20": 4.2,
+"21": 4.3
 },
-"fplform_prob_appearing": 0.9,
+"fplform_prob_appearing": 0.94,
 "fplcopilot": {
 "17": 3.8,
-"18": 5.2,
-"19": 4.8,
-"20": 3.8,
-"21": 4.0
+"18": 5.3,
+"19": 4.9,
+"20": 3.7,
+"21": 3.9
 },
 "onside": {
 "17": 4.0
 },
 "name": "Tarik Muharemović"
 },
-"229": {
+"85": {
 "fplform": {
-"17": 3.8,
-"18": 3.4,
-"19": 3.3,
-"20": 3.6,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 3.9
-},
-"name": "James Tarkowski"
-},
-"79": {
-"fplform": {
-"17": 3.8,
-"18": 3.8,
-"19": 4.1,
-"20": 3.6,
-"21": 4.5
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.6
-},
-"name": "Francisco Evanilson de Lima Barbosa"
-},
-"362": {
-"fplform": {
-"17": 3.8,
-"18": 3.6,
-"19": 4.3,
-"20": 3.7,
-"21": 4.0
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 4.3
-},
-"name": "Jeremy Jacquet"
-},
-"45": {
-"fplform": {
-"17": 3.8,
-"18": 3.6,
-"19": 3.4,
-"20": 3.4,
-"21": 3.7
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 4.0
-},
-"name": "John McGinn"
-},
-"627": {
-"fplform": {
-"17": 3.7,
-"18": 3.3,
-"19": 4.0,
-"20": 3.4,
-"21": 3.8
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 2.2
-},
-"name": "Bradley Barcola"
-},
-"155": {
-"fplform": {
-"17": 3.7,
-"18": 3.7,
-"19": 4.1,
-"20": 3.6,
-"21": 4.1
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.6
-},
-"name": "Enzo Fernández"
-},
-"223": {
-"fplform": {
-"17": 3.7,
-"18": 4.2,
-"19": 3.8,
-"20": 4.1,
-"21": 3.5
-},
-"fplform_prob_appearing": 0.6,
-"onside": {
-"17": 3.4
-},
-"name": "Jean-Philippe Mateta"
-},
-"156": {
-"fplform": {
-"17": 3.7,
-"18": 3.7,
-"19": 3.8,
-"20": 3.5,
-"21": 4.0
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 4.3
-},
-"name": "Pedro Lomba Neto"
-},
-"455": {
-"fplform": {
-"17": 3.7,
-"18": 3.6,
-"19": 3.3,
-"20": 3.5,
-"21": 3.7
-},
-"fplform_prob_appearing": 0.77,
-"onside": {
-"17": 2.4
-},
-"name": "Sandro Tonali"
-},
-"115": {
-"fplform": {
-"17": 3.6,
-"18": 3.7,
-"19": 4.4,
-"20": 4.4,
-"21": 3.6
-},
-"fplform_prob_appearing": 0.95,
-"fplcopilot": {
-"17": 5.0,
-"18": 3.3,
-"19": 4.5,
-"20": 3.8,
-"21": 4.1
-},
-"onside": {
-"17": 4.1
-},
-"name": "Maxim De Cuyper"
-},
-"385": {
-"fplform": {
-"17": 3.6,
-"18": 3.7,
-"19": 4.0,
-"20": 3.7,
-"21": 3.6
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.2
-},
-"name": "James Trafford"
-},
-"105": {
-"fplform": {
-"17": 3.6,
-"18": 3.6,
-"19": 3.7,
-"20": 3.1,
-"21": 3.6
-},
-"fplform_prob_appearing": 0.92,
-"onside": {
-"17": 4.2
-},
-"name": "Jaidon Anthony"
-},
-"597": {
-"fplform": {
-"17": 3.6,
-"18": 3.3,
-"19": 3.4,
-"20": 3.4,
-"21": 3.5
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.1
-},
-"name": "Zion Suzuki"
-},
-"200": {
-"fplform": {
-"17": 3.6,
-"18": 3.7,
-"19": 3.8,
-"20": 3.5,
-"21": 4.0
-},
-"fplform_prob_appearing": 0.29,
-"onside": {
-"17": 0.9
-},
-"name": "Maxence Lacroix"
-},
-"165": {
-"fplform": {
-"17": 3.6,
-"18": 3.6,
-"19": 3.6,
-"20": 3.4,
-"21": 3.9
-},
-"fplform_prob_appearing": 0.86,
-"fplcopilot": {
-"17": 4.5,
-"18": 4.4,
-"19": 4.3,
-"20": 4.2,
-"21": 4.5
-},
-"onside": {
-"17": 0.9
-},
-"name": "João Pedro Junqueira de Jesus"
-},
-"173": {
-"fplform": {
-"17": 3.6,
-"18": 3.7,
-"19": 3.4,
-"20": 3.6,
-"21": 3.7
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.3
-},
-"name": "Bobby Thomas"
-},
-"95": {
-"fplform": {
-"17": 3.5,
-"18": 3.5,
-"19": 3.7,
-"20": 3.0,
-"21": 3.7
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.5
-},
-"name": "Dango Ouattara"
-},
-"261": {
-"fplform": {
-"17": 3.5,
-"18": 3.3,
-"19": 3.2,
-"20": 3.6,
-"21": 3.2
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.4
-},
-"name": "Alex Iwobi"
-},
-"15": {
-"fplform": {
-"17": 3.5,
-"18": 3.5,
-"19": 4.2,
-"20": 3.9,
-"21": 3.8
-},
-"fplform_prob_appearing": 0.95,
-"fplcopilot": {
-"17": 5.0,
-"18": 3.7,
-"19": 4.4,
-"20": 3.7,
-"21": 4.6
-},
-"onside": {
-"17": 4.6
-},
-"name": "Martin Ødegaard"
-},
-"533": {
-"fplform": {
-"17": 3.5,
-"18": 3.5,
-"19": 4.1,
-"20": 3.7,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.94,
-"fplcopilot": {
 "17": 4.1,
-"18": 3.7,
-"19": 5.4,
-"20": 3.6,
-"21": 3.4
-},
-"onside": {
-"17": 3.9
-},
-"name": "Nordi Mukiele"
-},
-"613": {
-"fplform": {
-"17": 3.5,
-"18": 3.5,
-"19": 3.6,
-"20": 3.5,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.83,
-"onside": {
-"17": 3.4
-},
-"name": "Jules Ahoka"
-},
-"526": {
-"fplform": {
-"17": 3.5,
-"18": 3.4,
-"19": 3.0,
-"20": 3.2,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.89,
-"onside": {
-"17": 3.6
-},
-"name": "Dominic Solanke-Mitchell"
-},
-"650": {
-"fplform": {
-"17": 3.5,
-"18": 3.4,
-"19": 3.3,
-"20": 3.7,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 3.3
-},
-"name": "David Affengruber"
-},
-"572": {
-"fplform": {
-"17": 3.5,
-"18": 3.7,
-"19": 3.8,
-"20": 3.7,
-"21": 3.5
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.1
-},
-"name": "Konstantinos Tzolakis"
-},
-"472": {
-"fplform": {
-"17": 3.5,
-"18": 3.5,
-"19": 4.0,
-"20": 4.2,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.94,
-"name": "Murillo Costa dos Santos"
-},
-"372": {
-"fplform": {
-"17": 3.5,
-"18": 3.2,
-"19": 3.6,
-"20": 3.3,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 1.9
-},
-"name": "Alexis Mac Allister"
-},
-"330": {
-"fplform": {
-"17": 3.4,
 "18": 3.8,
-"19": 4.6,
-"20": 4.0,
-"21": 3.6
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.3
-},
-"name": "Jayden Bogle"
-},
-"445": {
-"fplform": {
-"17": 3.4,
-"18": 3.7,
-"19": 3.3,
-"20": 3.4,
-"21": 3.7
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 2.8
-},
-"name": "Malick Thiaw"
-},
-"586": {
-"fplform": {
-"17": 3.4,
-"18": 3.5,
-"19": 3.4,
-"20": 3.3,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 3.0
-},
-"name": "Nobel Mendy"
-},
-"86": {
-"fplform": {
-"17": 3.4,
-"18": 3.4,
-"19": 3.5,
-"20": 3.0,
-"21": 3.5
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.9
-},
-"name": "Keane Lewis-Potter"
-},
-"400": {
-"fplform": {
-"17": 3.4,
-"18": 3.4,
-"19": 3.8,
-"20": 3.3,
-"21": 3.8
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.7
-},
-"name": "Jérémy Doku"
-},
-"581": {
-"fplform": {
-"17": 3.4,
-"18": 3.4,
-"19": 3.8,
-"20": 4.0,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.71,
-"onside": {
-"17": 3.2
-},
-"name": "Ousmane Diomande"
-},
-"237": {
-"fplform": {
-"17": 3.4,
-"18": 3.4,
 "19": 3.7,
-"20": 3.3,
-"21": 3.7
+"20": 2.8,
+"21": 3.4
 },
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.96,
 "onside": {
-"17": 3.1
+"17": 3.8
 },
-"name": "Iliman Ndiaye"
+"name": "Sepp van den Berg"
 },
 "350": {
 "fplform": {
-"17": 3.4,
-"18": 3.3,
-"19": 3.7,
-"20": 3.4,
-"21": 3.4
+"17": 4.1,
+"18": 3.7,
+"19": 4.3,
+"20": 4.2,
+"21": 3.7
 },
 "fplform_prob_appearing": 0.94,
 "onside": {
@@ -1143,461 +806,167 @@
 },
 "name": "Alisson Becker"
 },
-"69": {
+"481": {
 "fplform": {
-"17": 3.4,
-"18": 3.3,
-"19": 3.6,
-"20": 3.2,
-"21": 3.8
+"17": 4.0,
+"18": 4.1,
+"19": 4.2,
+"20": 3.8,
+"21": 4.2
 },
-"fplform_prob_appearing": 0.59,
-"onside": {
-"17": 3.0
-},
-"name": "Alex Scott"
-},
-"499": {
-"fplform": {
-"17": 3.4,
-"18": 3.4,
-"19": 2.7,
-"20": 2.9,
-"21": 3.6
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 3.3
-},
-"name": "Pedro Porro Sauceda"
-},
-"539": {
-"fplform": {
-"17": 3.4,
-"18": 3.3,
-"19": 4.0,
-"20": 3.6,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.91,
-"onside": {
-"17": 3.4
-},
-"name": "Luke O'Nien"
-},
-"211": {
-"fplform": {
-"17": 3.4,
-"18": 3.7,
-"19": 3.4,
-"20": 3.6,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.3
-},
-"name": "Yéremy Pino Santos"
-},
-"159": {
-"fplform": {
-"17": 3.4,
-"18": 3.4,
-"19": 3.4,
-"20": 3.3,
-"21": 3.5
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.5
-},
-"name": "Moisés Caicedo Corozo"
-},
-"496": {
-"fplform": {
-"17": 3.4,
-"18": 3.4,
-"19": 3.0,
-"20": 3.2,
-"21": 3.7
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.0
-},
-"name": "Antonín Kinský"
-},
-"591": {
-"fplform": {
-"17": 3.3,
-"18": 3.3,
-"19": 2.8,
-"20": 3.5,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 3.3
-},
-"name": "Julio Enciso"
-},
-"87": {
-"fplform": {
-"17": 3.3,
-"18": 3.3,
-"19": 3.5,
-"20": 3.0,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.9
-},
-"name": "Kristoffer Ajer"
-},
-"202": {
-"fplform": {
-"17": 3.3,
-"18": 3.4,
-"19": 3.4,
-"20": 3.4,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 2.8
-},
-"name": "Chris Richards"
-},
-"515": {
-"fplform": {
-"17": 3.3,
-"18": 3.2,
-"19": 2.8,
-"20": 3.0,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.79,
-"onside": {
-"17": 3.4
-},
-"name": "James Maddison"
-},
-"529": {
-"fplform": {
-"17": 3.3,
-"18": 3.3,
-"19": 3.7,
-"20": 3.4,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.1
-},
-"name": "Robin Roefs"
-},
-"504": {
-"fplform": {
-"17": 3.3,
-"18": 3.4,
-"19": 3.8,
-"20": 3.7,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 4.0
-},
-"name": "Luka Vušković"
-},
-"226": {
-"fplform": {
-"17": 3.3,
-"18": 3.0,
-"19": 2.9,
-"20": 3.1,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.5
-},
-"name": "Jordan Pickford"
-},
-"233": {
-"fplform": {
-"17": 3.3,
-"18": 2.9,
-"19": 2.7,
-"20": 3.1,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.6
-},
-"name": "Vitalii Mykolenko"
-},
-"598": {
-"fplform": {
-"17": 3.3,
-"18": 3.5,
-"19": 4.0,
-"20": 3.6,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.89,
+"fplform_prob_appearing": 0.98,
 "onside": {
 "17": 3.7
 },
-"name": "Nico Elvedi"
+"name": "Elliot Anderson"
 },
-"153": {
+"429": {
 "fplform": {
-"17": 3.3,
-"18": 3.4,
-"19": 3.3,
-"20": 3.4,
-"21": 3.3
+"17": 4.0,
+"18": 4.2,
+"19": 3.5,
+"20": 3.8,
+"21": 3.6
 },
-"fplform_prob_appearing": 0.9,
+"fplform_prob_appearing": 0.91,
 "onside": {
-"17": 2.6
+"17": 2.3
 },
-"name": "Axel Disasi"
+"name": "Marcus Rashford"
 },
 "534": {
 "fplform": {
-"17": 3.3,
-"18": 3.2,
-"19": 4.0,
-"20": 3.5,
-"21": 3.1
+"17": 4.0,
+"18": 3.5,
+"19": 5.3,
+"20": 4.0,
+"21": 3.4
 },
-"fplform_prob_appearing": 0.94,
+"fplform_prob_appearing": 0.96,
 "onside": {
 "17": 3.3
 },
 "name": "Trai Hume"
 },
-"567": {
+"155": {
 "fplform": {
-"17": 3.3,
-"18": 3.4,
-"19": 3.4,
-"20": 3.4,
+"17": 4.0,
+"18": 4.0,
+"19": 4.3,
+"20": 3.7,
+"21": 4.4
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.6
+},
+"name": "Enzo Fernández"
+},
+"237": {
+"fplform": {
+"17": 4.0,
+"18": 4.0,
+"19": 4.3,
+"20": 3.7,
+"21": 4.3
+},
+"fplform_prob_appearing": 0.95,
+"onside": {
+"17": 3.1
+},
+"name": "Iliman Ndiaye"
+},
+"167": {
+"fplform": {
+"17": 3.9,
+"18": 3.9,
+"19": 4.1,
+"20": 4.3,
 "21": 3.5
 },
-"fplform_prob_appearing": 0.94,
+"fplform_prob_appearing": 0.97,
 "onside": {
-"17": 2.9
+"17": 3.1
 },
-"name": "Lukás Hornícek"
+"name": "Liam Delap"
+},
+"391": {
+"fplform": {
+"17": 3.9,
+"18": 4.3,
+"19": 4.8,
+"20": 3.9,
+"21": 4.7
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 3.2
+},
+"name": "Joško Gvardiol"
 },
 "512": {
 "fplform": {
-"17": 3.3,
-"18": 3.2,
-"19": 2.9,
-"20": 3.1,
-"21": 3.3
+"17": 3.9,
+"18": 3.7,
+"19": 3.3,
+"20": 3.6,
+"21": 3.9
 },
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.97,
 "onside": {
 "17": 3.7
 },
 "name": "Mohammed Kudus"
 },
-"503": {
+"15": {
 "fplform": {
-"17": 3.3,
-"18": 3.3,
-"19": 2.8,
-"20": 3.0,
+"17": 3.9,
+"18": 3.8,
+"19": 4.8,
+"20": 4.2,
+"21": 4.2
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 4.6
+},
+"name": "Martin Ødegaard"
+},
+"483": {
+"fplform": {
+"17": 3.9,
+"18": 3.8,
+"19": 4.2,
+"20": 4.4,
 "21": 3.5
 },
 "fplform_prob_appearing": 0.91,
 "onside": {
-"17": 2.9
-},
-"name": "Micky van de Ven"
-},
-"418": {
-"fplform": {
-"17": 3.3,
-"18": 3.4,
-"19": 2.9,
-"20": 3.3,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
 "17": 2.7
 },
-"name": "Harry Maguire"
+"name": "Dan Ndoye"
 },
-"109": {
+"455": {
 "fplform": {
-"17": 3.3,
-"18": 3.3,
-"19": 3.5,
-"20": 3.4,
-"21": 3.1
+"17": 3.9,
+"18": 3.7,
+"19": 3.3,
+"20": 3.6,
+"21": 3.9
 },
-"fplform_prob_appearing": 0.94,
+"fplform_prob_appearing": 0.87,
 "onside": {
-"17": 3.4
+"17": 2.4
 },
-"name": "Bart Verbruggen"
-},
-"6": {
-"fplform": {
-"17": 3.3,
-"18": 3.3,
-"19": 4.0,
-"20": 3.8,
-"21": 3.5
-},
-"fplform_prob_appearing": 0.34,
-"onside": {
-"17": 3.2
-},
-"name": "William Saliba"
-},
-"201": {
-"fplform": {
-"17": 3.3,
-"18": 3.3,
-"19": 3.9,
-"20": 4.2,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.0
-},
-"name": "Daniel Muñoz Mejía"
-},
-"304": {
-"fplform": {
-"17": 3.2,
-"18": 3.1,
-"19": 2.9,
-"20": 3.3,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 2.8
-},
-"name": "Dara O'Shea"
-},
-"250": {
-"fplform": {
-"17": 3.2,
-"18": 3.1,
-"19": 3.1,
-"20": 3.3,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 2.8
-},
-"name": "Bernd Leno"
-},
-"393": {
-"fplform": {
-"17": 3.2,
-"18": 3.4,
-"19": 3.8,
-"20": 3.2,
-"21": 3.7
-},
-"fplform_prob_appearing": 0.81,
-"onside": {
-"17": 3.1
-},
-"name": "Abdukodir Khusanov"
-},
-"416": {
-"fplform": {
-"17": 3.2,
-"18": 3.4,
-"19": 2.8,
-"20": 3.2,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.28,
-"onside": {
-"17": 1.3
-},
-"name": "Matthijs de Ligt"
-},
-"16": {
-"fplform": {
-"17": 3.2,
-"18": 3.2,
-"19": 3.8,
-"20": 3.5,
-"21": 3.5
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 3.6
-},
-"name": "Noni Madueke"
-},
-"279": {
-"fplform": {
-"17": 3.2,
-"18": 3.4,
-"19": 3.2,
-"20": 3.1,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.0
-},
-"name": "Semi Ajayi"
-},
-"428": {
-"fplform": {
-"17": 3.2,
-"18": 3.3,
-"19": 2.7,
-"20": 3.1,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.83,
-"onside": {
-"17": 1.7
-},
-"name": "Matheus Santos Carneiro da Cunha"
-},
-"286": {
-"fplform": {
-"17": 3.2,
-"18": 3.4,
-"19": 3.1,
-"20": 3.1,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.92,
-"onside": {
-"17": 2.9
-},
-"name": "Mohamed Belloumi"
+"name": "Sandro Tonali"
 },
 "34": {
 "fplform": {
-"17": 3.2,
-"18": 3.0,
-"19": 2.7,
-"20": 2.7,
-"21": 3.1
+"17": 3.8,
+"18": 3.1,
+"19": 2.9,
+"20": 3.2,
+"21": 3.5
 },
 "fplform_prob_appearing": 0.93,
 "onside": {
@@ -1605,1065 +974,181 @@
 },
 "name": "Pau Torres"
 },
-"417": {
+"515": {
 "fplform": {
-"17": 3.2,
-"18": 3.4,
-"19": 2.8,
-"20": 3.2,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.8
-},
-"name": "Diogo Dalot Teixeira"
-},
-"532": {
-"fplform": {
-"17": 3.2,
-"18": 3.1,
-"19": 3.8,
-"20": 3.4,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.79,
-"name": "Daniel Ballard"
-},
-"412": {
-"fplform": {
-"17": 3.2,
-"18": 3.4,
-"19": 3.0,
-"20": 3.2,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.1
-},
-"name": "Senne Lammens"
-},
-"28": {
-"fplform": {
-"17": 3.2,
-"18": 3.2,
-"19": 3.3,
-"20": 3.1,
-"21": 3.5
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.3
-},
-"name": "Emiliano Martínez Romero"
-},
-"91": {
-"fplform": {
-"17": 3.2,
-"18": 3.3,
-"19": 3.2,
-"20": 3.4,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.2
-},
-"name": "Ethan Pinnock"
-},
-"85": {
-"fplform": {
-"17": 3.2,
-"18": 3.1,
-"19": 3.3,
-"20": 2.9,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 3.8
-},
-"name": "Sepp van den Berg"
-},
-"1": {
-"fplform": {
-"17": 3.2,
-"18": 3.3,
-"19": 3.9,
-"20": 3.8,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.5
-},
-"name": "David Raya Martín"
-},
-"257": {
-"fplform": {
-"17": 3.2,
-"18": 3.0,
-"19": 2.9,
-"20": 3.3,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 1.9
-},
-"name": "Calvin Bassey"
-},
-"502": {
-"fplform": {
-"17": 3.2,
-"18": 3.2,
-"19": 2.5,
-"20": 2.7,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.6
-},
-"name": "Andrew Robertson"
-},
-"452": {
-"fplform": {
-"17": 3.2,
-"18": 3.2,
-"19": 3.7,
-"20": 3.4,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.8
-},
-"name": "Bruno Guimarães Rodriguez Moura"
-},
-"501": {
-"fplform": {
-"17": 3.2,
-"18": 3.1,
-"19": 3.5,
-"20": 3.3,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.8,
-"onside": {
-"17": 3.2
-},
-"name": "Kevin Danso"
-},
-"486": {
-"fplform": {
-"17": 3.2,
-"18": 3.2,
-"19": 3.3,
-"20": 3.4,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.62,
-"name": "James McAtee"
-},
-"210": {
-"fplform": {
-"17": 3.2,
-"18": 3.3,
-"19": 3.2,
-"20": 3.3,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 2.9
-},
-"name": "Adam Wharton"
-},
-"558": {
-"fplform": {
-"17": 3.1,
-"18": 3.2,
-"19": 3.2,
-"20": 3.3,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 3.3
-},
-"name": "Xaver Schlager"
-},
-"471": {
-"fplform": {
-"17": 3.1,
-"18": 3.1,
-"19": 3.6,
-"20": 3.8,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.56,
-"onside": {
-"17": 0.9
-},
-"name": "Nikola Milenković"
-},
-"96": {
-"fplform": {
-"17": 3.1,
-"18": 3.1,
-"19": 3.2,
-"20": 2.8,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.92,
-"onside": {
-"17": 3.8
-},
-"name": "Mikkel Damsgaard"
-},
-"564": {
-"fplform": {
-"17": 3.1,
-"18": 3.0,
-"19": 2.7,
-"20": 3.2,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.07,
-"onside": {
-"17": 0.3
-},
-"name": "Kjell Scherpen"
-},
-"429": {
-"fplform": {
-"17": 3.1,
-"18": 3.2,
-"19": 2.7,
-"20": 3.0,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.88,
-"onside": {
-"17": 2.3
-},
-"name": "Marcus Rashford"
-},
-"70": {
-"fplform": {
-"17": 3.1,
-"18": 3.1,
-"19": 3.4,
-"20": 3.0,
-"21": 3.7
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 2.9
-},
-"name": "Justin Kluivert"
-},
-"384": {
-"fplform": {
-"17": 3.1,
-"18": 3.3,
-"19": 3.6,
-"20": 3.1,
-"21": 3.5
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.1
-},
-"name": "Gianluigi Donnarumma"
-},
-"498": {
-"fplform": {
-"17": 3.1,
-"18": 3.2,
-"19": 2.7,
-"20": 2.7,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.38,
-"onside": {
-"17": 1.9
-},
-"name": "Marcos Senesi Barón"
-},
-"649": {
-"fplform": {
-"17": 3.1,
-"18": 2.7,
-"19": 2.5,
-"20": 2.9,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.2,
-"onside": {
-"17": 0.7
-},
-"name": "Ainsley Maitland-Niles"
-},
-"391": {
-"fplform": {
-"17": 3.1,
-"18": 3.2,
-"19": 3.8,
-"20": 3.1,
-"21": 3.7
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.2
-},
-"name": "Joško Gvardiol"
-},
-"167": {
-"fplform": {
-"17": 3.1,
-"18": 3.1,
-"19": 3.4,
-"20": 3.5,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.1
-},
-"name": "Liam Delap"
-},
-"43": {
-"fplform": {
-"17": 3.1,
-"18": 3.2,
-"19": 2.8,
-"20": 3.1,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 2.9
-},
-"name": "Youri Tielemans"
-},
-"630": {
-"fplform": {
-"17": 3.1,
-"18": 2.8,
-"19": 2.5,
-"20": 2.6,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.82,
-"onside": {
-"17": 2.6
-},
-"name": "Taylor Harwood-Bellis"
-},
-"565": {
-"fplform": {
-"17": 3.1,
-"18": 3.1,
-"19": 3.0,
-"20": 2.8,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 3.8
-},
-"name": "Mamadou Sangaré"
-},
-"399": {
-"fplform": {
-"17": 3.1,
-"18": 3.1,
-"19": 3.4,
-"20": 2.9,
-"21": 3.4
-},
-"fplform_prob_appearing": 0.79,
-"onside": {
-"17": 2.2
-},
-"name": "Rayan Cherki"
-},
-"448": {
-"fplform": {
-"17": 3.1,
-"18": 3.3,
-"19": 3.0,
-"20": 3.1,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.61,
-"onside": {
-"17": 2.8
-},
-"name": "Dan Burn"
-},
-"656": {
-"fplform": {
-"17": 3.1,
-"18": 3.2,
-"19": 3.0,
-"20": 3.1,
-"21": 3.2
-},
-"fplform_prob_appearing": 0.89,
-"onside": {
-"17": 3.2
-},
-"name": "Stephen Mfuni"
-},
-"388": {
-"fplform": {
-"17": 3.1,
-"18": 3.2,
-"19": 3.7,
-"20": 3.0,
-"21": 3.6
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 3.4
-},
-"name": "Marc Guéhi"
-},
-"198": {
-"fplform": {
-"17": 3.1,
-"18": 3.1,
-"19": 3.0,
-"20": 3.1,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.7
-},
-"name": "Dean Henderson"
-},
-"328": {
-"fplform": {
-"17": 3.1,
-"18": 3.1,
-"19": 3.4,
-"20": 3.4,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.89,
-"onside": {
-"17": 1.8
-},
-"name": "Pascal Struijk"
-},
-"26": {
-"fplform": {
-"17": 3.0,
-"18": 3.0,
-"19": 3.6,
-"20": 3.3,
-"21": 3.3
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.8
-},
-"name": "Kai Havertz"
-},
-"467": {
-"fplform": {
-"17": 3.0,
-"18": 3.0,
-"19": 3.3,
-"20": 3.5,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.8
-},
-"name": "Matz Sels"
-},
-"432": {
-"fplform": {
-"17": 3.0,
-"18": 3.1,
-"19": 2.8,
-"20": 3.0,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.86,
-"onside": {
-"17": 2.3
-},
-"name": "Kobbie Mainoo"
-},
-"73": {
-"fplform": {
-"17": 3.0,
-"18": 3.0,
+"17": 3.8,
+"18": 3.7,
 "19": 3.1,
-"20": 2.9,
-"21": 3.2
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.1
-},
-"name": "Tyler Adams"
-},
-"423": {
-"fplform": {
-"17": 3.0,
-"18": 3.2,
-"19": 2.6,
-"20": 3.0,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.4
-},
-"name": "Luke Shaw"
-},
-"332": {
-"fplform": {
-"17": 3.0,
-"18": 3.2,
-"19": 3.7,
-"20": 3.3,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 2.2
-},
-"name": "James Justin"
-},
-"188": {
-"fplform": {
-"17": 3.0,
-"18": 3.1,
-"19": 2.9,
-"20": 3.1,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 3.0
-},
-"name": "Victor Torp"
-},
-"483": {
-"fplform": {
-"17": 3.0,
-"18": 3.0,
-"19": 3.3,
-"20": 3.5,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.89,
-"onside": {
-"17": 2.7
-},
-"name": "Dan Ndoye"
-},
-"214": {
-"fplform": {
-"17": 3.0,
-"18": 3.2,
-"19": 3.1,
-"20": 3.2,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 2.9
-},
-"name": "Daichi Kamada"
-},
-"305": {
-"fplform": {
-"17": 3.0,
-"18": 2.9,
-"19": 2.4,
-"20": 3.2,
-"21": 2.5
-},
-"fplform_prob_appearing": 0.61,
-"onside": {
-"17": 3.0
-},
-"name": "Leif Davis"
-},
-"67": {
-"fplform": {
-"17": 3.0,
-"18": 3.0,
-"19": 3.2,
-"20": 2.8,
-"21": 3.5
-},
-"fplform_prob_appearing": 0.91,
-"onside": {
-"17": 3.2
-},
-"name": "Rayan Vitor Simplício Rocha"
-},
-"61": {
-"fplform": {
-"17": 3.0,
-"18": 3.0,
-"19": 3.6,
-"20": 2.9,
+"20": 3.4,
 "21": 3.8
 },
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 2.7
-},
-"name": "Adrien Truffert"
-},
-"265": {
-"fplform": {
-"17": 3.0,
-"18": 2.9,
-"19": 2.9,
-"20": 3.1,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.94,
+"fplform_prob_appearing": 0.89,
 "onside": {
 "17": 3.4
 },
-"name": "Sander Berge"
+"name": "James Maddison"
 },
-"390": {
+"372": {
 "fplform": {
-"17": 3.0,
-"18": 3.1,
-"19": 3.5,
-"20": 3.0,
-"21": 3.4
+"17": 3.8,
+"18": 3.5,
+"19": 4.1,
+"20": 3.6,
+"21": 3.8
 },
-"fplform_prob_appearing": 0.81,
+"fplform_prob_appearing": 0.96,
 "onside": {
-"17": 3.1
+"17": 1.9
 },
-"name": "Rúben dos Santos Gato Alves Dias"
+"name": "Alexis Mac Allister"
 },
-"98": {
+"112": {
 "fplform": {
-"17": 3.0,
-"18": 3.0,
-"19": 3.0,
-"20": 2.7,
-"21": 2.9
+"17": 3.8,
+"18": 3.9,
+"19": 3.2,
+"20": 4.0,
+"21": 4.4
 },
-"fplform_prob_appearing": 0.94,
+"fplform_prob_appearing": 0.89,
 "onside": {
-"17": 3.3
+"17": 2.3
 },
-"name": "Vitaly Janelt"
+"name": "Jan Paul van Hecke"
 },
-"84": {
+"539": {
 "fplform": {
-"17": 3.0,
-"18": 2.9,
-"19": 3.1,
-"20": 2.6,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.24,
-"name": "Nathan Collins"
-},
-"47": {
-"fplform": {
-"17": 3.0,
-"18": 2.9,
-"19": 2.9,
-"20": 2.9,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.87,
-"onside": {
-"17": 3.1
-},
-"name": "Boubacar Kamara"
-},
-"431": {
-"fplform": {
-"17": 3.0,
-"18": 3.1,
-"19": 2.6,
-"20": 2.9,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.57,
-"onside": {
-"17": 1.6
-},
-"name": "Amad Diallo"
-},
-"123": {
-"fplform": {
-"17": 3.0,
-"18": 3.0,
-"19": 3.3,
-"20": 3.3,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 2.9
-},
-"name": "Jack Hinshelwood"
-},
-"110": {
-"fplform": {
-"17": 2.9,
-"18": 3.1,
-"19": 2.9,
-"20": 2.9,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.8
-},
-"name": "Carl Rushworth"
-},
-"194": {
-"fplform": {
-"17": 2.9,
-"18": 3.0,
-"19": 2.7,
-"20": 2.9,
-"21": 3.0
+"17": 3.8,
+"18": 3.2,
+"19": 4.9,
+"20": 3.7,
+"21": 3.2
 },
 "fplform_prob_appearing": 0.95,
 "onside": {
-"17": 3.1
+"17": 3.4
 },
-"name": "Brandon Thomas-Asante"
+"name": "Luke O'Nien"
 },
-"676": {
+"233": {
 "fplform": {
-"17": 2.9,
-"18": 2.8,
-"19": 2.8,
-"20": 2.9,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "George Pickford"
-},
-"459": {
-"fplform": {
-"17": 2.9,
-"18": 3.1,
-"19": 2.9,
-"20": 2.9,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 2.9
-},
-"name": "Lewis Miley"
-},
-"259": {
-"fplform": {
-"17": 2.9,
-"18": 2.8,
-"19": 2.6,
-"20": 3.0,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 1.8
-},
-"name": "Issa Diop"
-},
-"525": {
-"fplform": {
-"17": 2.9,
-"18": 2.9,
+"17": 3.8,
+"18": 2.6,
 "19": 2.7,
-"20": 2.8,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.7,
-"onside": {
-"17": 1.4
-},
-"name": "Mateus Fernandes"
-},
-"672": {
-"fplform": {
-"17": 2.9,
-"18": 2.7,
-"19": 2.5,
-"20": 2.6,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.04,
-"onside": {
-"17": 0.1
-},
-"name": "Modou Kéba Cissé"
-},
-"227": {
-"fplform": {
-"17": 2.9,
-"18": 2.7,
-"19": 2.6,
-"20": 2.8,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.05,
-"onside": {
-"17": 0.2
-},
-"name": "Mark Travers"
-},
-"204": {
-"fplform": {
-"17": 2.9,
-"18": 3.0,
-"19": 2.7,
-"20": 3.0,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.08,
-"onside": {
-"17": 0.5
-},
-"name": "Tyrick Mitchell"
-},
-"256": {
-"fplform": {
-"17": 2.9,
-"18": 2.8,
-"19": 2.7,
-"20": 3.0,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.92,
-"onside": {
-"17": 2.9
-},
-"name": "Kenny Tete"
-},
-"325": {
-"fplform": {
-"17": 2.9,
-"18": 3.1,
-"19": 2.7,
-"20": 2.9,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.06,
-"onside": {
-"17": 0.1
-},
-"name": "Karl Darlow"
-},
-"277": {
-"fplform": {
-"17": 2.9,
-"18": 3.0,
-"19": 3.0,
-"20": 2.9,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.83,
-"onside": {
-"17": 2.5
-},
-"name": "John Egan"
-},
-"587": {
-"fplform": {
-"17": 2.9,
-"18": 2.9,
-"19": 3.1,
-"20": 2.9,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.06,
-"onside": {
-"17": 0.2
-},
-"name": "Gerónimo Rulli"
-},
-"300": {
-"fplform": {
-"17": 2.9,
-"18": 2.8,
-"19": 2.7,
-"20": 2.9,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.8
-},
-"name": "Christian Walton"
-},
-"442": {
-"fplform": {
-"17": 2.9,
-"18": 3.0,
-"19": 2.9,
-"20": 2.9,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.07,
-"onside": {
-"17": 0.2
-},
-"name": "Nick Pope"
-},
-"57": {
-"fplform": {
-"17": 2.9,
-"18": 2.8,
-"19": 3.2,
-"20": 2.8,
+"20": 3.2,
 "21": 3.3
 },
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.7
-},
-"name": "Đorđe Petrović"
-},
-"94": {
-"fplform": {
-"17": 2.9,
-"18": 2.9,
-"19": 3.0,
-"20": 2.3,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 2.9
-},
-"name": "Kevin Schade"
-},
-"37": {
-"fplform": {
-"17": 2.9,
-"18": 2.7,
-"19": 2.6,
-"20": 2.7,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.79,
-"name": "Victor Lindelöf"
-},
-"271": {
-"fplform": {
-"17": 2.9,
-"18": 2.7,
-"19": 2.7,
-"20": 2.9,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.93,
+"fplform_prob_appearing": 0.97,
 "onside": {
 "17": 3.6
 },
-"name": "Rodrigo Muniz Carvalho"
+"name": "Vitalii Mykolenko"
 },
-"674": {
+"10": {
 "fplform": {
-"17": 2.9,
-"18": 2.8,
-"19": 2.8,
-"20": 2.9,
-"21": 2.9
+"17": 3.8,
+"18": 3.9,
+"19": 5.0,
+"20": 4.4,
+"21": 4.3
 },
-"fplform_prob_appearing": 0.06,
-"onside": {
-"17": 0.0
-},
-"name": "Dino Kaiser"
-},
-"345": {
-"fplform": {
-"17": 2.8,
-"18": 3.1,
-"19": 3.1,
-"20": 2.8,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 3.3
-},
-"name": "Tanaka Ao"
-},
-"414": {
-"fplform": {
-"17": 2.8,
-"18": 3.0,
-"19": 2.7,
-"20": 2.9,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Tom Heaton"
-},
-"274": {
-"fplform": {
-"17": 2.8,
-"18": 3.0,
-"19": 2.9,
-"20": 2.8,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.06,
-"onside": {
-"17": 0.1
-},
-"name": "Jack Butland"
-},
-"358": {
-"fplform": {
-"17": 2.8,
-"18": 2.7,
-"19": 3.3,
-"20": 2.8,
-"21": 3.1
-},
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.8,
 "onside": {
 "17": 3.4
 },
-"name": "Milos Kerkez"
+"name": "Benjamin White"
+},
+"86": {
+"fplform": {
+"17": 3.8,
+"18": 3.7,
+"19": 3.7,
+"20": 2.9,
+"21": 3.6
+},
+"fplform_prob_appearing": 0.98,
+"onside": {
+"17": 3.9
+},
+"name": "Keane Lewis-Potter"
+},
+"109": {
+"fplform": {
+"17": 3.7,
+"18": 3.8,
+"19": 3.6,
+"20": 3.4,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.4
+},
+"name": "Bart Verbruggen"
+},
+"597": {
+"fplform": {
+"17": 3.7,
+"18": 3.0,
+"19": 3.5,
+"20": 3.8,
+"21": 3.4
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.1
+},
+"name": "Zion Suzuki"
+},
+"400": {
+"fplform": {
+"17": 3.7,
+"18": 3.7,
+"19": 4.0,
+"20": 3.5,
+"21": 4.1
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 3.7
+},
+"name": "Jérémy Doku"
+},
+"69": {
+"fplform": {
+"17": 3.7,
+"18": 3.7,
+"19": 4.0,
+"20": 3.4,
+"21": 4.4
+},
+"fplform_prob_appearing": 0.88,
+"onside": {
+"17": 3.0
+},
+"name": "Alex Scott"
+},
+"418": {
+"fplform": {
+"17": 3.7,
+"18": 4.3,
+"19": 3.1,
+"20": 3.7,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 2.7
+},
+"name": "Harry Maguire"
 },
 "52": {
 "fplform": {
-"17": 2.8,
-"18": 2.7,
-"19": 2.5,
-"20": 2.6,
-"21": 2.8
+"17": 3.7,
+"18": 3.4,
+"19": 3.1,
+"20": 3.3,
+"21": 3.6
 },
 "fplform_prob_appearing": 0.9,
 "onside": {
@@ -2671,107 +1156,502 @@
 },
 "name": "Alysson Edward Franco da Rocha dos Santos"
 },
-"516": {
+"417": {
 "fplform": {
-"17": 2.8,
-"18": 2.8,
-"19": 2.7,
-"20": 2.8,
-"21": 2.9
+"17": 3.7,
+"18": 4.2,
+"19": 3.1,
+"20": 3.7,
+"21": 3.3
 },
-"fplform_prob_appearing": 0.58,
+"fplform_prob_appearing": 0.95,
 "onside": {
-"17": 3.2
+"17": 2.8
 },
-"name": "Rodrigo Bentancur"
+"name": "Diogo Dalot Teixeira"
 },
-"671": {
+"613": {
 "fplform": {
-"17": 2.8,
-"18": 2.8,
-"19": 2.8,
-"20": 2.8,
-"21": 2.9
+"17": 3.7,
+"18": 3.6,
+"19": 3.8,
+"20": 3.6,
+"21": 3.5
 },
-"fplform_prob_appearing": 0.04,
+"fplform_prob_appearing": 0.91,
 "onside": {
-"17": 0.0
+"17": 3.4
 },
-"name": "Luca Gunter"
+"name": "Jules Ahoka"
 },
-"290": {
+"529": {
 "fplform": {
-"17": 2.8,
-"18": 2.9,
-"19": 2.9,
-"20": 2.9,
-"21": 2.7
+"17": 3.7,
+"18": 3.2,
+"19": 4.2,
+"20": 3.2,
+"21": 3.2
 },
 "fplform_prob_appearing": 0.94,
 "onside": {
+"17": 3.1
+},
+"name": "Robin Roefs"
+},
+"330": {
+"fplform": {
+"17": 3.7,
+"18": 4.3,
+"19": 5.0,
+"20": 3.9,
+"21": 3.9
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.3
+},
+"name": "Jayden Bogle"
+},
+"159": {
+"fplform": {
+"17": 3.7,
+"18": 3.7,
+"19": 3.5,
+"20": 3.5,
+"21": 3.7
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.5
+},
+"name": "Moisés Caicedo Corozo"
+},
+"28": {
+"fplform": {
+"17": 3.7,
+"18": 3.8,
+"19": 3.5,
+"20": 3.3,
+"21": 3.9
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.3
+},
+"name": "Emiliano Martínez Romero"
+},
+"26": {
+"fplform": {
+"17": 3.7,
+"18": 3.6,
+"19": 4.5,
+"20": 3.9,
+"21": 3.9
+},
+"fplform_prob_appearing": 0.98,
+"onside": {
+"17": 3.8
+},
+"name": "Kai Havertz"
+},
+"504": {
+"fplform": {
+"17": 3.7,
+"18": 3.8,
+"19": 4.0,
+"20": 3.8,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 4.0
+},
+"name": "Luka Vušković"
+},
+"70": {
+"fplform": {
+"17": 3.7,
+"18": 3.6,
+"19": 4.1,
+"20": 3.3,
+"21": 4.6
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
 "17": 2.9
 },
-"name": "Regan Slater"
+"name": "Justin Kluivert"
 },
-"686": {
+"501": {
 "fplform": {
-"17": 2.8,
-"18": 2.9,
-"19": 2.9,
-"20": 2.9,
-"21": 2.9
+"17": 3.7,
+"18": 3.1,
+"19": 4.5,
+"20": 3.5,
+"21": 3.1
 },
-"fplform_prob_appearing": 0.01,
-"name": "Lucca Benetton"
+"fplform_prob_appearing": 0.91,
+"onside": {
+"17": 3.2
+},
+"name": "Kevin Danso"
 },
 "31": {
 "fplform": {
-"17": 2.8,
-"18": 2.8,
-"19": 3.5,
-"20": 3.3,
-"21": 3.0
+"17": 3.6,
+"18": 3.8,
+"19": 4.6,
+"20": 4.2,
+"21": 4.1
 },
-"fplform_prob_appearing": 0.72,
+"fplform_prob_appearing": 0.86,
 "onside": {
 "17": 2.1
 },
 "name": "Ezri Konsa Ngoyo"
 },
-"172": {
+"351": {
 "fplform": {
-"17": 2.8,
+"17": 3.6,
+"18": 3.3,
+"19": 4.3,
+"20": 3.7,
+"21": 3.7
+},
+"fplform_prob_appearing": 0.07,
+"onside": {
+"17": 0.2
+},
+"name": "Giorgi Mamardashvili"
+},
+"598": {
+"fplform": {
+"17": 3.6,
+"18": 4.1,
+"19": 4.7,
+"20": 3.8,
+"21": 3.8
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 3.7
+},
+"name": "Nico Elvedi"
+},
+"32": {
+"fplform": {
+"17": 3.6,
 "18": 3.0,
-"19": 2.7,
-"20": 2.8,
+"19": 2.8,
+"20": 3.1,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.9,
+"onside": {
+"17": 2.2
+},
+"name": "Matty Cash"
+},
+"226": {
+"fplform": {
+"17": 3.6,
+"18": 2.6,
+"19": 3.0,
+"20": 3.1,
+"21": 3.5
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.5
+},
+"name": "Jordan Pickford"
+},
+"581": {
+"fplform": {
+"17": 3.6,
+"18": 3.6,
+"19": 4.6,
+"20": 5.1,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 3.2
+},
+"name": "Ousmane Diomande"
+},
+"88": {
+"fplform": {
+"17": 3.6,
+"18": 3.4,
+"19": 3.4,
+"20": 2.3,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.8
+},
+"name": "Michael Kayode"
+},
+"1": {
+"fplform": {
+"17": 3.6,
+"18": 3.8,
+"19": 4.4,
+"20": 4.1,
+"21": 4.0
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.5
+},
+"name": "David Raya Martín"
+},
+"211": {
+"fplform": {
+"17": 3.6,
+"18": 4.4,
+"19": 4.0,
+"20": 4.2,
+"21": 3.6
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.3
+},
+"name": "Yéremy Pino Santos"
+},
+"393": {
+"fplform": {
+"17": 3.6,
+"18": 4.1,
+"19": 4.3,
+"20": 3.7,
+"21": 4.1
+},
+"fplform_prob_appearing": 0.91,
+"onside": {
+"17": 3.1
+},
+"name": "Abdukodir Khusanov"
+},
+"328": {
+"fplform": {
+"17": 3.6,
+"18": 3.7,
+"19": 3.9,
+"20": 3.7,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 1.8
+},
+"name": "Pascal Struijk"
+},
+"452": {
+"fplform": {
+"17": 3.6,
+"18": 3.5,
+"19": 4.3,
+"20": 3.8,
+"21": 3.8
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.8
+},
+"name": "Bruno Guimarães Rodriguez Moura"
+},
+"591": {
+"fplform": {
+"17": 3.6,
+"18": 3.5,
+"19": 2.8,
+"20": 3.9,
 "21": 3.0
 },
-"fplform_prob_appearing": 0.0,
+"fplform_prob_appearing": 0.95,
+"onside": {
+"17": 3.3
+},
+"name": "Julio Enciso"
+},
+"16": {
+"fplform": {
+"17": 3.5,
+"18": 3.5,
+"19": 4.2,
+"20": 3.8,
+"21": 3.8
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.6
+},
+"name": "Noni Madueke"
+},
+"558": {
+"fplform": {
+"17": 3.5,
+"18": 3.5,
+"19": 3.7,
+"20": 3.9,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.3
+},
+"name": "Xaver Schlager"
+},
+"194": {
+"fplform": {
+"17": 3.5,
+"18": 3.5,
+"19": 3.2,
+"20": 3.6,
+"21": 3.5
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.1
+},
+"name": "Brandon Thomas-Asante"
+},
+"123": {
+"fplform": {
+"17": 3.5,
+"18": 3.6,
+"19": 3.9,
+"20": 4.0,
+"21": 3.6
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 2.9
+},
+"name": "Jack Hinshelwood"
+},
+"496": {
+"fplform": {
+"17": 3.5,
+"18": 3.7,
+"19": 3.0,
+"20": 3.6,
+"21": 4.1
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.0
+},
+"name": "Antonín Kinský"
+},
+"83": {
+"fplform": {
+"17": 3.5,
+"18": 3.2,
+"19": 2.8,
+"20": 2.5,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.82,
 "onside": {
 "17": 0.1
 },
-"name": "Ben Wilson"
+"name": "Hákon Rafn Valdimarsson"
 },
-"552": {
+"153": {
 "fplform": {
-"17": 2.8,
-"18": 2.9,
-"19": 3.2,
-"20": 2.9,
-"21": 2.8
+"17": 3.5,
+"18": 3.7,
+"19": 3.6,
+"20": 3.7,
+"21": 3.5
 },
-"fplform_prob_appearing": 0.4,
+"fplform_prob_appearing": 0.94,
 "onside": {
-"17": 2.8
+"17": 2.6
 },
-"name": "Brian Brobbey"
+"name": "Axel Disasi"
+},
+"390": {
+"fplform": {
+"17": 3.5,
+"18": 4.0,
+"19": 4.3,
+"20": 3.7,
+"21": 4.1
+},
+"fplform_prob_appearing": 0.91,
+"onside": {
+"17": 3.1
+},
+"name": "Rúben dos Santos Gato Alves Dias"
+},
+"650": {
+"fplform": {
+"17": 3.5,
+"18": 3.2,
+"19": 3.6,
+"20": 3.9,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.3
+},
+"name": "David Affengruber"
+},
+"325": {
+"fplform": {
+"17": 3.5,
+"18": 4.0,
+"19": 3.1,
+"20": 3.6,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.06,
+"onside": {
+"17": 0.1
+},
+"name": "Karl Darlow"
+},
+"564": {
+"fplform": {
+"17": 3.5,
+"18": 3.1,
+"19": 2.6,
+"20": 4.0,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.07,
+"onside": {
+"17": 0.3
+},
+"name": "Kjell Scherpen"
+},
+"388": {
+"fplform": {
+"17": 3.5,
+"18": 3.9,
+"19": 4.3,
+"20": 3.6,
+"21": 4.2
+},
+"fplform_prob_appearing": 0.95,
+"onside": {
+"17": 3.4
+},
+"name": "Marc Guéhi"
 },
 "661": {
 "fplform": {
-"17": 2.8,
-"18": 2.8,
-"19": 2.9,
-"20": 2.7,
+"17": 3.4,
+"18": 3.3,
+"19": 3.0,
+"20": 2.6,
 "21": 2.9
 },
 "fplform_prob_appearing": 0.19,
@@ -2780,178 +1660,458 @@
 },
 "name": "Ellery Balcombe"
 },
-"557": {
+"232": {
 "fplform": {
-"17": 2.8,
-"18": 2.8,
-"19": 3.4,
-"20": 3.1,
+"17": 3.4,
+"18": 2.5,
+"19": 2.5,
+"20": 3.0,
 "21": 3.0
 },
-"fplform_prob_appearing": 0.83,
+"fplform_prob_appearing": 0.66,
+"onside": {
+"17": 1.3
+},
+"name": "Jake O'Brien"
+},
+"630": {
+"fplform": {
+"17": 3.4,
+"18": 2.7,
+"19": 2.5,
+"20": 2.8,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.88,
+"onside": {
+"17": 2.6
+},
+"name": "Taylor Harwood-Bellis"
+},
+"6": {
+"fplform": {
+"17": 3.4,
+"18": 3.9,
+"19": 4.8,
+"20": 4.5,
+"21": 4.6
+},
+"fplform_prob_appearing": 0.42,
+"onside": {
+"17": 3.2
+},
+"name": "William Saliba"
+},
+"565": {
+"fplform": {
+"17": 3.4,
+"18": 3.4,
+"19": 3.2,
+"20": 2.9,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 3.8
+},
+"name": "Mamadou Sangaré"
+},
+"265": {
+"fplform": {
+"17": 3.4,
+"18": 3.1,
+"19": 3.3,
+"20": 3.5,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.98,
+"onside": {
+"17": 3.4
+},
+"name": "Sander Berge"
+},
+"432": {
+"fplform": {
+"17": 3.4,
+"18": 3.5,
+"19": 3.1,
+"20": 3.3,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.9,
+"onside": {
+"17": 2.3
+},
+"name": "Kobbie Mainoo"
+},
+"228": {
+"fplform": {
+"17": 3.4,
+"18": 2.5,
+"19": 2.8,
+"20": 2.9,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.02,
+"onside": {
+"17": 0.1
+},
+"name": "Tom King"
+},
+"96": {
+"fplform": {
+"17": 3.4,
+"18": 3.3,
+"19": 3.2,
+"20": 2.6,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.9,
+"onside": {
+"17": 3.8
+},
+"name": "Mikkel Damsgaard"
+},
+"227": {
+"fplform": {
+"17": 3.4,
+"18": 2.5,
+"19": 2.7,
+"20": 2.9,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.05,
+"onside": {
+"17": 0.2
+},
+"name": "Mark Travers"
+},
+"557": {
+"fplform": {
+"17": 3.4,
+"18": 3.3,
+"19": 4.1,
+"20": 3.6,
+"21": 3.6
+},
+"fplform_prob_appearing": 0.88,
 "onside": {
 "17": 3.0
 },
 "name": "Christos Tzolis"
 },
-"315": {
+"271": {
 "fplform": {
-"17": 2.8,
-"18": 2.7,
-"19": 2.4,
-"20": 3.0,
-"21": 2.5
+"17": 3.4,
+"18": 3.0,
+"19": 3.1,
+"20": 3.4,
+"21": 3.2
 },
-"fplform_prob_appearing": 0.9,
+"fplform_prob_appearing": 0.96,
 "onside": {
-"17": 3.0
+"17": 3.6
 },
-"name": "Abdul Fatawu"
+"name": "Rodrigo Muniz Carvalho"
 },
-"474": {
+"98": {
 "fplform": {
-"17": 2.8,
-"18": 2.8,
-"19": 3.3,
-"20": 3.5,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 2.6
-},
-"name": "Jair Paula da Cunha Filho"
-},
-"363": {
-"fplform": {
-"17": 2.8,
-"18": 2.6,
+"17": 3.4,
+"18": 3.3,
 "19": 3.2,
-"20": 2.7,
+"20": 2.8,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.98,
+"onside": {
+"17": 3.3
+},
+"name": "Vitaly Janelt"
+},
+"472": {
+"fplform": {
+"17": 3.3,
+"18": 3.4,
+"19": 4.4,
+"20": 4.9,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.96,
+"name": "Murillo Costa dos Santos"
+},
+"531": {
+"fplform": {
+"17": 3.3,
+"18": 2.9,
+"19": 3.5,
+"20": 2.6,
 "21": 3.0
 },
-"fplform_prob_appearing": 0.02,
-"name": "Giovanni Leoni"
-},
-"238": {
-"fplform": {
-"17": 2.8,
-"18": 2.5,
-"19": 2.4,
-"20": 2.7,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.86,
+"fplform_prob_appearing": 0.07,
 "onside": {
-"17": 2.9
+"17": 0.1
 },
-"name": "Jack Grealish"
+"name": "Melker Ellborg"
 },
-"41": {
+"358": {
 "fplform": {
-"17": 2.8,
-"18": 2.6,
-"19": 2.5,
-"20": 2.6,
-"21": 2.7
+"17": 3.3,
+"18": 2.9,
+"19": 4.0,
+"20": 3.4,
+"21": 3.3
 },
-"fplform_prob_appearing": 0.87,
+"fplform_prob_appearing": 0.95,
 "onside": {
-"17": 3.2
+"17": 3.4
 },
-"name": "Emiliano Buendía Stati"
+"name": "Milos Kerkez"
 },
-"32": {
+"423": {
 "fplform": {
-"17": 2.8,
-"18": 2.6,
-"19": 2.3,
-"20": 2.4,
-"21": 2.7
+"17": 3.3,
+"18": 3.9,
+"19": 2.7,
+"20": 3.4,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 2.4
+},
+"name": "Luke Shaw"
+},
+"261": {
+"fplform": {
+"17": 3.3,
+"18": 2.9,
+"19": 3.1,
+"20": 3.4,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.4
+},
+"name": "Alex Iwobi"
+},
+"384": {
+"fplform": {
+"17": 3.3,
+"18": 3.8,
+"19": 3.9,
+"20": 3.5,
+"21": 3.7
 },
 "fplform_prob_appearing": 0.94,
 "onside": {
-"17": 2.2
+"17": 3.1
 },
-"name": "Matty Cash"
+"name": "Gianluigi Donnarumma"
 },
-"615": {
+"499": {
 "fplform": {
-"17": 2.8,
-"18": 2.7,
-"19": 2.9,
-"20": 2.7,
-"21": 3.0
+"17": 3.3,
+"18": 3.3,
+"19": 2.6,
+"20": 3.3,
+"21": 3.9
 },
-"fplform_prob_appearing": 0.07,
+"fplform_prob_appearing": 0.92,
 "onside": {
-"17": 0.1
+"17": 3.3
 },
-"name": "Michele Di Gregorio"
+"name": "Pedro Porro Sauceda"
 },
-"302": {
+"202": {
 "fplform": {
-"17": 2.8,
-"18": 2.7,
-"19": 2.7,
-"20": 2.8,
-"21": 2.7
+"17": 3.3,
+"18": 3.5,
+"19": 3.4,
+"20": 3.5,
+"21": 3.4
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 2.8
+},
+"name": "Chris Richards"
+},
+"173": {
+"fplform": {
+"17": 3.3,
+"18": 3.7,
+"19": 3.1,
+"20": 4.2,
+"21": 3.9
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 3.3
+},
+"name": "Bobby Thomas"
+},
+"286": {
+"fplform": {
+"17": 3.3,
+"18": 3.6,
+"19": 3.3,
+"20": 3.2,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 2.9
+},
+"name": "Mohamed Belloumi"
+},
+"47": {
+"fplform": {
+"17": 3.3,
+"18": 3.1,
+"19": 3.1,
+"20": 3.2,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 3.1
+},
+"name": "Boubacar Kamara"
+},
+"73": {
+"fplform": {
+"17": 3.3,
+"18": 3.2,
+"19": 3.4,
+"20": 3.1,
+"21": 3.6
+},
+"fplform_prob_appearing": 0.98,
+"onside": {
+"17": 3.1
+},
+"name": "Tyler Adams"
+},
+"669": {
+"fplform": {
+"17": 3.3,
+"18": 3.4,
+"19": 3.1,
+"20": 2.9,
+"21": 3.5
 },
 "fplform_prob_appearing": 0.0,
 "onside": {
-"17": 0.0
-},
-"name": "David Button"
-},
-"306": {
-"fplform": {
-"17": 2.8,
-"18": 2.6,
-"19": 2.3,
-"20": 2.9,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.65,
-"onside": {
-"17": 2.0
-},
-"name": "Jacob Greaves"
-},
-"111": {
-"fplform": {
-"17": 2.8,
-"18": 2.8,
-"19": 2.9,
-"20": 2.8,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.07,
-"onside": {
 "17": 0.1
 },
-"name": "Jason Steele"
+"name": "Teddy Sharman-Lowe"
 },
-"203": {
+"94": {
 "fplform": {
-"17": 2.8,
-"18": 2.8,
-"19": 2.8,
-"20": 2.8,
-"21": 2.8
+"17": 3.3,
+"18": 3.3,
+"19": 3.3,
+"20": 2.3,
+"21": 3.2
 },
-"fplform_prob_appearing": 0.42,
+"fplform_prob_appearing": 0.89,
 "onside": {
-"17": 2.3
+"17": 2.9
 },
-"name": "Jaydee Canvot"
+"name": "Kevin Schade"
+},
+"471": {
+"fplform": {
+"17": 3.3,
+"18": 3.3,
+"19": 4.4,
+"20": 4.8,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.78,
+"onside": {
+"17": 0.9
+},
+"name": "Nikola Milenković"
+},
+"502": {
+"fplform": {
+"17": 3.3,
+"18": 3.3,
+"19": 2.5,
+"20": 3.2,
+"21": 3.8
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 2.6
+},
+"name": "Andrew Robertson"
+},
+"399": {
+"fplform": {
+"17": 3.3,
+"18": 3.2,
+"19": 3.5,
+"20": 3.0,
+"21": 3.6
+},
+"fplform_prob_appearing": 0.85,
+"onside": {
+"17": 2.2
+},
+"name": "Rayan Cherki"
+},
+"3": {
+"fplform": {
+"17": 3.3,
+"18": 3.4,
+"19": 3.6,
+"20": 3.3,
+"21": 3.6
+},
+"fplform_prob_appearing": 0.01,
+"onside": {
+"17": 0.2
+},
+"name": "Illan Meslier"
+},
+"525": {
+"fplform": {
+"17": 3.3,
+"18": 3.2,
+"19": 2.9,
+"20": 3.1,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.84,
+"onside": {
+"17": 1.4
+},
+"name": "Mateus Fernandes"
+},
+"412": {
+"fplform": {
+"17": 3.3,
+"18": 3.7,
+"19": 3.1,
+"20": 3.3,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.1
+},
+"name": "Senne Lammens"
 },
 "667": {
 "fplform": {
-"17": 2.8,
+"17": 3.2,
 "18": 2.6,
-"19": 2.6,
-"20": 2.6,
-"21": 2.7
+"19": 2.9,
+"20": 3.2,
+"21": 3.0
 },
 "fplform_prob_appearing": 0.01,
 "onside": {
@@ -2959,152 +2119,44 @@
 },
 "name": "James Wright"
 },
-"88": {
+"12": {
 "fplform": {
-"17": 2.8,
-"18": 2.7,
-"19": 3.1,
-"20": 2.5,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.95,
-"onside": {
-"17": 3.8
-},
-"name": "Michael Kayode"
-},
-"258": {
-"fplform": {
-"17": 2.8,
-"18": 2.6,
-"19": 2.4,
-"20": 2.9,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.81,
-"onside": {
-"17": 1.5
-},
-"name": "Timothy Castagne"
-},
-"351": {
-"fplform": {
-"17": 2.8,
-"18": 2.7,
-"19": 3.1,
-"20": 2.8,
-"21": 2.9
+"17": 3.2,
+"18": 3.3,
+"19": 5.2,
+"20": 5.2,
+"21": 5.4
 },
 "fplform_prob_appearing": 0.07,
-"onside": {
-"17": 0.2
+"fplcopilot": {
+"17": 0,
+"18": 2.9,
+"19": 5.2,
+"20": 4.6,
+"21": 5.8
 },
-"name": "Giorgi Mamardashvili"
+"name": "Bukayo Saka"
 },
-"301": {
+"67": {
 "fplform": {
-"17": 2.8,
-"18": 2.7,
-"19": 2.7,
-"20": 2.8,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.0
-},
-"name": "Alex Palmer"
-},
-"629": {
-"fplform": {
-"17": 2.7,
-"18": 2.7,
-"19": 2.8,
-"20": 2.7,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.07,
-"onside": {
-"17": 0.0
-},
-"name": "Michael Zetterer"
-},
-"536": {
-"fplform": {
-"17": 2.7,
-"18": 2.7,
-"19": 3.3,
+"17": 3.2,
+"18": 3.2,
+"19": 3.6,
 "20": 2.9,
-"21": 2.6
+"21": 4.0
 },
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.93,
 "onside": {
-"17": 3.1
+"17": 3.2
 },
-"name": "Reinildo Mandava"
-},
-"8": {
-"fplform": {
-"17": 2.7,
-"18": 2.8,
-"19": 3.7,
-"20": 3.4,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.68,
-"onside": {
-"17": 3.4
-},
-"name": "Riccardo Calafiori"
-},
-"129": {
-"fplform": {
-"17": 2.7,
-"18": 2.8,
-"19": 2.9,
-"20": 2.9,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.6
-},
-"name": "Yasin Ayari"
-},
-"232": {
-"fplform": {
-"17": 2.7,
-"18": 2.4,
-"19": 2.3,
-"20": 2.6,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.65,
-"onside": {
-"17": 1.3
-},
-"name": "Jake O'Brien"
-},
-"145": {
-"fplform": {
-"17": 2.7,
-"18": 2.8,
-"19": 2.9,
-"20": 2.6,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.31,
-"onside": {
-"17": 1.0
-},
-"name": "Wesley Fofana"
+"name": "Rayan Vitor Simplício Rocha"
 },
 "355": {
 "fplform": {
-"17": 2.7,
-"18": 2.7,
-"19": 2.8,
-"20": 2.7,
+"17": 3.2,
+"18": 2.9,
+"19": 3.2,
+"20": 3.3,
 "21": 2.7
 },
 "fplform_prob_appearing": 0.0,
@@ -3113,164 +2165,189 @@
 },
 "name": "Harvey Davies"
 },
-"113": {
+"2": {
 "fplform": {
-"17": 2.7,
-"18": 2.8,
-"19": 3.1,
-"20": 3.1,
-"21": 2.7
+"17": 3.2,
+"18": 3.4,
+"19": 3.6,
+"20": 3.4,
+"21": 3.6
 },
-"fplform_prob_appearing": 0.92,
+"fplform_prob_appearing": 0.06,
 "onside": {
-"17": 2.8
+"17": 0.4
 },
-"name": "Ferdi Kadıoğlu"
+"name": "Kepa Arrizabalaga Revuelta"
+},
+"459": {
+"fplform": {
+"17": 3.2,
+"18": 3.4,
+"19": 3.2,
+"20": 3.3,
+"21": 3.4
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 2.9
+},
+"name": "Lewis Miley"
 },
 "33": {
 "fplform": {
-"17": 2.7,
-"18": 2.5,
-"19": 2.5,
-"20": 2.6,
-"21": 2.6
+"17": 3.2,
+"18": 2.6,
+"19": 2.6,
+"20": 2.9,
+"21": 2.9
 },
-"fplform_prob_appearing": 0.48,
+"fplform_prob_appearing": 0.5,
 "onside": {
 "17": 2.1
 },
 "name": "Tyrone Mings"
 },
-"497": {
+"188": {
 "fplform": {
-"17": 2.7,
-"18": 2.7,
-"19": 2.7,
-"20": 2.7,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.03,
-"onside": {
-"17": 0.0
-},
-"name": "Martin Dubravka"
-},
-"14": {
-"fplform": {
-"17": 2.7,
-"18": 2.7,
-"19": 3.2,
-"20": 2.9,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.91,
-"onside": {
-"17": 2.8
-},
-"name": "Eberechi Eze"
-},
-"571": {
-"fplform": {
-"17": 2.7,
-"18": 2.6,
-"19": 2.5,
-"20": 2.8,
-"21": 2.6
+"17": 3.2,
+"18": 3.3,
+"19": 3.0,
+"20": 3.4,
+"21": 3.2
 },
 "fplform_prob_appearing": 0.94,
 "onside": {
-"17": 2.7
+"17": 3.0
 },
-"name": "Florentino Ibrain Morris Luís"
+"name": "Victor Torp"
 },
-"469": {
+"43": {
 "fplform": {
-"17": 2.7,
-"18": 2.7,
+"17": 3.2,
+"18": 3.3,
+"19": 2.9,
+"20": 3.1,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 2.9
+},
+"name": "Youri Tielemans"
+},
+"201": {
+"fplform": {
+"17": 3.2,
+"18": 3.2,
+"19": 4.4,
+"20": 4.9,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 3.0
+},
+"name": "Daniel Muñoz Mejía"
+},
+"214": {
+"fplform": {
+"17": 3.2,
+"18": 3.6,
 "19": 3.4,
-"20": 3.6,
+"20": 3.5,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.98,
+"onside": {
+"17": 2.9
+},
+"name": "Daichi Kamada"
+},
+"151": {
+"fplform": {
+"17": 3.2,
+"18": 3.4,
+"19": 3.1,
+"20": 2.8,
+"21": 3.5
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 3.2
+},
+"name": "Josh Acheampong"
+},
+"37": {
+"fplform": {
+"17": 3.2,
+"18": 2.6,
+"19": 2.6,
+"20": 3.0,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.07,
+"name": "Victor Lindelöf"
+},
+"615": {
+"fplform": {
+"17": 3.2,
+"18": 3.0,
+"19": 3.1,
+"20": 2.9,
+"21": 3.5
+},
+"fplform_prob_appearing": 0.07,
+"onside": {
+"17": 0.1
+},
+"name": "Michele Di Gregorio"
+},
+"345": {
+"fplform": {
+"17": 3.1,
+"18": 3.4,
+"19": 3.5,
+"20": 3.2,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.3
+},
+"name": "Tanaka Ao"
+},
+"304": {
+"fplform": {
+"17": 3.1,
+"18": 2.7,
+"19": 2.2,
+"20": 3.8,
 "21": 2.6
 },
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.97,
 "onside": {
 "17": 2.8
 },
-"name": "Neco Williams"
+"name": "Dara O'Shea"
 },
-"207": {
+"428": {
 "fplform": {
-"17": 2.7,
-"18": 2.8,
-"19": 2.6,
-"20": 2.7,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.71,
-"onside": {
-"17": 1.5
-},
-"name": "Oscar Mingueza"
-},
-"228": {
-"fplform": {
-"17": 2.7,
-"18": 2.5,
-"19": 2.4,
-"20": 2.6,
-"21": 2.5
-},
-"fplform_prob_appearing": 0.02,
-"onside": {
-"17": 0.1
-},
-"name": "Tom King"
-},
-"10": {
-"fplform": {
-"17": 2.7,
-"18": 2.7,
-"19": 3.4,
-"20": 3.2,
+"17": 3.1,
+"18": 3.5,
+"19": 2.8,
+"20": 3.1,
 "21": 2.9
 },
-"fplform_prob_appearing": 0.61,
+"fplform_prob_appearing": 0.75,
 "onside": {
-"17": 3.4
+"17": 1.7
 },
-"name": "Benjamin White"
+"name": "Matheus Santos Carneiro da Cunha"
 },
-"555": {
+"111": {
 "fplform": {
-"17": 2.7,
-"18": 2.8,
-"19": 2.6,
-"20": 2.7,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.02,
-"onside": {
-"17": 0.1
-},
-"name": "Remi Matthews"
-},
-"639": {
-"fplform": {
-"17": 2.7,
-"18": 2.7,
-"19": 2.8,
-"20": 2.8,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 2.0
-},
-"name": "José María Andrés Baixauli"
-},
-"531": {
-"fplform": {
-"17": 2.7,
-"18": 2.7,
+"17": 3.1,
+"18": 3.1,
 "19": 2.9,
 "20": 2.6,
 "21": 2.7
@@ -3279,15 +2356,337 @@
 "onside": {
 "17": 0.1
 },
-"name": "Melker Ellborg"
+"name": "Jason Steele"
+},
+"332": {
+"fplform": {
+"17": 3.1,
+"18": 3.6,
+"19": 4.1,
+"20": 3.2,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 2.2
+},
+"name": "James Justin"
+},
+"583": {
+"fplform": {
+"17": 3.1,
+"18": 3.3,
+"19": 3.1,
+"20": 2.7,
+"21": 3.6
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 3.0
+},
+"name": "Pep Chavarría"
+},
+"41": {
+"fplform": {
+"17": 3.1,
+"18": 2.9,
+"19": 2.7,
+"20": 2.9,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.79,
+"onside": {
+"17": 3.2
+},
+"name": "Emiliano Buendía Stati"
+},
+"238": {
+"fplform": {
+"17": 3.1,
+"18": 2.7,
+"19": 2.6,
+"20": 2.9,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.82,
+"onside": {
+"17": 2.9
+},
+"name": "Jack Grealish"
+},
+"498": {
+"fplform": {
+"17": 3.1,
+"18": 3.4,
+"19": 2.8,
+"20": 3.4,
+"21": 4.1
+},
+"fplform_prob_appearing": 0.42,
+"onside": {
+"17": 1.9
+},
+"name": "Marcos Senesi Barón"
+},
+"676": {
+"fplform": {
+"17": 3.1,
+"18": 2.3,
+"19": 2.8,
+"20": 2.7,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "George Pickford"
+},
+"536": {
+"fplform": {
+"17": 3.1,
+"18": 2.5,
+"19": 4.1,
+"20": 3.0,
+"21": 2.5
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.1
+},
+"name": "Reinildo Mandava"
+},
+"467": {
+"fplform": {
+"17": 3.1,
+"18": 3.1,
+"19": 3.6,
+"20": 4.0,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 2.8
+},
+"name": "Matz Sels"
+},
+"572": {
+"fplform": {
+"17": 3.1,
+"18": 3.8,
+"19": 4.5,
+"20": 4.4,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.1
+},
+"name": "Konstantinos Tzolakis"
+},
+"449": {
+"fplform": {
+"17": 3.1,
+"18": 3.8,
+"19": 3.6,
+"20": 3.6,
+"21": 3.9
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.3
+},
+"name": "Lewis Hall"
+},
+"259": {
+"fplform": {
+"17": 3.1,
+"18": 2.7,
+"19": 2.2,
+"20": 3.7,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 1.8
+},
+"name": "Issa Diop"
+},
+"5": {
+"fplform": {
+"17": 3.1,
+"18": 3.3,
+"19": 4.4,
+"20": 3.9,
+"21": 3.7
+},
+"fplform_prob_appearing": 0.76,
+"onside": {
+"17": 2.0
+},
+"name": "Jurriën Timber"
+},
+"315": {
+"fplform": {
+"17": 3.1,
+"18": 3.0,
+"19": 2.5,
+"20": 3.4,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.91,
+"onside": {
+"17": 3.0
+},
+"name": "Abdul Fatawu"
+},
+"61": {
+"fplform": {
+"17": 3.1,
+"18": 2.9,
+"19": 4.0,
+"20": 2.6,
+"21": 4.6
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 2.7
+},
+"name": "Adrien Truffert"
+},
+"352": {
+"fplform": {
+"17": 3.1,
+"18": 2.8,
+"19": 3.3,
+"20": 3.2,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Freddie Woodman"
+},
+"445": {
+"fplform": {
+"17": 3.1,
+"18": 3.7,
+"19": 3.5,
+"20": 3.5,
+"21": 3.9
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 2.8
+},
+"name": "Malick Thiaw"
+},
+"586": {
+"fplform": {
+"17": 3.0,
+"18": 3.8,
+"19": 3.9,
+"20": 3.6,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 3.0
+},
+"name": "Nobel Mendy"
+},
+"8": {
+"fplform": {
+"17": 3.0,
+"18": 3.6,
+"19": 5.0,
+"20": 4.5,
+"21": 4.2
+},
+"fplform_prob_appearing": 0.69,
+"onside": {
+"17": 3.4
+},
+"name": "Riccardo Calafiori"
+},
+"587": {
+"fplform": {
+"17": 3.0,
+"18": 3.5,
+"19": 3.4,
+"20": 3.2,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.06,
+"onside": {
+"17": 0.2
+},
+"name": "Gerónimo Rulli"
+},
+"257": {
+"fplform": {
+"17": 3.0,
+"18": 2.7,
+"19": 3.1,
+"20": 3.5,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 1.9
+},
+"name": "Calvin Bassey"
+},
+"250": {
+"fplform": {
+"17": 3.0,
+"18": 2.8,
+"19": 3.4,
+"20": 3.3,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.95,
+"onside": {
+"17": 2.8
+},
+"name": "Bernd Leno"
+},
+"442": {
+"fplform": {
+"17": 3.0,
+"18": 3.5,
+"19": 3.5,
+"20": 3.5,
+"21": 3.7
+},
+"fplform_prob_appearing": 0.07,
+"onside": {
+"17": 0.2
+},
+"name": "Nick Pope"
+},
+"210": {
+"fplform": {
+"17": 3.0,
+"18": 3.5,
+"19": 3.3,
+"20": 3.3,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.98,
+"onside": {
+"17": 2.9
+},
+"name": "Adam Wharton"
 },
 "560": {
 "fplform": {
-"17": 2.7,
-"18": 2.7,
-"19": 2.9,
-"20": 2.6,
-"21": 3.0
+"17": 3.0,
+"18": 3.2,
+"19": 3.1,
+"20": 2.7,
+"21": 3.4
 },
 "fplform_prob_appearing": 0.07,
 "onside": {
@@ -3295,249 +2694,851 @@
 },
 "name": "Mike Penders"
 },
-"273": {
+"260": {
 "fplform": {
-"17": 2.7,
-"18": 2.8,
-"19": 2.7,
-"20": 2.7,
-"21": 2.6
+"17": 3.0,
+"18": 3.3,
+"19": 3.4,
+"20": 3.0,
+"21": 3.2
 },
-"fplform_prob_appearing": 0.02,
+"fplform_prob_appearing": 0.92,
 "onside": {
-"17": 0.0
+"17": 2.7
 },
-"name": "Dillon Phillips"
+"name": "Harry Wilson"
 },
-"175": {
+"58": {
 "fplform": {
-"17": 2.7,
+"17": 3.0,
 "18": 2.8,
-"19": 2.5,
-"20": 2.6,
-"21": 2.8
+"19": 2.9,
+"20": 2.7,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.01,
+"onside": {
+"17": 0.1
+},
+"name": "Fraser Forster"
+},
+"161": {
+"fplform": {
+"17": 3.0,
+"18": 3.1,
+"19": 2.9,
+"20": 2.9,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 3.8
+},
+"name": "Roméo Lavia"
+},
+"57": {
+"fplform": {
+"17": 3.0,
+"18": 2.8,
+"19": 3.3,
+"20": 2.7,
+"21": 3.8
 },
 "fplform_prob_appearing": 0.94,
 "onside": {
-"17": 2.4
+"17": 2.7
 },
-"name": "Milan van Ewijk"
+"name": "Đorđe Petrović"
 },
-"3": {
+"290": {
 "fplform": {
-"17": 2.7,
-"18": 2.7,
-"19": 2.8,
-"20": 2.8,
-"21": 2.7
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.2
-},
-"name": "Illan Meslier"
-},
-"386": {
-"fplform": {
-"17": 2.7,
-"18": 2.7,
-"19": 2.8,
-"20": 2.6,
+"17": 3.0,
+"18": 3.2,
+"19": 3.1,
+"20": 3.1,
 "21": 2.8
 },
-"fplform_prob_appearing": 0.01,
+"fplform_prob_appearing": 0.98,
 "onside": {
-"17": 0.1
+"17": 2.9
 },
-"name": "Marcus Bettinelli"
+"name": "Regan Slater"
 },
-"397": {
+"503": {
 "fplform": {
-"17": 2.6,
-"18": 2.7,
-"19": 3.0,
-"20": 2.5,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 2.2
-},
-"name": "Antoine Semenyo"
-},
-"231": {
-"fplform": {
-"17": 2.6,
-"18": 2.4,
-"19": 2.2,
-"20": 2.5,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.51,
-"onside": {
-"17": 1.4
-},
-"name": "Michael Keane"
-},
-"669": {
-"fplform": {
-"17": 2.6,
-"18": 2.6,
-"19": 2.7,
-"20": 2.6,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Teddy Sharman-Lowe"
-},
-"634": {
-"fplform": {
-"17": 2.6,
-"18": 2.8,
+"17": 3.0,
+"18": 3.1,
 "19": 2.5,
-"20": 2.6,
-"21": 2.8
+"20": 3.3,
+"21": 3.7
+},
+"fplform_prob_appearing": 0.95,
+"onside": {
+"17": 2.9
+},
+"name": "Micky van de Ven"
+},
+"114": {
+"fplform": {
+"17": 3.0,
+"18": 3.1,
+"19": 3.4,
+"20": 3.2,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.91,
+"onside": {
+"17": 2.8
+},
+"name": "Olivier Boscagli"
+},
+"430": {
+"fplform": {
+"17": 3.0,
+"18": 3.1,
+"19": 2.6,
+"20": 2.9,
+"21": 2.7
 },
 "fplform_prob_appearing": 0.8,
 "onside": {
-"17": 2.6
+"17": 3.0
 },
-"name": "Matias Fernandez-Pardo"
+"name": "Mason Mount"
 },
-"592": {
+"113": {
 "fplform": {
-"17": 2.6,
-"18": 2.5,
-"19": 2.3,
-"20": 2.7,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 2.5
-},
-"name": "Abdoul Ouattara"
-},
-"5": {
-"fplform": {
-"17": 2.6,
-"18": 2.6,
-"19": 3.5,
-"20": 3.2,
-"21": 2.9
-},
-"fplform_prob_appearing": 0.79,
-"onside": {
-"17": 2.0
-},
-"name": "Jurriën Timber"
-},
-"138": {
-"fplform": {
-"17": 2.6,
-"18": 2.6,
-"19": 2.8,
-"20": 2.8,
+"17": 3.0,
+"18": 3.0,
+"19": 3.3,
+"20": 3.1,
 "21": 2.6
 },
 "fplform_prob_appearing": 0.94,
 "onside": {
 "17": 2.8
 },
-"name": "Charalampos Kostoulas"
+"name": "Ferdi Kadıoğlu"
 },
-"161": {
+"91": {
 "fplform": {
-"17": 2.6,
-"18": 2.6,
-"19": 2.6,
-"20": 2.5,
-"21": 2.6
+"17": 3.0,
+"18": 3.4,
+"19": 2.9,
+"20": 4.0,
+"21": 3.6
 },
-"fplform_prob_appearing": 0.92,
-"onside": {
-"17": 3.8
-},
-"name": "Roméo Lavia"
-},
-"151": {
-"fplform": {
-"17": 2.6,
-"18": 2.6,
-"19": 2.7,
-"20": 2.5,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.91,
+"fplform_prob_appearing": 0.97,
 "onside": {
 "17": 3.2
 },
-"name": "Josh Acheampong"
+"name": "Ethan Pinnock"
 },
-"611": {
+"625": {
 "fplform": {
-"17": 2.6,
-"18": 2.4,
-"19": 2.1,
-"20": 2.2,
-"21": 2.5
+"17": 3.0,
+"18": 3.3,
+"19": 3.2,
+"20": 2.6,
+"21": 3.1
 },
-"fplform_prob_appearing": 0.44,
+"fplform_prob_appearing": 0.0,
 "onside": {
-"17": 0.5
+"17": 0.0
 },
-"name": "Aaron Wan-Bissaka"
+"name": "Alex Cairns"
 },
-"83": {
+"639": {
 "fplform": {
-"17": 2.6,
-"18": 2.5,
-"19": 2.5,
-"20": 2.4,
+"17": 3.0,
+"18": 3.1,
+"19": 3.2,
+"20": 3.2,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 2.0
+},
+"name": "José María Andrés Baixauli"
+},
+"656": {
+"fplform": {
+"17": 3.0,
+"18": 3.4,
+"19": 2.8,
+"20": 3.8,
+"21": 3.6
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 3.2
+},
+"name": "Stephen Mfuni"
+},
+"305": {
+"fplform": {
+"17": 3.0,
+"18": 2.6,
+"19": 1.8,
+"20": 3.6,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 3.0
+},
+"name": "Leif Davis"
+},
+"256": {
+"fplform": {
+"17": 3.0,
+"18": 2.7,
+"19": 2.9,
+"20": 3.3,
 "21": 2.5
 },
-"fplform_prob_appearing": 0.82,
+"fplform_prob_appearing": 0.91,
+"onside": {
+"17": 2.9
+},
+"name": "Kenny Tete"
+},
+"629": {
+"fplform": {
+"17": 2.9,
+"18": 3.2,
+"19": 2.9,
+"20": 2.3,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.07,
+"onside": {
+"17": 0.0
+},
+"name": "Michael Zetterer"
+},
+"198": {
+"fplform": {
+"17": 2.9,
+"18": 3.0,
+"19": 3.1,
+"20": 3.0,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 2.7
+},
+"name": "Dean Henderson"
+},
+"414": {
+"fplform": {
+"17": 2.9,
+"18": 3.4,
+"19": 2.7,
+"20": 3.0,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.01,
 "onside": {
 "17": 0.1
 },
-"name": "Hákon Rafn Valdimarsson"
+"name": "Tom Heaton"
 },
-"443": {
+"647": {
 "fplform": {
-"17": 2.6,
-"18": 2.6,
-"19": 2.5,
-"20": 2.6,
-"21": 2.7
+"17": 2.9,
+"18": 3.6,
+"19": 3.2,
+"20": 3.4,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.77,
+"onside": {
+"17": 2.3
+},
+"name": "Darío Osorio"
+},
+"138": {
+"fplform": {
+"17": 2.9,
+"18": 3.0,
+"19": 3.2,
+"20": 3.3,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 2.8
+},
+"name": "Charalampos Kostoulas"
+},
+"397": {
+"fplform": {
+"17": 2.9,
+"18": 2.9,
+"19": 3.2,
+"20": 2.7,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.88,
+"onside": {
+"17": 2.2
+},
+"name": "Antoine Semenyo"
+},
+"569": {
+"fplform": {
+"17": 2.9,
+"18": 2.4,
+"19": 2.6,
+"20": 3.0,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.81,
+"onside": {
+"17": 2.7
+},
+"name": "Gonzalo García"
+},
+"553": {
+"fplform": {
+"17": 2.9,
+"18": 3.1,
+"19": 3.5,
+"20": 3.2,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.58,
+"onside": {
+"17": 1.1
+},
+"name": "Wilson Isidor"
+},
+"331": {
+"fplform": {
+"17": 2.9,
+"18": 3.3,
+"19": 4.0,
+"20": 3.1,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.26,
+"onside": {
+"17": 1.9
+},
+"name": "Gabriel Gudmundsson"
+},
+"634": {
+"fplform": {
+"17": 2.9,
+"18": 3.1,
+"19": 2.8,
+"20": 2.9,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.89,
+"onside": {
+"17": 2.6
+},
+"name": "Matias Fernandez-Pardo"
+},
+"29": {
+"fplform": {
+"17": 2.9,
+"18": 2.3,
+"19": 2.7,
+"20": 2.9,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.07,
+"onside": {
+"17": 0.2
+},
+"name": "Marco Bizot"
+},
+"172": {
+"fplform": {
+"17": 2.8,
+"18": 3.2,
+"19": 2.7,
+"20": 3.5,
+"21": 3.3
 },
 "fplform_prob_appearing": 0.0,
 "onside": {
 "17": 0.1
 },
-"name": "Mark Gillespie"
+"name": "Ben Wilson"
 },
-"398": {
+"9": {
 "fplform": {
-"17": 2.6,
-"18": 2.6,
+"17": 2.8,
+"18": 2.9,
+"19": 3.3,
+"20": 3.0,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 1.9
+},
+"name": "Piero Hincapié"
+},
+"571": {
+"fplform": {
+"17": 2.8,
+"18": 2.7,
+"19": 2.5,
+"20": 3.0,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.95,
+"onside": {
+"17": 2.7
+},
+"name": "Florentino Ibrain Morris Luís"
+},
+"457": {
+"fplform": {
+"17": 2.8,
+"18": 3.1,
 "19": 2.9,
-"20": 2.4,
+"20": 2.9,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 2.6
+},
+"name": "Jacob Murphy"
+},
+"448": {
+"fplform": {
+"17": 2.8,
+"18": 3.4,
+"19": 3.2,
+"20": 3.3,
+"21": 3.5
+},
+"fplform_prob_appearing": 0.26,
+"onside": {
+"17": 2.8
+},
+"name": "Dan Burn"
+},
+"302": {
+"fplform": {
+"17": 2.8,
+"18": 2.5,
+"19": 2.6,
+"20": 3.2,
 "21": 2.9
 },
-"fplform_prob_appearing": 0.72,
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.0
+},
+"name": "David Button"
+},
+"514": {
+"fplform": {
+"17": 2.8,
+"18": 2.7,
+"19": 2.4,
+"20": 2.6,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 1.8
+},
+"name": "Mathys Tel"
+},
+"542": {
+"fplform": {
+"17": 2.8,
+"18": 3.2,
+"19": 3.9,
+"20": 3.8,
+"21": 3.8
+},
+"fplform_prob_appearing": 0.27,
+"onside": {
+"17": 1.3
+},
+"name": "Enzo Le Fée"
+},
+"431": {
+"fplform": {
+"17": 2.8,
+"18": 3.3,
+"19": 2.8,
+"20": 3.2,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.57,
 "onside": {
 "17": 1.6
 },
-"name": "Phil Foden"
+"name": "Amad Diallo"
+},
+"590": {
+"fplform": {
+"17": 2.8,
+"18": 2.8,
+"19": 3.2,
+"20": 3.5,
+"21": 2.5
+},
+"fplform_prob_appearing": 0.01,
+"onside": {
+"17": 0.1
+},
+"name": "Steven Benda"
+},
+"562": {
+"fplform": {
+"17": 2.8,
+"18": 2.7,
+"19": 2.2,
+"20": 3.0,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.8,
+"onside": {
+"17": 1.1
+},
+"name": "Daizen Maeda"
+},
+"301": {
+"fplform": {
+"17": 2.8,
+"18": 2.4,
+"19": 2.5,
+"20": 3.2,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.0
+},
+"name": "Alex Palmer"
+},
+"258": {
+"fplform": {
+"17": 2.8,
+"18": 2.4,
+"19": 2.7,
+"20": 3.1,
+"21": 2.3
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 1.5
+},
+"name": "Timothy Castagne"
+},
+"460": {
+"fplform": {
+"17": 2.7,
+"18": 3.0,
+"19": 2.7,
+"20": 2.8,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.78,
+"onside": {
+"17": 1.5
+},
+"name": "Joe Willock"
+},
+"474": {
+"fplform": {
+"17": 2.7,
+"18": 2.8,
+"19": 3.9,
+"20": 4.3,
+"21": 2.5
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 2.6
+},
+"name": "Jair Paula da Cunha Filho"
+},
+"623": {
+"fplform": {
+"17": 2.7,
+"18": 3.1,
+"19": 2.4,
+"20": 3.1,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.07,
+"onside": {
+"17": 0.0
+},
+"name": "Dan Bentley"
+},
+"246": {
+"fplform": {
+"17": 2.7,
+"18": 2.4,
+"19": 2.4,
+"20": 2.6,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 2.7
+},
+"name": "Merlin Röhl"
+},
+"458": {
+"fplform": {
+"17": 2.7,
+"18": 3.0,
+"19": 2.7,
+"20": 2.8,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.89,
+"onside": {
+"17": 1.8
+},
+"name": "Joelinton Cássio Apolinário de Lira"
+},
+"356": {
+"fplform": {
+"17": 2.7,
+"18": 2.6,
+"19": 3.7,
+"20": 3.6,
+"21": 3.9
+},
+"fplform_prob_appearing": 0.09,
+"onside": {
+"17": 1.1
+},
+"name": "Virgil van Dijk"
+},
+"415": {
+"fplform": {
+"17": 2.7,
+"18": 2.9,
+"19": 2.3,
+"20": 2.6,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.87,
+"onside": {
+"17": 2.0
+},
+"name": "Patrick Dorgu"
+},
+"274": {
+"fplform": {
+"17": 2.7,
+"18": 3.3,
+"19": 3.4,
+"20": 3.3,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.06,
+"onside": {
+"17": 0.1
+},
+"name": "Jack Butland"
+},
+"306": {
+"fplform": {
+"17": 2.7,
+"18": 2.3,
+"19": 1.8,
+"20": 3.3,
+"21": 2.1
+},
+"fplform_prob_appearing": 0.82,
+"onside": {
+"17": 2.0
+},
+"name": "Jacob Greaves"
+},
+"185": {
+"fplform": {
+"17": 2.7,
+"18": 2.8,
+"19": 2.5,
+"20": 2.8,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 2.7
+},
+"name": "Tatsuhiro Sakamoto"
+},
+"14": {
+"fplform": {
+"17": 2.7,
+"18": 2.7,
+"19": 3.4,
+"20": 2.9,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.85,
+"onside": {
+"17": 2.8
+},
+"name": "Eberechi Eze"
+},
+"377": {
+"fplform": {
+"17": 2.7,
+"18": 2.4,
+"19": 3.0,
+"20": 2.5,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.88,
+"onside": {
+"17": 3.1
+},
+"name": "Victor Munoz"
+},
+"456": {
+"fplform": {
+"17": 2.7,
+"18": 2.9,
+"19": 2.8,
+"20": 2.8,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.96,
+"onside": {
+"17": 2.5
+},
+"name": "Jacob Ramsey"
+},
+"300": {
+"fplform": {
+"17": 2.7,
+"18": 2.3,
+"19": 2.3,
+"20": 3.2,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 2.8
+},
+"name": "Christian Walton"
+},
+"110": {
+"fplform": {
+"17": 2.7,
+"18": 3.1,
+"19": 2.7,
+"20": 3.5,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 2.8
+},
+"name": "Carl Rushworth"
+},
+"279": {
+"fplform": {
+"17": 2.7,
+"18": 3.4,
+"19": 3.6,
+"20": 3.3,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 3.0
+},
+"name": "Semi Ajayi"
+},
+"129": {
+"fplform": {
+"17": 2.7,
+"18": 2.8,
+"19": 2.9,
+"20": 3.0,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.91,
+"onside": {
+"17": 2.6
+},
+"name": "Yasin Ayari"
+},
+"245": {
+"fplform": {
+"17": 2.7,
+"18": 2.3,
+"19": 2.3,
+"20": 2.6,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.71,
+"onside": {
+"17": 3.2
+},
+"name": "Tyler Dibling"
+},
+"541": {
+"fplform": {
+"17": 2.7,
+"18": 2.2,
+"19": 3.7,
+"20": 2.7,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.9,
+"onside": {
+"17": 0.8
+},
+"name": "Thomas Meunier"
+},
+"516": {
+"fplform": {
+"17": 2.7,
+"18": 3.0,
+"19": 2.9,
+"20": 3.0,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.61,
+"onside": {
+"17": 3.2
+},
+"name": "Rodrigo Bentancur"
+},
+"253": {
+"fplform": {
+"17": 2.7,
+"18": 2.4,
+"19": 2.6,
+"20": 3.0,
+"21": 2.3
+},
+"fplform_prob_appearing": 0.58,
+"onside": {
+"17": 1.3
+},
+"name": "Joachim Andersen"
 },
 "545": {
 "fplform": {
 "17": 2.6,
-"18": 2.5,
-"19": 2.8,
+"18": 2.6,
+"19": 2.9,
 "20": 2.6,
 "21": 2.5
 },
@@ -3547,248 +3548,419 @@
 },
 "name": "Noah Sadiki"
 },
-"389": {
+"200": {
+"fplform": {
+"17": 2.6,
+"18": 3.4,
+"19": 3.5,
+"20": 3.5,
+"21": 4.4
+},
+"fplform_prob_appearing": 0.37,
+"onside": {
+"17": 0.9
+},
+"name": "Maxence Lacroix"
+},
+"207": {
 "fplform": {
 "17": 2.6,
 "18": 2.7,
-"19": 3.1,
-"20": 2.5,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.8,
-"onside": {
-"17": 1.9
-},
-"name": "Matheus Nunes"
-},
-"514": {
-"fplform": {
-"17": 2.6,
-"18": 2.5,
-"19": 2.2,
-"20": 2.4,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 1.8
-},
-"name": "Mathys Tel"
-},
-"601": {
-"fplform": {
-"17": 2.5,
-"18": 2.5,
-"19": 2.2,
-"20": 2.3,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.41,
-"name": "Luca Williams-Barnett"
-},
-"331": {
-"fplform": {
-"17": 2.5,
-"18": 2.7,
-"19": 3.3,
-"20": 2.9,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.88,
-"onside": {
-"17": 1.9
-},
-"name": "Gabriel Gudmundsson"
-},
-"114": {
-"fplform": {
-"17": 2.5,
-"18": 2.6,
-"19": 2.9,
-"20": 2.8,
-"21": 2.5
-},
-"fplform_prob_appearing": 0.84,
-"onside": {
-"17": 2.8
-},
-"name": "Olivier Boscagli"
-},
-"377": {
-"fplform": {
-"17": 2.5,
-"18": 2.3,
-"19": 2.7,
-"20": 2.3,
-"21": 2.5
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 3.1
-},
-"name": "Victor Munoz"
-},
-"316": {
-"fplform": {
-"17": 2.5,
-"18": 2.5,
-"19": 2.1,
-"20": 2.7,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.79,
-"onside": {
-"17": 2.2
-},
-"name": "Emersonn Correia da Silva"
-},
-"625": {
-"fplform": {
-"17": 2.5,
-"18": 2.5,
-"19": 2.7,
-"20": 2.6,
-"21": 2.5
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.0
-},
-"name": "Alex Cairns"
-},
-"553": {
-"fplform": {
-"17": 2.5,
-"18": 2.5,
-"19": 2.8,
-"20": 2.6,
-"21": 2.5
-},
-"fplform_prob_appearing": 0.61,
-"onside": {
-"17": 1.1
-},
-"name": "Wilson Isidor"
-},
-"495": {
-"fplform": {
-"17": 2.5,
-"18": 2.5,
-"19": 2.4,
-"20": 2.4,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.0
-},
-"name": "Brandon Austin"
-},
-"58": {
-"fplform": {
-"17": 2.5,
-"18": 2.5,
 "19": 2.6,
-"20": 2.5,
+"20": 2.8,
 "21": 2.6
+},
+"fplform_prob_appearing": 0.85,
+"onside": {
+"17": 1.5
+},
+"name": "Oscar Mingueza"
+},
+"567": {
+"fplform": {
+"17": 2.6,
+"18": 3.1,
+"19": 3.2,
+"20": 3.2,
+"21": 3.3
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 2.9
+},
+"name": "Lukás Hornícek"
+},
+"491": {
+"fplform": {
+"17": 2.6,
+"18": 2.7,
+"19": 2.8,
+"20": 2.9,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 1.7
+},
+"name": "Igor Jesus Maciel da Cruz"
+},
+"611": {
+"fplform": {
+"17": 2.6,
+"18": 2.3,
+"19": 2.3,
+"20": 2.5,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.44,
+"onside": {
+"17": 0.5
+},
+"name": "Aaron Wan-Bissaka"
+},
+"386": {
+"fplform": {
+"17": 2.6,
+"18": 3.0,
+"19": 3.1,
+"20": 2.7,
+"21": 2.9
 },
 "fplform_prob_appearing": 0.01,
 "onside": {
 "17": 0.1
 },
-"name": "Fraser Forster"
+"name": "Marcus Bettinelli"
 },
-"419": {
+"339": {
 "fplform": {
-"17": 2.5,
-"18": 2.7,
-"19": 2.2,
-"20": 2.5,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.22,
-"onside": {
-"17": 0.8
-},
-"name": "Lisandro Martínez"
-},
-"260": {
-"fplform": {
-"17": 2.5,
+"17": 2.6,
 "18": 2.8,
-"19": 2.8,
-"20": 2.6,
-"21": 2.6
+"19": 2.9,
+"20": 2.7,
+"21": 2.7
 },
-"fplform_prob_appearing": 0.93,
+"fplform_prob_appearing": 0.94,
 "onside": {
-"17": 2.7
+"17": 2.9
 },
-"name": "Harry Wilson"
+"name": "Sean Longstaff"
 },
-"623": {
+"389": {
 "fplform": {
-"17": 2.5,
-"18": 2.6,
-"19": 2.4,
-"20": 2.4,
-"21": 2.6
+"17": 2.6,
+"18": 3.1,
+"19": 3.5,
+"20": 2.8,
+"21": 3.3
 },
-"fplform_prob_appearing": 0.07,
+"fplform_prob_appearing": 0.79,
+"onside": {
+"17": 1.9
+},
+"name": "Matheus Nunes"
+},
+"674": {
+"fplform": {
+"17": 2.6,
+"18": 2.4,
+"19": 3.1,
+"20": 2.8,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.06,
 "onside": {
 "17": 0.0
 },
-"name": "Dan Bentley"
+"name": "Dino Kaiser"
 },
-"447": {
+"203": {
 "fplform": {
-"17": 2.5,
+"17": 2.6,
+"18": 2.9,
+"19": 2.8,
+"20": 3.0,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.59,
+"onside": {
+"17": 2.3
+},
+"name": "Jaydee Canvot"
+},
+"443": {
+"fplform": {
+"17": 2.6,
+"18": 3.0,
+"19": 2.8,
+"20": 2.8,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Mark Gillespie"
+},
+"162": {
+"fplform": {
+"17": 2.6,
 "18": 2.7,
 "19": 2.4,
 "20": 2.5,
-"21": 2.7
+"21": 2.4
 },
-"fplform_prob_appearing": 0.36,
+"fplform_prob_appearing": 0.89,
+"onside": {
+"17": 2.2
+},
+"name": "Andrey Nascimento dos Santos"
+},
+"244": {
+"fplform": {
+"17": 2.6,
+"18": 2.3,
+"19": 2.2,
+"20": 2.5,
+"21": 2.5
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 2.3
+},
+"name": "Harrison Armstrong"
+},
+"592": {
+"fplform": {
+"17": 2.6,
+"18": 2.2,
+"19": 1.6,
+"20": 3.2,
+"21": 1.9
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 2.5
+},
+"name": "Abdoul Ouattara"
+},
+"78": {
+"fplform": {
+"17": 2.6,
+"18": 2.5,
+"19": 2.8,
+"20": 2.3,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 2.2
+},
+"name": "Junior Kroupi"
+},
+"447": {
+"fplform": {
+"17": 2.6,
+"18": 3.0,
+"19": 2.9,
+"20": 2.9,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.56,
 "onside": {
 "17": 1.0
 },
 "name": "Sven Botman"
 },
-"185": {
+"375": {
 "fplform": {
 "17": 2.5,
-"18": 2.6,
-"19": 2.3,
+"18": 2.4,
+"19": 2.7,
 "20": 2.5,
 "21": 2.6
 },
 "fplform_prob_appearing": 0.92,
 "onside": {
-"17": 2.7
+"17": 3.0
 },
-"name": "Tatsuhiro Sakamoto"
+"name": "Trey Nyoni"
 },
-"457": {
+"387": {
+"fplform": {
+"17": 2.5,
+"18": 2.9,
+"19": 3.5,
+"20": 2.6,
+"21": 3.4
+},
+"fplform_prob_appearing": 0.74,
+"onside": {
+"17": 1.6
+},
+"name": "Nico O'Reilly"
+},
+"543": {
+"fplform": {
+"17": 2.5,
+"18": 2.5,
+"19": 2.9,
+"20": 2.5,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.9,
+"onside": {
+"17": 1.1
+},
+"name": "Habib Diarra"
+},
+"422": {
+"fplform": {
+"17": 2.5,
+"18": 2.9,
+"19": 2.2,
+"20": 2.6,
+"21": 2.3
+},
+"fplform_prob_appearing": 0.79,
+"onside": {
+"17": 0.7
+},
+"name": "Noussair Mazraoui"
+},
+"589": {
 "fplform": {
 "17": 2.5,
 "18": 2.7,
+"19": 2.6,
+"20": 2.6,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.92,
+"onside": {
+"17": 2.4
+},
+"name": "Lucas Gourna-Douath"
+},
+"136": {
+"fplform": {
+"17": 2.5,
+"18": 2.5,
 "19": 2.4,
-"20": 2.5,
-"21": 2.7
+"20": 2.4,
+"21": 2.6
 },
 "fplform_prob_appearing": 0.94,
 "onside": {
-"17": 2.6
+"17": 2.4
 },
-"name": "Jacob Murphy"
+"name": "Danny Welbeck"
+},
+"157": {
+"fplform": {
+"17": 2.5,
+"18": 2.5,
+"19": 2.4,
+"20": 2.3,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.89,
+"onside": {
+"17": 1.8
+},
+"name": "Estêvão Almeida de Oliveira Gonçalves"
+},
+"584": {
+"fplform": {
+"17": 2.5,
+"18": 2.6,
+"19": 2.3,
+"20": 2.7,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.88,
+"onside": {
+"17": 2.5
+},
+"name": "Gustavo Hamer"
+},
+"555": {
+"fplform": {
+"17": 2.5,
+"18": 2.6,
+"19": 2.5,
+"20": 2.6,
+"21": 2.5
+},
+"fplform_prob_appearing": 0.02,
+"onside": {
+"17": 0.1
+},
+"name": "Remi Matthews"
+},
+"122": {
+"fplform": {
+"17": 2.5,
+"18": 2.7,
+"19": 2.8,
+"20": 2.9,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.6,
+"onside": {
+"17": 0.9
+},
+"name": "Yankuba Minteh"
+},
+"277": {
+"fplform": {
+"17": 2.5,
+"18": 3.2,
+"19": 3.4,
+"20": 3.2,
+"21": 2.5
+},
+"fplform_prob_appearing": 0.91,
+"onside": {
+"17": 2.5
+},
+"name": "John Egan"
+},
+"401": {
+"fplform": {
+"17": 2.5,
+"18": 2.4,
+"19": 2.1,
+"20": 2.3,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.91,
+"onside": {
+"17": 1.8
+},
+"name": "Omar Marmoush"
+},
+"247": {
+"fplform": {
+"17": 2.5,
+"18": 2.2,
+"19": 2.1,
+"20": 2.4,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.88,
+"onside": {
+"17": 1.5
+},
+"name": "Hayden Hackney"
 },
 "199": {
 "fplform": {
 "17": 2.5,
 "18": 2.6,
-"19": 2.4,
-"20": 2.5,
-"21": 2.5
+"19": 2.6,
+"20": 2.6,
+"21": 2.6
 },
 "fplform_prob_appearing": 0.04,
 "onside": {
@@ -3796,83 +3968,69 @@
 },
 "name": "Walter Benítez"
 },
-"468": {
-"fplform": {
-"17": 2.5,
-"18": 2.4,
-"19": 2.7,
-"20": 2.8,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.06,
-"onside": {
-"17": 0.1
-},
-"name": "John Victor Maciel Furtado"
-},
-"2": {
-"fplform": {
-"17": 2.5,
-"18": 2.5,
-"19": 2.7,
-"20": 2.7,
-"21": 2.5
-},
-"fplform_prob_appearing": 0.06,
-"onside": {
-"17": 0.4
-},
-"name": "Kepa Arrizabalaga Revuelta"
-},
-"29": {
-"fplform": {
-"17": 2.5,
-"18": 2.4,
-"19": 2.4,
-"20": 2.4,
-"21": 2.5
-},
-"fplform_prob_appearing": 0.07,
-"onside": {
-"17": 0.2
-},
-"name": "Marco Bizot"
-},
-"267": {
-"fplform": {
-"17": 2.5,
-"18": 2.4,
-"19": 2.2,
-"20": 2.5,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.69,
-"onside": {
-"17": 1.8
-},
-"name": "Saša Lukić"
-},
-"182": {
+"497": {
 "fplform": {
 "17": 2.5,
 "18": 2.6,
-"19": 2.3,
-"20": 2.4,
+"19": 2.5,
+"20": 3.0,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.03,
+"onside": {
+"17": 0.0
+},
+"name": "Martin Dubravka"
+},
+"213": {
+"fplform": {
+"17": 2.5,
+"18": 2.8,
+"19": 2.7,
+"20": 2.7,
 "21": 2.6
 },
-"fplform_prob_appearing": 0.59,
+"fplform_prob_appearing": 0.91,
 "onside": {
-"17": 0.2
+"17": 1.3
 },
-"name": "Aurèle Amenda"
+"name": "Jefferson Lerma Solís"
+},
+"231": {
+"fplform": {
+"17": 2.5,
+"18": 2.3,
+"19": 2.4,
+"20": 2.9,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.53,
+"onside": {
+"17": 1.4
+},
+"name": "Michael Keane"
+},
+"469": {
+"fplform": {
+"17": 2.5,
+"18": 2.5,
+"19": 3.6,
+"20": 4.1,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.93,
+"onside": {
+"17": 2.8
+},
+"name": "Neco Williams"
 },
 "642": {
 "fplform": {
 "17": 2.5,
-"18": 2.6,
-"19": 2.4,
-"20": 2.4,
-"21": 2.4
+"18": 2.7,
+"19": 2.6,
+"20": 2.5,
+"21": 2.3
 },
 "fplform_prob_appearing": 0.84,
 "onside": {
@@ -3880,372 +4038,976 @@
 },
 "name": "Sorba Thomas"
 },
-"430": {
+"144": {
 "fplform": {
 "17": 2.5,
-"18": 2.5,
-"19": 2.2,
-"20": 2.4,
-"21": 2.3
+"18": 2.6,
+"19": 2.5,
+"20": 2.2,
+"21": 2.9
 },
-"fplform_prob_appearing": 0.85,
+"fplform_prob_appearing": 0.86,
 "onside": {
-"17": 3.0
+"17": 1.4
 },
-"name": "Mason Mount"
+"name": "Malo Gusto"
 },
-"336": {
+"316": {
 "fplform": {
-"17": 2.4,
-"18": 2.7,
-"19": 2.8,
-"20": 2.5,
+"17": 2.5,
+"18": 2.8,
+"19": 2.3,
+"20": 3.2,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.76,
+"onside": {
+"17": 2.2
+},
+"name": "Emersonn Correia da Silva"
+},
+"267": {
+"fplform": {
+"17": 2.5,
+"18": 2.6,
+"19": 2.3,
+"20": 3.0,
 "21": 2.5
 },
-"fplform_prob_appearing": 0.75,
-"name": "Noah Okafor"
-},
-"387": {
-"fplform": {
-"17": 2.4,
-"18": 2.5,
-"19": 3.1,
-"20": 2.4,
-"21": 3.0
-},
-"fplform_prob_appearing": 0.79,
-"onside": {
-"17": 1.6
-},
-"name": "Nico O'Reilly"
-},
-"456": {
-"fplform": {
-"17": 2.4,
-"18": 2.6,
-"19": 2.4,
-"20": 2.5,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.5
-},
-"name": "Jacob Ramsey"
-},
-"446": {
-"fplform": {
-"17": 2.4,
-"18": 2.6,
-"19": 2.3,
-"20": 2.4,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.15,
-"onside": {
-"17": 0.5
-},
-"name": "Fabian Schär"
-},
-"11": {
-"fplform": {
-"17": 2.4,
-"18": 2.5,
-"19": 2.9,
-"20": 2.8,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.03,
-"onside": {
-"17": 0.4
-},
-"name": "Cristhian Mosquera"
-},
-"460": {
-"fplform": {
-"17": 2.4,
-"18": 2.6,
-"19": 2.3,
-"20": 2.4,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.83,
-"onside": {
-"17": 1.5
-},
-"name": "Joe Willock"
-},
-"541": {
-"fplform": {
-"17": 2.4,
-"18": 2.3,
-"19": 3.1,
-"20": 2.6,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 0.8
-},
-"name": "Thomas Meunier"
-},
-"569": {
-"fplform": {
-"17": 2.4,
-"18": 2.2,
-"19": 2.2,
-"20": 2.4,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.84,
-"onside": {
-"17": 2.7
-},
-"name": "Gonzalo García"
-},
-"465": {
-"fplform": {
-"17": 2.4,
-"18": 2.5,
-"19": 2.3,
-"20": 2.4,
-"21": 2.5
-},
-"fplform_prob_appearing": 0.78,
-"onside": {
-"17": 2.0
-},
-"name": "William Osula"
-},
-"647": {
-"fplform": {
-"17": 2.4,
-"18": 2.6,
-"19": 2.4,
-"20": 2.6,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.81,
-"onside": {
-"17": 2.3
-},
-"name": "Darío Osorio"
-},
-"522": {
-"fplform": {
-"17": 2.4,
-"18": 2.4,
-"19": 2.2,
-"20": 2.3,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.77,
-"onside": {
-"17": 2.5
-},
-"name": "Archie Gray"
-},
-"253": {
-"fplform": {
-"17": 2.4,
-"18": 2.3,
-"19": 2.2,
-"20": 2.5,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.63,
-"onside": {
-"17": 1.3
-},
-"name": "Joachim Andersen"
-},
-"458": {
-"fplform": {
-"17": 2.4,
-"18": 2.5,
-"19": 2.3,
-"20": 2.4,
-"21": 2.5
-},
-"fplform_prob_appearing": 0.93,
+"fplform_prob_appearing": 0.68,
 "onside": {
 "17": 1.8
 },
-"name": "Joelinton Cássio Apolinário de Lira"
+"name": "Saša Lukić"
+},
+"398": {
+"fplform": {
+"17": 2.5,
+"18": 2.6,
+"19": 2.9,
+"20": 2.4,
+"21": 3.0
+},
+"fplform_prob_appearing": 0.67,
+"onside": {
+"17": 1.6
+},
+"name": "Phil Foden"
+},
+"671": {
+"fplform": {
+"17": 2.5,
+"18": 2.6,
+"19": 2.5,
+"20": 3.0,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.04,
+"onside": {
+"17": 0.0
+},
+"name": "Luca Gunter"
+},
+"416": {
+"fplform": {
+"17": 2.4,
+"18": 3.2,
+"19": 2.6,
+"20": 3.4,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.28,
+"onside": {
+"17": 1.3
+},
+"name": "Matthijs de Ligt"
+},
+"468": {
+"fplform": {
+"17": 2.4,
+"18": 2.4,
+"19": 3.1,
+"20": 3.5,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.06,
+"onside": {
+"17": 0.1
+},
+"name": "John Victor Maciel Furtado"
 },
 "335": {
 "fplform": {
 "17": 2.4,
-"18": 2.6,
-"19": 2.6,
-"20": 2.4,
-"21": 2.5
+"18": 2.7,
+"19": 2.7,
+"20": 2.5,
+"21": 2.6
 },
-"fplform_prob_appearing": 0.82,
+"fplform_prob_appearing": 0.21,
 "onside": {
 "17": 1.6
 },
 "name": "Anton Stach"
 },
-"583": {
-"fplform": {
-"17": 2.4,
-"18": 2.4,
-"19": 2.6,
-"20": 2.3,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.89,
-"onside": {
-"17": 3.0
-},
-"name": "Pep Chavarría"
-},
 "25": {
 "fplform": {
 "17": 2.4,
-"18": 2.3,
-"19": 2.9,
-"20": 2.6,
-"21": 2.6
+"18": 2.6,
+"19": 3.3,
+"20": 2.9,
+"21": 2.9
 },
-"fplform_prob_appearing": 0.76,
+"fplform_prob_appearing": 0.69,
 "onside": {
 "17": 2.1
 },
 "name": "Viktor Gyökeres"
 },
-"352": {
+"405": {
 "fplform": {
 "17": 2.4,
-"18": 2.4,
+"18": 2.6,
 "19": 2.5,
-"20": 2.4,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Freddie Woodman"
-},
-"562": {
-"fplform": {
-"17": 2.4,
-"18": 2.3,
-"19": 2.0,
 "20": 2.5,
-"21": 2.1
+"21": 2.6
 },
-"fplform_prob_appearing": 0.64,
+"fplform_prob_appearing": 0.9,
 "onside": {
-"17": 1.1
+"17": 2.7
 },
-"name": "Daizen Maeda"
-},
-"590": {
-"fplform": {
-"17": 2.4,
-"18": 2.3,
-"19": 2.4,
-"20": 2.5,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Steven Benda"
-},
-"606": {
-"fplform": {
-"17": 2.4,
-"18": 2.3,
-"19": 2.1,
-"20": 2.1,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Triston Rowe"
-},
-"589": {
-"fplform": {
-"17": 2.4,
-"18": 2.5,
-"19": 2.4,
-"20": 2.4,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.88,
-"onside": {
-"17": 2.4
-},
-"name": "Lucas Gourna-Douath"
+"name": "Nico González Iglesias"
 },
 "130": {
 "fplform": {
 "17": 2.4,
-"18": 2.4,
-"19": 2.6,
-"20": 2.6,
-"21": 2.4
+"18": 2.8,
+"19": 3.1,
+"20": 3.0,
+"21": 2.6
 },
-"fplform_prob_appearing": 0.48,
+"fplform_prob_appearing": 0.5,
 "onside": {
 "17": 2.2
 },
 "name": "Mats Wieffer"
 },
-"476": {
+"343": {
 "fplform": {
 "17": 2.4,
-"18": 2.4,
+"18": 2.6,
 "19": 2.7,
-"20": 2.8,
+"20": 2.4,
+"21": 2.5
+},
+"fplform_prob_appearing": 0.5,
+"onside": {
+"17": 0.6
+},
+"name": "Daniel James"
+},
+"289": {
+"fplform": {
+"17": 2.4,
+"18": 2.5,
+"19": 2.5,
+"20": 2.5,
 "21": 2.3
 },
-"fplform_prob_appearing": 0.0,
+"fplform_prob_appearing": 0.95,
 "onside": {
-"17": 0.1
+"17": 2.3
 },
-"name": "Omar Richards"
+"name": "Matt Crooks"
 },
-"78": {
+"649": {
 "fplform": {
-"17": 2.3,
-"18": 2.3,
-"19": 2.6,
-"20": 2.2,
+"17": 2.4,
+"18": 2.0,
+"19": 2.3,
+"20": 2.8,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.3,
+"onside": {
+"17": 0.7
+},
+"name": "Ainsley Maitland-Niles"
+},
+"64": {
+"fplform": {
+"17": 2.4,
+"18": 2.2,
+"19": 3.2,
+"20": 2.0,
+"21": 3.7
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 2.0
+},
+"name": "Adam Smith"
+},
+"454": {
+"fplform": {
+"17": 2.4,
+"18": 2.7,
+"19": 2.5,
+"20": 2.6,
 "21": 2.8
 },
-"fplform_prob_appearing": 0.94,
+"fplform_prob_appearing": 0.75,
+"onside": {
+"17": 1.9
+},
+"name": "Anthony Elanga"
+},
+"686": {
+"fplform": {
+"17": 2.4,
+"18": 2.5,
+"19": 2.6,
+"20": 2.5,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.02,
+"name": "Lucca Benetton"
+},
+"152": {
+"fplform": {
+"17": 2.3,
+"18": 2.7,
+"19": 2.9,
+"20": 2.4,
+"21": 3.4
+},
+"fplform_prob_appearing": 0.61,
+"onside": {
+"17": 2.4
+},
+"name": "Marco Palestra"
+},
+"273": {
+"fplform": {
+"17": 2.3,
+"18": 2.9,
+"19": 3.3,
+"20": 3.1,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.02,
+"onside": {
+"17": 0.0
+},
+"name": "Dillon Phillips"
+},
+"601": {
+"fplform": {
+"17": 2.3,
+"18": 2.6,
+"19": 2.3,
+"20": 2.5,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.72,
+"name": "Luca Williams-Barnett"
+},
+"522": {
+"fplform": {
+"17": 2.3,
+"18": 2.6,
+"19": 2.4,
+"20": 2.6,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.74,
+"onside": {
+"17": 2.5
+},
+"name": "Archie Gray"
+},
+"175": {
+"fplform": {
+"17": 2.3,
+"18": 2.7,
+"19": 2.1,
+"20": 3.1,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.97,
+"onside": {
+"17": 2.4
+},
+"name": "Milan van Ewijk"
+},
+"182": {
+"fplform": {
+"17": 2.3,
+"18": 2.7,
+"19": 2.1,
+"20": 3.0,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 0.2
+},
+"name": "Aurèle Amenda"
+},
+"242": {
+"fplform": {
+"17": 2.3,
+"18": 2.0,
+"19": 1.9,
+"20": 2.2,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.92,
 "onside": {
 "17": 2.2
 },
-"name": "Junior Kroupi"
+"name": "Tyrique George"
 },
-"176": {
+"102": {
 "fplform": {
 "17": 2.3,
-"18": 2.4,
-"19": 2.1,
+"18": 2.3,
+"19": 2.2,
+"20": 1.8,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.79,
+"onside": {
+"17": 1.5
+},
+"name": "Yehor Yarmoliuk"
+},
+"640": {
+"fplform": {
+"17": 2.3,
+"18": 2.3,
+"19": 1.9,
+"20": 2.5,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.94,
+"onside": {
+"17": 2.4
+},
+"name": "Zian Flemming"
+},
+"532": {
+"fplform": {
+"17": 2.3,
+"18": 2.1,
+"19": 3.3,
+"20": 3.0,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.08,
+"name": "Daniel Ballard"
+},
+"616": {
+"fplform": {
+"17": 2.3,
+"18": 2.3,
+"19": 2.5,
 "20": 2.2,
 "21": 2.5
 },
-"fplform_prob_appearing": 0.62,
+"fplform_prob_appearing": 0.83,
+"onside": {
+"17": 2.4
+},
+"name": "Ayyoub Bouaddi"
+},
+"486": {
+"fplform": {
+"17": 2.3,
+"18": 2.9,
+"19": 3.4,
+"20": 3.7,
+"21": 3.2
+},
+"fplform_prob_appearing": 0.49,
+"name": "James McAtee"
+},
+"119": {
+"fplform": {
+"17": 2.3,
+"18": 2.3,
+"19": 2.4,
+"20": 2.3,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.84,
+"onside": {
+"17": 2.1
+},
+"name": "João Pedro Loureiro da Costa"
+},
+"357": {
+"fplform": {
+"17": 2.3,
+"18": 2.0,
+"19": 2.6,
+"20": 2.2,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.72,
+"onside": {
+"17": 1.3
+},
+"name": "Jeremie Frimpong"
+},
+"145": {
+"fplform": {
+"17": 2.2,
+"18": 2.9,
+"19": 3.1,
+"20": 2.9,
+"21": 3.8
+},
+"fplform_prob_appearing": 0.39,
+"onside": {
+"17": 1.0
+},
+"name": "Wesley Fofana"
+},
+"77": {
+"fplform": {
+"17": 2.2,
+"18": 2.2,
+"19": 2.4,
+"20": 2.1,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.88,
+"onside": {
+"17": 1.2
+},
+"name": "Amine Adli"
+},
+"495": {
+"fplform": {
+"17": 2.2,
+"18": 2.4,
+"19": 2.1,
+"20": 2.6,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.0
+},
+"name": "Brandon Austin"
+},
+"255": {
+"fplform": {
+"17": 2.2,
+"18": 2.1,
+"19": 2.5,
+"20": 2.7,
+"21": 2.3
+},
+"fplform_prob_appearing": 0.13,
+"onside": {
+"17": 1.4
+},
+"name": "Jorge Cuenca Barreno"
+},
+"465": {
+"fplform": {
+"17": 2.2,
+"18": 2.7,
+"19": 2.6,
+"20": 2.7,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.75,
+"onside": {
+"17": 2.0
+},
+"name": "William Osula"
+},
+"97": {
+"fplform": {
+"17": 2.2,
+"18": 2.2,
+"19": 2.1,
+"20": 1.7,
+"21": 2.1
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 2.6
+},
+"name": "Mathias Jensen"
+},
+"631": {
+"fplform": {
+"17": 2.2,
+"18": 2.0,
+"19": 1.9,
+"20": 2.0,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.84,
+"onside": {
+"17": 2.6
+},
+"name": "Ibrahim Mbaye"
+},
+"11": {
+"fplform": {
+"17": 2.2,
+"18": 2.3,
+"19": 2.8,
+"20": 2.6,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.04,
+"onside": {
+"17": 0.4
+},
+"name": "Cristhian Mosquera"
+},
+"313": {
+"fplform": {
+"17": 2.2,
+"18": 2.1,
+"19": 1.8,
+"20": 2.3,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 1.9
+},
+"name": "Jack Clarke"
+},
+"101": {
+"fplform": {
+"17": 2.2,
+"18": 2.4,
+"19": 2.4,
+"20": 2.4,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.6,
+"onside": {
+"17": 2.0
+},
+"name": "Jordan Henderson"
+},
+"551": {
+"fplform": {
+"17": 2.2,
+"18": 2.1,
+"19": 2.5,
+"20": 2.2,
+"21": 2.1
+},
+"fplform_prob_appearing": 0.9,
+"onside": {
+"17": 2.2
+},
+"name": "Nilson Angulo"
+},
+"488": {
+"fplform": {
+"17": 2.2,
+"18": 2.2,
+"19": 2.3,
+"20": 2.4,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.87,
+"onside": {
+"17": 1.5
+},
+"name": "Ibrahim Sangaré"
+},
+"369": {
+"fplform": {
+"17": 2.2,
+"18": 1.9,
+"19": 2.4,
+"20": 2.0,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.85,
+"onside": {
+"17": 2.2
+},
+"name": "Rio Ngumoha"
+},
+"548": {
+"fplform": {
+"17": 2.2,
+"18": 2.3,
+"19": 2.7,
+"20": 2.5,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.51,
+"onside": {
+"17": 1.5
+},
+"name": "Chris Rigg"
+},
+"17": {
+"fplform": {
+"17": 2.2,
+"18": 2.2,
+"19": 2.9,
+"20": 2.5,
+"21": 2.5
+},
+"fplform_prob_appearing": 0.75,
+"onside": {
+"17": 1.5
+},
+"name": "Mikel Merino Zazón"
+},
+"506": {
+"fplform": {
+"17": 2.1,
+"18": 2.2,
+"19": 1.7,
+"20": 2.1,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.68,
+"onside": {
+"17": 1.4
+},
+"name": "Destiny Udogie"
+},
+"263": {
+"fplform": {
+"17": 2.1,
+"18": 1.9,
+"19": 2.0,
+"20": 2.2,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.56,
+"onside": {
+"17": 2.2
+},
+"name": "Kevin Santos Lopes de Macedo"
+},
+"440": {
+"fplform": {
+"17": 2.1,
+"18": 2.2,
+"19": 1.9,
+"20": 2.0,
+"21": 1.9
+},
+"fplform_prob_appearing": 0.84,
+"onside": {
+"17": 1.7
+},
+"name": "Joshua Zirkzee"
+},
+"568": {
+"fplform": {
+"17": 2.1,
+"18": 2.2,
+"19": 2.0,
+"20": 2.0,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.52,
+"onside": {
+"17": 0.8
+},
+"name": "Valentín Barco"
+},
+"641": {
+"fplform": {
+"17": 2.1,
+"18": 2.4,
+"19": 2.4,
+"20": 2.0,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.55,
+"onside": {
+"17": 0.7
+},
+"name": "Melvin Bard"
+},
+"309": {
+"fplform": {
+"17": 2.1,
+"18": 2.0,
+"19": 1.7,
+"20": 2.2,
+"21": 1.9
+},
+"fplform_prob_appearing": 0.4,
+"onside": {
+"17": 0.7
+},
+"name": "Marcelino Núñez"
+},
+"655": {
+"fplform": {
+"17": 2.1,
+"18": 2.1,
+"19": 1.8,
+"20": 2.2,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.8,
+"onside": {
+"17": 1.6
+},
+"name": "Yann Gboho"
+},
+"125": {
+"fplform": {
+"17": 2.1,
+"18": 2.1,
+"19": 2.2,
+"20": 2.3,
+"21": 2.1
+},
+"fplform_prob_appearing": 0.9,
+"onside": {
+"17": 2.3
+},
+"name": "Georginio Rutter"
+},
+"176": {
+"fplform": {
+"17": 2.0,
+"18": 2.5,
+"19": 1.9,
+"20": 2.8,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.64,
 "onside": {
 "17": 1.8
 },
 "name": "Jay Dasilva"
 },
-"535": {
+"241": {
 "fplform": {
-"17": 2.3,
+"17": 2.0,
+"18": 2.4,
+"19": 2.2,
+"20": 2.3,
+"21": 2.1
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 1.4
+},
+"name": "Dwight McNeil"
+},
+"120": {
+"fplform": {
+"17": 2.0,
+"18": 2.2,
+"19": 2.3,
+"20": 2.3,
+"21": 2.1
+},
+"fplform_prob_appearing": 0.35,
+"onside": {
+"17": 0.8
+},
+"name": "Michael Svoboda"
+},
+"327": {
+"fplform": {
+"17": 2.0,
+"18": 2.4,
+"19": 2.8,
+"20": 2.4,
+"21": 2.7
+},
+"fplform_prob_appearing": 0.31,
+"onside": {
+"17": 0.7
+},
+"name": "Jaka Bijol"
+},
+"209": {
+"fplform": {
+"17": 2.0,
+"18": 1.7,
+"19": 1.6,
+"20": 1.9,
+"21": 1.9
+},
+"fplform_prob_appearing": 0.77,
+"onside": {
+"17": 1.3
+},
+"name": "Brennan Johnson"
+},
+"575": {
+"fplform": {
+"17": 2.0,
+"18": 2.1,
+"19": 1.9,
+"20": 2.1,
+"21": 2.1
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 1.5
+},
+"name": "Caleb Yirenkyi"
+},
+"521": {
+"fplform": {
+"17": 2.0,
+"18": 1.9,
+"19": 1.6,
+"20": 1.8,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.8,
+"onside": {
+"17": 1.2
+},
+"name": "Dejan Kulusevski"
+},
+"310": {
+"fplform": {
+"17": 2.0,
+"18": 1.9,
+"19": 1.7,
+"20": 2.1,
+"21": 1.8
+},
+"fplform_prob_appearing": 0.83,
+"onside": {
+"17": 1.6
+},
+"name": "Azor Matusiwa"
+},
+"419": {
+"fplform": {
+"17": 1.9,
+"18": 2.4,
+"19": 2.0,
+"20": 2.6,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.2,
+"onside": {
+"17": 0.8
+},
+"name": "Lisandro Martínez"
+},
+"204": {
+"fplform": {
+"17": 1.9,
+"18": 2.3,
+"19": 2.4,
+"20": 2.8,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.26,
+"onside": {
+"17": 0.5
+},
+"name": "Tyrick Mitchell"
+},
+"596": {
+"fplform": {
+"17": 1.9,
+"18": 1.8,
+"19": 1.8,
+"20": 2.1,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.18,
+"onside": {
+"17": 0.2
+},
+"name": "Matteo Ruggeri"
+},
+"75": {
+"fplform": {
+"17": 1.9,
+"18": 2.1,
+"19": 2.4,
+"20": 2.1,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.71,
+"onside": {
+"17": 2.1
+},
+"name": "Ryan Christie"
+},
+"336": {
+"fplform": {
+"17": 1.9,
 "18": 2.3,
 "19": 2.7,
+"20": 2.6,
+"21": 2.8
+},
+"fplform_prob_appearing": 0.25,
+"name": "Noah Okafor"
+},
+"489": {
+"fplform": {
+"17": 1.9,
+"18": 1.9,
+"19": 2.0,
+"20": 2.1,
+"21": 1.8
+},
+"fplform_prob_appearing": 0.81,
+"onside": {
+"17": 1.9
+},
+"name": "Ryan Yates"
+},
+"570": {
+"fplform": {
+"17": 1.9,
+"18": 1.8,
+"19": 2.0,
+"20": 2.2,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.66,
+"onside": {
+"17": 1.9
+},
+"name": "César Palacios"
+},
+"74": {
+"fplform": {
+"17": 1.9,
+"18": 1.8,
+"19": 2.1,
+"20": 1.7,
+"21": 2.3
+},
+"fplform_prob_appearing": 0.69,
+"onside": {
+"17": 1.2
+},
+"name": "David Brooks"
+},
+"535": {
+"fplform": {
+"17": 1.9,
+"18": 1.8,
+"19": 2.9,
 "20": 2.4,
 "21": 2.2
 },
@@ -4255,1380 +5017,602 @@
 },
 "name": "Omar Alderete"
 },
-"131": {
+"100": {
 "fplform": {
-"17": 2.3,
-"18": 2.4,
+"17": 1.8,
+"18": 2.0,
 "19": 2.1,
-"20": 2.3,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.78,
-"name": "Carlos Baleba"
-},
-"162": {
-"fplform": {
-"17": 2.3,
-"18": 2.3,
-"19": 2.1,
-"20": 2.3,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.81,
-"onside": {
-"17": 2.2
-},
-"name": "Andrey Nascimento dos Santos"
-},
-"405": {
-"fplform": {
-"17": 2.3,
-"18": 2.4,
-"19": 2.3,
-"20": 2.3,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.83,
-"onside": {
-"17": 2.7
-},
-"name": "Nico González Iglesias"
-},
-"375": {
-"fplform": {
-"17": 2.3,
-"18": 2.2,
-"19": 2.4,
-"20": 2.2,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 3.0
-},
-"name": "Trey Nyoni"
-},
-"684": {
-"fplform": {
-"17": 2.3,
-"18": 2.4,
-"19": 2.0,
-"20": 2.3,
+"20": 1.6,
 "21": 2.0
 },
-"fplform_prob_appearing": 0.18,
-"name": "Reece Munro"
+"fplform_prob_appearing": 0.57,
+"onside": {
+"17": 1.0
 },
-"415": {
+"name": "Fábio Freitas Gouveia Carvalho"
+},
+"421": {
 "fplform": {
-"17": 2.3,
-"18": 2.4,
-"19": 1.9,
-"20": 2.2,
+"17": 1.8,
+"18": 2.3,
+"19": 1.8,
+"20": 2.1,
 "21": 2.0
 },
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.0
-},
-"name": "Patrick Dorgu"
-},
-"339": {
-"fplform": {
-"17": 2.3,
-"18": 2.5,
-"19": 2.6,
-"20": 2.4,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.92,
-"onside": {
-"17": 2.9
-},
-"name": "Sean Longstaff"
-},
-"683": {
-"fplform": {
-"17": 2.3,
-"18": 2.4,
-"19": 2.0,
-"20": 2.3,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.18,
-"onside": {
-"17": 0.1
-},
-"name": "Daniel Armer"
-},
-"454": {
-"fplform": {
-"17": 2.3,
-"18": 2.4,
-"19": 2.2,
-"20": 2.3,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.8,
-"onside": {
-"17": 1.9
-},
-"name": "Anthony Elanga"
-},
-"152": {
-"fplform": {
-"17": 2.3,
-"18": 2.3,
-"19": 2.6,
-"20": 2.2,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.59,
-"onside": {
-"17": 2.4
-},
-"name": "Marco Palestra"
-},
-"643": {
-"fplform": {
-"17": 2.3,
-"18": 2.4,
-"19": 2.2,
-"20": 2.4,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.44,
-"onside": {
-"17": 1.9
-},
-"name": "Ben Chilwell"
-},
-"596": {
-"fplform": {
-"17": 2.3,
-"18": 2.1,
-"19": 2.0,
-"20": 2.0,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.12,
-"onside": {
-"17": 0.2
-},
-"name": "Matteo Ruggeri"
-},
-"329": {
-"fplform": {
-"17": 2.3,
-"18": 2.4,
-"19": 2.6,
-"20": 2.4,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.3,
-"onside": {
-"17": 0.6
-},
-"name": "Joe Rodon"
-},
-"584": {
-"fplform": {
-"17": 2.3,
-"18": 2.3,
-"19": 2.1,
-"20": 2.3,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.86,
-"onside": {
-"17": 2.5
-},
-"name": "Gustavo Hamer"
-},
-"122": {
-"fplform": {
-"17": 2.3,
-"18": 2.3,
-"19": 2.4,
-"20": 2.5,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.64,
-"onside": {
-"17": 0.9
-},
-"name": "Yankuba Minteh"
-},
-"548": {
-"fplform": {
-"17": 2.3,
-"18": 2.2,
-"19": 2.4,
-"20": 2.2,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.54,
+"fplform_prob_appearing": 0.57,
 "onside": {
 "17": 1.5
 },
-"name": "Chris Rigg"
-},
-"64": {
-"fplform": {
-"17": 2.3,
-"18": 2.2,
-"19": 2.6,
-"20": 2.1,
-"21": 2.8
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.0
-},
-"name": "Adam Smith"
-},
-"213": {
-"fplform": {
-"17": 2.2,
-"18": 2.4,
-"19": 2.3,
-"20": 2.4,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.92,
-"onside": {
-"17": 1.3
-},
-"name": "Jefferson Lerma Solís"
-},
-"9": {
-"fplform": {
-"17": 2.2,
-"18": 2.3,
-"19": 2.6,
-"20": 2.5,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.85,
-"onside": {
-"17": 1.9
-},
-"name": "Piero Hincapié"
+"name": "Ayden Heaven"
 },
 "222": {
 "fplform": {
-"17": 2.2,
-"18": 2.5,
-"19": 2.3,
-"20": 2.4,
-"21": 2.2
+"17": 1.8,
+"18": 2.4,
+"19": 2.4,
+"20": 2.6,
+"21": 2.3
 },
-"fplform_prob_appearing": 0.6,
+"fplform_prob_appearing": 0.3,
 "onside": {
 "17": 1.4
 },
 "name": "Jørgen Strand Larsen"
 },
-"246": {
-"fplform": {
-"17": 2.2,
-"18": 2.0,
-"19": 2.0,
-"20": 2.2,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 2.7
-},
-"name": "Merlin Röhl"
-},
-"99": {
-"fplform": {
-"17": 2.2,
-"18": 2.2,
-"19": 2.3,
-"20": 1.9,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.1,
-"onside": {
-"17": 0.2
-},
-"name": "Antoni Milambo"
-},
-"392": {
-"fplform": {
-"17": 2.2,
-"18": 2.3,
-"19": 2.6,
-"20": 2.2,
-"21": 2.6
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.2
-},
-"name": "Rayan Aït-Nouri"
-},
-"473": {
-"fplform": {
-"17": 2.2,
-"18": 2.2,
-"19": 2.7,
-"20": 2.8,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.18,
-"onside": {
-"17": 0.5
-},
-"name": "Ola Aina"
-},
-"519": {
-"fplform": {
-"17": 2.2,
-"18": 2.2,
-"19": 2.0,
-"20": 2.1,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.48,
-"onside": {
-"17": 1.0
-},
-"name": "Conor Gallagher"
-},
-"278": {
-"fplform": {
-"17": 2.2,
-"18": 2.3,
-"19": 2.1,
-"20": 2.0,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.02,
-"onside": {
-"17": 0.1
-},
-"name": "Charlie Hughes"
-},
-"491": {
-"fplform": {
-"17": 2.2,
-"18": 2.2,
-"19": 2.3,
-"20": 2.4,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 1.7
-},
-"name": "Igor Jesus Maciel da Cruz"
-},
-"682": {
-"fplform": {
-"17": 2.2,
-"18": 2.1,
-"19": 2.5,
-"20": 2.1,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.05,
-"onside": {
-"17": 0.1
-},
-"name": "Talla Ndiaye"
-},
-"244": {
-"fplform": {
-"17": 2.2,
-"18": 2.0,
-"19": 1.9,
-"20": 2.1,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.91,
-"onside": {
-"17": 2.3
-},
-"name": "Harrison Armstrong"
-},
-"101": {
-"fplform": {
-"17": 2.2,
-"18": 2.2,
-"19": 2.1,
-"20": 2.1,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.6,
-"onside": {
-"17": 2.0
-},
-"name": "Jordan Henderson"
-},
-"157": {
-"fplform": {
-"17": 2.2,
-"18": 2.2,
-"19": 2.2,
-"20": 2.1,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.88,
-"onside": {
-"17": 1.8
-},
-"name": "Estêvão Almeida de Oliveira Gonçalves"
-},
-"178": {
-"fplform": {
-"17": 2.2,
-"18": 2.2,
-"19": 2.0,
-"20": 2.1,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Jake Bidwell"
-},
-"289": {
-"fplform": {
-"17": 2.2,
-"18": 2.3,
-"19": 2.2,
-"20": 2.2,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.92,
-"onside": {
-"17": 2.3
-},
-"name": "Matt Crooks"
-},
-"660": {
-"fplform": {
-"17": 2.2,
-"18": 2.1,
-"19": 2.3,
-"20": 2.0,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Benjamin Fredrick"
-},
-"284": {
-"fplform": {
-"17": 2.2,
-"18": 2.3,
-"19": 2.0,
-"20": 2.0,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Cathal McCarthy"
-},
-"292": {
-"fplform": {
-"17": 2.2,
-"18": 2.2,
-"19": 2.2,
-"20": 2.1,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.2
-},
-"name": "Abdülkadir Ömür"
-},
-"255": {
-"fplform": {
-"17": 2.1,
-"18": 2.1,
-"19": 2.1,
-"20": 2.2,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.18,
-"onside": {
-"17": 1.4
-},
-"name": "Jorge Cuenca Barreno"
-},
-"543": {
-"fplform": {
-"17": 2.1,
-"18": 2.1,
-"19": 2.3,
-"20": 2.1,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.88,
-"onside": {
-"17": 1.1
-},
-"name": "Habib Diarra"
-},
-"633": {
-"fplform": {
-"17": 2.1,
-"18": 2.2,
-"19": 2.0,
-"20": 2.2,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.06,
-"name": "Honest Ahanor"
-},
-"603": {
-"fplform": {
-"17": 2.1,
-"18": 2.2,
-"19": 2.4,
-"20": 2.3,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Jayden Lienou"
-},
-"247": {
-"fplform": {
-"17": 2.1,
-"18": 2.0,
-"19": 1.9,
-"20": 2.1,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.89,
-"onside": {
-"17": 1.5
-},
-"name": "Hayden Hackney"
-},
-"327": {
-"fplform": {
-"17": 2.1,
-"18": 2.2,
-"19": 2.4,
-"20": 2.2,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.23,
-"onside": {
-"17": 0.7
-},
-"name": "Jaka Bijol"
-},
-"422": {
-"fplform": {
-"17": 2.1,
-"18": 2.2,
-"19": 1.9,
-"20": 2.1,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.59,
-"onside": {
-"17": 0.7
-},
-"name": "Noussair Mazraoui"
-},
-"282": {
-"fplform": {
-"17": 2.1,
-"18": 2.3,
-"19": 2.1,
-"20": 2.0,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.5,
-"name": "Ryan Giles"
-},
-"644": {
-"fplform": {
-"17": 2.1,
-"18": 2.3,
-"19": 2.1,
-"20": 2.2,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.61,
-"name": "Quinten Timber"
-},
-"652": {
-"fplform": {
-"17": 2.1,
-"18": 2.2,
-"19": 2.3,
-"20": 2.3,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.15,
-"onside": {
-"17": 0.5
-},
-"name": "Femi Azeez"
-},
-"245": {
-"fplform": {
-"17": 2.1,
-"18": 1.9,
-"19": 1.9,
-"20": 2.1,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.71,
-"onside": {
-"17": 3.2
-},
-"name": "Tyler Dibling"
-},
 "184": {
 "fplform": {
-"17": 2.1,
+"17": 1.8,
 "18": 2.2,
-"19": 2.0,
-"20": 2.2,
-"21": 2.2
+"19": 2.1,
+"20": 2.4,
+"21": 2.4
 },
-"fplform_prob_appearing": 0.63,
+"fplform_prob_appearing": 0.64,
 "onside": {
 "17": 1.4
 },
 "name": "Matt Grimes"
 },
-"631": {
-"fplform": {
-"17": 2.1,
-"18": 2.0,
-"19": 1.8,
-"20": 1.9,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 2.6
-},
-"name": "Ibrahim Mbaye"
-},
-"136": {
-"fplform": {
-"17": 2.1,
-"18": 2.1,
-"19": 2.1,
-"20": 2.0,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.4
-},
-"name": "Danny Welbeck"
-},
-"677": {
-"fplform": {
-"17": 2.1,
-"18": 2.1,
-"19": 2.4,
-"20": 2.2,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.09,
-"onside": {
-"17": 0.1
-},
-"name": "Jenson Jones"
-},
-"678": {
-"fplform": {
-"17": 2.1,
-"18": 2.0,
-"19": 2.4,
-"20": 2.0,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.09,
-"onside": {
-"17": 0.1
-},
-"name": "Luke Chambers"
-},
-"663": {
-"fplform": {
-"17": 2.1,
-"18": 2.2,
-"19": 1.9,
-"20": 2.0,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Miodrag Pivas"
-},
-"424": {
-"fplform": {
-"17": 2.1,
-"18": 2.2,
-"19": 1.8,
-"20": 2.1,
-"21": 1.8
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Harry Amass"
-},
-"616": {
-"fplform": {
-"17": 2.1,
-"18": 2.1,
-"19": 2.2,
-"20": 2.0,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.85,
-"onside": {
-"17": 2.4
-},
-"name": "Ayyoub Bouaddi"
-},
-"361": {
-"fplform": {
-"17": 2.1,
-"18": 2.0,
-"19": 2.3,
-"20": 2.0,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Wellity Lucky"
-},
-"401": {
-"fplform": {
-"17": 2.1,
-"18": 2.0,
-"19": 1.8,
-"20": 1.9,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 1.8
-},
-"name": "Omar Marmoush"
-},
-"242": {
-"fplform": {
-"17": 2.0,
-"18": 1.8,
-"19": 1.8,
-"20": 2.0,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.2
-},
-"name": "Tyrique George"
-},
-"77": {
-"fplform": {
-"17": 2.0,
-"18": 2.0,
-"19": 2.2,
-"20": 1.9,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.83,
-"onside": {
-"17": 1.2
-},
-"name": "Amine Adli"
-},
-"670": {
-"fplform": {
-"17": 2.0,
-"18": 2.0,
-"19": 2.2,
-"20": 2.0,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.02,
-"onside": {
-"17": 0.1
-},
-"name": "Olutayo Subuloye"
-},
-"75": {
-"fplform": {
-"17": 2.0,
-"18": 2.0,
-"19": 2.1,
-"20": 1.9,
-"21": 2.3
-},
-"fplform_prob_appearing": 0.79,
-"onside": {
-"17": 2.1
-},
-"name": "Ryan Christie"
-},
-"119": {
-"fplform": {
-"17": 2.0,
-"18": 2.1,
-"19": 2.2,
-"20": 2.2,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.89,
-"onside": {
-"17": 2.1
-},
-"name": "João Pedro Loureiro da Costa"
-},
-"551": {
-"fplform": {
-"17": 2.0,
-"18": 2.0,
-"19": 2.3,
-"20": 2.0,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 2.2
-},
-"name": "Nilson Angulo"
-},
-"280": {
-"fplform": {
-"17": 2.0,
-"18": 2.2,
-"19": 1.9,
-"20": 1.9,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 1.8
-},
-"name": "Lewie Coyle"
-},
-"262": {
-"fplform": {
-"17": 2.0,
-"18": 1.9,
-"19": 1.9,
-"20": 2.0,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.22,
-"onside": {
-"17": 0.2
-},
-"name": "Emile Smith Rowe"
-},
 "324": {
 "fplform": {
-"17": 2.0,
-"18": 1.9,
-"19": 1.7,
+"17": 1.8,
+"18": 1.8,
+"19": 1.6,
 "20": 2.1,
 "21": 1.8
 },
-"fplform_prob_appearing": 0.22,
+"fplform_prob_appearing": 0.19,
 "onside": {
 "17": 0.1
 },
 "name": "Anis Mehmeti"
 },
-"313": {
+"42": {
 "fplform": {
-"17": 2.0,
-"18": 1.9,
-"19": 1.7,
-"20": 2.1,
-"21": 1.8
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 1.9
-},
-"name": "Jack Clarke"
-},
-"97": {
-"fplform": {
-"17": 2.0,
-"18": 2.0,
+"17": 1.8,
+"18": 2.2,
 "19": 2.0,
-"20": 1.7,
+"20": 2.2,
 "21": 2.0
 },
-"fplform_prob_appearing": 0.94,
+"fplform_prob_appearing": 0.41,
 "onside": {
-"17": 2.6
+"17": 0.5
 },
-"name": "Mathias Jensen"
-},
-"160": {
-"fplform": {
-"17": 2.0,
-"18": 1.8,
-"19": 1.7,
-"20": 1.8,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.1,
-"name": "Alejandro Garnacho Ferreyra"
+"name": "Evann Guessand"
 },
 "364": {
 "fplform": {
-"17": 2.0,
+"17": 1.8,
 "18": 1.8,
-"19": 2.3,
-"20": 1.9,
-"21": 2.2
+"19": 2.6,
+"20": 2.3,
+"21": 2.5
 },
-"fplform_prob_appearing": 0.2,
+"fplform_prob_appearing": 0.3,
 "onside": {
 "17": 0.7
 },
 "name": "Kostas Tsimikas"
 },
-"318": {
+"160": {
 "fplform": {
-"17": 2.0,
-"18": 1.9,
-"19": 1.7,
+"17": 1.8,
+"18": 1.7,
+"19": 1.6,
+"20": 1.8,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.09,
+"name": "Alejandro Garnacho Ferreyra"
+},
+"482": {
+"fplform": {
+"17": 1.8,
+"18": 1.8,
+"19": 2.0,
 "20": 2.1,
-"21": 1.8
+"21": 1.6
+},
+"fplform_prob_appearing": 0.6,
+"onside": {
+"17": 1.4
+},
+"name": "Callum Hudson-Odoi"
+},
+"617": {
+"fplform": {
+"17": 1.8,
+"18": 2.0,
+"19": 1.9,
+"20": 1.8,
+"21": 1.7
+},
+"fplform_prob_appearing": 0.73,
+"onside": {
+"17": 1.1
+},
+"name": "Mohamed-Ali Cho"
+},
+"282": {
+"fplform": {
+"17": 1.8,
+"18": 2.3,
+"19": 2.4,
+"20": 2.3,
+"21": 1.9
 },
 "fplform_prob_appearing": 0.25,
-"onside": {
-"17": 0.9
+"name": "Ryan Giles"
 },
-"name": "Jaden Philogene"
-},
-"309": {
+"280": {
 "fplform": {
-"17": 2.0,
-"18": 1.9,
-"19": 1.7,
+"17": 1.8,
+"18": 2.4,
+"19": 2.4,
 "20": 2.1,
 "21": 1.8
 },
-"fplform_prob_appearing": 0.4,
+"fplform_prob_appearing": 0.07,
 "onside": {
-"17": 0.7
+"17": 1.8
 },
-"name": "Marcelino Núñez"
+"name": "Lewie Coyle"
 },
-"593": {
+"104": {
 "fplform": {
-"17": 2.0,
-"18": 2.1,
-"19": 1.9,
+"17": 1.8,
+"18": 1.8,
+"19": 1.7,
 "20": 1.9,
-"21": 2.1
+"21": 1.8
 },
-"fplform_prob_appearing": 0.46,
+"fplform_prob_appearing": 0.6,
+"onside": {
+"17": 0.8
+},
+"name": "Frank Onyeka"
+},
+"446": {
+"fplform": {
+"17": 1.8,
+"18": 2.3,
+"19": 2.4,
+"20": 2.5,
+"21": 2.9
+},
+"fplform_prob_appearing": 0.26,
+"onside": {
+"17": 0.5
+},
+"name": "Fabian Schär"
+},
+"329": {
+"fplform": {
+"17": 1.8,
+"18": 2.3,
+"19": 2.8,
+"20": 2.4,
+"21": 2.6
+},
+"fplform_prob_appearing": 0.37,
+"onside": {
+"17": 0.6
+},
+"name": "Joe Rodon"
+},
+"519": {
+"fplform": {
+"17": 1.8,
+"18": 2.1,
+"19": 2.0,
+"20": 2.3,
+"21": 2.5
+},
+"fplform_prob_appearing": 0.49,
 "onside": {
 "17": 1.0
 },
-"name": "Amar Dedic"
+"name": "Conor Gallagher"
 },
-"655": {
+"478": {
 "fplform": {
-"17": 2.0,
-"18": 2.0,
-"19": 1.8,
-"20": 2.0,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.85,
-"onside": {
-"17": 1.6
-},
-"name": "Yann Gboho"
-},
-"17": {
-"fplform": {
-"17": 2.0,
-"18": 1.9,
-"19": 2.4,
-"20": 2.1,
-"21": 2.2
-},
-"fplform_prob_appearing": 0.83,
-"onside": {
-"17": 1.5
-},
-"name": "Mikel Merino Zazón"
-},
-"506": {
-"fplform": {
-"17": 1.9,
-"18": 2.0,
-"19": 1.6,
-"20": 1.7,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.76,
-"onside": {
-"17": 1.4
-},
-"name": "Destiny Udogie"
-},
-"144": {
-"fplform": {
-"17": 1.9,
-"18": 2.0,
-"19": 2.2,
-"20": 1.8,
-"21": 2.4
-},
-"fplform_prob_appearing": 0.84,
-"onside": {
-"17": 1.4
-},
-"name": "Malo Gusto"
-},
-"369": {
-"fplform": {
-"17": 1.9,
-"18": 1.7,
-"19": 2.1,
-"20": 1.8,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.93,
-"onside": {
-"17": 2.2
-},
-"name": "Rio Ngumoha"
-},
-"641": {
-"fplform": {
-"17": 1.9,
-"18": 2.1,
-"19": 2.1,
-"20": 1.9,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.54,
-"onside": {
-"17": 0.7
-},
-"name": "Melvin Bard"
-},
-"263": {
-"fplform": {
-"17": 1.9,
+"17": 1.8,
 "18": 1.8,
-"19": 1.8,
-"20": 2.0,
-"21": 1.8
-},
-"fplform_prob_appearing": 0.58,
-"onside": {
-"17": 2.2
-},
-"name": "Kevin Santos Lopes de Macedo"
-},
-"102": {
-"fplform": {
-"17": 1.9,
-"18": 1.9,
-"19": 1.9,
-"20": 1.7,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.9,
-"onside": {
-"17": 1.5
-},
-"name": "Yehor Yarmoliuk"
-},
-"488": {
-"fplform": {
-"17": 1.9,
-"18": 1.9,
-"19": 2.1,
-"20": 2.2,
-"21": 1.8
-},
-"fplform_prob_appearing": 0.85,
-"onside": {
-"17": 1.5
-},
-"name": "Ibrahim Sangaré"
-},
-"125": {
-"fplform": {
-"17": 1.9,
-"18": 1.9,
-"19": 2.1,
-"20": 2.1,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 2.3
-},
-"name": "Georginio Rutter"
-},
-"640": {
-"fplform": {
-"17": 1.9,
-"18": 1.9,
-"19": 1.6,
-"20": 2.0,
+"19": 2.4,
+"20": 2.6,
 "21": 1.7
 },
-"fplform_prob_appearing": 0.95,
+"fplform_prob_appearing": 0.74,
 "onside": {
-"17": 2.4
+"17": 0.6
 },
-"name": "Zian Flemming"
+"name": "Luca Netz"
+},
+"632": {
+"fplform": {
+"17": 1.8,
+"18": 1.9,
+"19": 1.7,
+"20": 1.7,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.73,
+"onside": {
+"17": 1.9
+},
+"name": "Ilyas Ansah"
+},
+"585": {
+"fplform": {
+"17": 1.7,
+"18": 2.1,
+"19": 2.0,
+"20": 1.9,
+"21": 1.7
+},
+"fplform_prob_appearing": 0.63,
+"onside": {
+"17": 1.1
+},
+"name": "Lucas Herrington"
+},
+"347": {
+"fplform": {
+"17": 1.7,
+"18": 1.9,
+"19": 1.9,
+"20": 1.8,
+"21": 1.8
+},
+"fplform_prob_appearing": 0.81,
+"onside": {
+"17": 1.4
+},
+"name": "Lukas Nmecha"
 },
 "588": {
 "fplform": {
-"17": 1.9,
+"17": 1.7,
 "18": 2.0,
 "19": 1.8,
-"20": 2.0,
-"21": 1.8
+"20": 1.9,
+"21": 1.7
 },
-"fplform_prob_appearing": 0.9,
+"fplform_prob_appearing": 0.82,
 "onside": {
 "17": 1.7
 },
 "name": "Anan Khalaili"
 },
-"241": {
+"224": {
 "fplform": {
-"17": 1.9,
-"18": 2.1,
-"19": 1.9,
-"20": 2.0,
-"21": 1.9
+"17": 1.7,
+"18": 2.2,
+"19": 2.0,
+"20": 2.1,
+"21": 1.8
 },
-"fplform_prob_appearing": 0.92,
+"fplform_prob_appearing": 0.56,
 "onside": {
-"17": 1.4
+"17": 0.6
 },
-"name": "Dwight McNeil"
+"name": "Eddie Nketiah"
 },
-"568": {
+"593": {
 "fplform": {
-"17": 1.9,
-"18": 1.9,
-"19": 1.8,
+"17": 1.7,
+"18": 2.1,
+"19": 2.1,
+"20": 2.2,
+"21": 2.4
+},
+"fplform_prob_appearing": 0.39,
+"onside": {
+"17": 1.0
+},
+"name": "Amar Dedic"
+},
+"19": {
+"fplform": {
+"17": 1.7,
+"18": 1.8,
+"19": 2.2,
+"20": 2.0,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.75,
+"onside": {
+"17": 0.4
+},
+"name": "Martín Zubimendi Ibáñez"
+},
+"363": {
+"fplform": {
+"17": 1.7,
+"18": 1.6,
+"19": 2.0,
 "20": 1.8,
 "21": 1.9
 },
-"fplform_prob_appearing": 0.53,
-"onside": {
-"17": 0.8
+"fplform_prob_appearing": 0.02,
+"name": "Giovanni Leoni"
 },
-"name": "Valentín Barco"
-},
-"577": {
+"359": {
 "fplform": {
-"17": 1.9,
-"18": 2.0,
-"19": 1.8,
-"20": 1.9,
-"21": 1.7
+"17": 1.7,
+"18": 1.5,
+"19": 2.1,
+"20": 1.7,
+"21": 1.8
 },
-"fplform_prob_appearing": 0.11,
+"fplform_prob_appearing": 0.67,
+"onside": {
+"17": 2.0
+},
+"name": "Joe Gomez"
+},
+"473": {
+"fplform": {
+"17": 1.7,
+"18": 1.9,
+"19": 2.8,
+"20": 3.3,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.26,
+"onside": {
+"17": 0.5
+},
+"name": "Ola Aina"
+},
+"262": {
+"fplform": {
+"17": 1.7,
+"18": 1.6,
+"19": 1.8,
+"20": 2.1,
+"21": 2.0
+},
+"fplform_prob_appearing": 0.28,
 "onside": {
 "17": 0.2
 },
-"name": "Takehiro Tomiyasu"
+"name": "Emile Smith Rowe"
+},
+"320": {
+"fplform": {
+"17": 1.7,
+"18": 1.7,
+"19": 1.4,
+"20": 1.8,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.51,
+"onside": {
+"17": 0.5
+},
+"name": "Chuba Akpom"
+},
+"668": {
+"fplform": {
+"17": 1.7,
+"18": 1.6,
+"19": 1.8,
+"20": 1.7,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.72,
+"onside": {
+"17": 0.5
+},
+"name": "Tymur Tutierov"
+},
+"71": {
+"fplform": {
+"17": 1.7,
+"18": 1.6,
+"19": 1.7,
+"20": 1.5,
+"21": 1.9
+},
+"fplform_prob_appearing": 0.61,
+"onside": {
+"17": 0.9
+},
+"name": "Lewis Cook"
+},
+"646": {
+"fplform": {
+"17": 1.7,
+"18": 1.7,
+"19": 2.0,
+"20": 1.8,
+"21": 1.8
+},
+"fplform_prob_appearing": 0.39,
+"onside": {
+"17": 1.6
+},
+"name": "Malick Fofana"
+},
+"303": {
+"fplform": {
+"17": 1.7,
+"18": 1.6,
+"19": 1.2,
+"20": 2.1,
+"21": 1.4
+},
+"fplform_prob_appearing": 0.3,
+"onside": {
+"17": 1.3
+},
+"name": "Cédric Kipré"
+},
+"644": {
+"fplform": {
+"17": 1.6,
+"18": 1.9,
+"19": 1.9,
+"20": 2.1,
+"21": 2.1
+},
+"fplform_prob_appearing": 0.06,
+"name": "Quinten Timber"
+},
+"46": {
+"fplform": {
+"17": 1.6,
+"18": 1.6,
+"19": 1.5,
+"20": 1.6,
+"21": 1.7
+},
+"fplform_prob_appearing": 0.67,
+"onside": {
+"17": 0.9
+},
+"name": "Ross Barkley"
+},
+"318": {
+"fplform": {
+"17": 1.6,
+"18": 1.8,
+"19": 1.7,
+"20": 2.2,
+"21": 1.9
+},
+"fplform_prob_appearing": 0.27,
+"onside": {
+"17": 0.9
+},
+"name": "Jaden Philogene"
 },
 "582": {
 "fplform": {
-"17": 1.9,
-"18": 1.8,
+"17": 1.6,
+"18": 1.7,
 "19": 1.6,
 "20": 1.7,
 "21": 1.9
 },
-"fplform_prob_appearing": 0.53,
+"fplform_prob_appearing": 0.5,
 "onside": {
 "17": 1.1
 },
 "name": "Brian Madjo"
 },
-"218": {
+"672": {
 "fplform": {
-"17": 1.9,
-"18": 2.0,
-"19": 1.9,
-"20": 2.0,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Cheick Doucouré"
-},
-"657": {
-"fplform": {
-"17": 1.9,
-"18": 1.8,
-"19": 1.9,
-"20": 1.6,
-"21": 1.8
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Gustavo Nunes Fernandes Gomes"
-},
-"343": {
-"fplform": {
-"17": 1.9,
-"18": 2.0,
-"19": 2.0,
-"20": 1.9,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.49,
-"onside": {
-"17": 0.6
-},
-"name": "Daniel James"
-},
-"570": {
-"fplform": {
-"17": 1.8,
-"18": 1.7,
-"19": 1.7,
-"20": 1.9,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.76,
-"onside": {
-"17": 1.9
-},
-"name": "César Palacios"
-},
-"357": {
-"fplform": {
-"17": 1.8,
-"18": 1.7,
-"19": 2.2,
-"20": 1.8,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.82,
-"onside": {
-"17": 1.3
-},
-"name": "Jeremie Frimpong"
-},
-"209": {
-"fplform": {
-"17": 1.8,
+"17": 1.6,
 "18": 1.6,
-"19": 1.5,
-"20": 1.8,
-"21": 1.7
+"19": 1.6,
+"20": 1.9,
+"21": 2.2
 },
-"fplform_prob_appearing": 0.87,
+"fplform_prob_appearing": 0.1,
 "onside": {
-"17": 1.3
+"17": 0.1
 },
-"name": "Brennan Johnson"
-},
-"63": {
-"fplform": {
-"17": 1.8,
-"18": 1.8,
-"19": 2.0,
-"20": 1.7,
-"21": 2.1
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.2
-},
-"name": "Veljko Milosavljevic"
+"name": "Modou Kéba Cissé"
 },
 "190": {
 "fplform": {
-"17": 1.8,
-"18": 1.9,
-"19": 1.7,
+"17": 1.6,
+"18": 1.7,
+"19": 1.6,
 "20": 1.8,
 "21": 1.9
 },
-"fplform_prob_appearing": 0.11,
+"fplform_prob_appearing": 0.07,
 "onside": {
 "17": 0.4
 },
 "name": "Loum Tchaouna"
 },
-"575": {
+"550": {
 "fplform": {
-"17": 1.8,
-"18": 1.9,
-"19": 1.7,
-"20": 1.9,
-"21": 1.9
+"17": 1.6,
+"18": 1.7,
+"19": 1.8,
+"20": 1.6,
+"21": 1.7
 },
-"fplform_prob_appearing": 0.9,
+"fplform_prob_appearing": 0.34,
+"onside": {
+"17": 0.3
+},
+"name": "Djiamgone Jocelin Ta Bi"
+},
+"599": {
+"fplform": {
+"17": 1.6,
+"18": 1.6,
+"19": 1.5,
+"20": 1.7,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.85,
 "onside": {
 "17": 1.5
 },
-"name": "Caleb Yirenkyi"
+"name": "Sidiki Cherif"
 },
-"638": {
+"520": {
 "fplform": {
-"17": 1.8,
-"18": 1.9,
-"19": 1.8,
-"20": 1.8,
-"21": 1.8
+"17": 1.6,
+"18": 1.6,
+"19": 1.5,
+"20": 1.6,
+"21": 1.7
 },
-"fplform_prob_appearing": 0.89,
+"fplform_prob_appearing": 0.68,
 "onside": {
-"17": 1.3
+"17": 0.9
 },
-"name": "Brooke Norton-Cuffy"
+"name": "Lucas Bergvall"
+},
+"620": {
+"fplform": {
+"17": 1.6,
+"18": 1.6,
+"19": 1.7,
+"20": 1.3,
+"21": 1.7
+},
+"fplform_prob_appearing": 0.81,
+"onside": {
+"17": 1.4
+},
+"name": "El Hadji Malick Diouf"
 },
 "594": {
 "fplform": {
-"17": 1.8,
-"18": 1.8,
-"19": 2.0,
-"20": 2.0,
+"17": 1.6,
+"18": 1.7,
+"19": 1.8,
+"20": 1.9,
 "21": 1.8
 },
 "fplform_prob_appearing": 0.02,
@@ -5637,346 +5621,125 @@
 },
 "name": "Promise David"
 },
-"617": {
-"fplform": {
-"17": 1.8,
-"18": 1.9,
-"19": 1.8,
-"20": 1.7,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.8,
-"onside": {
-"17": 1.1
-},
-"name": "Mohamed-Ali Cho"
-},
-"120": {
-"fplform": {
-"17": 1.8,
-"18": 1.8,
-"19": 2.0,
-"20": 1.9,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.29,
-"onside": {
-"17": 0.8
-},
-"name": "Michael Svoboda"
-},
-"628": {
-"fplform": {
-"17": 1.8,
-"18": 1.8,
-"19": 1.9,
-"20": 1.7,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.24,
-"onside": {
-"17": 0.7
-},
-"name": "Allan Andrade Elias"
-},
-"585": {
-"fplform": {
-"17": 1.8,
-"18": 1.9,
-"19": 1.7,
-"20": 1.6,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.65,
-"onside": {
-"17": 1.1
-},
-"name": "Lucas Herrington"
-},
-"310": {
-"fplform": {
-"17": 1.8,
-"18": 1.7,
-"19": 1.6,
-"20": 1.9,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.74,
-"onside": {
-"17": 1.6
-},
-"name": "Azor Matusiwa"
-},
-"42": {
-"fplform": {
-"17": 1.8,
-"18": 1.9,
-"19": 1.8,
-"20": 1.9,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.44,
-"onside": {
-"17": 0.5
-},
-"name": "Evann Guessand"
-},
-"177": {
-"fplform": {
-"17": 1.8,
-"18": 1.9,
-"19": 1.6,
-"20": 1.7,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.03,
-"onside": {
-"17": 0.1
-},
-"name": "Kaine Kesler-Hayden"
-},
-"490": {
-"fplform": {
-"17": 1.8,
-"18": 1.8,
-"19": 1.9,
-"20": 2.0,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.74,
-"name": "Chris Wood"
-},
-"35": {
-"fplform": {
-"17": 1.7,
-"18": 1.6,
-"19": 1.6,
-"20": 1.6,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.02,
-"onside": {
-"17": 0.2
-},
-"name": "Lamare Bogarde"
-},
-"19": {
-"fplform": {
-"17": 1.7,
-"18": 1.7,
-"19": 2.0,
-"20": 1.8,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.84,
-"onside": {
-"17": 0.4
-},
-"name": "Martín Zubimendi Ibáñez"
-},
-"117": {
-"fplform": {
-"17": 1.7,
-"18": 1.8,
-"19": 1.9,
-"20": 1.9,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Diego Coppola"
-},
-"440": {
-"fplform": {
-"17": 1.7,
-"18": 1.7,
-"19": 1.5,
-"20": 1.6,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.92,
-"onside": {
-"17": 1.7
-},
-"name": "Joshua Zirkzee"
-},
-"421": {
-"fplform": {
-"17": 1.7,
-"18": 1.8,
-"19": 1.5,
-"20": 1.7,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.6,
-"onside": {
-"17": 1.5
-},
-"name": "Ayden Heaven"
-},
-"46": {
-"fplform": {
-"17": 1.7,
-"18": 1.6,
-"19": 1.5,
-"20": 1.6,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.73,
-"onside": {
-"17": 0.9
-},
-"name": "Ross Barkley"
-},
-"462": {
-"fplform": {
-"17": 1.7,
-"18": 1.8,
-"19": 1.7,
-"20": 1.7,
-"21": 1.8
-},
-"fplform_prob_appearing": 0.33,
-"onside": {
-"17": 0.5
-},
-"name": "Sean Steur"
-},
-"179": {
-"fplform": {
-"17": 1.7,
-"18": 1.8,
-"19": 1.5,
-"20": 1.6,
-"21": 1.8
-},
-"fplform_prob_appearing": 0.03,
-"onside": {
-"17": 0.1
-},
-"name": "Joel Latibeaudiere"
-},
-"508": {
-"fplform": {
-"17": 1.7,
-"18": 1.7,
-"19": 1.4,
-"20": 1.5,
-"21": 1.8
-},
-"fplform_prob_appearing": 0.06,
-"onside": {
-"17": 0.1
-},
-"name": "Ben Davies"
-},
-"74": {
-"fplform": {
-"17": 1.7,
-"18": 1.6,
-"19": 1.8,
-"20": 1.6,
-"21": 2.0
-},
-"fplform_prob_appearing": 0.78,
-"onside": {
-"17": 1.2
-},
-"name": "David Brooks"
-},
-"186": {
-"fplform": {
-"17": 1.7,
-"18": 1.7,
-"19": 1.5,
-"20": 1.7,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.58,
-"onside": {
-"17": 1.6
-},
-"name": "Ephron Mason-Clark"
-},
-"635": {
-"fplform": {
-"17": 1.7,
-"18": 1.5,
-"19": 1.6,
-"20": 1.7,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.56,
-"onside": {
-"17": 0.7
-},
-"name": "Hugo Larsson"
-},
-"645": {
-"fplform": {
-"17": 1.7,
-"18": 1.7,
-"19": 1.6,
-"20": 1.6,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.14,
-"onside": {
-"17": 0.4
-},
-"name": "Christos Mouzakitis"
-},
-"646": {
-"fplform": {
-"17": 1.6,
-"18": 1.6,
-"19": 1.9,
-"20": 1.7,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.36,
-"onside": {
-"17": 1.6
-},
-"name": "Malick Fofana"
-},
-"482": {
-"fplform": {
-"17": 1.6,
-"18": 1.7,
-"19": 1.8,
-"20": 1.9,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.65,
-"onside": {
-"17": 1.4
-},
-"name": "Callum Hudson-Odoi"
-},
 "461": {
 "fplform": {
 "17": 1.6,
 "18": 1.8,
-"19": 1.6,
-"20": 1.6,
-"21": 1.8
+"19": 1.7,
+"20": 1.7,
+"21": 1.9
 },
-"fplform_prob_appearing": 0.3,
+"fplform_prob_appearing": 0.32,
 "onside": {
 "17": 1.2
 },
 "name": "Bazoumana Touré"
 },
-"126": {
+"186": {
+"fplform": {
+"17": 1.6,
+"18": 1.7,
+"19": 1.5,
+"20": 1.8,
+"21": 1.8
+},
+"fplform_prob_appearing": 0.54,
+"onside": {
+"17": 1.6
+},
+"name": "Ephron Mason-Clark"
+},
+"344": {
+"fplform": {
+"17": 1.6,
+"18": 1.8,
+"19": 1.8,
+"20": 1.7,
+"21": 1.8
+},
+"fplform_prob_appearing": 0.28,
+"onside": {
+"17": 0.8
+},
+"name": "Ilia Gruev"
+},
+"652": {
 "fplform": {
 "17": 1.6,
 "18": 1.7,
 "19": 1.8,
-"20": 1.8,
+"20": 1.9,
+"21": 1.8
+},
+"fplform_prob_appearing": 0.11,
+"onside": {
+"17": 0.5
+},
+"name": "Femi Azeez"
+},
+"340": {
+"fplform": {
+"17": 1.6,
+"18": 1.8,
+"19": 1.6,
+"20": 1.6,
 "21": 1.6
+},
+"fplform_prob_appearing": 0.57,
+"onside": {
+"17": 0.5
+},
+"name": "Joe Gelhardt"
+},
+"395": {
+"fplform": {
+"17": 1.6,
+"18": 1.8,
+"19": 2.1,
+"20": 1.8,
+"21": 2.2
+},
+"fplform_prob_appearing": 0.14,
+"onside": {
+"17": 0.3
+},
+"name": "Rico Lewis"
+},
+"56": {
+"fplform": {
+"17": 1.6,
+"18": 1.5,
+"19": 1.4,
+"20": 1.5,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.03,
+"onside": {
+"17": 0.3
+},
+"name": "Tammy Abraham"
+},
+"266": {
+"fplform": {
+"17": 1.5,
+"18": 1.4,
+"19": 1.5,
+"20": 1.6,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.84,
+"onside": {
+"17": 1.4
+},
+"name": "Tom Cairney"
+},
+"126": {
+"fplform": {
+"17": 1.5,
+"18": 1.6,
+"19": 1.8,
+"20": 1.8,
+"21": 1.7
 },
 "fplform_prob_appearing": 0.05,
 "onside": {
@@ -5984,268 +5747,103 @@
 },
 "name": "Matt O'Riley"
 },
-"521": {
+"508": {
 "fplform": {
-"17": 1.6,
+"17": 1.5,
 "18": 1.6,
 "19": 1.4,
-"20": 1.5,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.91,
-"onside": {
-"17": 1.2
-},
-"name": "Dejan Kulusevski"
-},
-"595": {
-"fplform": {
-"17": 1.6,
-"18": 1.8,
-"19": 1.7,
-"20": 1.7,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.11,
-"onside": {
-"17": 0.3
-},
-"name": "Zavier Gozo"
-},
-"487": {
-"fplform": {
-"17": 1.6,
-"18": 1.6,
-"19": 1.7,
-"20": 1.8,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.02,
-"name": "Nicolás Domínguez"
-},
-"158": {
-"fplform": {
-"17": 1.6,
-"18": 1.6,
-"19": 1.6,
-"20": 1.5,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.3
-},
-"name": "Jamie Bynoe-Gittens"
-},
-"395": {
-"fplform": {
-"17": 1.6,
-"18": 1.7,
-"19": 1.9,
 "20": 1.6,
-"21": 1.9
+"21": 1.8
 },
 "fplform_prob_appearing": 0.04,
 "onside": {
-"17": 0.3
+"17": 0.1
 },
-"name": "Rico Lewis"
+"name": "Ben Davies"
 },
-"303": {
+"99": {
 "fplform": {
-"17": 1.6,
-"18": 1.5,
-"19": 1.3,
-"20": 1.7,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.31,
-"onside": {
-"17": 1.3
-},
-"name": "Cédric Kipré"
-},
-"489": {
-"fplform": {
-"17": 1.6,
-"18": 1.6,
-"19": 1.7,
-"20": 1.8,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.87,
-"onside": {
-"17": 1.9
-},
-"name": "Ryan Yates"
-},
-"81": {
-"fplform": {
-"17": 1.6,
-"18": 1.6,
-"19": 1.7,
-"20": 1.5,
-"21": 1.9
-},
-"fplform_prob_appearing": 0.36,
-"onside": {
-"17": 0.6
-},
-"name": "Álvaro Rodríguez"
-},
-"478": {
-"fplform": {
-"17": 1.6,
-"18": 1.6,
-"19": 1.9,
-"20": 2.0,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.53,
-"onside": {
-"17": 0.6
-},
-"name": "Luca Netz"
-},
-"340": {
-"fplform": {
-"17": 1.6,
+"17": 1.5,
 "18": 1.7,
-"19": 1.5,
-"20": 1.5,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.62,
-"onside": {
-"17": 0.5
-},
-"name": "Joe Gelhardt"
-},
-"100": {
-"fplform": {
-"17": 1.6,
-"18": 1.6,
-"19": 1.6,
-"20": 1.3,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.64,
-"onside": {
-"17": 1.0
-},
-"name": "Fábio Freitas Gouveia Carvalho"
-},
-"104": {
-"fplform": {
-"17": 1.6,
-"18": 1.6,
-"19": 1.5,
-"20": 1.7,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.63,
-"onside": {
-"17": 0.8
-},
-"name": "Frank Onyeka"
-},
-"224": {
-"fplform": {
-"17": 1.6,
-"18": 1.8,
-"19": 1.6,
-"20": 1.7,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.58,
-"onside": {
-"17": 0.6
-},
-"name": "Eddie Nketiah"
-},
-"51": {
-"fplform": {
-"17": 1.6,
-"18": 1.5,
-"19": 1.5,
-"20": 1.5,
-"21": 1.5
+"19": 1.8,
+"20": 1.6,
+"21": 2.0
 },
 "fplform_prob_appearing": 0.11,
 "onside": {
-"17": 0.4
+"17": 0.2
 },
-"name": "George Hemmings"
+"name": "Antoni Milambo"
 },
-"164": {
-"fplform": {
-"17": 1.6,
-"18": 1.6,
-"19": 1.6,
-"20": 1.5,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.33,
-"onside": {
-"17": 0.5
-},
-"name": "Geovany Quenda"
-},
-"612": {
-"fplform": {
-"17": 1.5,
-"18": 1.5,
-"19": 1.9,
-"20": 1.7,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.15,
-"onside": {
-"17": 0.3
-},
-"name": "Dayann Méthalie"
-},
-"381": {
+"606": {
 "fplform": {
 "17": 1.5,
 "18": 1.4,
-"19": 1.6,
+"19": 1.3,
 "20": 1.4,
 "21": 1.5
 },
-"fplform_prob_appearing": 0.77,
+"fplform_prob_appearing": 0.0,
 "onside": {
-"17": 1.6
+"17": 0.1
 },
-"name": "Lewis Koumas"
+"name": "Triston Rowe"
 },
-"550": {
+"638": {
 "fplform": {
 "17": 1.5,
-"18": 1.5,
+"18": 1.9,
+"19": 2.1,
+"20": 1.9,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.86,
+"onside": {
+"17": 1.3
+},
+"name": "Brooke Norton-Cuffy"
+},
+"243": {
+"fplform": {
+"17": 1.5,
+"18": 1.4,
+"19": 1.4,
+"20": 1.6,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.47,
+"onside": {
+"17": 1.3
+},
+"name": "Carlos Alcaraz Durán"
+},
+"577": {
+"fplform": {
+"17": 1.5,
+"18": 1.6,
 "19": 1.6,
-"20": 1.5,
-"21": 1.5
+"20": 1.7,
+"21": 1.6
 },
-"fplform_prob_appearing": 0.31,
+"fplform_prob_appearing": 0.06,
 "onside": {
-"17": 0.3
+"17": 0.2
 },
-"name": "Djiamgone Jocelin Ta Bi"
+"name": "Takehiro Tomiyasu"
 },
-"668": {
+"35": {
 "fplform": {
 "17": 1.5,
-"18": 1.5,
-"19": 1.7,
-"20": 1.5,
+"18": 1.4,
+"19": 1.3,
+"20": 1.4,
 "21": 1.5
 },
-"fplform_prob_appearing": 0.44,
+"fplform_prob_appearing": 0.02,
 "onside": {
-"17": 0.5
+"17": 0.2
 },
-"name": "Tymur Tutierov"
+"name": "Lamare Bogarde"
 },
 "636": {
 "fplform": {
@@ -6255,295 +5853,320 @@
 "20": 1.6,
 "21": 1.4
 },
-"fplform_prob_appearing": 0.41,
+"fplform_prob_appearing": 0.43,
 "onside": {
 "17": 1.0
 },
 "name": "Manuel Ángel Morán Ibáñez"
 },
-"574": {
+"487": {
 "fplform": {
 "17": 1.5,
 "18": 1.6,
-"19": 1.5,
-"20": 1.5,
-"21": 1.5
+"19": 1.9,
+"20": 2.0,
+"21": 1.8
 },
-"fplform_prob_appearing": 0.38,
-"onside": {
-"17": 1.0
-},
-"name": "Jens Hjertø-Dahl"
-},
-"103": {
-"fplform": {
-"17": 1.5,
-"18": 1.5,
-"19": 1.5,
-"20": 1.3,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.2
-},
-"name": "Josh Dasilva"
-},
-"71": {
-"fplform": {
-"17": 1.5,
-"18": 1.5,
-"19": 1.6,
-"20": 1.4,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.64,
-"onside": {
-"17": 0.9
-},
-"name": "Lewis Cook"
-},
-"195": {
-"fplform": {
-"17": 1.5,
-"18": 1.5,
-"19": 1.4,
-"20": 1.5,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.16,
-"onside": {
-"17": 0.4
-},
-"name": "Ellis Simms"
-},
-"620": {
-"fplform": {
-"17": 1.5,
-"18": 1.5,
-"19": 1.7,
-"20": 1.3,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.92,
-"onside": {
-"17": 1.4
-},
-"name": "El Hadji Malick Diouf"
-},
-"510": {
-"fplform": {
-"17": 1.5,
-"18": 1.5,
-"19": 1.3,
-"20": 1.4,
-"21": 1.6
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "James Rowswell"
-},
-"509": {
-"fplform": {
-"17": 1.5,
-"18": 1.5,
-"19": 1.3,
-"20": 1.3,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Jun'ai Byfield"
-},
-"56": {
-"fplform": {
-"17": 1.5,
-"18": 1.4,
-"19": 1.3,
-"20": 1.4,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.06,
-"onside": {
-"17": 0.3
-},
-"name": "Tammy Abraham"
-},
-"622": {
-"fplform": {
-"17": 1.5,
-"18": 1.5,
-"19": 1.8,
-"20": 1.4,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Kaden Braithwaite"
-},
-"347": {
-"fplform": {
-"17": 1.5,
-"18": 1.6,
-"19": 1.6,
-"20": 1.5,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.91,
-"onside": {
-"17": 1.4
-},
-"name": "Lukas Nmecha"
-},
-"320": {
-"fplform": {
-"17": 1.4,
-"18": 1.4,
-"19": 1.2,
-"20": 1.6,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.52,
-"onside": {
-"17": 0.5
-},
-"name": "Chuba Akpom"
-},
-"344": {
-"fplform": {
-"17": 1.4,
-"18": 1.6,
-"19": 1.6,
-"20": 1.4,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.23,
-"onside": {
-"17": 0.8
-},
-"name": "Ilia Gruev"
-},
-"396": {
-"fplform": {
-"17": 1.4,
-"18": 1.5,
-"19": 1.7,
-"20": 1.4,
-"21": 1.7
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Vitor de Oliveira Nunes dos Reis"
+"fplform_prob_appearing": 0.24,
+"name": "Nicolás Domínguez"
 },
 "435": {
 "fplform": {
-"17": 1.4,
+"17": 1.5,
 "18": 1.5,
 "19": 1.3,
 "20": 1.4,
-"21": 1.3
+"21": 1.4
 },
-"fplform_prob_appearing": 0.55,
+"fplform_prob_appearing": 0.51,
 "onside": {
 "17": 1.0
 },
 "name": "Shea Lacey"
 },
-"632": {
+"381": {
 "fplform": {
-"17": 1.4,
+"17": 1.5,
 "18": 1.5,
-"19": 1.4,
-"20": 1.4,
-"21": 1.4
+"19": 1.8,
+"20": 1.5,
+"21": 1.7
 },
-"fplform_prob_appearing": 0.81,
+"fplform_prob_appearing": 0.67,
 "onside": {
-"17": 1.9
+"17": 1.6
 },
-"name": "Ilyas Ansah"
+"name": "Lewis Koumas"
 },
-"680": {
+"392": {
 "fplform": {
-"17": 1.4,
-"18": 1.3,
-"19": 1.4,
-"20": 1.4,
-"21": 1.4
+"17": 1.5,
+"18": 1.6,
+"19": 1.8,
+"20": 1.6,
+"21": 1.9
+},
+"fplform_prob_appearing": 0.01,
+"onside": {
+"17": 0.2
+},
+"name": "Rayan Aït-Nouri"
+},
+"462": {
+"fplform": {
+"17": 1.5,
+"18": 1.7,
+"19": 1.7,
+"20": 1.7,
+"21": 1.8
 },
 "fplform_prob_appearing": 0.19,
 "onside": {
+"17": 0.5
+},
+"name": "Sean Steur"
+},
+"396": {
+"fplform": {
+"17": 1.5,
+"18": 1.7,
+"19": 2.0,
+"20": 1.7,
+"21": 2.1
+},
+"fplform_prob_appearing": 0.15,
+"onside": {
 "17": 0.1
 },
-"name": "Dan Casey"
+"name": "Vitor de Oliveira Nunes dos Reis"
 },
-"312": {
+"81": {
 "fplform": {
-"17": 1.4,
-"18": 1.4,
-"19": 1.2,
+"17": 1.5,
+"18": 1.5,
+"19": 1.7,
 "20": 1.5,
-"21": 1.3
+"21": 2.0
+},
+"fplform_prob_appearing": 0.2,
+"onside": {
+"17": 0.6
+},
+"name": "Álvaro Rodríguez"
+},
+"660": {
+"fplform": {
+"17": 1.5,
+"18": 1.4,
+"19": 1.5,
+"20": 1.3,
+"21": 1.5
 },
 "fplform_prob_appearing": 0.02,
 "onside": {
 "17": 0.1
 },
-"name": "Jack Taylor"
+"name": "Benjamin Fredrick"
 },
-"359": {
+"628": {
 "fplform": {
-"17": 1.4,
-"18": 1.3,
-"19": 1.7,
-"20": 1.4,
-"21": 1.5
+"17": 1.5,
+"18": 1.6,
+"19": 1.8,
+"20": 1.6,
+"21": 1.9
 },
-"fplform_prob_appearing": 0.71,
+"fplform_prob_appearing": 0.3,
 "onside": {
-"17": 2.0
+"17": 0.7
 },
-"name": "Joe Gomez"
+"name": "Allan Andrade Elias"
 },
-"92": {
+"51": {
 "fplform": {
 "17": 1.4,
 "18": 1.4,
-"19": 1.5,
-"20": 1.3,
+"19": 1.4,
+"20": 1.4,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.07,
+"onside": {
+"17": 0.4
+},
+"name": "George Hemmings"
+},
+"195": {
+"fplform": {
+"17": 1.4,
+"18": 1.5,
+"19": 1.3,
+"20": 1.5,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.11,
+"onside": {
+"17": 0.4
+},
+"name": "Ellis Simms"
+},
+"179": {
+"fplform": {
+"17": 1.4,
+"18": 1.6,
+"19": 1.3,
+"20": 1.7,
+"21": 1.9
+},
+"fplform_prob_appearing": 0.15,
+"onside": {
+"17": 0.1
+},
+"name": "Joel Latibeaudiere"
+},
+"177": {
+"fplform": {
+"17": 1.4,
+"18": 1.6,
+"19": 1.3,
+"20": 1.6,
+"21": 1.7
+},
+"fplform_prob_appearing": 0.04,
+"onside": {
+"17": 0.1
+},
+"name": "Kaine Kesler-Hayden"
+},
+"682": {
+"fplform": {
+"17": 1.4,
+"18": 1.4,
+"19": 1.7,
+"20": 1.6,
+"21": 1.7
+},
+"fplform_prob_appearing": 0.04,
+"onside": {
+"17": 0.1
+},
+"name": "Talla Ndiaye"
+},
+"361": {
+"fplform": {
+"17": 1.4,
+"18": 1.3,
+"19": 1.6,
+"20": 1.4,
 "21": 1.5
 },
 "fplform_prob_appearing": 0.0,
 "onside": {
 "17": 0.1
 },
-"name": "Kim Ji-soo"
+"name": "Wellity Lucky"
 },
-"685": {
+"7": {
+"fplform": {
+"17": 1.4,
+"18": 1.5,
+"19": 1.9,
+"20": 1.7,
+"21": 1.7
+},
+"fplform_prob_appearing": 0.53,
+"onside": {
+"17": 1.3
+},
+"name": "Myles Lewis-Skelly"
+},
+"158": {
 "fplform": {
 "17": 1.4,
 "18": 1.4,
-"19": 1.5,
+"19": 1.4,
 "20": 1.4,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.01,
+"onside": {
+"17": 0.3
+},
+"name": "Jamie Bynoe-Gittens"
+},
+"645": {
+"fplform": {
+"17": 1.4,
+"18": 1.5,
+"19": 1.4,
+"20": 1.5,
 "21": 1.4
 },
-"fplform_prob_appearing": 0.02,
-"name": "Jack Whittaker"
+"fplform_prob_appearing": 0.08,
+"onside": {
+"17": 0.4
+},
+"name": "Christos Mouzakitis"
+},
+"63": {
+"fplform": {
+"17": 1.4,
+"18": 1.4,
+"19": 1.6,
+"20": 1.4,
+"21": 1.8
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.2
+},
+"name": "Veljko Milosavljevic"
+},
+"657": {
+"fplform": {
+"17": 1.4,
+"18": 1.5,
+"19": 1.6,
+"20": 1.5,
+"21": 1.8
+},
+"fplform_prob_appearing": 0.13,
+"onside": {
+"17": 0.1
+},
+"name": "Gustavo Nunes Fernandes Gomes"
+},
+"635": {
+"fplform": {
+"17": 1.4,
+"18": 1.4,
+"19": 1.6,
+"20": 1.7,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.71,
+"onside": {
+"17": 0.7
+},
+"name": "Hugo Larsson"
+},
+"547": {
+"fplform": {
+"17": 1.4,
+"18": 1.4,
+"19": 1.6,
+"20": 1.5,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.03,
+"name": "Romaine Mundle"
 },
 "285": {
 "fplform": {
 "17": 1.4,
-"18": 1.5,
-"19": 1.3,
-"20": 1.3,
+"18": 1.6,
+"19": 1.4,
+"20": 1.4,
 "21": 1.4
 },
 "fplform_prob_appearing": 0.36,
@@ -6552,150 +6175,402 @@
 },
 "name": "Paddy McNair"
 },
-"297": {
+"684": {
 "fplform": {
 "17": 1.4,
-"18": 1.5,
-"19": 1.4,
-"20": 1.4,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Darko Gyabi"
-},
-"520": {
-"fplform": {
-"17": 1.4,
-"18": 1.4,
-"19": 1.2,
-"20": 1.3,
-"21": 1.4
-},
-"fplform_prob_appearing": 0.75,
-"onside": {
-"17": 0.9
-},
-"name": "Lucas Bergvall"
-},
-"20": {
-"fplform": {
-"17": 1.4,
-"18": 1.4,
-"19": 1.6,
-"20": 1.5,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.52,
-"onside": {
-"17": 1.4
-},
-"name": "Max Dowman"
-},
-"266": {
-"fplform": {
-"17": 1.4,
-"18": 1.3,
-"19": 1.3,
-"20": 1.4,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.94,
-"onside": {
-"17": 1.4
-},
-"name": "Tom Cairney"
-},
-"370": {
-"fplform": {
-"17": 1.4,
-"18": 1.2,
+"18": 1.7,
 "19": 1.5,
-"20": 1.3,
-"21": 1.4
+"20": 1.9,
+"21": 1.7
 },
-"fplform_prob_appearing": 0.03,
-"onside": {
-"17": 0.2
+"fplform_prob_appearing": 0.17,
+"name": "Reece Munro"
 },
-"name": "Federico Chiesa"
-},
-"599": {
+"683": {
 "fplform": {
 "17": 1.4,
-"18": 1.4,
+"18": 1.6,
 "19": 1.3,
-"20": 1.4,
-"21": 1.4
-},
-"fplform_prob_appearing": 0.89,
-"onside": {
-"17": 1.5
-},
-"name": "Sidiki Cherif"
-},
-"614": {
-"fplform": {
-"17": 1.4,
-"18": 1.4,
-"19": 1.6,
 "20": 1.6,
-"21": 1.4
-},
-"fplform_prob_appearing": 0.54,
-"onside": {
-"17": 1.1
-},
-"name": "Jaouen Hadjam"
-},
-"675": {
-"fplform": {
-"17": 1.4,
-"18": 1.3,
-"19": 1.5,
-"20": 1.4,
-"21": 1.3
+"21": 1.5
 },
 "fplform_prob_appearing": 0.07,
 "onside": {
 "17": 0.1
 },
-"name": "Tom Proctor"
+"name": "Daniel Armer"
 },
-"7": {
+"678": {
 "fplform": {
 "17": 1.4,
 "18": 1.4,
-"19": 1.6,
+"19": 1.7,
 "20": 1.5,
-"21": 1.5
+"21": 1.7
 },
-"fplform_prob_appearing": 0.69,
+"fplform_prob_appearing": 0.04,
 "onside": {
-"17": 1.3
+"17": 0.1
 },
-"name": "Myles Lewis-Skelly"
+"name": "Luke Chambers"
 },
-"547": {
+"164": {
 "fplform": {
 "17": 1.4,
-"18": 1.3,
-"19": 1.5,
+"18": 1.5,
+"19": 1.6,
+"20": 1.5,
+"21": 1.8
+},
+"fplform_prob_appearing": 0.37,
+"onside": {
+"17": 0.5
+},
+"name": "Geovany Quenda"
+},
+"622": {
+"fplform": {
+"17": 1.4,
+"18": 1.5,
+"19": 1.7,
+"20": 1.4,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Kaden Braithwaite"
+},
+"626": {
+"fplform": {
+"17": 1.4,
+"18": 1.2,
+"19": 1.3,
 "20": 1.4,
 "21": 1.3
 },
-"fplform_prob_appearing": 0.3,
-"name": "Romaine Mundle"
+"fplform_prob_appearing": 0.34,
+"onside": {
+"17": 0.8
 },
-"137": {
+"name": "Macaulay Zepa"
+},
+"20": {
+"fplform": {
+"17": 1.4,
+"18": 1.4,
+"19": 1.7,
+"20": 1.5,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.49,
+"onside": {
+"17": 1.4
+},
+"name": "Max Dowman"
+},
+"574": {
+"fplform": {
+"17": 1.4,
+"18": 1.5,
+"19": 1.5,
+"20": 1.5,
+"21": 1.4
+},
+"fplform_prob_appearing": 0.39,
+"onside": {
+"17": 1.0
+},
+"name": "Jens Hjertø-Dahl"
+},
+"424": {
+"fplform": {
+"17": 1.4,
+"18": 1.5,
+"19": 1.2,
+"20": 1.4,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.02,
+"onside": {
+"17": 0.1
+},
+"name": "Harry Amass"
+},
+"677": {
+"fplform": {
+"17": 1.4,
+"18": 1.4,
+"19": 2.0,
+"20": 1.7,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.12,
+"onside": {
+"17": 0.1
+},
+"name": "Jenson Jones"
+},
+"670": {
 "fplform": {
 "17": 1.4,
 "18": 1.4,
 "19": 1.4,
-"20": 1.5,
+"20": 1.3,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.01,
+"onside": {
+"17": 0.1
+},
+"name": "Olutayo Subuloye"
+},
+"370": {
+"fplform": {
+"17": 1.4,
+"18": 1.3,
+"19": 1.6,
+"20": 1.4,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.15,
+"onside": {
+"17": 0.2
+},
+"name": "Federico Chiesa"
+},
+"476": {
+"fplform": {
+"17": 1.4,
+"18": 1.4,
+"19": 1.6,
+"20": 1.8,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Omar Richards"
+},
+"612": {
+"fplform": {
+"17": 1.4,
+"18": 1.3,
+"19": 2.0,
+"20": 1.7,
 "21": 1.4
+},
+"fplform_prob_appearing": 0.25,
+"onside": {
+"17": 0.3
+},
+"name": "Dayann Méthalie"
+},
+"103": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.5,
+"20": 1.4,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.15,
+"onside": {
+"17": 0.2
+},
+"name": "Josh Dasilva"
+},
+"292": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.4,
+"20": 1.4,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.2
+},
+"name": "Abdülkadir Ömür"
+},
+"603": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.6,
+"20": 1.4,
+"21": 1.4
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Jayden Lienou"
+},
+"559": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.3,
+"20": 1.3,
+"21": 1.4
+},
+"fplform_prob_appearing": 0.54,
+"onside": {
+"17": 1.2
+},
+"name": "Aladji Bamba"
+},
+"608": {
+"fplform": {
+"17": 1.3,
+"18": 1.3,
+"19": 1.4,
+"20": 1.3,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.02,
+"onside": {
+"17": 0.2
+},
+"name": "Daniel Jebbison"
+},
+"493": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.5,
+"20": 1.5,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.28,
+"onside": {
+"17": 0.5
+},
+"name": "Arnaud Kalimuendo"
+},
+"595": {
+"fplform": {
+"17": 1.3,
+"18": 1.5,
+"19": 1.5,
+"20": 1.6,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.14,
+"onside": {
+"17": 0.3
+},
+"name": "Zavier Gozo"
+},
+"648": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.5,
+"20": 1.4,
+"21": 1.4
+},
+"fplform_prob_appearing": 0.19,
+"onside": {
+"17": 0.2
+},
+"name": "Jean-Mattéo Bahoya"
+},
+"614": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.6,
+"20": 1.6,
+"21": 1.4
+},
+"fplform_prob_appearing": 0.51,
+"onside": {
+"17": 1.1
+},
+"name": "Jaouen Hadjam"
+},
+"72": {
+"fplform": {
+"17": 1.3,
+"18": 1.3,
+"19": 1.4,
+"20": 1.3,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.47,
+"onside": {
+"17": 0.8
+},
+"name": "Ben Gannon-Doak"
+},
+"663": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.3,
+"20": 1.3,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Miodrag Pivas"
+},
+"178": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.2,
+"20": 1.5,
+"21": 1.5
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Jake Bidwell"
+},
+"278": {
+"fplform": {
+"17": 1.3,
+"18": 1.6,
+"19": 1.8,
+"20": 1.8,
+"21": 1.7
+},
+"fplform_prob_appearing": 0.16,
+"onside": {
+"17": 0.1
+},
+"name": "Charlie Hughes"
+},
+"284": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.4,
+"20": 1.4,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Cathal McCarthy"
+},
+"137": {
+"fplform": {
+"17": 1.3,
+"18": 1.4,
+"19": 1.5,
+"20": 1.6,
+"21": 1.6
 },
 "fplform_prob_appearing": 0.14,
 "onside": {
@@ -6703,374 +6578,136 @@
 },
 "name": "Stefanos Tzimas"
 },
-"626": {
-"fplform": {
-"17": 1.4,
-"18": 1.3,
-"19": 1.3,
-"20": 1.4,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.38,
-"onside": {
-"17": 0.8
-},
-"name": "Macaulay Zepa"
-},
-"243": {
-"fplform": {
-"17": 1.4,
-"18": 1.2,
-"19": 1.1,
-"20": 1.3,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.48,
-"onside": {
-"17": 1.3
-},
-"name": "Carlos Alcaraz Durán"
-},
-"679": {
-"fplform": {
-"17": 1.4,
-"18": 1.4,
-"19": 1.4,
-"20": 1.5,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.11,
-"onside": {
-"17": 0.1
-},
-"name": "Grady McDonnell"
-},
-"604": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.4,
-"20": 1.3,
-"21": 1.4
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Alfie Cresswell"
-},
-"189": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.3,
-"20": 1.4,
-"21": 1.4
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "George Shepherd"
-},
-"658": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.4,
-"20": 1.4,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Younes Ibrahim"
-},
-"653": {
+"117": {
 "fplform": {
 "17": 1.3,
 "18": 1.3,
 "19": 1.4,
-"20": 1.3,
-"21": 1.4
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Floyd Samba"
-},
-"294": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.3,
-"20": 1.3,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Óscar Zambrano"
-},
-"288": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.3,
-"20": 1.3,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Kieran Dowell"
-},
-"665": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.3,
-"20": 1.3,
-"21": 1.4
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Michael Mills"
-},
-"666": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.3,
-"20": 1.3,
-"21": 1.4
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Kyran Thompson"
-},
-"270": {
-"fplform": {
-"17": 1.3,
-"18": 1.2,
-"19": 1.3,
-"20": 1.3,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Harrison Reed"
-},
-"659": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.3,
-"20": 1.3,
-"21": 1.4
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Mason Miley"
-},
-"212": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.3,
 "20": 1.4,
 "21": 1.3
 },
-"fplform_prob_appearing": 0.2,
-"onside": {
-"17": 0.2
-},
-"name": "Will Hughes"
-},
-"50": {
-"fplform": {
-"17": 1.3,
-"18": 1.2,
-"19": 1.2,
-"20": 1.2,
-"21": 1.3
-},
 "fplform_prob_appearing": 0.0,
 "onside": {
 "17": 0.1
 },
-"name": "Bradley Burrowes"
-},
-"681": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.3,
-"20": 1.3,
-"21": 1.4
-},
-"fplform_prob_appearing": 0.12,
-"onside": {
-"17": 0.1
-},
-"name": "Afner Bernardinho Cá"
-},
-"437": {
-"fplform": {
-"17": 1.3,
-"18": 1.3,
-"19": 1.2,
-"20": 1.3,
-"21": 1.2
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Bendito Mantato"
-},
-"608": {
-"fplform": {
-"17": 1.3,
-"18": 1.3,
-"19": 1.3,
-"20": 1.2,
-"21": 1.5
-},
-"fplform_prob_appearing": 0.03,
-"onside": {
-"17": 0.2
-},
-"name": "Daniel Jebbison"
-},
-"323": {
-"fplform": {
-"17": 1.3,
-"18": 1.2,
-"19": 1.1,
-"20": 1.4,
-"21": 1.2
-},
-"fplform_prob_appearing": 0.04,
-"onside": {
-"17": 0.1
-},
-"name": "Kasey McAteer"
-},
-"664": {
-"fplform": {
-"17": 1.3,
-"18": 1.4,
-"19": 1.3,
-"20": 1.3,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Vakhtang Salia"
-},
-"321": {
-"fplform": {
-"17": 1.3,
-"18": 1.3,
-"19": 1.1,
-"20": 1.3,
-"21": 1.2
-},
-"fplform_prob_appearing": 0.03,
-"onside": {
-"17": 0.1
-},
-"name": "Sindre Walle Egeli"
-},
-"662": {
-"fplform": {
-"17": 1.3,
-"18": 1.3,
-"19": 1.2,
-"20": 1.2,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.02,
-"onside": {
-"17": 0.1
-},
-"name": "Mahdi Nicoll-Jazuli"
-},
-"382": {
-"fplform": {
-"17": 1.3,
-"18": 1.2,
-"19": 1.3,
-"20": 1.2,
-"21": 1.2
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Jayden Danns"
-},
-"524": {
-"fplform": {
-"17": 1.3,
-"18": 1.2,
-"19": 1.1,
-"20": 1.2,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Callum Olusesi"
+"name": "Diego Coppola"
 },
 "600": {
 "fplform": {
-"17": 1.2,
+"17": 1.3,
 "18": 1.3,
-"19": 1.3,
-"20": 1.3,
-"21": 1.2
+"19": 1.4,
+"20": 1.4,
+"21": 1.3
 },
-"fplform_prob_appearing": 0.39,
+"fplform_prob_appearing": 0.36,
 "onside": {
 "17": 0.4
 },
 "name": "Ibrahim Osman"
 },
-"648": {
+"510": {
+"fplform": {
+"17": 1.2,
+"18": 1.3,
+"19": 1.1,
+"20": 1.2,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "James Rowswell"
+},
+"218": {
 "fplform": {
 "17": 1.2,
 "18": 1.4,
 "19": 1.4,
+"20": 1.4,
+"21": 1.4
+},
+"fplform_prob_appearing": 0.03,
+"onside": {
+"17": 0.1
+},
+"name": "Cheick Doucouré"
+},
+"378": {
+"fplform": {
+"17": 1.2,
+"18": 1.2,
+"19": 1.4,
 "20": 1.2,
 "21": 1.3
 },
-"fplform_prob_appearing": 0.3,
+"fplform_prob_appearing": 0.37,
 "onside": {
-"17": 0.2
+"17": 0.3
 },
-"name": "Jean-Mattéo Bahoya"
+"name": "James McConnell"
+},
+"662": {
+"fplform": {
+"17": 1.2,
+"18": 1.2,
+"19": 1.2,
+"20": 1.2,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.03,
+"onside": {
+"17": 0.1
+},
+"name": "Mahdi Nicoll-Jazuli"
+},
+"637": {
+"fplform": {
+"17": 1.2,
+"18": 1.3,
+"19": 1.2,
+"20": 1.3,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.15,
+"onside": {
+"17": 0.3
+},
+"name": "Robinio Vaz"
+},
+"509": {
+"fplform": {
+"17": 1.2,
+"18": 1.2,
+"19": 1.1,
+"20": 1.2,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Jun'ai Byfield"
+},
+"321": {
+"fplform": {
+"17": 1.2,
+"18": 1.2,
+"19": 1.1,
+"20": 1.3,
+"21": 1.1
+},
+"fplform_prob_appearing": 0.01,
+"onside": {
+"17": 0.1
+},
+"name": "Sindre Walle Egeli"
 },
 "434": {
 "fplform": {
 "17": 1.2,
-"18": 1.3,
+"18": 1.2,
 "19": 1.1,
 "20": 1.2,
 "21": 1.2
@@ -7081,55 +6718,38 @@
 },
 "name": "Jack Fletcher"
 },
-"559": {
-"fplform": {
-"17": 1.2,
-"18": 1.3,
-"19": 1.2,
-"20": 1.2,
-"21": 1.3
-},
-"fplform_prob_appearing": 0.61,
-"onside": {
-"17": 1.2
-},
-"name": "Aladji Bamba"
-},
-"493": {
+"169": {
 "fplform": {
 "17": 1.2,
 "18": 1.2,
-"19": 1.3,
-"20": 1.3,
-"21": 1.1
-},
-"fplform_prob_appearing": 0.2,
-"onside": {
-"17": 0.5
-},
-"name": "Arnaud Kalimuendo"
-},
-"637": {
-"fplform": {
-"17": 1.2,
-"18": 1.3,
 "19": 1.2,
 "20": 1.2,
 "21": 1.2
 },
-"fplform_prob_appearing": 0.11,
+"fplform_prob_appearing": 0.0,
 "onside": {
-"17": 0.3
+"17": 0.1
 },
-"name": "Robinio Vaz"
+"name": "Shumaira Mheuka"
+},
+"107": {
+"fplform": {
+"17": 1.2,
+"18": 1.2,
+"19": 1.2,
+"20": 1.0,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.04,
+"name": "Kaye Furo"
 },
 "62": {
 "fplform": {
 "17": 1.2,
 "18": 1.2,
-"19": 1.4,
+"19": 1.7,
 "20": 1.1,
-"21": 1.5
+"21": 1.9
 },
 "fplform_prob_appearing": 0.51,
 "onside": {
@@ -7137,21 +6757,77 @@
 },
 "name": "Bafodé Diakité"
 },
-"72": {
+"270": {
+"fplform": {
+"17": 1.2,
+"18": 1.1,
+"19": 1.2,
+"20": 1.3,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.07,
+"onside": {
+"17": 0.1
+},
+"name": "Harrison Reed"
+},
+"382": {
+"fplform": {
+"17": 1.2,
+"18": 1.1,
+"19": 1.2,
+"20": 1.1,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Jayden Danns"
+},
+"323": {
 "fplform": {
 "17": 1.2,
 "18": 1.2,
-"19": 1.2,
-"20": 1.1,
-"21": 1.3
+"19": 1.1,
+"20": 1.3,
+"21": 1.1
 },
-"fplform_prob_appearing": 0.51,
+"fplform_prob_appearing": 0.02,
 "onside": {
-"17": 0.8
+"17": 0.1
 },
-"name": "Ben Gannon-Doak"
+"name": "Kasey McAteer"
 },
-"621": {
+"312": {
+"fplform": {
+"17": 1.2,
+"18": 1.2,
+"19": 1.1,
+"20": 1.2,
+"21": 1.1
+},
+"fplform_prob_appearing": 0.01,
+"onside": {
+"17": 0.1
+},
+"name": "Jack Taylor"
+},
+"212": {
+"fplform": {
+"17": 1.2,
+"18": 1.4,
+"19": 1.4,
+"20": 1.5,
+"21": 1.4
+},
+"fplform_prob_appearing": 0.29,
+"onside": {
+"17": 0.2
+},
+"name": "Will Hughes"
+},
+"92": {
 "fplform": {
 "17": 1.2,
 "18": 1.2,
@@ -7159,13 +6835,55 @@
 "20": 1.1,
 "21": 1.2
 },
-"fplform_prob_appearing": 0.05,
+"fplform_prob_appearing": 0.06,
 "onside": {
-"17": 0.2
+"17": 0.1
 },
-"name": "Ryan McAidoo"
+"name": "Kim Ji-soo"
 },
-"438": {
+"524": {
+"fplform": {
+"17": 1.2,
+"18": 1.1,
+"19": 1.1,
+"20": 1.1,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Callum Olusesi"
+},
+"651": {
+"fplform": {
+"17": 1.2,
+"18": 1.2,
+"19": 1.3,
+"20": 1.2,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.28,
+"onside": {
+"17": 0.1
+},
+"name": "Juan Angulo"
+},
+"50": {
+"fplform": {
+"17": 1.2,
+"18": 1.1,
+"19": 1.1,
+"20": 1.1,
+"21": 1.1
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Bradley Burrowes"
+},
+"437": {
 "fplform": {
 "17": 1.2,
 "18": 1.2,
@@ -7177,13 +6895,80 @@
 "onside": {
 "17": 0.1
 },
-"name": "Tyler Fletcher"
+"name": "Bendito Mantato"
 },
-"654": {
+"680": {
+"fplform": {
+"17": 1.1,
+"18": 1.1,
+"19": 1.2,
+"20": 1.3,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.16,
+"onside": {
+"17": 0.1
+},
+"name": "Dan Casey"
+},
+"272": {
 "fplform": {
 "17": 1.1,
 "18": 1.0,
-"19": 1.0,
+"19": 1.1,
+"20": 1.1,
+"21": 1.1
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Jonah Kusi-Asare"
+},
+"189": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.1,
+"20": 1.2,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "George Shepherd"
+},
+"438": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.1,
+"20": 1.1,
+"21": 1.1
+},
+"fplform_prob_appearing": 0.02,
+"onside": {
+"17": 0.1
+},
+"name": "Tyler Fletcher"
+},
+"65": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.5,
+"20": 1.2,
+"21": 1.9
+},
+"fplform_prob_appearing": 0.21,
+"name": "Julián Araujo Zúñiga"
+},
+"297": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.1,
 "20": 1.1,
 "21": 1.1
 },
@@ -7191,7 +6976,228 @@
 "onside": {
 "17": 0.1
 },
+"name": "Darko Gyabi"
+},
+"654": {
+"fplform": {
+"17": 1.1,
+"18": 1.1,
+"19": 1.1,
+"20": 1.2,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.14,
+"onside": {
+"17": 0.1
+},
 "name": "Braiden Graham"
+},
+"675": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.3,
+"20": 1.2,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.15,
+"onside": {
+"17": 0.1
+},
+"name": "Tom Proctor"
+},
+"685": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.3,
+"20": 1.3,
+"21": 1.3
+},
+"fplform_prob_appearing": 0.18,
+"name": "Jack Whittaker"
+},
+"679": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.2,
+"20": 1.3,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.14,
+"onside": {
+"17": 0.1
+},
+"name": "Grady McDonnell"
+},
+"653": {
+"fplform": {
+"17": 1.1,
+"18": 1.1,
+"19": 1.2,
+"20": 1.1,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.01,
+"onside": {
+"17": 0.1
+},
+"name": "Floyd Samba"
+},
+"621": {
+"fplform": {
+"17": 1.1,
+"18": 1.1,
+"19": 1.2,
+"20": 1.1,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.02,
+"onside": {
+"17": 0.2
+},
+"name": "Ryan McAidoo"
+},
+"288": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.1,
+"20": 1.1,
+"21": 1.1
+},
+"fplform_prob_appearing": 0.01,
+"onside": {
+"17": 0.1
+},
+"name": "Kieran Dowell"
+},
+"294": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.1,
+"20": 1.1,
+"21": 1.1
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Óscar Zambrano"
+},
+"658": {
+"fplform": {
+"17": 1.1,
+"18": 1.1,
+"19": 1.2,
+"20": 1.2,
+"21": 1.1
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Younes Ibrahim"
+},
+"604": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.2,
+"20": 1.1,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Alfie Cresswell"
+},
+"681": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.1,
+"20": 1.2,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.05,
+"onside": {
+"17": 0.1
+},
+"name": "Afner Bernardinho Cá"
+},
+"664": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.1,
+"20": 1.1,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Vakhtang Salia"
+},
+"659": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.1,
+"20": 1.1,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Mason Miley"
+},
+"665": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.1,
+"20": 1.1,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Michael Mills"
+},
+"666": {
+"fplform": {
+"17": 1.1,
+"18": 1.2,
+"19": 1.1,
+"20": 1.1,
+"21": 1.2
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Kyran Thompson"
+},
+"134": {
+"fplform": {
+"17": 1.1,
+"18": 1.1,
+"19": 1.1,
+"20": 1.2,
+"21": 1.1
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 0.1
+},
+"name": "Nehemiah Oriola"
 },
 "66": {
 "fplform": {
@@ -7201,7 +7207,7 @@
 "20": 1.1,
 "21": 1.4
 },
-"fplform_prob_appearing": 0.02,
+"fplform_prob_appearing": 0.16,
 "onside": {
 "17": 0.1
 },
@@ -7221,94 +7227,24 @@
 },
 "name": "Joél Drakes-Thomas"
 },
-"134": {
+"490": {
 "fplform": {
-"17": 1.1,
-"18": 1.1,
-"19": 1.1,
-"20": 1.1,
-"21": 1.1
+"17": 0.0,
+"18": 1.8,
+"19": 2.0,
+"20": 2.1,
+"21": 1.7
 },
 "fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Nehemiah Oriola"
-},
-"378": {
-"fplform": {
-"17": 1.1,
-"18": 1.0,
-"19": 1.1,
-"20": 1.0,
-"21": 1.0
-},
-"fplform_prob_appearing": 0.34,
-"onside": {
-"17": 0.3
-},
-"name": "James McConnell"
-},
-"651": {
-"fplform": {
-"17": 1.0,
-"18": 1.0,
-"19": 1.1,
-"20": 1.0,
-"21": 1.0
-},
-"fplform_prob_appearing": 0.24,
-"onside": {
-"17": 0.1
-},
-"name": "Juan Angulo"
-},
-"272": {
-"fplform": {
-"17": 1.0,
-"18": 1.0,
-"19": 1.0,
-"20": 1.0,
-"21": 1.0
-},
-"fplform_prob_appearing": 0.01,
-"onside": {
-"17": 0.1
-},
-"name": "Jonah Kusi-Asare"
-},
-"107": {
-"fplform": {
-"17": 1.0,
-"18": 1.0,
-"19": 1.0,
-"20": 0.8,
-"21": 0.9
-},
-"fplform_prob_appearing": 0.02,
-"name": "Kaye Furo"
-},
-"169": {
-"fplform": {
-"17": 0.8,
-"18": 0.8,
-"19": 0.8,
-"20": 0.8,
-"21": 0.8
-},
-"fplform_prob_appearing": 0.0,
-"onside": {
-"17": 0.1
-},
-"name": "Shumaira Mheuka"
+"name": "Chris Wood"
 },
 "108": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.9,
+"19": 1.9,
+"20": 1.5,
+"21": 1.9
 },
 "fplform_prob_appearing": 0.0,
 "name": "Callum Wilson"
@@ -7316,10 +7252,10 @@
 "116": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.0,
+"19": 2.2,
+"20": 2.1,
+"21": 1.9
 },
 "fplform_prob_appearing": 0.0,
 "name": "Lewis Dunk"
@@ -7327,10 +7263,10 @@
 "544": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.1,
+"19": 2.3,
+"20": 2.2,
+"21": 2.2
 },
 "fplform_prob_appearing": 0.0,
 "name": "Granit Xhaka"
@@ -7349,10 +7285,10 @@
 "406": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.5,
+"19": 1.6,
+"20": 1.5,
+"21": 1.7
 },
 "fplform_prob_appearing": 0.0,
 "name": "Mateo Kovačić"
@@ -7382,10 +7318,10 @@
 "147": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.0,
+"19": 1.7,
+"20": 2.0,
+"21": 2.3
 },
 "fplform_prob_appearing": 0.0,
 "name": "Tosin Adarabioyo"
@@ -7396,7 +7332,7 @@
 "18": 0.0,
 "19": 0.0,
 "20": 0.0,
-"21": 2.1
+"21": 1.9
 },
 "fplform_prob_appearing": 0.0,
 "name": "Leon Goretzka"
@@ -7404,10 +7340,10 @@
 "21": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.4,
+"19": 1.4,
+"20": 1.6,
+"21": 1.6
 },
 "fplform_prob_appearing": 0.0,
 "name": "Christian Nørgaard"
@@ -7459,10 +7395,10 @@
 "556": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.4,
+"19": 1.3,
+"20": 1.2,
+"21": 1.3
 },
 "fplform_prob_appearing": 0.0,
 "name": "Matt Targett"
@@ -7470,10 +7406,10 @@
 "295": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 3.3,
+"19": 3.0,
+"20": 3.0,
+"21": 2.9
 },
 "fplform_prob_appearing": 0.0,
 "name": "Oli McBurnie"
@@ -7481,9 +7417,9 @@
 "254": {
 "fplform": {
 "17": 0.0,
-"18": 2.7,
-"19": 2.6,
-"20": 3.0,
+"18": 2.6,
+"19": 3.0,
+"20": 3.3,
 "21": 2.5
 },
 "fplform_prob_appearing": 0.0,
@@ -7495,10 +7431,10 @@
 "673": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.1,
+"19": 1.2,
+"20": 1.1,
+"21": 1.1
 },
 "fplform_prob_appearing": 0.0,
 "name": "Alan Browne"
@@ -7514,13 +7450,27 @@
 "fplform_prob_appearing": 0.0,
 "name": "Sam Szmodics"
 },
+"643": {
+"fplform": {
+"17": 0.0,
+"18": 2.5,
+"19": 2.4,
+"20": 2.5,
+"21": 2.3
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 1.9
+},
+"name": "Ben Chilwell"
+},
 "193": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.4,
+"19": 1.3,
+"20": 1.5,
+"21": 1.5
 },
 "fplform_prob_appearing": 0.0,
 "name": "Haji Wright"
@@ -7528,10 +7478,10 @@
 "308": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.5,
+"19": 1.2,
+"20": 1.9,
+"21": 1.3
 },
 "fplform_prob_appearing": 0.0,
 "name": "Darnell Furlong"
@@ -7572,10 +7522,10 @@
 "269": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.7,
+"19": 1.8,
+"20": 2.1,
+"21": 1.9
 },
 "fplform_prob_appearing": 0.0,
 "name": "Ryan Sessegnon"
@@ -7583,10 +7533,10 @@
 "89": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.7,
+"19": 1.8,
+"20": 1.4,
+"21": 1.7
 },
 "fplform_prob_appearing": 0.0,
 "name": "Rico Henry"
@@ -7594,10 +7544,10 @@
 "338": {
 "fplform": {
 "17": 0.0,
-"18": 3.5,
-"19": 3.5,
-"20": 3.3,
-"21": 3.4
+"18": 3.9,
+"19": 3.8,
+"20": 3.5,
+"21": 3.8
 },
 "fplform_prob_appearing": 0.0,
 "onside": {
@@ -7619,10 +7569,10 @@
 "82": {
 "fplform": {
 "17": 0.0,
-"18": 3.2,
-"19": 3.4,
-"20": 3.1,
-"21": 3.3
+"18": 3.9,
+"19": 3.5,
+"20": 3.0,
+"21": 3.4
 },
 "fplform_prob_appearing": 0.0,
 "name": "Caoimhín Kelleher"
@@ -7663,10 +7613,10 @@
 "492": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.1,
+"19": 1.9,
+"20": 2.2,
+"21": 2.2
 },
 "fplform_prob_appearing": 0.0,
 "name": "Taiwo Awoniyi"
@@ -7718,10 +7668,10 @@
 "464": {
 "fplform": {
 "17": 0.0,
-"18": 2.0,
-"19": 1.8,
-"20": 1.8,
-"21": 2.0
+"18": 2.3,
+"19": 2.0,
+"20": 2.1,
+"21": 2.2
 },
 "fplform_prob_appearing": 0.0,
 "onside": {
@@ -7743,10 +7693,10 @@
 "619": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.1,
+"19": 2.0,
+"20": 2.3,
+"21": 2.2
 },
 "fplform_prob_appearing": 0.0,
 "name": "Exequiel Palacios"
@@ -7765,10 +7715,10 @@
 "180": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.4,
+"19": 1.2,
+"20": 1.5,
+"21": 1.5
 },
 "fplform_prob_appearing": 0.0,
 "name": "Luke Woolfenden"
@@ -7831,10 +7781,10 @@
 "142": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.3,
+"19": 2.2,
+"20": 2.0,
+"21": 2.6
 },
 "fplform_prob_appearing": 0.0,
 "name": "Reece James"
@@ -7850,13 +7800,27 @@
 "fplform_prob_appearing": 0.0,
 "name": "Chiedozie Ogbene"
 },
+"223": {
+"fplform": {
+"17": 0.0,
+"18": 4.8,
+"19": 4.4,
+"20": 4.6,
+"21": 3.9
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 3.4
+},
+"name": "Jean-Philippe Mateta"
+},
 "433": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.3,
+"19": 1.2,
+"20": 1.3,
+"21": 1.3
 },
 "fplform_prob_appearing": 0.0,
 "name": "Manuel Ugarte Ribeiro"
@@ -7864,10 +7828,10 @@
 "208": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.5,
+"19": 2.3,
+"20": 2.5,
+"21": 2.1
 },
 "fplform_prob_appearing": 0.0,
 "name": "Ismaïla Sarr"
@@ -7908,10 +7872,10 @@
 "239": {
 "fplform": {
 "17": 0.0,
-"18": 3.6,
-"19": 3.6,
-"20": 3.8,
-"21": 3.8
+"18": 3.8,
+"19": 3.8,
+"20": 4.1,
+"21": 4.3
 },
 "fplform_prob_appearing": 0.0,
 "onside": {
@@ -7955,13 +7919,24 @@
 "337": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.6,
+"19": 1.7,
+"20": 1.6,
+"21": 1.7
 },
 "fplform_prob_appearing": 0.0,
 "name": "Brenden Aaronson"
+},
+"84": {
+"fplform": {
+"17": 0.0,
+"18": 2.3,
+"19": 2.3,
+"20": 1.9,
+"21": 2.3
+},
+"fplform_prob_appearing": 0.0,
+"name": "Nathan Collins"
 },
 "354": {
 "fplform": {
@@ -8007,17 +7982,6 @@
 "fplform_prob_appearing": 0.0,
 "name": "Liam Kitching"
 },
-"65": {
-"fplform": {
-"17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
-},
-"fplform_prob_appearing": 0.0,
-"name": "Julián Araujo Zúñiga"
-},
 "333": {
 "fplform": {
 "17": 0.0,
@@ -8043,10 +8007,10 @@
 "187": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.4,
+"19": 1.3,
+"20": 1.4,
+"21": 1.5
 },
 "fplform_prob_appearing": 0.0,
 "name": "Josh Eccles"
@@ -8054,21 +8018,35 @@
 "450": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.8,
+"19": 1.7,
+"20": 1.8,
+"21": 2.0
 },
 "fplform_prob_appearing": 0.0,
 "name": "Tino Livramento"
 },
+"552": {
+"fplform": {
+"17": 0.0,
+"18": 3.2,
+"19": 3.6,
+"20": 3.2,
+"21": 3.1
+},
+"fplform_prob_appearing": 0.0,
+"onside": {
+"17": 2.8
+},
+"name": "Brian Brobbey"
+},
 "371": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.9,
+"19": 2.2,
+"20": 2.0,
+"21": 2.1
 },
 "fplform_prob_appearing": 0.0,
 "name": "Ryan Gravenberch"
@@ -8120,10 +8098,10 @@
 "563": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.3,
+"19": 1.3,
+"20": 1.3,
+"21": 1.2
 },
 "fplform_prob_appearing": 0.0,
 "name": "Hidemasa Morita"
@@ -8131,10 +8109,10 @@
 "579": {
 "fplform": {
 "17": 0.0,
-"18": 3.1,
-"19": 3.9,
-"20": 3.2,
-"21": 3.7
+"18": 3.5,
+"19": 4.7,
+"20": 4.0,
+"21": 4.0
 },
 "fplform_prob_appearing": 0.0,
 "onside": {
@@ -8146,9 +8124,9 @@
 "fplform": {
 "17": 0.0,
 "18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"19": 2.8,
+"20": 2.9,
+"21": 3.0
 },
 "fplform_prob_appearing": 0.0,
 "onside": {
@@ -8170,10 +8148,10 @@
 "48": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.5,
+"19": 1.5,
+"20": 1.6,
+"21": 1.7
 },
 "fplform_prob_appearing": 0.0,
 "name": "Amadou Onana"
@@ -8203,10 +8181,10 @@
 "121": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.7,
+"19": 1.8,
+"20": 1.9,
+"21": 1.9
 },
 "fplform_prob_appearing": 0.0,
 "name": "Mitoma Kaoru"
@@ -8214,10 +8192,10 @@
 "149": {
 "fplform": {
 "17": 0.0,
-"18": 2.9,
-"19": 3.2,
-"20": 2.8,
-"21": 3.4
+"18": 3.9,
+"19": 3.7,
+"20": 3.2,
+"21": 4.2
 },
 "fplform_prob_appearing": 0.0,
 "onside": {
@@ -8240,9 +8218,9 @@
 "fplform": {
 "17": 0.0,
 "18": 2.9,
-"19": 3.0,
-"20": 3.1,
-"21": 3.0
+"19": 3.2,
+"20": 3.3,
+"21": 3.2
 },
 "fplform_prob_appearing": 0.0,
 "onside": {
@@ -8253,10 +8231,10 @@
 "291": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.2,
+"19": 1.1,
+"20": 1.1,
+"21": 1.1
 },
 "fplform_prob_appearing": 0.0,
 "name": "Eliot Matazo"
@@ -8264,10 +8242,10 @@
 "578": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.6,
+"19": 1.5,
+"20": 1.6,
+"21": 1.7
 },
 "fplform_prob_appearing": 0.0,
 "name": "Mykhailo Mudryk"
@@ -8297,10 +8275,10 @@
 "90": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.4,
+"19": 1.5,
+"20": 1.2,
+"21": 1.5
 },
 "fplform_prob_appearing": 0.0,
 "name": "Aaron Hickey"
@@ -8333,7 +8311,7 @@
 "18": 0.0,
 "19": 0.0,
 "20": 0.0,
-"21": 3.0
+"21": 2.3
 },
 "fplform_prob_appearing": 0.0,
 "name": "Oscar Bobb"
@@ -8374,10 +8352,10 @@
 "439": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.1,
+"19": 1.8,
+"20": 1.9,
+"21": 1.9
 },
 "fplform_prob_appearing": 0.0,
 "name": "Benjamin Sesko"
@@ -8396,10 +8374,10 @@
 "139": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.3,
+"19": 1.3,
+"20": 1.3,
+"21": 1.3
 },
 "fplform_prob_appearing": 0.0,
 "name": "Evan Ferguson"
@@ -8429,10 +8407,10 @@
 "240": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.7,
+"19": 1.7,
+"20": 1.7,
+"21": 1.6
 },
 "fplform_prob_appearing": 0.0,
 "name": "Tim Iroegbunam"
@@ -8495,10 +8473,10 @@
 "360": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.4,
+"19": 1.8,
+"20": 1.6,
+"21": 1.8
 },
 "fplform_prob_appearing": 0.0,
 "name": "Conor Bradley"
@@ -8517,10 +8495,10 @@
 "513": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.6,
+"19": 1.5,
+"20": 1.6,
+"21": 1.9
 },
 "fplform_prob_appearing": 0.0,
 "name": "Xavi Simons"
@@ -8539,10 +8517,10 @@
 "573": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.5,
+"19": 1.9,
+"20": 1.4,
+"21": 2.1
 },
 "fplform_prob_appearing": 0.0,
 "name": "Juanlu Sánchez"
@@ -8605,10 +8583,10 @@
 "475": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.3,
+"19": 1.6,
+"20": 1.8,
+"21": 1.3
 },
 "fplform_prob_appearing": 0.0,
 "name": "Nicolò Savona"
@@ -8627,10 +8605,10 @@
 "170": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.4,
+"19": 2.3,
+"20": 2.2,
+"21": 2.6
 },
 "fplform_prob_appearing": 0.0,
 "name": "Emmanuel Emegha"
@@ -8671,10 +8649,10 @@
 "403": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.0,
+"19": 1.8,
+"20": 2.0,
+"21": 2.2
 },
 "fplform_prob_appearing": 0.0,
 "name": "Sávio Moreira de Oliveira"
@@ -8682,10 +8660,10 @@
 "380": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.8,
+"19": 2.2,
+"20": 1.9,
+"21": 2.2
 },
 "fplform_prob_appearing": 0.0,
 "name": "Hugo Ekitiké"
@@ -8693,10 +8671,10 @@
 "93": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.5,
+"19": 2.5,
+"20": 2.0,
+"21": 2.5
 },
 "fplform_prob_appearing": 0.0,
 "name": "Jannik Schuster"
@@ -8704,10 +8682,10 @@
 "206": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.8,
+"19": 1.7,
+"20": 1.8,
+"21": 1.7
 },
 "fplform_prob_appearing": 0.0,
 "name": "Chadi Riad Dnanou"
@@ -8755,6 +8733,17 @@
 },
 "fplform_prob_appearing": 0.0,
 "name": "Mason Burstow"
+},
+"131": {
+"fplform": {
+"17": 0.0,
+"18": 0.0,
+"19": 0.0,
+"20": 0.0,
+"21": 0.0
+},
+"fplform_prob_appearing": 0.0,
+"name": "Carlos Baleba"
 },
 "546": {
 "fplform": {
@@ -8913,10 +8902,10 @@
 "517": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.5,
+"19": 1.4,
+"20": 1.5,
+"21": 1.6
 },
 "fplform_prob_appearing": 0.0,
 "name": "Wilson Odobert"
@@ -8924,10 +8913,10 @@
 "420": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.0,
+"19": 1.7,
+"20": 2.0,
+"21": 1.9
 },
 "fplform_prob_appearing": 0.0,
 "name": "Leny Yoro"
@@ -8935,10 +8924,10 @@
 "148": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 2.2,
+"19": 2.1,
+"20": 1.9,
+"21": 2.5
 },
 "fplform_prob_appearing": 0.0,
 "name": "Jorrel Hato"
@@ -8979,10 +8968,10 @@
 "349": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.4,
+"19": 1.4,
+"20": 1.3,
+"21": 1.3
 },
 "fplform_prob_appearing": 0.0,
 "name": "Mateo Joseph Fernández-Regatillo"
@@ -9037,7 +9026,7 @@
 "18": 0.0,
 "19": 0.0,
 "20": 0.0,
-"21": 2.6
+"21": 2.0
 },
 "fplform_prob_appearing": 0.0,
 "name": "Josh King"
@@ -9119,6 +9108,17 @@
 "fplform_prob_appearing": 0.0,
 "name": "Sean Neave"
 },
+"633": {
+"fplform": {
+"17": 0.0,
+"18": 1.7,
+"19": 1.6,
+"20": 1.7,
+"21": 1.6
+},
+"fplform_prob_appearing": 0.0,
+"name": "Honest Ahanor"
+},
 "38": {
 "fplform": {
 "17": 0.0,
@@ -9144,10 +9144,10 @@
 "576": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.8,
+"19": 1.8,
+"20": 1.8,
+"21": 1.7
 },
 "fplform_prob_appearing": 0.0,
 "name": "Elliot Stroud"
@@ -9155,10 +9155,10 @@
 "605": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.5,
+"19": 1.6,
+"20": 1.6,
+"21": 1.5
 },
 "fplform_prob_appearing": 0.0,
 "name": "Malick Yalcouyé"
@@ -9166,10 +9166,10 @@
 "76": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.2,
+"19": 1.3,
+"20": 1.2,
+"21": 1.4
 },
 "fplform_prob_appearing": 0.0,
 "name": "Alex Tóth"
@@ -9188,10 +9188,10 @@
 "561": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.4,
+"19": 1.4,
+"20": 1.3,
+"21": 1.5
 },
 "fplform_prob_appearing": 0.0,
 "name": "Aaron Anselmino"
@@ -9232,10 +9232,10 @@
 "135": {
 "fplform": {
 "17": 0.0,
-"18": 0.0,
-"19": 0.0,
-"20": 0.0,
-"21": 0.0
+"18": 1.5,
+"19": 1.5,
+"20": 1.6,
+"21": 1.5
 },
 "fplform_prob_appearing": 0.0,
 "name": "Zadok Yohanna"

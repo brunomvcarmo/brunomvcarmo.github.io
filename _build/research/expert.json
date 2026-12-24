@@ -2,8 +2,8 @@
  "sources": [
   {
    "key": "copilot_captain17",
-   "url": "https://fplcopilot.com/blog/fpl-captain-gw17",
-   "page_date": "2026-12-22"
+   "url": "https://fplcopilot.com/expected-points",
+   "page_date": "2026-12-24"
   },
   {
    "key": "copilot_transfers17",
@@ -40,10 +40,10 @@
   {
    "source": "copilot_captain17",
    "order": [
-    "Erling Haaland",
     "Bruno Borges Fernandes",
+    "Erling Haaland",
     "Florian Wirtz",
-    "Igor Thiago Nascimento Rodrigues"
+    "Cole Palmer"
    ]
   },
   {
@@ -73,7 +73,7 @@
    "id": 411,
    "name": "Erling Haaland",
    "stance": "captain",
-   "note": "Best captain for GW17: 6.7 xPts at Newcastle"
+   "note": "Second captain option: 6.2 xPts at Newcastle"
   },
   {
    "source": "fpldave_gw17",
@@ -101,14 +101,14 @@
    "id": 426,
    "name": "Bruno Borges Fernandes",
    "stance": "captain",
-   "note": "Second captain option: 6.2 xPts"
+   "note": "Best captain for GW17: 6.4 xPts"
   },
   {
    "source": "copilot_captain17",
    "id": 366,
    "name": "Florian Wirtz",
    "stance": "start",
-   "note": "5.8 xPts at Hull"
+   "note": "5.7 xPts at Hull"
   },
   {
    "source": "copilot_captain17",

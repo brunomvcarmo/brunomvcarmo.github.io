@@ -85,6 +85,7 @@ async def um(b, m, w):
         if (id && (!e.querySelector('.pcard.v97') || [...e.querySelectorAll('.pcard:not(.v97)')].length)) bad.push(`${v}/${s}: linhas de jogador diferentes`);
         const T = [...document.querySelectorAll('.view:not([hidden]) .subview:not([hidden])')].filter(x => x.offsetParent); if (T.some(x => /undefined|NaN/.test(x.innerText))) bad.push(`${v}/${s}: texto partido`);
         if (innerWidth < 600) document.querySelectorAll('.view:not([hidden]) .table-scroll').forEach(x => { if (x.offsetParent && x.scrollWidth > x.clientWidth + 8) bad.push(`${v}/${s}: tabela cortada (${x.scrollWidth}/${x.clientWidth})`); }); }
+      const zz = FULL_POOL.filter(p => p.epRaw && p.epRaw.some((v, i) => v === 0 && p.epH[i] > 0)); if (zz.length) bad.push('pontos esperados para quem não joga: ' + zz.slice(0, 3).map(p => p.name));
       const my = mineIds(); if ([...document.querySelectorAll('#liga-template-gaps .pcard')].some(c => my.has(+c.dataset.pid))) bad.push('o que a liga tem e tu não: mostra jogadores teus'); return bad; }""")
     await ctx.close(); return f'{m} {w}', out
 

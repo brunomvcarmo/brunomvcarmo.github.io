@@ -1,6 +1,6 @@
 {
  "_como": "Notícias da semana para Esta semana › Notícias (V61). Escritas à mão com pesquisa na web: o que os treinadores disseram, lesões, seleções, castigos, calendário. Só notícias; pontos e estados oficiais vêm da API da FPL. Campos: d (data da notícia, AAAA-MM-DD), tag (selecoes | lesao | treinador | castigo | calendario | mercado), imp (3 = pode mudar uma decisão desta jornada, 2 = importante, 1 = para saber), t (título), x (texto, simples), ids (ids da FPL dos jogadores), src (nome da fonte), url. Depois de mudar: py -X utf8 _build/pool/noticias.py (escreve a const NEWS no index.html; o gen25.py também a escreve).",
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "gw": 17,
  "items": [
   {
@@ -14,6 +14,43 @@
    "url": "https://fantasy.premierleague.com/fixtures"
   },
   {
+   "d": "2026-12-23",
+   "tag": "treinador",
+   "imp": 3,
+   "t": "Haaland vai ser poupado, mas o Maresca não diz quando",
+   "x": "O treinador do City disse que é «impossível» o Haaland fazer todos os jogos das festas e que «não sabe quando» o vai poupar. Foi titular nos 16 jogos da época e os onzes prováveis para Newcastle (sábado, 20:00) continuam a tê-lo de início. O jogo com o Everton, na terça (J18), também é falado para o descanso.",
+   "ids": [
+    411
+   ],
+   "src": "The False 9",
+   "url": "https://thefalse9.com/2026/12/haaland-rest-maresca-impossible-every-game-newcastle-everton-23-december.html"
+  },
+  {
+   "d": "2026-12-24",
+   "tag": "mercado",
+   "imp": 3,
+   "t": "Capitão: Haaland e Bruno Fernandes quase empatados",
+   "x": "O FPL Copilot pôs hoje o Bruno Fernandes (recebe o Forest no domingo) à frente: ≈6.4 contra ≈6.2 do Haaland. O Statz e o FPL Dave mantêm o Haaland. Cerca de 79% dos treinadores têm o Haaland, por isso não o pôr a capitão é um risco.",
+   "ids": [
+    411,
+    426
+   ],
+   "src": "FPL Copilot",
+   "url": "https://fplcopilot.com/expected-points"
+  },
+  {
+   "d": "2026-12-23",
+   "tag": "lesao",
+   "imp": 3,
+   "t": "Mateta fora «algumas semanas»",
+   "x": "O Thomas Frank confirmou a lesão na coxa e a FPL já o dá como lesionado, sem data de regresso. Está no plantel do Marco. O Chilwell também não joga contra o Arsenal.",
+   "ids": [
+    223
+   ],
+   "src": "ESPN",
+   "url": "https://www.espn.co.uk/football/story/_/id/50871890/crystal-palace-jean-philippe-mateta-thomas-frank"
+  },
+  {
    "d": "2026-12-22",
    "tag": "calendario",
    "imp": 3,
@@ -24,16 +61,66 @@
    "url": "https://fantasy.premierleague.com/"
   },
   {
-   "d": "2026-12-20",
-   "tag": "lesao",
-   "imp": 3,
-   "t": "Mateta saiu lesionado em Sunderland",
-   "x": "Saiu nos descontos agarrado à coxa, o mesmo problema que já o tirou de oito jogos esta época. O Thomas Frank ainda não sabe a gravidade. A FPL dá-lhe 75%, mas o onze provável já traz o Strand Larsen. Está no plantel do Marco e a seguir recebe o Arsenal.",
+   "d": "2026-12-24",
+   "tag": "treinador",
+   "imp": 2,
+   "t": "Alysson já aparece no onze provável do Villa",
+   "x": "Depois dos dois golos ao Chelsea, o RotoWire e outros sites põem-no a titular contra o Leeds (sábado, 12:30), no onze sem o João Gomes, que está castigado. O Emery não confirmou. Tem 4 amarelos: mais um dá um jogo de castigo.",
    "ids": [
-    223
+    52
    ],
    "src": "RotoWire",
-   "url": "https://www.rotowire.com/soccer/headlines/jean-philippe-mateta-injury-suffers-apparent-hamstring-injury-554627"
+   "url": "https://www.rotowire.com/soccer/article/aston-villa-vs-leeds-prediction-predicted-lineups-team-news-152949"
+  },
+  {
+   "d": "2026-12-23",
+   "tag": "treinador",
+   "imp": 2,
+   "t": "Palmer no onze provável para Coventry",
+   "x": "Começou no banco contra o Villa por estar constipado, mas os onzes prováveis de domingo já o têm a titular. O João Pedro só se decide no sábado. O Colwill está castigado e o Reece James e o Hato só voltam depois das festas.",
+   "ids": [
+    154
+   ],
+   "src": "Chelsea FC",
+   "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-coventry"
+  },
+  {
+   "d": "2026-12-23",
+   "tag": "lesao",
+   "imp": 2,
+   "t": "Liverpool: Van Dijk ainda não treina",
+   "x": "O Iraola disse na quarta-feira que o Van Dijk ainda não tinha treinado com a equipa. O Araujo está castigado, o Gravenberch não deve recuperar e o Szoboszlai esteve doente.",
+   "ids": [
+    356,
+    579,
+    368
+   ],
+   "src": "Liverpool FC",
+   "url": "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-hull-city-premier-league"
+  },
+  {
+   "d": "2026-12-24",
+   "tag": "lesao",
+   "imp": 2,
+   "t": "Saka ainda fora dos treinos",
+   "x": "O Arteta respondeu «ainda não» quando lhe perguntaram se o Saka já treina. A FPL adiou o regresso para 30 de dezembro, por isso deve falhar o Palace.",
+   "ids": [
+    12
+   ],
+   "src": "Yahoo Sports",
+   "url": "https://sports.yahoo.com/soccer/articles/mikel-arteta-provides-fresh-bukayo-075000887.html"
+  },
+  {
+   "d": "2026-12-21",
+   "tag": "treinador",
+   "imp": 1,
+   "t": "Ipswich despediu o Gary O'Neil",
+   "x": "O penúltimo classificado mudou de treinador depois do 0-4 em Brighton, o 10.º jogo seguido sem ganhar. Recebe o Brentford do Igor Thiago no sábado.",
+   "ids": [
+    106
+   ],
+   "src": "ITV",
+   "url": "https://www.itv.com/news/anglia/2026-12-21/ipswich-town-sack-manager-gary-oneil-after-six-months-in-charge"
   },
   {
    "d": "2026-12-20",
@@ -46,69 +133,6 @@
    ],
    "src": "Fantasy Football Scout",
    "url": "https://www.fantasyfootballscout.co.uk/2026/12/20/arsenal-v-man-utd-team-news-konsa-starts-saliba-calafiori-benched"
-  },
-  {
-   "d": "2026-12-21",
-   "tag": "lesao",
-   "imp": 2,
-   "t": "Palmer começou no banco por estar constipado",
-   "x": "O Xabi Alonso explicou que o Palmer falhou treinos com uma constipação; entrou e fez 28 minutos contra o Villa (0-2). Não é lesão e deve voltar ao onze em Coventry, no domingo.",
-   "ids": [
-    154
-   ],
-   "src": "Sports Illustrated",
-   "url": "https://www.si.com/soccer/cole-palmer-isnt-playing-chelsea-vs-aston-villa-premier-league-12-21-26"
-  },
-  {
-   "d": "2026-12-21",
-   "tag": "treinador",
-   "imp": 2,
-   "t": "Alysson: dois golos ao Chelsea",
-   "x": "O extremo do Villa marcou os dois golos da vitória em Stamford Bridge (15 pontos). Mesmo assim, há dúvidas sobre os minutos: o onze provável do RotoWire para o Leeds não o tem. Está no plantel do Bruno, com 4 amarelos (mais um = um jogo de castigo).",
-   "ids": [
-    52
-   ],
-   "src": "Premier League",
-   "url": "https://www.premierleague.com/en/news/4803232/chelsea-0-2-aston-villa"
-  },
-  {
-   "d": "2026-12-22",
-   "tag": "mercado",
-   "imp": 3,
-   "t": "Capitão: Haaland, com o Bruno Fernandes logo atrás",
-   "x": "O Haaland marcou dois ao Hull e joga em Newcastle, que não tem o Wissa e tem o Burn em dúvida. O FPL Copilot dá-lhe ≈6.7 contra ≈6.2 do Bruno Fernandes (recebe o Forest); o Beat FPL põe o Fernandes à frente por pouco (≈6.3 contra ≈6.0).",
-   "ids": [
-    411,
-    426
-   ],
-   "src": "FPL Copilot / Beat FPL",
-   "url": "https://fplcopilot.com/blog/fpl-captain-gw17"
-  },
-  {
-   "d": "2026-12-20",
-   "tag": "lesao",
-   "imp": 2,
-   "t": "Van Dijk perto, Araujo castigado",
-   "x": "O Iraola espera recuperar o Van Dijk para o jogo em Hull, mas não garante (25% na FPL). O Araujo viu o 5.º amarelo e falha a J17; o Szoboszlai saiu maldisposto contra o Tottenham, mas deve jogar.",
-   "ids": [
-    356,
-    579,
-    368
-   ],
-   "src": "Liverpool FC / Sports Mole",
-   "url": "https://www.liverpoolfc.com/news/ronald-araujo-suspended-for-hull-city-v-liverpool"
-  },
-  {
-   "d": "2026-12-20",
-   "tag": "lesao",
-   "imp": 2,
-   "t": "Saka: o Arteta não dá data",
-   "x": "Está perto de voltar aos treinos, mas o Arteta não se comprometeu com o jogo em casa do Palace (27 dez), que seria o mais cedo possível.",
-   "ids": [
-    12
-   ],
-   "src": "Yahoo Sports",
-   "url": "https://sports.yahoo.com/soccer/articles/don-t-know-arteta-gives-090000330.html"
   },
   {
    "d": "2026-12-21",

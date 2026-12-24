@@ -655,3 +655,8 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - Ver a secção «Melhorar o que já existe (V97)» do CLAUDE.md. Medido a 390 px em todos os ecrãs, antes e depois: Lesões 18.6 → 5.3 alturas de ecrã, Preços 8.7 → 4.2, Orçamentos 7.4 → 3.3, Em forma 6.0 → 2.7, Vigiar rivais 11.5 → 7.1; de 14 tabelas cortadas para nenhuma (ficam a deslizar só as jornadas da Europa e o gráfico dos pontos).
 - **Lição:** um elemento com `font-size: 0` e `max-width` em `ch` fica com largura zero (o `ch` mede-se na letra dele).
 - **Lição:** fotografar todos os ecrãs mostrou o que ninguém tinha dito: tabelas sem a coluna dos valores no telemóvel, um texto do Orçamento parado na J6 e uma lista do Marco que era a do Bruno.
+
+## J17, 24 dez 2026 — atualização antes do Natal
+- `_build/patches/research_j17b.py`: notícias, lesões, opiniões, leitura própria e frases. O Maresca quer poupar o Haaland («não sei quando»): leitura ×0.95 só na J17; continua capitão dos dois.
+- Corrigido (`patch97b.py`): a correção `a + b × previsto` dava ≈0.9 pts a quem tem 0 (lesionado, castigado, sem jogo), também nas contas das trocas. O `test_visual.py` passa a verificar.
+- **A rotina das 9h deixou de atualizar a partir de 22 dez**: o texto guardado nela é «o que configuraste, com a lista de domínios.» em vez de «Segue a secção Rotina diária do CLAUDE.md.». Só o dono a pode editar (claude.ai/code/routines).
