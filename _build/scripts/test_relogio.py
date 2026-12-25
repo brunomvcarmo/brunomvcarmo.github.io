@@ -1,0 +1,250 @@
+"""Teste da app «Relógio»: a recolha (com um Garmin a fingir e uma corrida em FIT
+feita aqui), a cifra e a app (telemóvel 390 e computador 1280, claro e escuro).
+Precisa de: playwright, cryptography, garmin-fit-sdk.   No fim: ERRORS 0."""
+import contextlib
+import functools
+import http.server
+import io
+import json
+import math
+import os
+import pathlib
+import sys
+import tempfile
+import threading
+import zipfile
+from datetime import date, datetime, timedelta, timezone
+
+RAIZ = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ / 'scripts'))
+sys.dont_write_bytecode = True
+import relogio as R  # noqa: E402
+
+FOTOS = RAIZ / '_build' / 'shots'
+FRASE = 'barco limão nuvem tijolo sapato'
+ERR = []
+
+
+def ok(c, m):
+    if not c:
+        ERR.append(m)
+        print('ERRO', m)
+
+
+HOJE = datetime.now(R.ZoneInfo('Europe/Lisbon')).date()
+
+
+def fit():
+    """5,3 km a 5:00/km, com uma pausa de 2 minutos aos 2 km."""
+    from garmin_fit_sdk import Encoder
+    e = Encoder()
+    t = datetime(2026, 12, 20, 18, 0, tzinfo=timezone.utc)
+    e.on_mesg(0, {'type': 'activity', 'manufacturer': 'development', 'product': 1, 'time_created': t, 'serial_number': 1})
+    e.on_mesg(21, {'timestamp': t, 'event': 'timer', 'event_type': 'start'})
+    d, pausa = 0.0, 0
+    for s in range(1591):
+        if s == 600:
+            e.on_mesg(21, {'timestamp': t + timedelta(seconds=s), 'event': 'timer', 'event_type': 'stop_all'})
+            pausa = 120
+            e.on_mesg(21, {'timestamp': t + timedelta(seconds=s + 120), 'event': 'timer', 'event_type': 'start'})
+        e.on_mesg(20, {'timestamp': t + timedelta(seconds=s + pausa), 'distance': d, 'heart_rate': 130 if s < 800 else 160, 'enhanced_altitude': 20.0,
+                       'position_lat': int((38.7 + 0.004 * math.sin(s / 250)) * 2 ** 31 / 180), 'position_long': int((-9.1 + 0.005 * math.cos(s / 250)) * 2 ** 31 / 180)})
+        d += 1000 / 300
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        z.writestr('1.fit', bytes(e.close()))
+    return b.getvalue()
+
+
+class Erro(Exception):
+    status_code = 500
+
+
+class Garmin:
+    """Responde com os campos que o teste da ligação mostrou."""
+    def __init__(self, corridas=True, parte=()):
+        self.corridas, self.parte, self.descargas = corridas, parte, 0
+
+    def _ds(self, a, b):
+        assert (b - a).days <= 27
+        return [a + timedelta(days=i) for i in range((b - a).days + 1) if a + timedelta(days=i) > HOJE - timedelta(days=6)]
+
+    def get_daily_summaries(self, a, b):
+        if 'resumo' in self.parte:
+            raise Erro('SEGREDO 77')
+        return {'data': [{'calendarDate': str(d), 'heartRate': {'restingValue': 55}, 'bodyBattery': {'maxValue': 80, 'minValue': 20, 'latestValue': 60},
+                          'stress': {'avgLevel': -1 if d == HOJE - timedelta(days=5) else 30}, 'movement': {'steps': 7654}, 'intensityMinutes': {'moderate': 10, 'vigorous': 5, 'goal': 150}} for d in self._ds(a, b)]}
+
+    def get_daily_sleep_summaries(self, a, b):
+        t = int(datetime(2026, 12, 24, 23, 40, tzinfo=timezone.utc).timestamp() * 1000)
+        return [{'calendarDate': str(d), 'sleepTimeSeconds': 27000, 'deepSleepSeconds': 5400, 'lightSleepSeconds': 15000, 'remSleepSeconds': 6600, 'awakeSleepSeconds': 900,
+                 'sleepScores': {'overall': {'value': 84}}, 'sleepStartTimestampLocal': t, 'sleepEndTimestampLocal': t + 27900000, 'napTimeSeconds': 0,
+                 'sleepNeed': {'actual': 480}, 'nextSleepNeed': {'actual': 470}} for d in self._ds(a, b)]
+
+    def get_daily_hrv_summaries(self, a, b):
+        return {'hrvSummaries': [{'calendarDate': str(d), 'lastNightAvg': 60, 'weeklyAvg': None, 'baseline': None, 'status': 'NONE'} for d in self._ds(a, b)]}
+
+    def get_daily_steps(self, a, b):
+        return [{'calendarDate': str(d), 'stepGoal': 8000} for d in self._ds(a, b)]
+
+    def get_daily_body_battery(self, a, b):
+        t = int(datetime(HOJE.year, HOJE.month, HOJE.day, tzinfo=timezone.utc).timestamp() * 1000)
+        return [{'date': str(HOJE), 'startTimestampGMT': f'{HOJE}T00:00:00.0', 'bodyBatteryValueDescriptorDTOList': [
+            {'bodyBatteryValueDescriptorIndex': 0, 'bodyBatteryValueDescriptorKey': 'timestamp'}, {'bodyBatteryValueDescriptorIndex': 1, 'bodyBatteryValueDescriptorKey': 'bodyBatteryLevel'}],
+            'bodyBatteryValuesArray': [[t + i * 1800000, 40 + min(i, 15) * 3 - max(0, i - 15)] for i in range(30)]}]
+
+    def get_heart_rate_zones(self):
+        return [{'sport': 'DEFAULT', 'zone1Floor': 95, 'zone2Floor': 114, 'zone3Floor': 133, 'zone4Floor': 152, 'zone5Floor': 171, 'maxHeartRateUsed': 190}]
+
+    def search_activities(self, start=0, limit=100):
+        if 'atividades' in self.parte:
+            raise Erro()
+        if not self.corridas:
+            return []
+        return [{'activityId': 101, 'activityName': '<b>SEGREDO</b>', 'activityType': {'typeKey': 'running'}, 'startTimeLocal': f'{HOJE} 07:10:00', 'distance': 5300.0, 'duration': 1590.0,
+                 'averageHR': 145, 'maxHR': 162, 'aerobicTrainingEffect': 3.2, 'activityTrainingLoad': 88.4, 'startLatitude': 38.7},
+                {'activityId': 102, 'activityType': {'typeKey': 'cycling'}, 'startTimeLocal': f'{HOJE} 09:10:00', 'distance': 9000}]
+
+    def download_activity(self, _):
+        self.descargas += 1
+        return fit()
+
+
+def recolha():
+    os.environ.update(RELOGIO_FRASE=FRASE, GARMIN_PERSONAL_API_KEY='x')
+    f = pathlib.Path(tempfile.mkdtemp()) / 'dados.json'
+    saida, g = io.StringIO(), Garmin()
+
+    def ler():
+        e = json.loads(f.read_text())
+        return R.decifrar(e, R.derivar(FRASE, R.base64.b64decode(e['sal']))), e
+    with contextlib.redirect_stdout(saida):
+        ok(R.principal(f, g) == 0, 'recolha')
+    d, e1 = ler()
+    ok(not any(x in f.read_text() for x in ('running', 'corridas', '7654')), 'ficheiro por cifrar')
+    ok(len(d['dias']) == 6 and d['dias'][-1]['passos'] == 7654 and d['dias'][-1]['meta'] == 8000, 'dias')
+    ok(d['dias'][0].get('stress') is None and d['dias'][-1]['sono']['ini'] == '23:40', 'stress negativo / hora do sono')
+    ok(len(d['corridas']) == 1 and d['outras'] == 1, 'só corridas')
+    c = d['corridas'][0]
+    ok([k[0] for k in c['kms']] == [1000] * 5 + [300], f"quilómetros {c['kms']}")
+    ok(all(abs(k[1] - 300) <= 1 for k in c['kms'][:5]) and abs(c['kms'][5][1] - 90) <= 1, f"a pausa contou no ritmo {c['kms']}")
+    ok(abs(sum(c['zonas']) - 1590) < 5 and abs(c['zonas'][1] - 800) < 3 and abs(c['zonas'][3] - 790) < 3, f"zonas {c['zonas']}")
+    ok(c['mapa'] and max(abs(v) for p in c['mapa'] for v in p) < 3000 and '38.7' not in json.dumps(d), 'percurso com coordenadas')
+    ok('SEGREDO' not in json.dumps(d), 'nome da atividade guardado')
+    with contextlib.redirect_stdout(saida):   # 2.ª vez, com falhas: não perde nada e não volta a descarregar
+        ok(R.principal(f, Garmin(parte=('resumo', 'atividades'))) == 0, 'recolha com falhas')
+    d2, e2 = ler()
+    ok(d2['dias'] == d['dias'] and d2['corridas'] == d['corridas'] and d2['falhas'] == ['atividades', 'resumo do dia'], 'perdeu dados com falhas')
+    ok(e1['sal'] == e2['sal'] and e1['iv'] != e2['iv'], 'sal/iv')
+    with contextlib.redirect_stdout(saida):
+        R.principal(f, g)
+        ok(g.descargas == 1, 'descarregou outra vez a mesma corrida')
+        R.principal(f, Garmin(corridas=False))
+    ok(ler()[0]['corridas'] == [], 'corrida apagada no Garmin ficou')
+    with contextlib.redirect_stdout(saida):
+        R.principal(f, g)
+        os.environ['RELOGIO_FRASE'] = 'curta'
+        ok(R.principal(f, g) == 1, 'aceitou frase curta')
+    t = saida.getvalue()
+    ok(not any(x in t for x in ('SEGREDO', '7654', '5300', str(HOJE), FRASE)), 'valores no registo público')
+    return f
+
+
+def app(ficheiro):
+    from playwright.sync_api import sync_playwright
+    FOTOS.mkdir(exist_ok=True)
+
+    class H(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=str(RAIZ)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{srv.server_port}/relogio/index.html'
+    with sync_playwright() as pw:
+        try:
+            br = pw.chromium.launch()
+        except Exception:  # noqa: BLE001
+            br = pw.chromium.launch(executable_path='/opt/pw-browsers/chromium')
+
+        def pagina(larg, tema='light', corpo=None, estado=200, ctx=None):
+            ctx = ctx or br.new_context(viewport={'width': larg, 'height': 844}, color_scheme=tema, locale='pt-PT', timezone_id='Europe/Lisbon')
+            pg = ctx.new_page()
+            pg.on('pageerror', lambda e: ok(False, f'JS {larg}: {e}'))
+            pg.route('**/fonts.g*/**', lambda r: r.abort())
+            pg.route('**/raw.githubusercontent.com/**', lambda r: r.fulfill(status=estado, body=corpo or '', headers={'access-control-allow-origin': '*'}))
+            pg.goto(url)
+            return pg, ctx
+
+        def largura(pg, m):
+            ok(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'passa da largura: {m}')
+            mau = pg.evaluate("[...document.querySelectorAll('main *')].filter(e => !e.closest('svg') && e.children.length === 0 && e.offsetParent && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.className + ':' + e.textContent.slice(0, 30))")
+            ok(not mau, f'texto cortado ({m}): {mau[:3]}')
+
+        # sem dados → exemplo
+        for larg in (390, 1280):
+            for tema in ('light', 'dark'):
+                pg, ctx = pagina(larg, tema, estado=404)
+                pg.get_by_text('Ainda não chegaram dados').wait_for()
+                pg.screenshot(path=FOTOS / f'relogio-vazio-{larg}-{tema}.png')
+                pg.click('[data-demo]')
+                ok('inventados' in pg.inner_text('.faixa'), 'exemplo sem aviso')
+                ok(pg.locator('.ind details').count() == 4, 'faltam os 4 números')
+                largura(pg, f'Hoje {larg}')
+                pg.screenshot(path=FOTOS / f'relogio-hoje-{larg}-{tema}.png', full_page=True)
+                for s in pg.locator('main details > summary').all():
+                    s.click()
+                largura(pg, f'Hoje aberto {larg}')
+                pg.locator('.graf[data-g=bb]').hover()
+                ok('·' in pg.inner_text('.graf[data-g=bb] .dica'), 'dica do gráfico')
+                if larg == 390:
+                    pg.screenshot(path=FOTOS / f'relogio-hoje-aberto-{larg}-{tema}.png', full_page=True)
+                pg.click('[data-sep=corridas]')
+                ok(pg.locator('.cor').count() == 14, 'corridas do exemplo')
+                largura(pg, f'Corridas {larg}')
+                pg.locator('.cor > summary').first.click()
+                largura(pg, f'Corrida aberta {larg}')
+                pg.screenshot(path=FOTOS / f'relogio-corridas-{larg}-{tema}.png', full_page=True)
+                ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.body.innerText + document.querySelector('main').innerHTML)"), 'NaN/undefined no ecrã')
+                pg.click('[data-voltar]')
+                pg.get_by_text('Ainda não chegaram dados').wait_for()
+                ctx.close()
+
+        # dados cifrados a sério
+        corpo = ficheiro.read_text()
+        pg, ctx = pagina(390, corpo=corpo)
+        pg.fill('#fp', 'errada errada errada')
+        pg.click('#abre')
+        pg.get_by_text('Não abriu').wait_for()
+        ok(pg.locator('.resp').count() == 0, 'abriu com a frase errada')
+        pg.screenshot(path=FOTOS / 'relogio-frase-390.png')
+        pg.fill('#fp', ' ' + FRASE + ' ')
+        pg.click('#abre')
+        pg.locator('.resp').wait_for()
+        t = pg.inner_text('main')
+        ok('Hoje podes puxar' in t and '84' in t and 'Noite 6 de cerca de 21' in t, 'resposta com dados a sério')
+        ok('das 23:40 às 07:25' in t and '7\u00a0654' in t, 'sono/passos')
+        pg.screenshot(path=FOTOS / 'relogio-real-390.png', full_page=True)
+        pg.click('[data-sep=corridas]')
+        pg.locator('.cor > summary').first.click()
+        t = pg.inner_text('main')
+        ok('5,30 km' in t and '5:00' in t and '88' in t, 'corrida')
+        ok('1 atividade de outro desporto' in t, 'outras atividades')
+        pg.screenshot(path=FOTOS / 'relogio-real-corrida-390.png', full_page=True)
+        pg.close()
+        pg, _ = pagina(390, corpo=corpo, ctx=ctx)       # volta a abrir sozinha
+        pg.locator('.resp').wait_for()
+        ok(pg.evaluate("indexedDB.databases().then(async () => { const k = await cofre('get'); return k.extractable === false && !JSON.stringify(localStorage).includes('barco'); })"), 'chave copiável ou frase guardada')
+        pg.close()
+        pg, _ = pagina(390, estado=500, ctx=ctx)        # sem rede: a última cópia cifrada
+        pg.locator('.resp').wait_for()
+        pg.click('#sair')
+        pg.get_by_text('Abre com a tua frase-passe').wait_for()
+        ok(pg.evaluate("cofre('get').then(k => k === undefined && !localStorage.length)"), 'bloquear não apagou')
+        br.close()
+    srv.shutdown()
+
+
+if __name__ == '__main__':
+    app(recolha())
+    print('ERRORS', len(ERR))
+    sys.exit(bool(ERR))

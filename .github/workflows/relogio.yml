@@ -1,0 +1,55 @@
+# App «Relógio» (pasta relogio/): vai buscar os dados do Garmin e guarda-os cifrados
+# no ramo relogio-dados, sempre com uma só versão (sem histórico).
+name: Relógio (dados do Garmin)
+
+on:
+  schedule:
+    - cron: '23 5-23 * * *'   # de hora a hora, das 5h às 23h UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/relogio.py', '.github/workflows/relogio.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: relogio
+  cancel-in-progress: false
+
+jobs:
+  dados:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet garmin-connect-personal-api-python==1.1.0 garmin-fit-sdk==21.223.0 cryptography==51.0.1
+      - name: Ir buscar o ficheiro anterior
+        run: |
+          mkdir -p "$RUNNER_TEMP/rel"
+          existe=0; git ls-remote --exit-code origin refs/heads/relogio-dados > /dev/null || existe=$?
+          if [ "$existe" = 0 ]; then
+            git fetch --quiet --depth 1 origin relogio-dados
+            git show FETCH_HEAD:dados.json > "$RUNNER_TEMP/rel/dados.json"
+          elif [ "$existe" != 2 ]; then
+            exit 1   # falha de rede: não recomeçar do zero por engano
+          fi
+      - name: Dados do Garmin
+        env:
+          GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
+          RELOGIO_FRASE: ${{ secrets.RELOGIO_FRASE }}
+        run: python scripts/relogio.py "$RUNNER_TEMP/rel/dados.json"
+      - name: Guardar cifrado
+        run: |
+          f="$RUNNER_TEMP/rel/dados.json"
+          [ -f "$f" ] || { echo "Nada para guardar."; exit 0; }
+          git config user.name "relogio-bot"
+          git config user.email "relogio-bot@users.noreply.github.com"
+          blob=$(git hash-object -w "$f")
+          tree=$(printf '100644 blob %s\tdados.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Relógio (cifrado)")
+          git push --quiet --force origin "$commit:refs/heads/relogio-dados"

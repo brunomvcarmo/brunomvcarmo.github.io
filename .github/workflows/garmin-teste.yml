@@ -1,0 +1,26 @@
+# Teste da ligação à Garmin. Só mostra nomes de campos, nunca valores
+# (os registos deste repositório são públicos). Não grava nada.
+name: Garmin (teste da ligação)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet garmin-connect-personal-api-python==1.1.0
+      - name: Testar
+        env:
+          GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
+        run: python scripts/garmin_teste.py
