@@ -522,7 +522,7 @@ function umDia(pas) {
   $('#titulo').textContent = pas ? DESC(SEM[dh.getDay()]) : hr >= 5 && hr < 12 ? 'Bom dia' : hr >= 12 && hr < 20 && fase(agora())[0] !== 'noite' ? 'Boa tarde' : 'Boa noite';
   $('#sub').textContent = pas ? curta(dh) : `${SEM[dh.getDay()]}, ${curta(dh)}`;
   if (pas) out.push(`<div class="faixa"><span>Estás a ver ${SEM[dh.getDay()]}, ${curta(dh)}.</span><button class="link" data-dia="">Voltar a hoje</button></div>`);
-  if (velho) out.push(`<div class="faixa alerta"><span>Estes dados são de ${SEM[dh.getDay()]}, ${curta(dh)}. Abre o Garmin Connect para o relógio sincronizar; aqui atualiza de hora a hora.</span></div>`);
+  if (velho) out.push(`<div class="faixa alerta"><span>Estes dados são de ${SEM[dh.getDay()]}, ${curta(dh)}. Abre o Garmin Connect para o relógio sincronizar; aqui os dados chegam algumas vezes por dia.</span></div>`);
   else if (!pas && !S && agora().getHours() >= 6) out.push('<div class="faixa"><span>A noite de hoje ainda não chegou. Abre o Garmin Connect para o relógio sincronizar.</span></div>');
   const ub = c.length ? c[c.length - 1][1] : null, ac = (I.find(i => i.k === 'bb') || {}).v, en = ub ?? ac;
   out.push(`<section class="resp ${r.c}" id="resp"><h2>${pas ? r.tp || r.t : r.t}</h2><p>${pas ? r.pp : r.p}</p>${en == null ? '' : volta(en, ub == null ? 'energia ao acordar' : velho ? 'última energia' : 'energia agora', ub != null && ac != null ? `Acordaste com ${ac}` : '') + '<p class="nota">A Body Battery: uma volta completa é a bateria cheia.</p>'}${I.length ? `<div class="ind">${I.map(i => `<details data-ab="i-${i.k}"><summary>${tl(i.k)}<span class="nm">${i.nm}<small>${i.sub}</small></span>
@@ -630,7 +630,7 @@ function vCorridas() {
   $('#titulo').textContent = 'Corridas';
   const C = D.corridas;
   $('#sub').textContent = C.length ? `${C.length} ${C.length === 1 ? 'corrida' : 'corridas'}, ${n1(C.reduce((a, r) => a + (r.dist || 0), 0) / 1000)} km no total` : 'Cada corrida explicada em palavras simples';
-  if (!C.length) return `<section class="card"><h2>A primeira corrida aparece aqui sozinha</h2><p style="margin-top:8px">No relógio, carrega no botão de cima à direita, escolhe Corrida, espera que o GPS fique pronto e começa. No fim, guarda. Quando o Garmin Connect sincronizar, ela chega aqui em cerca de uma hora.</p>
+  if (!C.length) return `<section class="card"><h2>A primeira corrida aparece aqui sozinha</h2><p style="margin-top:8px">No relógio, carrega no botão de cima à direita, escolhe Corrida, espera que o GPS fique pronto e começa. No fim, guarda. Quando o Garmin Connect sincronizar, ela aparece aqui na atualização seguinte, que pode demorar algumas horas.</p>
     <p style="margin-top:8px">Para já não precisas de correr depressa: um ritmo em que consigas conversar chega.</p>${DEMO ? '' : '<div class="botoes" style="margin-top:14px"><button class="bt" data-demo>Ver com um exemplo</button></div>'}</section>` + (temPlano() ? `<section class="card" id="cresumo"><h2>O que aí vem</h2>${calendario()}</section>` : '');
   return semanas() + cartaoRecordes() + '<section class="card lista">' + C.slice(0, 60).map(r => { const d = dia(r.ini), tp = tipo(r), c = comparar(r), m = c && Math.round(Math.abs(c.dr));
     return `<details class="cor" data-ab="r-${esc(r.id)}"${tp ? ` style="--serie:var(${tp[1]})"` : ''}><summary><span class="qd"><b>${DESC(SEM[d.getDay()].slice(0, 3))}</b>${curta(d)}</span>
@@ -1265,7 +1265,7 @@ function porta(tipo, erro) {
   $('#v').innerHTML = tipo === 'frase' ? `<section class="card"><h2>Abre com a tua frase-passe</h2><p class="nota">Só é preciso uma vez em cada aparelho.</p>
       <form class="entrada" id="f"><label for="fp">Frase-passe</label><div class="campo"><input id="fp" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="ferro"><button type="button" id="olho" aria-pressed="false">Ver</button></div>
       <p class="erro" id="ferro" role="alert">${erro || ''}</p><div class="botoes"><button class="bt cheio" id="abre">Abrir</button>${ex}</div></form></section>`
-    : tipo === 'vazio' ? `<section class="card"><h2>Ainda não chegaram dados</h2><p style="margin:8px 0 14px">Falta guardar a frase-passe no GitHub ou esperar pela primeira recolha, que é de hora a hora. Entretanto podes ver como a app vai ficar.</p><div class="botoes"><button class="bt cheio" data-demo>Ver com um exemplo</button><button class="bt" data-tentar>Tentar de novo</button></div></section>`
+    : tipo === 'vazio' ? `<section class="card"><h2>Ainda não chegaram dados</h2><p style="margin:8px 0 14px">Falta guardar a frase-passe no GitHub ou esperar pela primeira recolha, que pode demorar algumas horas. Entretanto podes ver como a app vai ficar.</p><div class="botoes"><button class="bt cheio" data-demo>Ver com um exemplo</button><button class="bt" data-tentar>Tentar de novo</button></div></section>`
     : `<section class="card"><h2>Não consegui ir buscar os dados</h2><p style="margin:8px 0 14px">Vê se tens internet e tenta outra vez.</p><div class="botoes"><button class="bt cheio" data-tentar>Tentar de novo</button>${ex}</div></section>`;
 }
 async function carrega() {
