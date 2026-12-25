@@ -186,6 +186,23 @@ def contas(pg):
              'igual': 'Está tudo no teu normal', 'pior': 'Uma semana mais pesada', 'boa': 'Uma boa semana'}, f'contas: {t}')
 
 
+def contas_prova(pg):
+    """Contas da Prova contra a tabela publicada de Daniels (nível 50) e os veredictos."""
+    t = pg.evaluate('''() => {
+      const guarda = D, o = {}; o.n = [nivelDe(5000, 1197), nivelDe(10000, 2481)]; o.t = [21097.5, 42195].map(m => tempoDe(50, m));
+      const v = (seg, dias, x) => { const q = {dist: 21097.5, obj: 5400, data: iso(dn(nd('2026-12-25') + dias)), ref: seg && {dist: 10000, tempo: seg, data: '2026-12-01'}};
+        D = {hoje: '2026-12-25', dias: [], corridas: [], vo2: [], cargas: [], falhas: [], ...x}; return veredicto(q, nivel(q), dias)[0]; };
+      o.v = [v(2400, 66), v(2520, 66), v(2640, 66), v(3000, 66), v(0, 66), v(0, 66, {vo2: [['2026-12-20', 53]]}), v(0, 66, {vo2: [['2026-08-01', 53]]}),
+        v(0, 66, {corridas: [{ini: '2026-12-20T10:00', dist: 8000, tempo: 2800}]}), v(2520, 5)];
+      o.troco = melhorTroco({dist: 6000, tempo: 2040, kms: [[1000, 400, 1], [1000, 300, 1], [1000, 290, 1], [1000, 290, 1], [1000, 380, 1], [1000, 380, 1]]}).slice(1);
+      D = guarda; return o; }''')
+    ok(all(abs(x - 50) < .15 for x in t['n']), f"nível {t['n']}")
+    ok(abs(t['t'][0] - 5495) < 15 and abs(t['t'][1] - 11449) < 30, f"tempos {t['t']}")
+    ok(t['v'] == ['Estás no caminho certo', 'Está ao teu alcance', 'É difícil, mas não impossível', 'É cedo para esse tempo', 'Falta saber o teu nível', 'Estás no caminho certo',
+                  'Falta saber o teu nível', 'Falta saber o teu nível', 'É cedo para esse tempo'], f"veredictos {t['v']}")
+    ok(t['troco'] == [3000, 880], f"troço {t['troco']}")
+
+
 def app(ficheiro):
     from playwright.sync_api import sync_playwright
     FOTOS.mkdir(exist_ok=True)
@@ -240,7 +257,7 @@ def app(ficheiro):
                 pg.locator('.cor > summary').first.click()
                 largura(pg, f'Corrida aberta {larg}')
                 pg.screenshot(path=FOTOS / f'relogio-corridas-{larg}-{tema}.png', full_page=True)
-                for sep, cartoes in (('forma', 4), ('saude', 6)):
+                for sep, cartoes in (('forma', 4), ('prova', 3), ('saude', 6)):
                     pg.click(f'[data-sep={sep}]')
                     ok(pg.locator('main .card').count() == cartoes, f'{sep}: cartões')
                     largura(pg, f'{sep} {larg}')
@@ -256,6 +273,7 @@ def app(ficheiro):
                 ok(pg.locator('#m-rep .dias tr').count() == 91, '3 meses')
                 largura(pg, f'Saúde 3 meses {larg}')
                 contas(pg)
+                contas_prova(pg)
                 pg.click('[data-sep=corridas]')
                 ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.body.innerText + document.querySelector('main').innerHTML)"), 'NaN/undefined no ecrã')
                 pg.click('[data-voltar]')
@@ -290,6 +308,35 @@ def app(ficheiro):
         t = pg.inner_text('main')
         ok('aprender o teu normal' in t and 'Já tenho 6 dias' in t and 'média de 6 dias' in t, 'Saúde com poucos dados')
         pg.screenshot(path=FOTOS / 'relogio-real-saude-390.png', full_page=True)
+        # prova: escrever o objetivo, com erros pelo meio
+        pg.click('[data-sep=prova]')
+        largura(pg, 'formulário da prova')
+        pg.screenshot(path=FOTOS / 'relogio-prova-form-390.png', full_page=True)
+        pg.click('#fpr .cheio')
+        ok('Escolhe um dia' in pg.inner_text('#perro'), 'aceitou sem data')
+        pg.fill('#p-data', str(HOJE + timedelta(days=66)))
+        pg.fill('#p-o1', '30')
+        pg.click('#fpr .cheio')
+        ok('não bate certo' in pg.inner_text('#perro'), 'aceitou meia maratona em 30 min')
+        pg.fill('#p-o0', '1')
+        pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        ok(pg.input_value('#p-o0') == '1', 'perdeu o que se estava a escrever')
+        pg.click('#fpr .cheio')
+        t = pg.inner_text('main')
+        ok('4:15' in t and '1:30:00' in t and '21:19' in t, 'ritmo da prova')
+        ok('Faltam 9 semanas e 3 dias' in pg.inner_text('#sub'), 'contagem: ' + pg.inner_text('#sub'))
+        ok('46,3' in t and 'O teu melhor treino' in t, 'de onde vem')
+        largura(pg, 'prova real')
+        pg.screenshot(path=FOTOS / 'relogio-prova-real-390.png', full_page=True)
+        pg.click('[data-pedita]')
+        ok(pg.input_value('#p-o1') == '30', 'formulário sem o objetivo')
+        pg.select_option('#p-rd', '10000')
+        pg.fill('#p-r1', '42')
+        pg.fill('#p-rq', str(HOJE - timedelta(days=200)))
+        pg.click('#fpr .cheio')
+        t = pg.inner_text('main')
+        ok('Está ao teu alcance' in t and 'já tem 7 meses' in t, 'com um tempo antigo')
+        ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.querySelector('main').innerHTML)"), 'NaN na prova')
         pg.close()
         pg, _ = pagina(390, corpo=corpo, ctx=ctx)       # volta a abrir sozinha
         pg.locator('.resp').wait_for()
@@ -299,7 +346,7 @@ def app(ficheiro):
         pg.locator('.resp').wait_for()
         pg.click('#sair')
         pg.get_by_text('Abre com a tua frase-passe').wait_for()
-        ok(pg.evaluate("cofre('get').then(k => k === undefined && !localStorage.length)"), 'bloquear não apagou')
+        ok(pg.evaluate("cofre('get').then(k => k === undefined && !localStorage.getItem('relogio-cifrado'))"), 'bloquear não apagou')
         br.close()
     srv.shutdown()
 

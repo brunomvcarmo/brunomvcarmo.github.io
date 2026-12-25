@@ -153,8 +153,8 @@ details[open]>summary .seta{transform:rotate(180deg)}
 .mapa svg{width:100%;height:100%}
 
 nav{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5;pointer-events:none}
-nav div{pointer-events:auto;display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;box-shadow:0 6px 20px rgba(10,20,40,.14)}
-nav button{border:0;background:none;border-radius:11px;flex:1 1 0;width:84px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+nav div{max-width:calc(100vw - 20px);pointer-events:auto;display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;box-shadow:0 6px 20px rgba(10,20,40,.14)}
+nav button{border:0;background:none;border-radius:11px;flex:1 1 0;width:84px;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
 nav button[aria-current]{background:var(--accent-weak);color:var(--accent)}
 .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .cab .est{white-space:nowrap;margin-top:5px}
@@ -167,6 +167,16 @@ nav button[aria-current]{background:var(--accent-weak);color:var(--accent)}
 .dois .mais{margin:0}.dois .mais[open]{flex-basis:100%}
 .dd{max-height:300px;overflow:auto}
 .kms.dias td:last-child{font-weight:600}
+.form{display:grid;gap:18px;margin-top:16px}
+.form label,.form legend{font-weight:600;padding:0}
+.form fieldset{border:0;margin:0;padding:0;min-width:0}
+.form .q{display:grid;gap:6px}
+.form input,.form select{width:100%;min-width:0;min-height:48px;border:1px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink);padding:10px 12px;font-size:16px;font-family:inherit;-webkit-appearance:none;appearance:none}
+.form select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%);background-size:7px 7px;background-position:calc(100% - 21px) 50%,calc(100% - 15px) 50%;background-repeat:no-repeat;padding-right:36px}
+.hms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.hms label{font-weight:400;font-size:13px;color:var(--muted);display:grid;gap:4px}
+.form h3{margin:8px 0 0}
+.rit{margin-top:10px}.rit td{padding:9px 0;vertical-align:top}.rit td:last-child{font-weight:600;white-space:nowrap;padding-left:12px}.rit small{display:block;color:var(--muted);font-size:13px}
 .esq{height:120px;border-radius:14px;background:var(--mid-weak);animation:p 1.2s ease-in-out infinite alternate}
 @keyframes p{to{opacity:.5}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -217,6 +227,7 @@ const ICS = {
   onda: '<path d="M3 12h3.500l2-6 4 12 2.500-8 1.500 2H21"/>',
   saude: '<path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.400 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/><path d="M8 12h2l1.500-2.500 1.500 4 1-1.500h2"/>',
   forma: '<path d="M4 19h16M5 15l4.500-4.500 3.500 3L19 7M14.500 7H19v4.500"/>',
+  prova: '<path d="M6 21V4M6 5c4-2.500 7 2 12 0v9c-5 2-8-2.500-12 0"/>',
   seta: '<path d="M6 9.500l6 6 6-6"/>',
   cadeado: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
 };
@@ -577,6 +588,114 @@ function vForma() {
   return o.join('');
 }
 
+// ======================= Prova: objetivo (só neste aparelho), quanto farias hoje e o que falta
+const DISTS = [[5000, '5 km', 8], [10000, '10 km', 12], [15000, '15 km', 15], [21097.5, 'Meia maratona', 18], [42195, 'Maratona', 30]];   // metros, nome, corrida longa (km) a que convém chegar
+const PV = 'relogio-prova';
+let EDITA = false;
+function prova() { if (DEMO) return D.prova; try { return JSON.parse(localStorage.getItem(PV)); } catch (e) { return null; } }
+// Fórmulas de Daniels e Gilbert: ligam um tempo numa distância ao nível (VO2) e o nível ao tempo noutra distância
+const custo = v => -4.6 + .182258 * v + .000104 * v * v, fracao = t => .8 + .1894393 * Math.exp(-.012778 * t) + .2989558 * Math.exp(-.1932605 * t);
+const nivelDe = (m, s) => custo(m / (s / 60)) / fracao(s / 60);
+function tempoDe(vd, m) { let a = m / 10, b = m; for (let i = 0; i < 50; i++) { const t = (a + b) / 2; nivelDe(m, t) > vd ? a = t : b = t; } return a; }
+const ritmoDe = vd => 6e4 / ((-.182258 + Math.sqrt(.182258 ** 2 + 4 * .000104 * (vd + 4.6))) / (2 * .000104));   // s por km
+/** O melhor troço seguido de 3 km ou mais de uma corrida: [nível, metros, segundos]. */
+function melhorTroco(x) {
+  let m = x.dist >= 3000 && x.tempo ? [nivelDe(x.dist, x.tempo), x.dist, x.tempo] : null;
+  const k = x.kms || [];
+  for (let i = 0; i < k.length; i++) for (let j = i, d = 0, t = 0; j < k.length; j++) { d += k[j][0]; t += k[j][1]; if (d >= 3000 && t) { const n = nivelDe(d, t); if (!m || n > m[0]) m = [n, d, t]; } }
+  return m;
+}
+function nivel(P) {
+  const h = nd(D.hoje), o = {tempo: null, treino: null, vo2: null};
+  if (P.ref) o.tempo = {n: nivelDe(P.ref.dist, P.ref.tempo), dias: h - nd(P.ref.data)};
+  D.corridas.filter(x => nd(x.ini) > h - 42).forEach(x => { const m = melhorTroco(x); if (m && (!o.treino || m[0] > o.treino.n)) o.treino = {n: m[0], dist: m[1], tempo: m[2], ini: x.ini}; });
+  const V = (D.vo2 || []).concat(D.corridas.filter(x => x.vo2).map(x => [x.ini.slice(0, 10), x.vo2])).filter(x => nd(x[0]) > h - 60).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  if (V.length) o.vo2 = {n: V[V.length - 1][1]};
+  const tr = o.treino ? o.treino.n : 0;
+  o.base = o.tempo ? Math.max(o.tempo.n, tr) : o.vo2 ? Math.max(o.vo2.n, tr) : null;       // o que conta para o veredicto
+  o.topo = Math.max(o.base || 0, tr, o.vo2 ? o.vo2.n : 0) || null;
+  return o;
+}
+const tE = (s, m) => m <= 10000 ? mmss(Math.round(s / 10) * 10) : hm(s);
+const nomeD = m => (DISTS.find(x => x[0] === m) || [0, n1(m / 1000) + ' km'])[1];
+const falta = n => n < 14 ? `${n} ${n === 1 ? 'dia' : 'dias'}` : `${Math.floor(n / 7)} semanas${n % 7 ? ` e ${n % 7} ${n % 7 === 1 ? 'dia' : 'dias'}` : ''}`;
+function veredicto(P, N, dias) {
+  const hoje = N.base && tempoDe(N.base, P.dist), topo = N.topo && tempoDe(N.topo, P.dist), x = tE(P.obj, P.dist), mg = Math.min(.05, dias / 7 * .005);
+  if (!hoje) {
+    if (topo && topo <= P.obj) return ['Já mostraste que consegues', `Nas tuas corridas já tens ritmo para acabar em ${x}. Agora é chegar bem ao dia.`, ''];
+    return ['Falta saber o teu nível', `${N.treino ? 'As corridas de treino são mais lentas do que uma prova, por isso ainda não chegam para dizer.' : 'O relógio ainda não tem corridas para eu fazer contas.'} Escreve um tempo recente teu, ou espera pelo VO2 máx. do relógio.`, 'normal'];
+  }
+  const g = hoje / P.obj - 1, d = P.dist > 10000 ? hm(Math.max(60, hoje - P.obj)) : mmss(Math.max(1, hoje - P.obj)) + ' min';
+  if (g <= 0) return ['Estás no caminho certo', `Pelas contas, hoje já farias cerca de ${tE(hoje, P.dist)}. Falta manter o treino e chegar sem lesões.`, ''];
+  if (g <= mg || topo <= P.obj && dias >= 28) return ['Está ao teu alcance', `Hoje farias cerca de ${tE(hoje, P.dist)}. Falta tirar ${d}${dias < 14 ? ', o que num dia bom é possível.' : `: em ${falta(dias)} de treino certo é possível.`}`, 'normal'];
+  if (g <= mg * 2) return ['É difícil, mas não impossível', `Hoje farias cerca de ${tE(hoje, P.dist)}. Tirar ${d} em ${falta(dias)} é muito: só se tudo correr bem. Não aceleres o treino para compensar.`, 'normal'];
+  return ['É cedo para esse tempo', `Hoje farias cerca de ${tE(hoje, P.dist)}. Tirar ${d} em ${falta(dias)} não é realista. Para esta prova, ${tE(hoje * (1 - mg), P.dist)} já seria um bom objetivo.`, 'calma'];
+}
+function hms(id, s, rot) {
+  const v = s ? [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60] : ['', '', ''];
+  return `<fieldset><legend>${rot}</legend><div class="hms">${['Horas', 'Minutos', 'Segundos'].map((n, i) => `<label>${n}<input id="${id}${i}" type="number" inputmode="numeric" min="0" max="${i ? 59 : 9}" step="1" value="${v[i]}" placeholder="0"></label>`).join('')}</div></fieldset>`;
+}
+function formProva(P) {
+  const q = P || {}, f = q.ref || {}, sel = (id, v, z) => `<select id="${id}">${z ? `<option value="">${z}</option>` : ''}${DISTS.map(x => `<option value="${x[0]}"${x[0] === v ? ' selected' : ''}>${x[1]}</option>`).join('')}</select>`;
+  return `<section class="card"><h2>${P ? 'Mudar o objetivo' : 'Qual é a prova?'}</h2><p class="nota">Fica guardado só neste aparelho.</p>
+    <form class="form" id="fpr" novalidate><div class="q"><label for="p-dist">Distância</label>${sel('p-dist', q.dist || 21097.5)}</div>
+    <div class="q"><label for="p-data">Dia da prova</label><input id="p-data" type="date" min="${D.hoje}" value="${q.data || ''}"><p class="nota">Se ainda não está marcada, põe um dia aproximado.</p></div>
+    ${hms('p-o', q.obj, 'Tempo que queres fazer')}
+    <h3>Um tempo teu, dos últimos meses</h3><p class="nota" style="margin-top:-12px">De uma prova ou de um treino a sério. É por aqui que a app sabe o teu nível. Se não tens, deixa em branco.</p>
+    <div class="q"><label for="p-rd">Distância desse tempo</label>${sel('p-rd', f.dist, 'Não tenho')}</div>
+    ${hms('p-r', f.tempo, 'Tempo que fizeste')}
+    <div class="q"><label for="p-rq">Quando foi, mais ou menos</label><input id="p-rq" type="date" max="${D.hoje}" value="${f.data || ''}"></div>
+    <p class="erro" id="perro" role="alert"></p>
+    <div class="botoes"><button class="bt cheio">Guardar</button>${P ? '<button class="bt" type="button" data-pcancela>Cancelar</button>' : ''}</div></form></section>`;
+}
+function guardaProva() {
+  const v = i => $('#' + i).value, seg = i => (+v(i + 0) || 0) * 3600 + (+v(i + 1) || 0) * 60 + (+v(i + 2) || 0), mau = (m, i) => { $('#perro').textContent = m; $('#' + i).focus(); }, serve = (m, t) => { const x = t / (m / 1000); return x >= 140 && x <= 900; };
+  const P = {dist: +v('p-dist'), data: v('p-data'), obj: seg('p-o'), ref: null}, rd = +v('p-rd'), rt = seg('p-r');
+  if (!P.data || P.data < D.hoje) return mau('Escolhe um dia de hoje em diante.', 'p-data');
+  if (!serve(P.dist, P.obj)) return mau(P.obj ? 'Confirma o tempo que queres fazer: não bate certo com a distância.' : 'Escreve o tempo que queres fazer.', 'p-o0');
+  if (rd || rt) {
+    if (!rd) return mau('Escolhe a distância desse tempo.', 'p-rd');
+    if (!serve(rd, rt)) return mau(rt ? 'Confirma o tempo que fizeste: não bate certo com a distância.' : 'Escreve o tempo que fizeste.', 'p-r0');
+    if (!v('p-rq') || v('p-rq') > D.hoje) return mau('Diz quando fizeste esse tempo.', 'p-rq');
+    P.ref = {dist: rd, tempo: rt, data: v('p-rq')};
+  }
+  if (DEMO) D.prova = P; else try { localStorage.setItem(PV, JSON.stringify(P)); } catch (e) { return mau('O iPhone não deixou guardar. Abre a app pelo ícone e tenta outra vez.', 'p-dist'); }
+  EDITA = false; mostra(); scrollTo(0, 0);
+}
+function vProva() {
+  const P = prova(), h = nd(D.hoje); $('#titulo').textContent = 'Prova';
+  if (!P || EDITA) { EDITA = true; $('#sub').textContent = P ? 'O teu objetivo' : 'Diz o objetivo e a app faz as contas'; return formProva(P); }
+  const dias = nd(P.data) - h, nome = nomeD(P.dist), mudar = '<div class="botoes"><button class="bt" data-pedita>Mudar objetivo ou tempo</button></div>';
+  $('#sub').textContent = `${nome}, ${curta(dia(P.data))}${dias > 0 ? `. ${dias === 1 ? 'Falta' : 'Faltam'} ${falta(dias)}` : ''}`;
+  if (dias < 0) return `<section class="resp normal"><h2>A prova já passou</h2><p>Quando tiveres outra em vista, muda o objetivo. Põe lá também o tempo que fizeste, que é a melhor medida do teu nível.</p></section>${mudar}`;
+  const N = nivel(P), [t, p, k] = dias === 0 ? ['É hoje', 'Começa mais devagar do que te apetece e deixa a força para o fim. Boa prova!', ''] : veredicto(P, N, dias), km = P.dist / 1000, rp = Math.floor(P.obj / km), o = [];
+  o.push(`<section class="resp ${k}" id="presp"><h2>${t}</h2><p>${p}</p></section>`);
+  // quanto farias hoje
+  const L = [];
+  if (N.tempo) L.push([`O tempo que escreveste: ${mmss(P.ref.tempo)}`, `${nomeD(P.ref.dist)}, ${curta(dia(P.ref.data))}`, N.tempo.n]);
+  if (N.vo2) L.push(['VO2 máx. do relógio', `${n1(N.vo2.n)}. Costuma ser otimista em distâncias longas`, N.vo2.n]);
+  if (N.treino) L.push(['O teu melhor treino', `${n1(N.treino.dist / 1000)} km seguidos em ${mmss(N.treino.tempo)}, ${curta(dia(N.treino.ini))}`, N.treino.n]);
+  if (L.length) o.push(`<section class="card" id="phoje"><h2>Quanto farias hoje</h2>${N.base ? `<p class="gd">${tE(tempoDe(N.base, P.dist), P.dist)} <small>o teu objetivo é ${tE(P.obj, P.dist)}</small></p>` : ''}
+    <table class="kms rit"><tbody>${L.map(x => `<tr><td>${x[0]}<small>${x[1]}</small></td><td>${tE(tempoDe(x[2], P.dist), P.dist)}</td></tr>`).join('')}</tbody></table>
+    ${N.tempo && N.tempo.dias > 120 ? `<p style="margin-top:10px">O tempo que escreveste já tem ${Math.round(N.tempo.dias / 30.4)} meses. Se entretanto paraste ou treinaste muito, já não diz o que vales hoje.</p>` : ''}
+    <details class="mais" data-ab="q-phoje"><summary>De onde vem</summary><p class="nota">É uma conta desta app, não da Garmin: pega num tempo e calcula quanto valeria noutra distância, com uma fórmula usada por muitos treinadores. Conta com um percurso plano, tempo fresco e treino para a distância. Os treinos só servem de mínimo, porque quase nunca se corre a fundo.</p></details></section>`);
+  // ritmo da prova
+  const pas = []; for (let x = 5; x < km - .5; x += 5) pas.push([x + ' km', x]); pas.push(['Meta', km]);
+  o.push(`<section class="card" id="pritmo"><h2>O ritmo da prova</h2><p class="gd">${mmss(rp)} <small>por km, no máximo</small></p><p class="nota">Aponta para uns ${mmss(rp - 3)} no relógio: o GPS costuma medir um pouco mais do que a distância oficial.</p>
+    <table class="kms rit"><tbody>${pas.map(x => `<tr><td>${x[0]}</td><td>${mmss(Math.floor(P.obj * x[1] / km))}</td></tr>`).join('')}</tbody></table><p class="nota" style="margin-top:6px">Os tempos de passagem, sempre ao mesmo ritmo.</p></section>`);
+  // o treino
+  const R4 = D.corridas.filter(x => nd(x.ini) > h - 28), mx = Math.max(0, ...R4.map(x => x.dist || 0)) / 1000, sem = R4.reduce((a, x) => a + (x.dist || 0), 0) / 4000, alvo = DISTS.find(x => x[0] === P.dist)[2], c = cargas();
+  const fase = dias <= 7 ? 'É a semana da prova: corre pouco e devagar, com uns minutos ao ritmo da prova para soltar. Dorme bem.' : dias <= 14 ? 'Já não se ganha forma, só cansaço. Corre cerca de metade do costume e guarda energia.'
+    : c.ra > 1.3 ? 'Esta semana já subiste bastante. Mantém ou baixa, e só depois volta a aumentar.' : !R4.length ? 'Ainda não há corridas no relógio. Assim que houver, digo-te aqui quanto deve ter a próxima corrida longa.'
+    : mx >= alvo ? `A corrida mais longa que convém fazer é de ${alvo} km e já lá chegaste. Repete-a uma ou duas vezes, sem aumentar.` : `Pelas corridas que o relógio viu, a próxima corrida longa pode ter cerca de ${Math.min(alvo, Math.round(mx + 2))} km, devagar. Aumenta até ${alvo} km e para duas a três semanas antes da prova.`;
+  const rt = f => mmss(ritmoDe(f * N.base)), tb = N.base ? [['Leve', 'A maior parte dos quilómetros e a corrida longa', `${rt(.72)} a ${rt(.62)}`], ['Ritmo da prova', 'Blocos de 2 a 5 km, para o corpo o conhecer', mmss(rp)], ['Forte', '20 a 30 minutos no total, em blocos. Só dizes frases curtas', rt(.88)], ['Rápido', 'Repetições de 3 a 4 minutos, com descanso igual', rt(.975)]] : [['Leve', 'A maior parte dos quilómetros e a corrida longa', 'a conversar'], ['Ritmo da prova', 'Blocos curtos, para o corpo o conhecer', mmss(rp)]];
+  if (dias > 0) o.push(`<section class="card" id="ptreino"><h2>O treino até lá</h2><p style="margin-top:8px">${fase}</p>
+    ${R4.length ? `<dl class="par"><div><dt>Corrida mais longa</dt><dd>${n1(mx)} <small>km, em 4 semanas</small></dd></div><div><dt>Por semana</dt><dd>${n1(sem)} <small>km, em média</small></dd></div></dl>` : ''}
+    <h3>A que ritmo correr</h3><table class="kms rit" style="margin-top:0"><tbody>${tb.map(x => `<tr><td>${x[0]}<small>${x[1]}</small></td><td>${x[2]}</td></tr>`).join('')}</tbody></table>
+    <p class="nota" style="margin-top:10px">Minutos por km. Numa semana normal chega uma corrida longa e uma mais rápida, e o resto leve. São orientações gerais: com dores que não passam, para e fala com um médico ou fisioterapeuta.</p></section>`);
+  return o.join('') + mudar;
+}
+
 // ======================= Exemplo (dados inventados)
 function exemplo() {
   let s = 7; const al = () => (s = (s * 16807) % 2147483647) / 2147483647, h = agora(), dias = [], bb = [];
@@ -595,7 +714,7 @@ function exemplo() {
     corridas.push({id: 'ex' + j, ini: iso(soma(h, -i)) + 'T18:3' + j % 10, dist, tempo: t, fc, fcmax: fc + 17, cad: v(166, 3), pot: v(270, 15), sobe: v(42, 25), kcal: Math.round(km * 68), ea: duro ? 3.8 : 2.7, ean: duro ? 1.9 : .3, carga: Math.round(km * (duro ? 26 : 15)), kms, serie, mapa,
       zonas: (duro ? [.06, .14, .34, .36, .1] : [.16, .6, .2, .04, 0]).map(x => Math.round(x * t))}); });
   const cg = corridas.map(r => [r.ini.slice(0, 10), r.carga, Math.round(r.tempo / 60)]).concat([4, 11, 18, 25, 32, 39].map(i => [iso(soma(h, -i)), 45, 50]));
-  return {vo2: [45, 37, 27, 16, 10, 6, 1].map((i, j) => [iso(soma(h, -i)), 44.2 + j * .45]), idade: {fisica: 31, real: 34, pode: 28, vig: 2, vigmeta: 3}, cargas: cg,
+  return {prova: {dist: 21097.5, data: iso(soma(h, 65)), obj: 6300, ref: {dist: 10000, tempo: 2925, data: iso(soma(h, -40))}}, vo2: [45, 37, 27, 16, 10, 6, 1].map((i, j) => [iso(soma(h, -i)), 44.2 + j * .45]), idade: {fisica: 31, real: 34, pode: 28, vig: 2, vigmeta: 3}, cargas: cg,
     v: 1, gerado: h.toISOString(), hoje: iso(h), dias, curva: {d: iso(h), bb}, corridas, outras: 0, falhas: []};
 }
 
@@ -610,7 +729,7 @@ function mostra() {
     if (f <= 21) av.push(`<div class="faixa alerta"><span>${f > 0 ? `A chave da Garmin acaba daqui a ${f} ${f === 1 ? 'dia' : 'dias'}.` : 'A chave da Garmin já acabou, por isso os dados deixaram de chegar.'} Cria outra no Garmin Connect e guarda-a no GitHub.</span></div>`);
     if (D.falhas && D.falhas.length) av.push(`<div class="faixa"><span>Da última vez a Garmin não respondeu a tudo (${esc(D.falhas.join(', '))}). O resto está atualizado.</span></div>`);
   }
-  $('#v').innerHTML = av.join('') + {hoje: vHoje, corridas: vCorridas, forma: vForma, saude: vSaude}[SEP]();
+  $('#v').innerHTML = av.join('') + {hoje: vHoje, corridas: vCorridas, forma: vForma, saude: vSaude, prova: vProva}[SEP]();
   $('#v').querySelectorAll('details[data-ab]').forEach(d => { d.open = ABERTOS.has(d.dataset.ab); });
   document.querySelectorAll('#nav button').forEach(b => b.dataset.sep === SEP ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   quando();
@@ -644,6 +763,7 @@ async function carrega() {
   try { D = await decifrar(env, k); mostra(); } catch (e) { porta('frase', 'A frase-passe mudou. Escreve a nova.'); }
 }
 document.addEventListener('submit', async e => {
+  if (e.target.id === 'fpr') { e.preventDefault(); guardaProva(); return; }
   if (e.target.id !== 'f') return;
   e.preventDefault();
   const b = $('#abre'), er = $('#ferro'); b.disabled = true; b.textContent = 'A abrir…'; er.textContent = '';
@@ -653,19 +773,20 @@ document.addEventListener('submit', async e => {
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'olho') { const i = $('#fp'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Esconder' : 'Ver'; b.setAttribute('aria-pressed', v); }
-  else if (b.dataset.sep) { SEP = b.dataset.sep; mostra(); scrollTo(0, 0); }
+  else if (b.dataset.sep) { SEP = b.dataset.sep; EDITA = false; mostra(); scrollTo(0, 0); }
   else if (b.dataset.per) { PER = +b.dataset.per; mostra(); $(`[data-per="${PER}"]`).focus(); }
-  else if ('demo' in b.dataset) { DEMO = true; D = exemplo(); mostra(); scrollTo(0, 0); }
-  else if ('voltar' in b.dataset) { DEMO = false; D = null; ABERTOS.clear(); SEP = 'hoje'; carrega(); }
+  else if ('pedita' in b.dataset || 'pcancela' in b.dataset) { EDITA = 'pedita' in b.dataset; mostra(); scrollTo(0, 0); }
+  else if ('demo' in b.dataset) { DEMO = true; EDITA = false; D = exemplo(); mostra(); scrollTo(0, 0); }
+  else if ('voltar' in b.dataset) { DEMO = false; EDITA = false; D = null; ABERTOS.clear(); SEP = 'hoje'; carrega(); }
   else if ('tentar' in b.dataset) { b.disabled = true; carrega(); }
   else if (b.id === 'sair') { await cofre('delete').catch(() => 0); try { localStorage.removeItem('relogio-cifrado'); } catch (x) { /* nada */ } ABERTOS.clear(); porta('frase'); }
 });
 document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.ab; if (k) ABERTOS[e.target.open ? 'add' : 'delete'](k); }, true);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !DEMO && D && Date.now() - LIDO > 3e5) carrega(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !DEMO && D && !EDITA && Date.now() - LIDO > 3e5) carrega(); });
 setInterval(quando, 6e4);
-let LG = larg(); addEventListener('resize', () => { if (D && larg() !== LG) { LG = larg(); mostra(); } });
+let LG = larg(); addEventListener('resize', () => { if (D && !EDITA && larg() !== LG) { LG = larg(); mostra(); } });
 $('#logo').innerHTML = ic('relogio'); $('#sair').innerHTML = ic('cadeado');
-$('#nav div').innerHTML = [['hoje', 'Hoje', 'hoje'], ['corridas', 'Corridas', 'corrida'], ['forma', 'Forma', 'forma'], ['saude', 'Saúde', 'saude']].map(([k, n, i]) => `<button data-sep="${k}">${ic(i)}${n}</button>`).join('');
+$('#nav div').innerHTML = [['hoje', 'Hoje', 'hoje'], ['corridas', 'Corridas', 'corrida'], ['forma', 'Forma', 'forma'], ['saude', 'Saúde', 'saude'], ['prova', 'Prova', 'prova']].map(([k, n, i]) => `<button data-sep="${k}">${ic(i)}${n}</button>`).join('');
 carrega();
 </script>
 </body>
