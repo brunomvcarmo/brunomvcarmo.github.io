@@ -203,6 +203,37 @@ def contas_prova(pg):
     ok(t['troco'] == [3000, 880], f"troço {t['troco']}")
 
 
+
+def contas_plano(pg):
+    """O plano de treino com datas inventadas: semanas, progressão, corridas que se marcam sozinhas e avisos."""
+    t = pg.evaluate('''() => {
+      const guarda = D, o = {}, N = {base: 40}, demo = DEMO; DEMO = true;
+      const faz = (dist, data, base, dias, ini = '2027-06-07') => semPlano({dist, data, obj: dist * .3}, {ini, base, dias: dias || [1, 3, 6], feitos: {}}, N);
+      const txt = W => W.map(w => w.ts.map(s => s.k[0] + s.km + (s.b ? ':' + s.b.join('x') : '')).join(' '));
+      o.meia = txt(faz(21097.5, '2027-08-15', 6));
+      o.maus = [];
+      for (const dist of [5000, 10000, 15000, 21097.5, 42195]) for (const base of [2, 6, 12, 40]) for (const dias of PDIAS) for (let q = 1; q < 150; q += 3) {
+        const data = iso(dn(nd('2027-06-07') + q)), W = faz(dist, data, base, dias), T = W.flatMap(w => w.ts), alvo = DISTS.find(x => x[0] === dist)[2], L = T.filter(s => s.k === 'longa').map(s => s.km);
+        if (T.some(s => !(s.km > 0) || !Number.isFinite(s.n)) || T.filter(s => s.k === 'meta').length !== 1 || T.some(s => s.k !== 'meta' && nd(data) - s.n < 2)
+          || Math.max(0, ...L) > alvo || L.some((x, i) => x - Math.max(Math.min(base, alvo), ...L.slice(0, i)) > 4) || T.some((s, i) => i && s.n <= T[i - 1].n)) o.maus.push([dist, base, String(dias), q]);
+      }
+      const c = (d, km) => ({id: d + km, ini: d + 'T08:00', dist: km * 1000, tempo: km * 360, kms: [], zonas: null}), P = {dist: 21097.5, data: '2027-08-15', obj: 6300, ref: null}, pl = {ini: '2027-06-07', base: 6, dias: [1, 3, 6], feitos: {'2027-06-10': true}};
+      D = {hoje: '2027-06-14', dias: [], vo2: [], cargas: [], falhas: [], corridas: [c('2027-06-08', 4), c('2027-06-08', 1.2), c('2027-06-12', 7.4), c('2027-06-15', 1)]};
+      const W = cumpre(semPlano(P, pl, N), pl); o.feito = W[0].ts.map(s => s.mao ? 'mão' : s.feito ? +s.feito.km.toFixed(1) : 0).concat(W[1].ts.map(s => s.ok));
+      const av = (corridas, cg, w) => { D = {...D, corridas, cargas: cg}; return avisoPlano(cumpre(semPlano(P, {...pl, feitos: {}}, N), {...pl, feitos: {}}), cumpre(semPlano(P, {...pl, feitos: {}}, N), {...pl, feitos: {}})[w], nd('2027-06-07') + w * 7).slice(0, 26); };
+      o.av = [av([], [], 0), av([], [], 1), av([c('2027-07-02', 5), c('2027-07-04', 6), c('2027-07-05', 6), c('2027-07-08', 6), c('2027-07-11', 7)], [], 5), av(W[0].ts.map(s => c(iso(dn(s.n)), s.km)), [], 1), av([], [], 9)];
+      // seguir o plano à letra desde o primeiro treino não pode dar aviso de carga
+      const cg = semPlano(P, pl, N).flatMap(w => w.ts.filter(s => s.k !== 'meta').map(s => [iso(dn(s.n)), s.km * 10, s.km * 6]));
+      o.ra = Math.max(...Array.from({length: 48}, (_, i) => { D = {...D, hoje: iso(dn(nd('2027-06-08') + 21 + i))}; D.cargas = cg.filter(x => x[0] <= D.hoje); return cargas().ra; }));
+      D = guarda; DEMO = demo; return o; }''')
+    ok(t['meia'] == ['l5 l5 l7', 'l5 l6 l9', 'f6:3x5 l6 l11', 'l5 l5 l8', 'f7:3x8 l6 l13', 'f7:2x12 l7 l16', 'l6 l6 t12', 'p8:3x2 l7 l18', 'p6:2x2 l5 l10', 'p5:2x1 l3 m21.0975'], f"plano da meia {t['meia']}")
+    ok(not t['maus'], f"planos impossíveis: {len(t['maus'])} {t['maus'][:4]}")
+    ok(t['feito'] == [5.2, 'mão', 7.4, False, False, False], f"treinos feitos {t['feito']}")
+    ok([a[:14] for a in t['av']] == ['', 'A semana passa', 'A corrida long', '', ''], f"avisos {t['av']}")
+    ok(t['ra'] <= 1.5, f"seguir o plano dá aviso de carga: {t['ra']}")
+    print('  carga máxima a seguir o plano:', round(t['ra'], 2))
+
+
 def app(ficheiro):
     from playwright.sync_api import sync_playwright
     FOTOS.mkdir(exist_ok=True)
@@ -257,7 +288,7 @@ def app(ficheiro):
                 pg.locator('.cor > summary').first.click()
                 largura(pg, f'Corrida aberta {larg}')
                 pg.screenshot(path=FOTOS / f'relogio-corridas-{larg}-{tema}.png', full_page=True)
-                for sep, cartoes in (('forma', 4), ('prova', 3), ('saude', 6)):
+                for sep, cartoes in (('forma', 4), ('prova', 5), ('saude', 6)):
                     pg.click(f'[data-sep={sep}]')
                     ok(pg.locator('main .card').count() == cartoes, f'{sep}: cartões')
                     largura(pg, f'{sep} {larg}')
@@ -280,6 +311,7 @@ def app(ficheiro):
                 ok(q[0] == q[4] and q[0][1] == 182 and q[2][1] == 30 and q[1][0] > 163 > q[3][0], f'pista {q}')
                 contas(pg)
                 contas_prova(pg)
+                contas_plano(pg)
                 pg.click('[data-sep=corridas]')
                 ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.body.innerText + document.querySelector('main').innerHTML)"), 'NaN/undefined no ecrã')
                 pg.click('[data-voltar]')
@@ -335,6 +367,35 @@ def app(ficheiro):
         ok('46,3' in t and 'O teu melhor treino' in t, 'de onde vem')
         largura(pg, 'prova real')
         pg.screenshot(path=FOTOS / 'relogio-prova-real-390.png', full_page=True)
+        # o plano: começo guardado, acertar os dias, marcar à mão e no separador Hoje
+        guardado = 'JSON.parse(localStorage.getItem("relogio-plano"))'
+        ini = pg.evaluate(guardado)['ini']
+        ok(date.fromisoformat(ini).weekday() == 0 and abs((date.fromisoformat(ini) - HOJE).days) < 7, f'começo do plano {ini}')
+        ok('Supus que corres' in t and pg.locator('#pplano .treinos li').count() == 3, 'primeiro plano')
+        pg.click('[data-ab=q-acerta] > summary')
+        pg.fill('#pl-base', '99')
+        pg.click('#fpl .cheio')
+        ok('de 2 a 40' in pg.inner_text('#plerro'), 'aceitou 99 km')
+        pg.fill('#pl-base', '9')
+        pg.select_option('#pl-dias', '1')
+        pg.click('#fpl .cheio')
+        t = pg.inner_text('#pplano')
+        ok('10 km, devagar' in t and 'sáb' in t and 'Supus' not in t, 'plano acertado')
+        largura(pg, 'plano')
+        pg.evaluate(f'(x => {{ x.ini = iso(soma(segunda(agora()), -14)); localStorage.setItem("relogio-plano", JSON.stringify(x)); mostra(); }})({guardado})')
+        ok('Semana 3 de' in pg.inner_text('#pplano'), 'semana do plano')
+        k = pg.evaluate("(() => { const P = prova(), a = plano(P), s = semPlano(P, a, nivel(P))[2].ts[0]; a.ini = iso(dn(nd(a.ini) - 7)); gravaPlano(a); mostra(); return s.n; })()")
+        ok(k and pg.evaluate("plano(prova()).ini") < ini, 'começo mudado')
+        pg.evaluate("(() => { const a = plano(prova()); a.dias = [0, 2, 5]; D.corridas = []; gravaPlano(a); mostra(); })()")   # sem corridas, a segunda já passou ou é hoje
+        b = pg.locator('[data-feito]').first
+        b.click()
+        ok(pg.locator('[data-feito]').first.get_attribute('aria-pressed') == 'true' and len(pg.evaluate(guardado)['feitos']) == 1, 'marcar à mão')
+        pg.locator('[data-feito]').first.click()
+        ok(pg.locator('[data-feito]').first.get_attribute('aria-pressed') == 'false', 'desmarcar')
+        pg.click('[data-sep=hoje]')
+        ok(pg.locator('#ptreinoh').count() == 1, 'treino no Hoje')
+        largura(pg, 'treino no Hoje')
+        pg.click('#ptreinoh [data-sep=prova]')
         pg.click('[data-pedita]')
         ok(pg.input_value('#p-o1') == '30', 'formulário sem o objetivo')
         pg.select_option('#p-rd', '10000')
