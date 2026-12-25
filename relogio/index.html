@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Relógio</title>
-<meta name="theme-color" content="#F1F4F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7FAFE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121B2B" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
@@ -23,6 +23,9 @@
   --accent:#1D4FA8; --forte:#1D4FA8; --accent-weak:#E3ECFA; --on-accent:#FFFFFF;
   --good:#0A7050; --good-weak:#E0F3EB; --mid:#566172; --mid-weak:#EAEEF4; --bad:#A8431A; --bad-weak:#FBE9E0;
   --s-prof:#1D4FA8; --s-leve:#7AA7E6; --s-rem:#6A4CE2; --s-acord:#E2872B;
+  --topo:linear-gradient(115deg,#FFFFFF 20%,#CFE0FA); --r-bom:linear-gradient(165deg,#FFFFFF 45%,#D8F0E6); --r-normal:linear-gradient(165deg,#FFFFFF 45%,#DCE8FB); --r-calma:linear-gradient(165deg,#FFFFFF 45%,#FADFD2);
+  --pista:#C4502B; --pista-t:#A8401D; --risca:rgba(255,255,255,.55); --relva:#23804F; --relva2:#1F7547; --parque:#DCEBDF; --caixa:#FFFFFF;
+  --m-sono:#5B4BC4; --m-rep:#C2314F; --m-vfc:#0B7A8C; --m-bb:#3E7D2A; --m-stress:#B4560F; --m-passos:#1D4FA8; --mod:#855900; --amb:#E0A021; --correr:#C4502B; --serie:#1D4FA8;
   --z1:#86B0EC; --z2:#5F93E2; --z3:#3A75D0; --z4:#2057AE; --z5:#123A7D;
 }
 @media (prefers-color-scheme: dark){:root{
@@ -31,6 +34,9 @@
   --accent:#8DB4F5; --forte:#234F96; --accent-weak:#1C2C47; --on-accent:#0E1218;
   --good:#5CCBA2; --good-weak:#17332A; --mid:#A3AFC0; --mid-weak:#242D3A; --bad:#F2A17C; --bad-weak:#3B251B;
   --s-prof:#3568C4; --s-leve:#6C9FE4; --s-rem:#A85CDC; --s-acord:#D98032;
+  --topo:linear-gradient(115deg,#121B2B 20%,#1D3157); --r-bom:linear-gradient(165deg,#171D26 35%,#163A30); --r-normal:linear-gradient(165deg,#171D26 35%,#1D3157); --r-calma:linear-gradient(165deg,#171D26 35%,#47291C);
+  --pista:#A9441F; --pista-t:#F39A78; --risca:rgba(255,255,255,.4); --relva:#17553A; --relva2:#144C33; --parque:#1A2B22; --caixa:#0E1218;
+  --m-sono:#A99DF5; --m-rep:#F58CA2; --m-vfc:#5CC6D8; --m-bb:#8CCB74; --m-stress:#F2A562; --m-passos:#8DB4F5; --mod:#E9BE6B; --amb:#D9A441; --correr:#E88560; --serie:#8DB4F5;
   --z1:#2F5CA8; --z2:#4678CB; --z3:#6796E6; --z4:#91B6F3; --z5:#C3D8FB;
 }}
 *{box-sizing:border-box}
@@ -47,15 +53,17 @@ svg{display:block}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-header{padding-top:calc(12px + env(safe-area-inset-top))}
-.lin{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--muted);font-size:13px}
-.logo{width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
-.logo .ic{width:18px;height:18px}
-.lin .bt-ic{margin-left:auto}
+header{background:var(--topo);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 12px}
+.lin{display:flex;align-items:center;gap:12px;min-height:48px}
+.lin>div{flex:1;min-width:0}
+#quando{display:block;color:var(--muted);font-size:12px}#quando:empty{display:none}
+.logo{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
+.logo .ic{width:25px;height:25px}
+.lin .bt-ic{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink);border-radius:50%}
 .bt-ic{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:10px;color:var(--muted);cursor:pointer}
 .bt-ic:hover{background:var(--mid-weak)}
-h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin-top:8px}
-.sub{color:var(--muted);margin-top:4px}
+h1{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;line-height:1.4}
 main{display:grid;gap:16px;padding-top:20px!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
 .card h2{font-size:18px;line-height:1.3}
@@ -83,18 +91,38 @@ main{display:grid;gap:16px;padding-top:20px!important}
 .botoes{display:flex;flex-wrap:wrap;gap:10px}
 
 /* a resposta do dia */
-.resp{background:var(--forte);color:#FFFFFF;border-radius:14px;padding:22px 18px}
-.resp.calma{background:var(--bad-weak);color:var(--ink);border:1px solid var(--line)}
-.resp.normal{background:var(--accent-weak);color:var(--ink);border:1px solid var(--line)}
+.resp{background:var(--r-bom);border:1px solid var(--line);border-radius:14px;padding:20px 16px 16px;box-shadow:0 2px 10px rgba(20,40,80,.06)}
+.resp.calma{background:var(--r-calma)}
+.resp.normal{background:var(--r-normal)}
 .resp h2{font-size:26px;line-height:1.15;letter-spacing:-.02em}
 .resp p{margin-top:8px;max-width:58ch}
 
 /* os 4 números: uma linha cada, que abre com a explicação */
-.ind{padding:4px 16px}
+.ind{margin-top:8px}
+.tl{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;color:var(--serie);background:var(--mid-weak);background:color-mix(in srgb,var(--serie) 15%,var(--card))}
+.pista{margin-top:16px;border-radius:12px;overflow:hidden}
+.pista svg{width:100%;height:auto}
+.pista text{fill:#FFFFFF;text-anchor:middle;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.pista .n{font:600 44px Sora,Inter,sans-serif;letter-spacing:-.03em}.pista .l{font-size:14px;font-weight:600}.pista .m{font-size:13px}
+.quem{color:#A8401D}
+.meds{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:16px}
+.meds button{border:0;background:none;padding:4px 0;min-height:44px;display:grid;justify-items:center;gap:5px;font-size:12px;font-weight:500;cursor:pointer;min-width:0;border-radius:10px;position:relative}
+.meds .tl{width:44px;height:44px}@media (max-width:379px){.meds button{font-size:11px}}
+.meds em{position:absolute;top:0;left:calc(50% + 10px);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--muted);box-shadow:0 1px 3px rgba(10,20,40,.25)}
+.meds em svg{width:12px;height:12px;stroke-width:3}.meds .melhor{color:var(--good)}.meds .pior{color:var(--bad)}
+.dose{margin-top:18px}
+.dose div{display:grid;grid-template-columns:2fr 3fr 1.7fr 1.7fr;gap:3px}
+.dose i{height:16px;border-radius:4px;background:var(--c);opacity:.38}.dose i.on{opacity:1}
+.dose .r{margin-top:6px;font-size:12px;color:var(--muted);text-align:center}.dose .r b{color:var(--ink);font-weight:600}
+.dose .p{display:block;position:relative;height:18px}.dose .p svg{position:absolute;bottom:0;width:18px;height:18px;transform:translateX(-50%);fill:var(--ink)}
+.placar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:18px}
+.placar div:last-child{text-align:right}.placar span{display:block;font-size:13px;color:var(--muted)}
+.placar b{font:600 30px/1.15 Sora,Inter,sans-serif;letter-spacing:-.02em}
+.placar .eu{color:var(--pista-t)}
+.placar+.pista{margin-top:10px}
 .ind details+details{border-top:1px solid var(--line)}
-.ind summary{display:grid;grid-template-columns:22px 1fr auto 18px;gap:12px;align-items:center;padding:14px 0;min-height:64px;cursor:pointer;list-style:none}
+.ind summary{display:grid;grid-template-columns:38px 1fr auto 18px;gap:12px;align-items:center;padding:14px 0;min-height:64px;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-.ind summary>.ic:first-child{color:var(--accent)}
 .ind .nm{font-weight:600;line-height:1.3}
 .ind .nm small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
 .ind .val{text-align:right;font-size:20px;font-weight:600;line-height:1.2}
@@ -104,7 +132,7 @@ summary::-webkit-details-marker{display:none}
 .est.fraco,.est.pior{background:var(--bad-weak);color:var(--bad)}
 .seta{width:18px;height:18px;color:var(--muted);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 details[open]>summary .seta{transform:rotate(180deg)}
-.exp{padding:0 0 18px 34px;display:grid;gap:8px;font-size:14px;max-width:60ch}
+.exp{padding:0 0 18px 50px;display:grid;gap:8px;font-size:14px;max-width:60ch}
 .exp b{font-weight:600}
 .mais>summary{color:var(--accent);font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none;margin-top:6px}
 .mais ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
@@ -132,13 +160,19 @@ details[open]>summary .seta{transform:rotate(180deg)}
 .dica{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;font-weight:600;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translateX(-50%)}
 
 /* corridas */
-.cor{padding:0}
-.cor>summary{list-style:none;cursor:pointer;padding:16px;display:grid;grid-template-columns:1fr 18px;gap:4px 12px;align-items:start}
-.cor .qd{font-size:13px;color:var(--muted)}
-.cor .nums{display:flex;flex-wrap:wrap;gap:2px 16px;font-weight:600;font-size:18px;grid-column:1/-1}
-.cor .nums small{font-size:13px;font-weight:400;color:var(--muted)}
-.cor .fr{grid-column:1/-1}
-.cor .dentro{padding:0 16px 18px;border-top:1px solid var(--line)}
+.lista{padding:4px 16px}
+.cor+.cor{border-top:1px solid var(--line)}
+.cor>summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:44px 1fr 52px 16px;gap:12px;align-items:center}
+.cor .qd{font-size:13px;color:var(--muted);line-height:1.35}.cor .qd b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.cor .km{font:600 18px/1.25 Sora,Inter,sans-serif}.cor .km small{font:400 13px Inter,sans-serif;color:var(--muted)}
+.cor .tp{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;margin-top:5px;font-size:13px;color:var(--muted)}
+.cor .rt{font-size:14px;font-variant-numeric:tabular-nums}
+.tipo{font-size:12px;font-weight:600;line-height:1;padding:4px 7px;border-radius:6px;color:var(--serie);background:var(--mid-weak);background:color-mix(in srgb,var(--serie) 13%,var(--card))}
+.perc{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:var(--serie);background:var(--mid-weak);background:color-mix(in srgb,var(--serie) 13%,var(--card))}
+.perc>svg:not(.ic){width:38px;height:38px}
+.cor .seta{width:16px;height:16px}
+.cor .dentro{padding:0 0 18px}
+.cor .fr{margin-top:6px}
 .kms{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .kms th{font-weight:400;color:var(--muted);font-size:13px;text-align:right;padding:4px 0}
 .kms td{text-align:right;padding:5px 0;border-top:1px solid var(--line)}
@@ -149,15 +183,15 @@ details[open]>summary .seta{transform:rotate(180deg)}
 .dv i{position:absolute;top:0;height:10px;background:var(--accent)}
 .dv i.r{right:50%;border-radius:4px 0 0 4px}
 .dv i.l{left:50%;border-radius:0 4px 4px 0;background:var(--s-acord)}
-.mapa{height:200px;background:var(--soft);border-radius:10px;padding:14px}
-.mapa svg{width:100%;height:100%}
+.mapa{height:220px;background:var(--parque);border-radius:12px;padding:18px}
+.mapa svg{width:100%;height:100%;overflow:visible}
 
 nav{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5;pointer-events:none}
 nav div{max-width:calc(100vw - 20px);pointer-events:auto;display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;box-shadow:0 6px 20px rgba(10,20,40,.14)}
 nav button{border:0;background:none;border-radius:11px;flex:1 1 0;width:84px;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
 nav button[aria-current]{background:var(--accent-weak);color:var(--accent)}
-.cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.cab .est{white-space:nowrap;margin-top:5px}
+.cab{display:flex;align-items:center;gap:12px}.cab h2{flex:1}
+.cab .est{white-space:nowrap;margin:0;font-size:13px}
 .gd{font-size:28px;font-weight:600;line-height:1.2;margin-top:8px}
 .gd small{font-size:14px;font-weight:400;color:var(--muted)}
 .seletor{display:flex;gap:4px;background:var(--mid-weak);border-radius:10px;padding:4px}
@@ -180,15 +214,14 @@ nav button[aria-current]{background:var(--accent-weak);color:var(--accent)}
 .esq{height:120px;border-radius:14px;background:var(--mid-weak);animation:p 1.2s ease-in-out infinite alternate}
 @keyframes p{to{opacity:.5}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (min-width:720px){h1{font-size:32px}.card{padding:22px 22px}.ind{padding:6px 22px}.cor{padding:0}.cor>summary{padding:18px 22px}.cor .dentro{padding:0 22px 22px}.resp{padding:28px 26px}.par{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:720px){h1{font-size:28px}.sub{font-size:14px}header{padding:18px 0}.card{padding:22px 22px}.lista{padding:6px 22px}.resp{padding:26px 22px 20px}.par{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <div class="lin"><span class="logo" id="logo"></span><span id="quando" aria-live="polite"></span>
+<header>
+  <div class="lin wrap"><span class="logo" id="logo"></span>
+    <div><h1 id="titulo">Relógio</h1><p class="sub" id="sub"></p><span id="quando" aria-live="polite"></span></div>
     <button class="bt-ic" id="sair" hidden aria-label="Bloquear neste aparelho" title="Bloquear neste aparelho"></button></div>
-  <h1 id="titulo">Relógio</h1>
-  <p class="sub" id="sub"></p>
 </header>
 <main class="wrap" id="v"><div class="esq"></div><div class="esq"></div></main>
 <nav aria-label="Separadores" id="nav" hidden><div></div></nav>
@@ -228,9 +261,14 @@ const ICS = {
   saude: '<path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.400 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/><path d="M8 12h2l1.500-2.500 1.500 4 1-1.500h2"/>',
   forma: '<path d="M4 19h16M5 15l4.500-4.500 3.500 3L19 7M14.500 7H19v4.500"/>',
   prova: '<path d="M6 21V4M6 5c4-2.500 7 2 12 0v9c-5 2-8-2.500-12 0"/>',
+  passos: '<path d="M3.500 17V8.500c1.500 1.200 3.500 1.200 4.500-1l4.500 4.500 5.500 1.700c1.700.5 2.500 1.600 2.500 3.300zM3.500 17h17M11.500 11l-1.500 1.500M14 12.500L12.800 14"/>',
+  stress: '<path d="M13 3L5.500 13.500H11L10 21l8-11h-5.500z"/>',
+  certo: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', cima: '<path d="M12 19V5M6 11l6-6 6 6"/>', baixo: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   seta: '<path d="M6 9.500l6 6 6-6"/>',
   cadeado: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
 };
+const COR = {sono: '--m-sono', bb: '--m-bb', rep: '--m-rep', vfc: '--m-vfc', stress: '--m-stress', passos: '--m-passos'}, ICM = {sono: 'sono', bb: 'bateria', rep: 'coracao', vfc: 'onda', stress: 'stress', passos: 'passos'};
+const tl = k => `<span class="tl" style="--serie:var(${COR[k]})">${ic(ICM[k])}</span>`;
 const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICS[n]}</svg>`;
 
 // ======================= Cofre: a chave fica neste aparelho e não se consegue copiar para fora
@@ -318,10 +356,10 @@ function linha(id, pts, o) {
     ${o.ys.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 7}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
     ${o.xs.map(([v, t, a]) => `<text x="${X(v)}" y="${H - 4}" text-anchor="${a || 'middle'}">${t}</text>`).join('')}
     ${o.banda && o.banda.length > 1 ? `<path d="${o.banda.map((b, i) => (i ? 'L' : 'M') + X(b[0]) + ' ' + Y(b[2])).join('')}${o.banda.slice().reverse().map(b => 'L' + X(b[0]) + ' ' + Y(b[1])).join('')}Z" fill="var(--good)" opacity=".16"/>` : ''}
-    ${o.banda || o.salto ? '' : `<path d="${d}L${X(f[0])} ${Y(o.y0)}L${X(pts[0][0])} ${Y(o.y0)}Z" fill="var(--accent)" opacity=".1"/>`}
-    <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    ${o.fim ? `<circle cx="${X(f[0])}" cy="${Y(f[1])}" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2.500"/>` : ''}
-    <circle class="pt" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2.500" visibility="hidden"/></svg><span class="dica" hidden></span></div>`;
+    ${o.banda || o.salto ? '' : `<path d="${d}L${X(f[0])} ${Y(o.y0)}L${X(pts[0][0])} ${Y(o.y0)}Z" fill="var(--serie)" opacity=".1"/>`}
+    <path d="${d}" fill="none" stroke="var(--serie)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${o.fim ? `<circle cx="${X(f[0])}" cy="${Y(f[1])}" r="6" fill="var(--serie)" stroke="var(--card)" stroke-width="2.500"/>` : ''}
+    <circle class="pt" r="6" fill="var(--serie)" stroke="var(--card)" stroke-width="2.500" visibility="hidden"/></svg><span class="dica" hidden></span></div>`;
 }
 document.addEventListener('pointermove', dica); document.addEventListener('pointerdown', dica);
 function dica(e) {
@@ -343,9 +381,45 @@ function colunas(id, vals, o) {
   return `<div class="graf" data-g="${id}" role="img" aria-label="${esc(o.alt)}"><svg viewBox="0 0 ${W} ${H}">
     ${o.ys.map(([v, t]) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 7}" y="${Y(v) + 4}" text-anchor="end">${t}</text>`).join('')}
     ${o.xs.map(([v, t, a]) => `<text x="${a === 'end' ? W - R : a === 'start' ? L : X(v)}" y="${H - 4}" text-anchor="${a || 'middle'}">${t}</text>`).join('')}
-    ${vals.map(p => { const h = H - B - Y(p[1]), k = Math.min(q, h), x = X(p[0]) - l / 2; return h > 0 ? `<path d="M${x} ${H - B}V${H - B - h + k}q0 ${-k} ${k} ${-k}h${l - 2 * k}q${k} 0 ${k} ${k}V${H - B}Z" fill="var(--accent)" opacity="${p[0] > o.x1 - 7 ? 1 : .45}"/>` : ''; }).join('')}
+    ${vals.map(p => { const h = H - B - Y(p[1]), k = Math.min(q, h), x = X(p[0]) - l / 2; return h > 0 ? `<path d="M${x} ${H - B}V${H - B - h + k}q0 ${-k} ${k} ${-k}h${l - 2 * k}q${k} 0 ${k} ${k}V${H - B}Z" fill="var(--serie)" opacity="${p[0] > o.x1 - 7 ? 1 : .45}"/>` : ''; }).join('')}
     ${o.ref ? `<line x1="${L}" x2="${W - R}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--muted)" stroke-width="1.500" stroke-dasharray="6 4"/>` : ''}
     <circle class="pt" r="0" visibility="hidden"/></svg><span class="dica" hidden></span></div>`;
+}
+/** Volta à pista: v de 0 a 100, a correr ao contrário dos ponteiros a partir da meta (como numa pista a sério). */
+let CORREU = false;
+function naPista(W, H, t) {
+  const m = 30, R = H / 2 - m, L = W - 2 * m - 2 * R, C = Math.PI * R, P = 2 * L + 2 * C, xd = m + R + L, xe = m + R; let d = t * P;
+  if (d <= C) { const a = d / R; return [xd + R * Math.sin(a), H / 2 + R * Math.cos(a)]; } d -= C;
+  if (d <= L) return [xd - d, m]; d -= L;
+  if (d <= C) { const a = d / R; return [xe - R * Math.sin(a), H / 2 - R * Math.cos(a)]; } d -= C;
+  return [xe + d, H - m];
+}
+const relva = (W, H) => Array.from({length: 8}, (_, i) => `<rect x="${i * W / 8}" width="${W / 8 + 1}" height="${H}" fill="var(--relva${i % 2 ? 2 : ''})"/>`).join('');
+const boneco = '<circle r="15" fill="#FFFFFF"/><g class="quem" transform="translate(-10 -10) scale(.83)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICS.corrida + '</g>';
+function volta(v, t1, t2) {
+  const W = larg(), H = W > 500 ? 240 : 212, m = 30, R = H / 2 - m, xe = m + R, xd = W - m - R, est = k => `M${xd} ${H - m + k}A${R + k} ${R + k} 0 0 0 ${xd} ${m - k}H${xe}A${R + k} ${R + k} 0 0 0 ${xe} ${H - m + k}Z`, q = naPista(W, H, v / 100);
+  return `<div class="pista" id="volta" data-v="${v}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${v} de 100, ${t1}. ${t2}`)}">${relva(W, H)}
+    <path d="${est(0)}" fill="none" stroke="var(--pista)" stroke-width="42"/>${[-21, -10.5, 0, 10.5, 21].map(k => `<path d="${est(k)}" fill="none" stroke="var(--risca)" stroke-width="1.200"/>`).join('')}
+    <path d="M${xd} ${H - m - 21}V${H - m + 21}" stroke="#FFFFFF" stroke-width="4"/>
+    <path class="feito" d="${est(0)}" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="${v} 200"/>
+    <g class="corre" transform="translate(${q[0]} ${q[1]})">${boneco}</g>
+    <text class="n" x="${W / 2}" y="${H / 2 + 6}">${v}</text><text class="l" x="${W / 2}" y="${H / 2 + 27}">${t1}</text>${t2 ? `<text class="m" x="${W / 2}" y="${H / 2 + 45}">${t2}</text>` : ''}</svg></div>`;
+}
+/** Na primeira vez que se abre, o corredor vai da meta até ao sítio dele. */
+function corre() {
+  const e = $('#volta'); if (!e || CORREU || matchMedia('(prefers-reduced-motion:reduce)').matches) return; CORREU = true;
+  const v = +e.dataset.v, vb = e.querySelector('svg').viewBox.baseVal, f = e.querySelector('.feito'), g = e.querySelector('.corre'), n = e.querySelector('.n'), t0 = performance.now(), T = 1100;
+  (function passo(t) { const k = Math.min(1, Math.max(0, (t - t0) / T)), x = v * (1 - (1 - k) ** 4), q = naPista(vb.width, vb.height, x / 100);
+    f.setAttribute('stroke-dasharray', `${x} 200`); g.setAttribute('transform', `translate(${q[0]} ${q[1]})`); n.textContent = Math.round(x); if (k < 1 && e.isConnected) requestAnimationFrame(passo); })(t0);
+}
+/** A reta até à prova: as últimas 12 semanas, um traço por semana. */
+function reta(dias) {
+  const W = larg(), H = 74, a = 24, b = W - 26, X = d => b - Math.min(84, d) / 84 * (b - a);
+  return `<div class="pista"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(dias ? `Faltam ${falta(dias)} para a prova` : 'A prova é hoje')}">${relva(W, H)}<rect y="12" width="${W}" height="50" fill="var(--pista)"/>
+    ${[12, 28.7, 45.3, 62].map(y => `<path d="M0 ${y}H${W}" stroke="var(--risca)" stroke-width="1.200"/>`).join('')}
+    ${Array.from({length: 12}, (_, i) => (i + 1) * 7).filter(d => d < dias).map(d => `<path d="M${X(d)} 30V44" stroke="#FFFFFF" stroke-width="2.500" stroke-linecap="round"/>`).join('')}
+    ${[0, 1, 2, 3, 4].map(i => [0, 1].map(j => `<rect x="${b + j * 6}" y="${12 + i * 10}" width="6" height="10" fill="${(i + j) % 2 ? '#121A26' : '#FFFFFF'}"/>`).join('')).join('')}
+    <g transform="translate(${Math.min(X(dias), b - 18)} 37)">${boneco}</g></svg></div>`;
 }
 /** Barra de partes de um todo, com legenda e valores. */
 function partes(ps, rot) {
@@ -361,13 +435,13 @@ function vHoje() {
   const dh = dia(D.hoje); $('#sub').textContent = `${SEM[dh.getDay()]}, ${curta(dh)}`;
   if (velho) out.push(`<div class="faixa alerta"><span>Estes dados são de ${SEM[dh.getDay()]}, ${curta(dh)}. Abre o Garmin Connect para o relógio sincronizar; aqui atualiza de hora a hora.</span></div>`);
   else if (!S && agora().getHours() >= 6) out.push('<div class="faixa"><span>A noite de hoje ainda não chegou. Abre o Garmin Connect para o relógio sincronizar.</span></div>');
-  out.push(`<section class="resp ${r.c}" id="resp"><h2>${r.t}</h2><p>${r.p}</p></section>`);
-  if (I.length) out.push(`<section class="card ind" aria-label="Os números de hoje">${I.map(i => `<details data-ab="i-${i.k}"><summary>${ic(i.ic)}<span class="nm">${i.nm}<small>${i.sub}</small></span>
+  const ub = c.length ? c[c.length - 1][1] : null, ac = (I.find(i => i.k === 'bb') || {}).v, en = ub ?? ac;
+  out.push(`<section class="resp ${r.c}" id="resp"><h2>${r.t}</h2><p>${r.p}</p>${en == null ? '' : volta(en, ub == null ? 'energia ao acordar' : velho ? 'última energia' : 'energia agora', ub != null && ac != null ? `Acordaste com ${ac}` : '') + '<p class="nota">A Body Battery: uma volta completa é a bateria cheia.</p>'}${I.length ? `<div class="ind">${I.map(i => `<details data-ab="i-${i.k}"><summary>${tl(i.k)}<span class="nm">${i.nm}<small>${i.sub}</small></span>
       <span class="val">${i.v}<small>${i.u}</small><br><span class="est ${i.e}">${CLS[i.e]}</span></span>${ic('seta', 'seta')}</summary>
-      <div class="exp"><p><b>O que é.</b> ${i.oque}</p><p><b>O teu.</b> ${i.teu}</p><p><b>O que fazer.</b> ${i.faz}</p></div></details>`).join('')}</section>`);
+      <div class="exp"><p><b>O que é.</b> ${i.oque}</p><p><b>O teu.</b> ${i.teu}</p><p><b>O que fazer.</b> ${i.faz}</p></div></details>`).join('')}</div>` : ''}</section>`);
   if (c.length > 2) {
     const vs = c.map(p => p[1]), hr = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, u = c[c.length - 1];
-    out.push(`<section class="card"><h2>A tua energia ao longo do dia</h2><p class="nota">Body Battery: ${u[1]} às ${hr(u[0])}. Hoje esteve entre ${Math.min(...vs)} e ${Math.max(...vs)}.</p>
+    out.push(`<section class="card" style="--serie:var(--m-bb)"><h2>A tua energia ao longo do dia</h2><p class="nota">Body Battery: ${u[1]} às ${hr(u[0])}. Hoje esteve entre ${Math.min(...vs)} e ${Math.max(...vs)}.</p>
       ${linha('bb', c, {x0: 0, x1: 1440, y0: 0, y1: 100, ys: [0, 50, 100], xs: [[0, '0h', 'start'], [360, '6h'], [720, '12h'], [1080, '18h'], [1440, '24h', 'end']], fim: 1, dica: p => `${hr(p[0])} · ${p[1]}`, alt: `Body Battery de hoje, entre ${Math.min(...vs)} e ${Math.max(...vs)}, agora em ${u[1]}`})}</section>`);
   }
   if (S) {
@@ -397,6 +471,16 @@ function comparar(r) {
   if (!s.length) return null;
   const dr = ritmo(r) - med(s.map(ritmo)), f = s.filter(x => x.fc).map(x => x.fc);
   return {n: s.length, dr, df: r.fc && f.length ? r.fc - med(f) : null};
+}
+function tipo(r) {
+  const z = r.zonas, t = z && z.reduce((a, b) => a + b, 0); if (!t) return null;
+  return (z[0] + z[1]) / t >= .7 ? ['Calma', '--accent'] : (z[3] + z[4]) / t >= .3 ? ['Puxada', '--pista-t'] : ['Moderada', '--mod'];
+}
+const rota = r => r.mapa.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + -p[1]).join('');
+function perc(r) {
+  if (!r.mapa || r.mapa.length < 2) return ic('corrida');
+  const x = r.mapa.map(p => p[0]), y = r.mapa.map(p => -p[1]), a = Math.min(...x), b = Math.min(...y);
+  return `<svg viewBox="${a} ${b} ${Math.max(20, Math.max(...x) - a)} ${Math.max(20, Math.max(...y) - b)}" overflow="visible"><path d="${rota(r)}" fill="none" stroke="currentColor" stroke-width="2.500" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 }
 function frase(r) {
   const z = r.zonas, t = z && z.reduce((a, b) => a + b, 0), a = [];
@@ -439,7 +523,7 @@ function dentro(r) {
   if (s.length > 5) { const v = s.map(p => p[1]), a = Math.floor(Math.min(...v) / 20) * 20, b = Math.ceil(Math.max(...v) / 20) * 20;
     o.push(`<h3>O coração durante a corrida</h3>` + linha('fc' + r.id, s, {x0: 0, x1: r.dist, y0: a, y1: b, ys: [a, (a + b) / 2, b], xs, dica: p => `${n1(p[0] / 1000)} km · ${p[1]} bat./min`, alt: `Batimentos entre ${Math.min(...v)} e ${Math.max(...v)}`})); }
   if (r.mapa) { const xs2 = r.mapa.map(p => p[0]), ys = r.mapa.map(p => -p[1]), x = Math.min(...xs2), y = Math.min(...ys), w = Math.max(20, Math.max(...xs2) - x), h = Math.max(20, Math.max(...ys) - y);
-    o.push(`<h3>O percurso</h3><div class="mapa"><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Desenho do percurso"><path d="${r.mapa.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + -p[1]).join('')}" fill="none" stroke="var(--accent)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div><p class="nota" style="margin-top:6px">Os primeiros e os últimos 300 metros ficam de fora, para não mostrar onde moras.</p>`); }
+    o.push(`<h3>O percurso</h3><div class="mapa"><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Desenho do percurso"><path d="${rota(r)}" fill="none" stroke="var(--caixa)" stroke-width="9" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><path d="${rota(r)}" fill="none" stroke="var(--pista)" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div><p class="nota" style="margin-top:6px">Os primeiros e os últimos 300 metros ficam de fora, para não mostrar onde moras.</p>`); }
   return o.join('');
 }
 function semanas() {
@@ -449,7 +533,7 @@ function semanas() {
   return `<section class="card"><h2>${u.n ? `Esta semana: ${n1(u.km)} km em ${u.n} ${u.n === 1 ? 'corrida' : 'corridas'}` : 'Esta semana ainda não correste'}</h2><p class="nota">Quilómetros por semana, nas últimas 8.</p>
     <div class="graf" role="img" aria-label="${esc(S.map(s => `semana de ${curta(s.a)}: ${n1(s.km)} km`).join('; '))}"><svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>
     ${S.map((s, i) => { const h = s.km / mx * (H - B - T), x = i * sl + sl / 2, y = H - B - h, q = Math.min(4, h);
-      return (h > 0 ? `<path d="M${x - 14} ${H - B}V${y + q}q0 ${-q} ${q} ${-q}h${28 - 2 * q}q${q} 0 ${q} ${q}V${H - B}Z" fill="var(--accent)" opacity="${i === 7 ? 1 : .45}"/><text class="${i === 7 ? 'forte' : ''}" x="${x}" y="${y - 6}" text-anchor="middle">${n1(s.km, s.km < 10 ? 1 : 0)}</text>` : '') + (sl > 56 || i % 2 ? `<text x="${x}" y="${H - 5}" text-anchor="middle">${curta(s.a)}</text>` : ''); }).join('')}</svg></div></section>`;
+      return (h > 0 ? `<path d="M${x - 14} ${H - B}V${y + q}q0 ${-q} ${q} ${-q}h${28 - 2 * q}q${q} 0 ${q} ${q}V${H - B}Z" fill="var(--correr)" opacity="${i === 7 ? 1 : .45}"/><text class="${i === 7 ? 'forte' : ''}" x="${x}" y="${y - 6}" text-anchor="middle">${n1(s.km, s.km < 10 ? 1 : 0)}</text>` : '') + (sl > 56 || i % 2 ? `<text x="${x}" y="${H - 5}" text-anchor="middle">${curta(s.a)}</text>` : ''); }).join('')}</svg></div></section>`;
 }
 function vCorridas() {
   $('#titulo').textContent = 'Corridas';
@@ -457,9 +541,11 @@ function vCorridas() {
   $('#sub').textContent = C.length ? `${C.length} ${C.length === 1 ? 'corrida' : 'corridas'}, ${n1(C.reduce((a, r) => a + (r.dist || 0), 0) / 1000)} km no total` : 'Cada corrida explicada em palavras simples';
   if (!C.length) return `<section class="card"><h2>A primeira corrida aparece aqui sozinha</h2><p style="margin-top:8px">No relógio, carrega no botão de cima à direita, escolhe Corrida, espera que o GPS fique pronto e começa. No fim, guarda. Quando o Garmin Connect sincronizar, ela chega aqui em cerca de uma hora.</p>
     <p style="margin-top:8px">Para já não precisas de correr depressa: um ritmo em que consigas conversar chega.</p>${DEMO ? '' : '<div class="botoes" style="margin-top:14px"><button class="bt" data-demo>Ver com um exemplo</button></div>'}</section>`;
-  return semanas() + C.slice(0, 60).map(r => { const d = dia(r.ini);
-    return `<details class="card cor" data-ab="r-${esc(r.id)}"><summary><span class="qd">${SEM[d.getDay()]}, ${curta(d)}${d.getFullYear() !== agora().getFullYear() ? ' ' + d.getFullYear() : ''}, ${esc(r.ini.slice(11, 16))}</span>${ic('seta', 'seta')}
-      <span class="nums"><span>${n1((r.dist || 0) / 1000, 2)} <small>km</small></span><span>${r.dist ? rtxt(ritmo(r)) : '–'} <small>por km</small></span><span>${mmss(r.tempo || 0)} <small>tempo</small></span></span><span class="fr">${frase(r)}</span></summary><div class="dentro">${dentro(r)}</div></details>`; }).join('')
+  return semanas() + '<section class="card lista">' + C.slice(0, 60).map(r => { const d = dia(r.ini), tp = tipo(r), c = comparar(r), m = c && Math.round(Math.abs(c.dr));
+    return `<details class="cor" data-ab="r-${esc(r.id)}"${tp ? ` style="--serie:var(${tp[1]})"` : ''}><summary><span class="qd"><b>${DESC(SEM[d.getDay()].slice(0, 3))}</b>${curta(d)}</span>
+      <span><span class="km">${n1((r.dist || 0) / 1000, 2)} <small>km</small></span><br><span class="rt">${r.dist ? `${rtxt(ritmo(r))} por km` : ''}</span>
+      <span class="tp">${tp ? `<span class="tipo">${tp[0]}</span>` : ''}${c ? (m >= 5 ? `${m} s mais ${c.dr < 0 ? 'rápido' : 'lento'}` : 'Ritmo do costume') : ''}</span></span>
+      <span class="perc" aria-hidden="true">${perc(r)}</span>${ic('seta', 'seta')}</summary><div class="dentro"><p class="nota">${SEM[d.getDay()]}, ${curta(d)}${d.getFullYear() !== agora().getFullYear() ? ' ' + d.getFullYear() : ''}, às ${esc(r.ini.slice(11, 16))}. Durou ${mmss(r.tempo || 0)}.</p><p class="fr">${frase(r)}</p>${dentro(r)}</div></details>`; }).join('') + '</section>'
     + (D.outras ? `<p class="nota">${D.outras === 1 ? 'Há 1 atividade de outro desporto que não aparece' : `Há ${D.outras} atividades de outros desportos que não aparecem`} aqui.</p>` : '');
 }
 
@@ -515,14 +601,14 @@ function cartao(m) {
     if (h.length >= 5) { const c = med(h), dv = Math.round(med(h.map(x => Math.abs(x - c)))), hr = Math.round(c) + 720;
       reg = `<p style="margin-top:10px">Adormeces por volta das ${String(Math.floor(hr / 60) % 24).padStart(2, '0')}:${String(hr % 60).padStart(2, '0')}. ${dv <= 30 ? 'A hora é regular, e isso ajuda a dormir melhor.' : `A hora varia cerca de ${hm(dv * 60)} de noite para noite: torná-la mais certa costuma ajudar.`}</p>`; }
   }
-  return `<section class="card" id="m-${m.k}"><div class="cab"><h2>${m.nm}</h2><span class="est ${r.e}">${CLS[r.e]}</span></div>
+  return `<section class="card" id="m-${m.k}" style="--serie:var(${COR[m.k]})"><div class="cab">${tl(m.k)}<h2>${m.nm}</h2><span class="est ${r.e}">${r.e === 'melhor' || r.e === 'pior' ? `<span class="so-leitor">${CLS[r.e]}: </span>${r.dif > 0 ? '+' : '−'}${m.t(Math.abs(r.dif))}` : CLS[r.e]}</span></div>
     <p class="gd">${r.ag == null ? '–' : m.t(r.ag)} <small>${m.un}${r.na > 1 ? `, média de ${r.na} dias` : ''}</small></p>${comp ? `<p class="nota">${comp}</p>` : ''}${g}${ex ? `<p class="nota" style="margin-top:6px">${ex}</p>` : ''}${reg}
     <div class="dois"><details class="mais" data-ab="q-${m.k}"><summary>O que é</summary><p class="nota">${m.oque}</p></details>
     <details class="mais" data-ab="t-${m.k}"><summary>Dia a dia</summary><div class="dd" tabindex="0"><table class="kms dias"><tbody>${p.slice().reverse().map(x => `<tr><td>${DESC(SEM[dn(x[0]).getDay()])}, ${curta(dn(x[0]))}</td><td>${m.t(x[1])}</td></tr>`).join('')}</tbody></table></div></details></div></section>`;
 }
 const junta = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
 function vSaude() {
-  $('#titulo').textContent = 'Saúde'; $('#sub').textContent = 'Os últimos 7 dias, comparados com o teu normal';
+  $('#titulo').textContent = 'Saúde'; $('#sub').textContent = 'Últimos 7 dias, contra o teu normal';
   const R = METR.map(m => ({m, ...medir(m)})), com = R.filter(r => r.e), pi = R.filter(r => r.e === 'pior'), me = R.filter(r => r.e === 'melhor'), fr = r => r.dif > 0 ? r.m.mais : r.m.menos;
   let t, p, c = 'normal';
   if (!R.some(r => r.n)) return '<section class="card"><h2>Ainda não há dados de saúde</h2><p style="margin-top:8px">Usa o relógio de dia e de noite. Os números começam a aparecer aqui no dia seguinte.</p></section>';
@@ -531,7 +617,8 @@ function vSaude() {
   else if (me.length >= 2 && me.length > pi.length) { t = 'Uma boa semana'; c = ''; p = `Em relação ao teu normal, ${junta(me.map(fr))}${pi.length ? `. Só há uma coisa a vigiar: ${fr(pi[0])}` : ''}.`; }
   else if (pi.length || me.length) { t = 'Semana quase igual ao costume'; p = `Em relação ao teu normal, ${junta(pi.concat(me).map(fr))}. O resto está igual.`; }
   else { t = 'Está tudo no teu normal'; p = 'Nenhum número se afastou do que é costume em ti.'; }
-  return `<section class="resp ${c}"><h2>${t}</h2><p>${p}</p></section>
+  const CUR = {sono: 'Sono', rep: 'Coração', vfc: 'Variação', bb: 'Energia', stress: 'Stress', passos: 'Passos'};
+  return `<section class="resp ${c}"><h2>${t}</h2><p>${p}</p><div class="meds">${R.filter(r => r.p.length).map(r => `<button data-ir="m-${r.m.k}" aria-label="${r.m.nm}: ${CLS[r.e]}. Ver">${tl(r.m.k)}${CUR[r.m.k]}${r.e ? `<em class="${r.e}">${ic(r.e === 'igual' ? 'certo' : r.dif > 0 ? 'cima' : 'baixo')}</em>` : ''}</button>`).join('')}</div></section>
     <div class="seletor" role="group" aria-label="Período dos gráficos">${[[28, '4 semanas'], [91, '3 meses']].map(([n, x]) => `<button data-per="${n}" aria-pressed="${PER === n}">${x}</button>`).join('')}</div>
     ${METR.map(cartao).join('')}<p class="nota">Isto serve para te conheceres, não substitui um médico. Se um número te preocupa ou te sentes mal, fala com um.</p>`;
 }
@@ -557,10 +644,17 @@ function vForma() {
   else if (c.ra > 1.3) { t = 'Cuidado, está a subir depressa'; p = 'Treinaste bastante mais do que é costume. Mantém ou baixa um pouco nos próximos dias, em vez de subires mais.'; }
   else if (c.ra >= .8) { t = 'O treino está no ponto'; k = ''; p = 'A dose dos últimos 7 dias está perto da que o teu corpo já conhece. É assim que se melhora com pouco risco.'; }
   else { t = 'Uma semana mais leve'; p = 'Treinaste menos do que é costume. Se foi para descansar, ótimo; se não, podes voltar aos poucos.'; }
-  o.push(`<section class="resp ${k}" id="fresp"><h2>${t}</h2><p>${p}</p></section>`);
+  let dose = '';
+  if (c.ra != null) {
+    const F = [[0, .8, 'Pouco', '--accent', 2], [.8, 1.3, 'No ponto', '--good', 3], [1.3, 1.5, 'Cuidado', '--amb', 1.7], [1.5, 2, 'Demais', '--bad', 1.7]], z = c.ra < .8 ? 0 : c.ra <= 1.3 ? 1 : c.ra <= 1.5 ? 2 : 3, f = F[z];
+    const x = (F.slice(0, z).reduce((a, q) => a + q[4], 0) + Math.min(1, (c.ra - f[0]) / (f[1] - f[0])) * f[4]) / 8.4 * 100;
+    dose = `<div class="dose" role="img" aria-label="Dose de treino: ${f[2]}"><span class="p"><svg viewBox="0 0 18 18" style="left:${Math.max(3, Math.min(97, x)).toFixed(1)}%"><path d="M3 5h12L9 15z" stroke="var(--ink)" stroke-width="2.500" stroke-linejoin="round"/></svg></span>
+      <div>${F.map((q, i) => `<i style="--c:var(${q[3]})"${i === z ? ' class="on"' : ''}></i>`).join('')}</div><div class="r">${F.map((q, i) => i === z ? `<b>${q[2]}</b>` : `<span>${q[2]}</span>`).join('')}</div></div>`;
+  }
+  o.push(`<section class="resp ${k}" id="fresp"><h2>${t}</h2><p>${p}</p>${dose}</section>`);
   if (c.n) {
     const L = c.L, bd = L.filter(x => x[2]).map(x => [x[0], x[2] * .8, x[2] * 1.3]), mx = Math.max(10, ...L.map(x => x[1]), ...bd.map(b => b[2])), s = [10, 20, 50, 100, 200, 500, 1000].find(v => mx / v <= 4) || 2000, y1 = Math.ceil(mx / s) * s, ys = []; for (let i = 0; i <= y1; i += s) ys.push(i);
-    o.push(`<section class="card" id="fcarga"><h2>Quanto tens treinado</h2><p class="gd">${mil(c.ag)} <small>${un}, últimos 7 dias</small></p><p class="nota">${c.no ? `O teu normal é ${mil(c.no)} por semana. A zona boa está entre ${mil(c.no * .8)} e ${mil(c.no * 1.3)}.` : 'O teu normal aparece ao fim de 3 semanas.'}</p>
+    o.push(`<section class="card" id="fcarga" style="--serie:var(--correr)"><h2>Quanto tens treinado</h2><p class="gd">${mil(c.ag)} <small>${un}, últimos 7 dias</small></p><p class="nota">${c.no ? `O teu normal é ${mil(c.no)} por semana. A zona boa está entre ${mil(c.no * .8)} e ${mil(c.no * 1.3)}.` : 'O teu normal aparece ao fim de 3 semanas.'}</p>
       ${L.length > 1 ? linha('carga', L, {h: 160, x0: L[0][0], x1: L[L.length - 1][0], y0: 0, y1, ys, xs: eixoX(L[0][0], L[L.length - 1][0]), banda: bd.length > 1 ? bd : null, fim: 1, dica: x => `${curta(dn(x[0]))} · ${mil(x[1])}`, alt: `Treino dos últimos 7 dias, agora em ${mil(c.ag)}`}) : ''}
       ${bd.length > 1 ? '<p class="nota" style="margin-top:6px">A zona verde é a dose a que o teu corpo está habituado.</p>' : ''}
       <details class="mais" data-ab="q-carga"><summary>O que é</summary><p class="nota">${c.com ? 'A carga junta a duração e a dureza de cada treino, de todos os desportos.' : 'A Garmin não enviou a carga, por isso contam os minutos de treino, de todos os desportos.'} A comparação é uma conta desta app, não da Garmin: os últimos 7 dias contra a média das últimas 4 semanas. É uma orientação, não uma regra exata.</p></details></section>`);
@@ -666,19 +760,19 @@ function vProva() {
   const P = prova(), h = nd(D.hoje); $('#titulo').textContent = 'Prova';
   if (!P || EDITA) { EDITA = true; $('#sub').textContent = P ? 'O teu objetivo' : 'Diz o objetivo e a app faz as contas'; return formProva(P); }
   const dias = nd(P.data) - h, nome = nomeD(P.dist), mudar = '<div class="botoes"><button class="bt" data-pedita>Mudar objetivo ou tempo</button></div>';
-  $('#sub').textContent = `${nome}, ${curta(dia(P.data))}${dias > 0 ? `. ${dias === 1 ? 'Falta' : 'Faltam'} ${falta(dias)}` : ''}`;
+  $('#sub').textContent = dias > 0 ? `${nome}, ${dias === 1 ? 'falta' : 'faltam'} ${falta(dias)}` : `${nome}, ${curta(dia(P.data))}`;
   if (dias < 0) return `<section class="resp normal"><h2>A prova já passou</h2><p>Quando tiveres outra em vista, muda o objetivo. Põe lá também o tempo que fizeste, que é a melhor medida do teu nível.</p></section>${mudar}`;
   const N = nivel(P), [t, p, k] = dias === 0 ? ['É hoje', 'Começa mais devagar do que te apetece e deixa a força para o fim. Boa prova!', ''] : veredicto(P, N, dias), km = P.dist / 1000, rp = Math.floor(P.obj / km), o = [];
-  o.push(`<section class="resp ${k}" id="presp"><h2>${t}</h2><p>${p}</p></section>`);
+  o.push(`<section class="resp ${k}" id="presp"><h2>${t}</h2><p>${p}</p><div class="placar">${N.base ? `<div class="eu"><span>Hoje farias</span><b>${tE(tempoDe(N.base, P.dist), P.dist)}</b></div>` : ''}<div><span>Objetivo, ${curta(dia(P.data))}</span><b>${tE(P.obj, P.dist)}</b></div></div>${reta(dias)}${dias > 7 ? '<p class="nota" style="margin-top:8px">Cada traço é uma semana até à prova.</p>' : ''}</section>`);
   // quanto farias hoje
   const L = [];
   if (N.tempo) L.push([`O tempo que escreveste: ${mmss(P.ref.tempo)}`, `${nomeD(P.ref.dist)}, ${curta(dia(P.ref.data))}`, N.tempo.n]);
   if (N.vo2) L.push(['VO2 máx. do relógio', `${n1(N.vo2.n)}. Costuma ser otimista em distâncias longas`, N.vo2.n]);
   if (N.treino) L.push(['O teu melhor treino', `${n1(N.treino.dist / 1000)} km seguidos em ${mmss(N.treino.tempo)}, ${curta(dia(N.treino.ini))}`, N.treino.n]);
-  if (L.length) o.push(`<section class="card" id="phoje"><h2>Quanto farias hoje</h2>${N.base ? `<p class="gd">${tE(tempoDe(N.base, P.dist), P.dist)} <small>o teu objetivo é ${tE(P.obj, P.dist)}</small></p>` : ''}
+  if (L.length) o.push(`<section class="card" id="phoje"><h2>De onde vem o tempo de hoje</h2>
     <table class="kms rit"><tbody>${L.map(x => `<tr><td>${x[0]}<small>${x[1]}</small></td><td>${tE(tempoDe(x[2], P.dist), P.dist)}</td></tr>`).join('')}</tbody></table>
     ${N.tempo && N.tempo.dias > 120 ? `<p style="margin-top:10px">O tempo que escreveste já tem ${Math.round(N.tempo.dias / 30.4)} meses. Se entretanto paraste ou treinaste muito, já não diz o que vales hoje.</p>` : ''}
-    <details class="mais" data-ab="q-phoje"><summary>De onde vem</summary><p class="nota">É uma conta desta app, não da Garmin: pega num tempo e calcula quanto valeria noutra distância, com uma fórmula usada por muitos treinadores. Conta com um percurso plano, tempo fresco e treino para a distância. Os treinos só servem de mínimo, porque quase nunca se corre a fundo.</p></details></section>`);
+    <details class="mais" data-ab="q-phoje"><summary>Como se faz a conta</summary><p class="nota">É uma conta desta app, não da Garmin: pega num tempo e calcula quanto valeria noutra distância, com uma fórmula usada por muitos treinadores. Conta com um percurso plano, tempo fresco e treino para a distância. Os treinos só servem de mínimo, porque quase nunca se corre a fundo.</p></details></section>`);
   // ritmo da prova
   const pas = []; for (let x = 5; x < km - .5; x += 5) pas.push([x + ' km', x]); pas.push(['Meta', km]);
   o.push(`<section class="card" id="pritmo"><h2>O ritmo da prova</h2><p class="gd">${mmss(rp)} <small>por km, no máximo</small></p><p class="nota">Aponta para uns ${mmss(rp - 3)} no relógio: o GPS costuma medir um pouco mais do que a distância oficial.</p>
@@ -710,7 +804,7 @@ function exemplo() {
     for (let k = 0; k < km; k++) { const m = Math.min(1000, Math.round(dist - k * 1000)); if (m >= 100) kms.push([m, Math.round((rit + v(0, 9) - k) * m / 1000), fc - 8 + Math.min(12, k * 3) + v(0, 2)]); }
     const t = kms.reduce((a, k) => a + k[1], 0);
     for (let k = 0; k < 100; k++) serie.push([Math.round(dist * (k + .5) / 100), Math.round(fc - 34 * Math.exp(-k / 7) + 5 * Math.sin(k / 9) + k / 14), 20]);
-    for (let k = 0; k < 150; k++) { const a = k / 24, q = dist / 8; mapa.push([Math.round(q * Math.cos(a) * (1 + .25 * Math.sin(3 * a))), Math.round(q * .6 * Math.sin(a) * (1 + .2 * Math.cos(2 * a)))]); }
+    for (let k = 0; k < 150; k++) { const a = k / 24, q = dist / 8; const f = j % 5, w = [.6, .95, .4, .8, .7][f], b = 1 + .22 * Math.sin((2 + f % 3) * a + f) + .1 * Math.sin(5 * a + j); mapa.push([Math.round(q * Math.cos(a) * b), Math.round(q * w * Math.sin(a) * b)]); }
     corridas.push({id: 'ex' + j, ini: iso(soma(h, -i)) + 'T18:3' + j % 10, dist, tempo: t, fc, fcmax: fc + 17, cad: v(166, 3), pot: v(270, 15), sobe: v(42, 25), kcal: Math.round(km * 68), ea: duro ? 3.8 : 2.7, ean: duro ? 1.9 : .3, carga: Math.round(km * (duro ? 26 : 15)), kms, serie, mapa,
       zonas: (duro ? [.06, .14, .34, .36, .1] : [.16, .6, .2, .04, 0]).map(x => Math.round(x * t))}); });
   const cg = corridas.map(r => [r.ini.slice(0, 10), r.carga, Math.round(r.tempo / 60)]).concat([4, 11, 18, 25, 32, 39].map(i => [iso(soma(h, -i)), 45, 50]));
@@ -732,7 +826,7 @@ function mostra() {
   $('#v').innerHTML = av.join('') + {hoje: vHoje, corridas: vCorridas, forma: vForma, saude: vSaude, prova: vProva}[SEP]();
   $('#v').querySelectorAll('details[data-ab]').forEach(d => { d.open = ABERTOS.has(d.dataset.ab); });
   document.querySelectorAll('#nav button').forEach(b => b.dataset.sep === SEP ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  quando();
+  quando(); corre();
 }
 function quando() {
   if (!D || DEMO) { $('#quando').textContent = DEMO ? 'Exemplo' : ''; return; }
@@ -776,6 +870,7 @@ document.addEventListener('click', async e => {
   else if (b.dataset.sep) { SEP = b.dataset.sep; EDITA = false; mostra(); scrollTo(0, 0); }
   else if (b.dataset.per) { PER = +b.dataset.per; mostra(); $(`[data-per="${PER}"]`).focus(); }
   else if ('pedita' in b.dataset || 'pcancela' in b.dataset) { EDITA = 'pedita' in b.dataset; mostra(); scrollTo(0, 0); }
+  else if (b.dataset.ir) $('#' + b.dataset.ir).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center'});
   else if ('demo' in b.dataset) { DEMO = true; EDITA = false; D = exemplo(); mostra(); scrollTo(0, 0); }
   else if ('voltar' in b.dataset) { DEMO = false; EDITA = false; D = null; ABERTOS.clear(); SEP = 'hoje'; carrega(); }
   else if ('tentar' in b.dataset) { b.disabled = true; carrega(); }
