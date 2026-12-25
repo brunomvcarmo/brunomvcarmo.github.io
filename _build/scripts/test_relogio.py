@@ -230,7 +230,7 @@ def app(ficheiro):
 
         def largura(pg, m):
             ok(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'passa da largura: {m}')
-            mau = pg.evaluate("[...document.querySelectorAll('main *')].filter(e => !e.closest('svg') && e.children.length === 0 && e.offsetParent && e.checkVisibility() && !(e.closest('details:not([open])') && !e.closest('summary')) && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.className + ':' + e.textContent.slice(0, 30))")
+            mau = pg.evaluate("[...document.querySelectorAll('main *')].filter(e => !e.closest('svg') && e.children.length === 0 && e.offsetParent && !e.classList.contains('so-leitor') && e.checkVisibility() && !(e.closest('details:not([open])') && !e.closest('summary')) && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.className + ':' + e.textContent.slice(0, 30))")
             ok(not mau, f'texto cortado ({m}): {mau[:3]}')
 
         # sem dados → exemplo
@@ -272,6 +272,12 @@ def app(ficheiro):
                 pg.click('[data-per="91"]')
                 ok(pg.locator('#m-rep .dias tr').count() == 91, '3 meses')
                 largura(pg, f'Saúde 3 meses {larg}')
+                pg.click('[data-ir=m-stress]')
+                pg.wait_for_timeout(700)
+                ok(pg.evaluate("(b => b.top >= 0 && b.top < innerHeight)(document.querySelector('#m-stress').getBoundingClientRect())"), 'atalho para o Stress')
+                # o corredor está no sítio certo da pista: a meta em 0 e 100, o lado de lá a meio da reta em 50
+                q = pg.evaluate("[0, .25, .5, .75, 1].map(t => naPista(326, 212, t).map(Math.round))")
+                ok(q[0] == q[4] and q[0][1] == 182 and q[2][1] == 30 and q[1][0] > 163 > q[3][0], f'pista {q}')
                 contas(pg)
                 contas_prova(pg)
                 pg.click('[data-sep=corridas]')
@@ -294,6 +300,7 @@ def app(ficheiro):
         t = pg.inner_text('main')
         ok('Hoje podes puxar' in t and '84' in t and 'Noite 6 de cerca de 21' in t, 'resposta com dados a sério')
         ok('das 23:40 às 07:25' in t and '7\u00a0654' in t, 'sono/passos')
+        pg.wait_for_function("document.querySelector('#volta .n').textContent === '71' && document.querySelector('#volta .feito').getAttribute('stroke-dasharray') === '71 200'", timeout=4000)   # o corredor acaba no valor de agora
         pg.screenshot(path=FOTOS / 'relogio-real-390.png', full_page=True)
         pg.click('[data-sep=corridas]')
         pg.locator('.cor > summary').first.click()
@@ -324,7 +331,7 @@ def app(ficheiro):
         pg.click('#fpr .cheio')
         t = pg.inner_text('main')
         ok('4:15' in t and '1:30:00' in t and '21:19' in t, 'ritmo da prova')
-        ok('Faltam 9 semanas e 3 dias' in pg.inner_text('#sub'), 'contagem: ' + pg.inner_text('#sub'))
+        ok('faltam 9 semanas e 3 dias' in pg.inner_text('#sub'), 'contagem: ' + pg.inner_text('#sub'))
         ok('46,3' in t and 'O teu melhor treino' in t, 'de onde vem')
         largura(pg, 'prova real')
         pg.screenshot(path=FOTOS / 'relogio-prova-real-390.png', full_page=True)
