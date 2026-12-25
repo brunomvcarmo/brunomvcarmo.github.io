@@ -224,6 +224,73 @@ nav button[aria-current]{background:var(--accent-weak);color:var(--accent)}
 .vt.sim{background:var(--good);border-color:var(--good);color:var(--card)}.vt .ic{width:17px;height:17px;stroke-width:3}
 .pln td{vertical-align:top;padding:8px 0}.pln b{font-weight:600}.pln small{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
 .pln .agora td{background:var(--accent-weak)}.pln .agora td:first-child{border-radius:8px 0 0 8px;padding-left:8px}.pln .agora td:last-child{border-radius:0 8px 8px 0;padding-right:8px}.pln .ok b{color:var(--good)}
+
+/* céu e dias */
+html{overflow-x:clip}
+header{position:relative;z-index:1}.lin{position:relative}
+.ceu{display:flow-root;background:linear-gradient(var(--c1),var(--c2) 78%);border:0;padding-bottom:0;margin-bottom:36px;color:var(--ct)}
+.ceu.dia{--c1:#9CC8F0;--c2:#E4F1FB;--s1:#8DB79C;--s2:#3F8F60;--ct:#121A26}
+.ceu.nascer{--c1:#9BC0EC;--c2:#FAD3AF;--s1:#8FAE98;--s2:#3A8459;--ct:#121A26}
+.ceu.por{--c1:#B4BFEA;--c2:#F7B48C;--s1:#A08C8E;--s2:#4B7559;--ct:#121A26}
+.ceu.noite{--c1:#101B3A;--c2:#34487E;--s1:#22345C;--s2:#17294A;--ct:#F2F6FF}
+.ceu .logo{display:none}.ceu h1{font-size:28px}.ceu .sub,.ceu #quando{color:inherit}.ceu .sub{font-size:14px}.ceu .lin .bt-ic{background:rgba(255,255,255,.3);color:inherit}
+#ceu{position:absolute;inset:0;overflow:hidden}#ceu svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:58px}.s1{fill:var(--s1)}.s2{fill:var(--s2)}
+.sol,.lua{position:absolute;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#FFF1C9;box-shadow:0 0 34px 10px rgba(255,236,180,.55);animation:nasce 1s cubic-bezier(.2,.8,.2,1) both}
+.nascer .sol,.por .sol{background:#FFE3B0}.lua{left:80%;bottom:58px;width:34px;height:34px;background:none;box-shadow:inset -10px -4px 0 0 #F4EFD9}
+.noite #ceu::before{content:"";position:absolute;inset:0 0 40px 46%;background:radial-gradient(circle,#fff 1px,transparent 1.600px) 12px 18px/118px 74px,radial-gradient(circle,rgba(255,255,255,.7) .8px,transparent 1.400px) 64px 40px/92px 58px}
+@keyframes nasce{from{transform:translateY(46px);opacity:0}}
+#tira{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:26px;margin-bottom:-36px;padding-top:4px;padding-bottom:4px;touch-action:pan-x;scroll-snap-type:x proximity;scroll-padding:16px}
+#tira::-webkit-scrollbar{display:none}
+#tira button{flex:0 0 calc((100% - 36px)/7);scroll-snap-align:end;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;padding:7px 0 8px;font-size:12px;line-height:1.35;cursor:pointer;display:grid;justify-items:center}
+#tira b{font:600 17px/1.25 Sora,Inter,sans-serif;color:var(--ink)}#tira i{width:9px;height:9px;border-radius:50%;margin-top:4px;background:var(--good)}
+#tira .normal{background:var(--accent)}#tira .calma{background:var(--correr)}#tira .nada{background:none;border:1.500px solid var(--muted)}
+#tira button:disabled{cursor:default}#tira button:disabled b{color:var(--muted);font-weight:400}#tira button:disabled i{visibility:hidden}
+#tira [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}#tira [aria-pressed=true] b{color:inherit}#tira [aria-pressed=true] i{background:var(--on-accent);border-color:var(--on-accent)}#tira [aria-pressed=true] .nada{background:none}
+.sent{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sent button{border:1px solid var(--line);background:none;border-radius:12px;padding:12px 0 10px;min-height:84px;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}.sent svg{width:36px;height:36px;margin:0 auto 6px}
+.sent [aria-pressed=true]{border-color:var(--accent);background:var(--accent-weak);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.sent [aria-pressed=true] svg{animation:salta .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes salta{40%{transform:translateY(-6px) scale(1.120)}}
+.dcor{padding:4px 16px}.dcor button{width:100%;display:grid;grid-template-columns:52px 1fr 18px;gap:12px;align-items:center;text-align:left;border:0;background:none;padding:12px 0;cursor:pointer}.dcor button+button{border-top:1px solid var(--line)}.dcor b{display:block;font-weight:600}.dcor small{font-size:13px;color:var(--muted)}
+/* rever a corrida */
+.rv{margin:14px 0 20px;min-height:120px}.rv-m{background:var(--parque);border-radius:12px;overflow:hidden}.rv-m svg{width:100%;height:auto}
+.rv-b{display:flex;gap:16px;align-items:center;margin-top:14px}.rv-p{width:52px;height:52px;border:0;border-radius:50%;background:var(--pista);color:#FFFFFF;display:grid;place-items:center;flex:none;cursor:pointer}.rv-p .ic{width:26px;height:26px}
+.rv-g{flex:1;min-width:0;touch-action:pan-y;cursor:ew-resize;padding:4px 0;border-radius:8px}.rv-g svg{width:100%;height:auto;overflow:visible;pointer-events:none}
+.rv-n{display:flex;margin:14px 0 0;text-align:center}.rv-n div{flex:1;display:flex;flex-direction:column;min-width:0}.rv-n dd{margin:0;font:600 20px/1.25 Sora,Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.rv-n dt{font-size:12px;color:var(--muted)}
+.rv-z{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:14px 0 0;padding:0;font-size:13px}.rv-z li{display:flex;align-items:center;gap:6px}.rv-z i{width:14px;height:6px;border-radius:3px}
+/* calendário e recordes */
+.cal-t{display:flex;align-items:center;gap:4px;margin-top:10px}.cal-t h3{margin:0;font-size:16px}.cal-t .nota{flex:1;padding-left:8px}.cal-t .bt-ic:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin:0 -6px}.cal>span{font-size:12px;color:var(--muted);padding:4px 0}
+.cal .d{height:62px;padding:4px 0 0;border:0;background:none;border-radius:10px;display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.35;color:var(--muted);min-width:0}.cal .fora{opacity:.4}.cal button{cursor:pointer}
+.cal .hj{box-shadow:inset 0 0 0 1.500px var(--ink)}.cal .hj span{color:var(--ink);font-weight:600}
+.cal i{width:var(--t);height:var(--t);margin:auto;border-radius:50%;display:grid;place-items:center;font:600 13px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;background:var(--serie);color:var(--card)}
+.cal i.falta{background:none;border:1.500px dashed var(--serie);color:var(--serie)}.cal i .ic{width:16px;height:16px;stroke-width:2.400}.cal [aria-pressed=true]{background:var(--accent-weak)}
+#cal-d:empty{display:none}#cal-d{padding:4px 0 8px;font-size:14px}#cal-d b{font-weight:600}#cal-d .link{min-height:32px;padding:4px 0}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px}.rec button{border:1px solid var(--line);background:none;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;display:grid}.rec button>span,.rec small{font-size:13px;color:var(--muted)}.rec b{font:600 22px/1.3 Sora,Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+/* e se */
+.ese-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-top:12px}.ese-t output{font:600 34px/1.2 Sora,Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}#ese-v{font-weight:600;display:flex;align-items:center;gap:7px}#ese-v::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+#ese{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:12px 0 0;border-radius:12px;cursor:grab;touch-action:pan-y;background:linear-gradient(transparent 15px,var(--risca) 15px 16px,transparent 16px 32px,var(--risca) 32px 33px,transparent 33px),var(--pista)}
+#ese:active{cursor:grabbing}#ese::-webkit-slider-runnable-track{height:48px}
+#ese::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;border:0;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23fff'/%3E%3Cg transform='translate(8 8)' fill='none' stroke='%23A8401D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='15' cy='4.5' r='1.8'/%3E%3Cpath d='M7 9.5l4-2 3 2-2.5 4.5 3.5 2.5-1 5M11.5 14L9 17.5H5M14 9.5l1.500 2H19'/%3E%3C/g%3E%3C/svg%3E") center/42px no-repeat;filter:drop-shadow(0 2px 4px rgba(10,20,40,.35));transition:transform .15s}#ese:active::-webkit-slider-thumb{transform:scale(1.120)}
+#ese::-moz-range-thumb{width:48px;height:48px;border:0;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23fff'/%3E%3Cg transform='translate(8 8)' fill='none' stroke='%23A8401D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='15' cy='4.5' r='1.8'/%3E%3Cpath d='M7 9.5l4-2 3 2-2.5 4.5 3.5 2.5-1 5M11.5 14L9 17.5H5M14 9.5l1.500 2H19'/%3E%3C/g%3E%3C/svg%3E") center/42px no-repeat}
+.ese-z{display:flex;gap:3px;margin:8px 24px 0}.ese-z i{height:8px;border-radius:4px;background:var(--c);opacity:.3;transition:opacity .2s}.ese-z i.on{opacity:1}
+.ese-x{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:var(--muted)}#pese .botoes{margin-top:14px}#pese .botoes:not(:has(:not([hidden]))){display:none}
+/* festa */
+.mds{display:flex;gap:3px;margin-top:12px}.mds i{flex:1;height:8px;border-radius:4px;background:var(--mid-weak)}.mds .agora{box-shadow:inset 0 0 0 1.500px var(--accent)}.mds .sim{background:var(--good)}
+#festa{width:min(92vw,380px);border:0;border-radius:18px;padding:0 0 20px;background:var(--card);color:var(--ink);text-align:center;overflow:hidden;box-shadow:0 20px 60px rgba(5,12,28,.35)}
+#festa::backdrop{background:rgba(10,18,34,.55)}#festa .pista{margin:0;border-radius:0}#festa h2{font-size:26px;line-height:1.2;letter-spacing:-.02em;padding:22px 20px 0}#festa p{padding:6px 24px 0}#festa ul{list-style:none;margin:12px 20px 0;padding:0;font-size:14px;color:var(--muted)}#festa li+li{margin-top:4px}#festa li b{color:var(--ink);font-weight:600}#festa .bt{margin-top:18px;min-width:140px}
+.fe-c{animation:meta 1s cubic-bezier(.3,.6,.4,1) both}@keyframes meta{from{transform:translateX(-270px)}}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.conf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;animation:cai 1.900s linear}
+@keyframes cai{0%{opacity:1;transform:rotate(var(--r))}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),420px) rotate(calc(var(--r) + 540deg))}}
+/* movimento */
+main{touch-action:pan-y pinch-zoom}
+button,summary{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s}button:active:not(:disabled){transform:scale(.96)}summary:active{transform:scale(.985)}
+nav div{position:relative}nav div::before{content:"";position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 26px)/5);border-radius:11px;background:var(--accent-weak);transform:translateX(calc(var(--i,0)*(100% + 4px)));transition:transform .32s cubic-bezier(.2,.8,.2,1)}nav button{position:relative}nav button[aria-current]{background:none}
+.entra>*{animation:entra .42s cubic-bezier(.2,.8,.2,1) both}.entra>:nth-child(2){animation-delay:.05s}.entra>:nth-child(3){animation-delay:.1s}.entra>:nth-child(n+4){animation-delay:.15s}
+@keyframes entra{from{opacity:0;transform:translate(var(--dx,0),12px)}}
+.entra .risco{stroke-dasharray:1;animation:risca .9s .15s cubic-bezier(.4,0,.2,1) both}@keyframes risca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.entra .barra{transform-box:fill-box;transform-origin:bottom;animation:cresce .55s .12s cubic-bezier(.2,.8,.2,1) both}@keyframes cresce{from{transform:scaleY(0)}}
+.entra .seg,.entra .meta i{transform-origin:left;animation:abre .6s .12s cubic-bezier(.2,.8,.2,1) both}@keyframes abre{from{transform:scaleX(0)}}
+@media (prefers-color-scheme:dark){.ceu.dia{--c1:#17324F;--c2:#34607F;--s1:#25463F;--s2:#17553A;--ct:#F2F6FF}.ceu.nascer{--c1:#1D2F52;--c2:#8A5A52;--s1:#3B4650;--s2:#17553A;--ct:#F2F6FF}.ceu.por{--c1:#232A50;--c2:#8E5140;--s1:#463C4C;--s2:#1D4A38;--ct:#F2F6FF}.ceu.noite{--c1:#0A1020;--c2:#1C2A4C;--s1:#15213C;--s2:#0F1A30}.sol{background:#FFDFA0;box-shadow:0 0 30px 6px rgba(255,214,140,.3)}.ceu .lin .bt-ic{background:rgba(255,255,255,.14)}}
 .esq{height:120px;border-radius:14px;background:var(--mid-weak);animation:p 1.2s ease-in-out infinite alternate}
 @keyframes p{to{opacity:.5}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -232,9 +299,11 @@ nav button[aria-current]{background:var(--accent-weak);color:var(--accent)}
 </head>
 <body>
 <header>
+  <div id="ceu" aria-hidden="true"></div>
   <div class="lin wrap"><span class="logo" id="logo"></span>
     <div><h1 id="titulo">Relógio</h1><p class="sub" id="sub"></p><span id="quando" aria-live="polite"></span></div>
     <button class="bt-ic" id="sair" hidden aria-label="Bloquear neste aparelho" title="Bloquear neste aparelho"></button></div>
+  <div class="wrap" id="tira" role="group" aria-label="Escolher o dia" hidden></div>
 </header>
 <main class="wrap" id="v"><div class="esq"></div><div class="esq"></div></main>
 <nav aria-label="Separadores" id="nav" hidden><div></div></nav>
@@ -276,6 +345,7 @@ const ICS = {
   prova: '<path d="M6 21V4M6 5c4-2.500 7 2 12 0v9c-5 2-8-2.500-12 0"/>',
   passos: '<path d="M3.500 17V8.500c1.500 1.200 3.500 1.200 4.500-1l4.500 4.500 5.500 1.700c1.700.5 2.500 1.600 2.500 3.300zM3.500 17h17M11.500 11l-1.500 1.500M14 12.500L12.800 14"/>',
   stress: '<path d="M13 3L5.500 13.500H11L10 21l8-11h-5.500z"/>',
+  play: '<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>', pausa: '<path d="M8.500 6v12M15.500 6v12" stroke-width="3.500"/>', esq: '<path d="M14.500 6l-6 6 6 6"/>', dir: '<path d="M9.500 6l6 6-6 6"/>',
   certo: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', cima: '<path d="M12 19V5M6 11l6-6 6 6"/>', baixo: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   seta: '<path d="M6 9.500l6 6 6-6"/>',
   cadeado: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
@@ -346,12 +416,12 @@ function analise() {
   const duro = D.corridas.find(r => r.ini.slice(0, 10) === ontem && r.ea >= 4);
   const maiu = s => s[0].toUpperCase() + s.slice(1) + '.';
   let r;
-  if (com.length < 2) r = {t: 'Ainda te estou a conhecer', c: 'normal', p: 'Faltam dados para dizer como estás hoje. Usa o relógio de dia e de noite, e em poucos dias começo a dar-te uma resposta.'};
-  else if (fr.length >= 2) r = {t: 'Hoje vai com calma', c: 'calma', p: maiu(junta(fr.map(i => i.mau))) + ' Descansa ou corre devagar.'};
-  else if (fr.length === 1) r = {t: 'Dia normal, sem exageros', c: 'normal', p: maiu(fr[0].mau) + ' O resto está bem, mas guarda o treino mais duro para outro dia.'};
-  else if (duro) r = {t: 'Dia normal, sem exageros', c: 'normal', p: 'Os números estão bem, mas ontem puxaste muito na corrida. Hoje sabe melhor um dia leve.'};
-  else if (bo.length * 2 > com.length) r = {t: 'Hoje podes puxar', c: '', p: maiu(junta(bo.slice(0, 2).map(i => i.bom))) + ' É um bom dia para um treino mais exigente.'};
-  else r = {t: 'Dia normal', c: 'normal', p: 'Não há nada fora do sítio. Treina como tinhas pensado.'};
+  if (com.length < 2) r = {t: 'Ainda te estou a conhecer', c: 'normal', sem: 1, tp: 'Sem resposta neste dia', pp: 'Não havia dados que chegassem para dizer como estavas.', p: 'Faltam dados para dizer como estás hoje. Usa o relógio de dia e de noite, e em poucos dias começo a dar-te uma resposta.'};
+  else if (fr.length >= 2) r = {t: 'Hoje vai com calma', c: 'calma', tp: 'Um dia para ir com calma', pp: maiu(junta(fr.map(i => i.mau))), p: maiu(junta(fr.map(i => i.mau))) + ' Descansa ou corre devagar.'};
+  else if (fr.length === 1) r = {t: 'Dia normal, sem exageros', c: 'normal', pp: maiu(fr[0].mau) + ' O resto estava bem.', p: maiu(fr[0].mau) + ' O resto está bem, mas guarda o treino mais duro para outro dia.'};
+  else if (duro) r = {t: 'Dia normal, sem exageros', c: 'normal', pp: 'Os números estavam bem, mas na véspera tinhas puxado muito na corrida.', p: 'Os números estão bem, mas ontem puxaste muito na corrida. Hoje sabe melhor um dia leve.'};
+  else if (bo.length * 2 > com.length) r = {t: 'Hoje podes puxar', c: '', tp: 'Um dia para puxar', pp: maiu(junta(bo.slice(0, 2).map(i => i.bom))), p: maiu(junta(bo.slice(0, 2).map(i => i.bom))) + ' É um bom dia para um treino mais exigente.'};
+  else r = {t: 'Dia normal', c: 'normal', pp: 'Não havia nada fora do sítio.', p: 'Não há nada fora do sítio. Treina como tinhas pensado.'};
   return {I, r, h, c};
 }
 
@@ -370,7 +440,7 @@ function linha(id, pts, o) {
     ${o.xs.map(([v, t, a]) => `<text x="${X(v)}" y="${H - 4}" text-anchor="${a || 'middle'}">${t}</text>`).join('')}
     ${o.banda && o.banda.length > 1 ? `<path d="${o.banda.map((b, i) => (i ? 'L' : 'M') + X(b[0]) + ' ' + Y(b[2])).join('')}${o.banda.slice().reverse().map(b => 'L' + X(b[0]) + ' ' + Y(b[1])).join('')}Z" fill="var(--good)" opacity=".16"/>` : ''}
     ${o.banda || o.salto ? '' : `<path d="${d}L${X(f[0])} ${Y(o.y0)}L${X(pts[0][0])} ${Y(o.y0)}Z" fill="var(--serie)" opacity=".1"/>`}
-    <path d="${d}" fill="none" stroke="var(--serie)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path class="risco" pathLength="1" d="${d}" fill="none" stroke="var(--serie)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     ${o.fim ? `<circle cx="${X(f[0])}" cy="${Y(f[1])}" r="6" fill="var(--serie)" stroke="var(--card)" stroke-width="2.500"/>` : ''}
     <circle class="pt" r="6" fill="var(--serie)" stroke="var(--card)" stroke-width="2.500" visibility="hidden"/></svg><span class="dica" hidden></span></div>`;
 }
@@ -394,12 +464,12 @@ function colunas(id, vals, o) {
   return `<div class="graf" data-g="${id}" role="img" aria-label="${esc(o.alt)}"><svg viewBox="0 0 ${W} ${H}">
     ${o.ys.map(([v, t]) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 7}" y="${Y(v) + 4}" text-anchor="end">${t}</text>`).join('')}
     ${o.xs.map(([v, t, a]) => `<text x="${a === 'end' ? W - R : a === 'start' ? L : X(v)}" y="${H - 4}" text-anchor="${a || 'middle'}">${t}</text>`).join('')}
-    ${vals.map(p => { const h = H - B - Y(p[1]), k = Math.min(q, h), x = X(p[0]) - l / 2; return h > 0 ? `<path d="M${x} ${H - B}V${H - B - h + k}q0 ${-k} ${k} ${-k}h${l - 2 * k}q${k} 0 ${k} ${k}V${H - B}Z" fill="var(--serie)" opacity="${p[0] > o.x1 - 7 ? 1 : .45}"/>` : ''; }).join('')}
+    ${vals.map(p => { const h = H - B - Y(p[1]), k = Math.min(q, h), x = X(p[0]) - l / 2; return h > 0 ? `<path class="barra" d="M${x} ${H - B}V${H - B - h + k}q0 ${-k} ${k} ${-k}h${l - 2 * k}q${k} 0 ${k} ${k}V${H - B}Z" fill="var(--serie)" opacity="${p[0] > o.x1 - 7 ? 1 : .45}"/>` : ''; }).join('')}
     ${o.ref ? `<line x1="${L}" x2="${W - R}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--muted)" stroke-width="1.500" stroke-dasharray="6 4"/>` : ''}
     <circle class="pt" r="0" visibility="hidden"/></svg><span class="dica" hidden></span></div>`;
 }
 /** Volta à pista: v de 0 a 100, a correr ao contrário dos ponteiros a partir da meta (como numa pista a sério). */
-let CORREU = false;
+let VOLTA = 0;
 function naPista(W, H, t) {
   const m = 30, R = H / 2 - m, L = W - 2 * m - 2 * R, C = Math.PI * R, P = 2 * L + 2 * C, xd = m + R + L, xe = m + R; let d = t * P;
   if (d <= C) { const a = d / R; return [xd + R * Math.sin(a), H / 2 + R * Math.cos(a)]; } d -= C;
@@ -420,9 +490,9 @@ function volta(v, t1, t2) {
 }
 /** Na primeira vez que se abre, o corredor vai da meta até ao sítio dele. */
 function corre() {
-  const e = $('#volta'); if (!e || CORREU || matchMedia('(prefers-reduced-motion:reduce)').matches) return; CORREU = true;
-  const v = +e.dataset.v, vb = e.querySelector('svg').viewBox.baseVal, f = e.querySelector('.feito'), g = e.querySelector('.corre'), n = e.querySelector('.n'), t0 = performance.now(), T = 1100;
-  (function passo(t) { const k = Math.min(1, Math.max(0, (t - t0) / T)), x = v * (1 - (1 - k) ** 4), q = naPista(vb.width, vb.height, x / 100);
+  const e = $('#volta'); if (!e) return; const v = +e.dataset.v, de = VOLTA; VOLTA = v; if (de === v || parado()) return;
+  const vb = e.querySelector('svg').viewBox.baseVal, f = e.querySelector('.feito'), g = e.querySelector('.corre'), n = e.querySelector('.n'), t0 = performance.now(), T = de ? 700 : 1100;
+  (function passo(t) { const k = Math.min(1, Math.max(0, (t - t0) / T)), x = de + (v - de) * (1 - (1 - k) ** 4), q = naPista(vb.width, vb.height, x / 100);
     f.setAttribute('stroke-dasharray', `${x} 200`); g.setAttribute('transform', `translate(${q[0]} ${q[1]})`); n.textContent = Math.round(x); if (k < 1 && e.isConnected) requestAnimationFrame(passo); })(t0);
 }
 /** A reta até à prova: as últimas 12 semanas, um traço por semana. */
@@ -443,16 +513,25 @@ function partes(ps, rot) {
 
 // ======================= Hoje
 function vHoje() {
-  const velho = D.hoje !== iso(agora()), {I, r, h, c} = analise(), S = h.sono, out = [];
-  $('#titulo').textContent = 'Hoje';
-  const dh = dia(D.hoje); $('#sub').textContent = `${SEM[dh.getDay()]}, ${curta(dh)}`;
-  if (velho) out.push(`<div class="faixa alerta"><span>Estes dados são de ${SEM[dh.getDay()]}, ${curta(dh)}. Abre o Garmin Connect para o relógio sincronizar; aqui atualiza de hora a hora.</span></div>`);
-  else if (!S && agora().getHours() >= 6) out.push('<div class="faixa"><span>A noite de hoje ainda não chegou. Abre o Garmin Connect para o relógio sincronizar.</span></div>');
+  if (DV && (DV >= D.hoje || !diaDe(DV))) DV = null;
+  return DV ? noDia(DV, () => umDia(true)) : umDia(false);
+}
+/** O ecrã de um dia: o de hoje ou, com `pas`, um dos anteriores (D.hoje é trocado pelo noDia). */
+function umDia(pas) {
+  const velho = !pas && D.hoje !== iso(agora()), {I, r, h, c} = analise(), S = h.sono, out = [], hr = agora().getHours(), dh = dia(D.hoje);
+  $('#titulo').textContent = pas ? DESC(SEM[dh.getDay()]) : hr >= 5 && hr < 12 ? 'Bom dia' : hr >= 12 && hr < 20 && fase(agora())[0] !== 'noite' ? 'Boa tarde' : 'Boa noite';
+  $('#sub').textContent = pas ? curta(dh) : `${SEM[dh.getDay()]}, ${curta(dh)}`;
+  if (pas) out.push(`<div class="faixa"><span>Estás a ver ${SEM[dh.getDay()]}, ${curta(dh)}.</span><button class="link" data-dia="">Voltar a hoje</button></div>`);
+  if (velho) out.push(`<div class="faixa alerta"><span>Estes dados são de ${SEM[dh.getDay()]}, ${curta(dh)}. Abre o Garmin Connect para o relógio sincronizar; aqui os dados chegam algumas vezes por dia.</span></div>`);
+  else if (!pas && !S && agora().getHours() >= 6) out.push('<div class="faixa"><span>A noite de hoje ainda não chegou. Abre o Garmin Connect para o relógio sincronizar.</span></div>');
   const ub = c.length ? c[c.length - 1][1] : null, ac = (I.find(i => i.k === 'bb') || {}).v, en = ub ?? ac;
-  out.push(`<section class="resp ${r.c}" id="resp"><h2>${r.t}</h2><p>${r.p}</p>${en == null ? '' : volta(en, ub == null ? 'energia ao acordar' : velho ? 'última energia' : 'energia agora', ub != null && ac != null ? `Acordaste com ${ac}` : '') + '<p class="nota">A Body Battery: uma volta completa é a bateria cheia.</p>'}${I.length ? `<div class="ind">${I.map(i => `<details data-ab="i-${i.k}"><summary>${tl(i.k)}<span class="nm">${i.nm}<small>${i.sub}</small></span>
+  out.push(`<section class="resp ${r.c}" id="resp"><h2>${pas ? r.tp || r.t : r.t}</h2><p>${pas ? r.pp : r.p}</p>${en == null ? '' : volta(en, ub == null ? 'energia ao acordar' : velho ? 'última energia' : 'energia agora', ub != null && ac != null ? `Acordaste com ${ac}` : '') + '<p class="nota">A Body Battery: uma volta completa é a bateria cheia.</p>'}${I.length ? `<div class="ind">${I.map(i => `<details data-ab="i-${i.k}"><summary>${tl(i.k)}<span class="nm">${i.nm}<small>${i.sub}</small></span>
       <span class="val">${i.v}<small>${i.u}</small><br><span class="est ${i.e}">${CLS[i.e]}</span></span>${ic('seta', 'seta')}</summary>
-      <div class="exp"><p><b>O que é.</b> ${i.oque}</p><p><b>O teu.</b> ${i.teu}</p><p><b>O que fazer.</b> ${i.faz}</p></div></details>`).join('')}</div>` : ''}</section>`);
-  const P = prova(), dp = P && nd(P.data) - hojeN();
+      <div class="exp"><p><b>O que é.</b> ${i.oque}</p><p><b>O teu.</b> ${i.teu}</p>${pas ? '' : `<p><b>O que fazer.</b> ${i.faz}</p>`}</div></details>`).join('')}</div>` : ''}</section>`);
+  out.push(cartaoSinto(r, pas));
+  const cs = D.corridas.filter(x => x.ini.slice(0, 10) === D.hoje);
+  if (cs.length) out.push(`<section class="card dcor">${cs.map(x => { const tp = tipo(x); return `<button data-corrida="${esc(x.id)}"${tp ? ` style="--serie:var(${tp[1]})"` : ''}><span class="perc" aria-hidden="true">${perc(x)}</span><span><b>Correste ${n1((x.dist || 0) / 1000)} km</b><small>${x.dist ? `${mmss(ritmo(x))} por km` : hm(x.tempo || 0)}${tp ? `, ${tp[0].toLowerCase()}` : ''}</small></span>${ic('dir', 'seta')}</button>`; }).join('')}</section>`);
+  const P = pas ? null : prova(), dp = P && nd(P.data) - hojeN();
   if (dp > 0) { const N = nivel(P), pl = plano(P); out.push(cartaoTreino(P, cumpre(semPlano(P, pl, N), pl), ritmos(P, N), true)); }
   if (c.length > 2) {
     const vs = c.map(p => p[1]), hr = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, u = c[c.length - 1];
@@ -464,17 +543,17 @@ function vHoje() {
     out.push(`<section class="card"><h2>A tua noite</h2><p class="nota">Dormiste ${hm(S.total)}${S.precisava ? (falta > 900 ? `. Precisavas de ${hm(S.precisava * 60)}: faltaram ${hm(falta)}` : `, o que precisavas`) : ''}.</p>
       ${partes([{n: 'Profundo', v: S.prof, c: '--s-prof'}, {n: 'Leve', v: S.leve, c: '--s-leve'}, {n: 'REM', v: S.rem, c: '--s-rem'}, {n: 'Acordado', v: S.acord, c: '--s-acord'}], 'Fases do sono')}
       <details class="mais" data-ab="fases"><summary>O que são estas fases</summary><ul><li>Profundo: o corpo recupera e repara os músculos.</li><li>REM: é quando sonhas; ajuda a memória e o humor.</li><li>Leve: é normal que seja mais ou menos metade da noite.</li></ul></details>
-      ${S.precisa ? `<p style="margin-top:10px">Na próxima noite, o relógio aconselha <b>${hm(S.precisa * 60)}</b> de sono.</p>` : ''}</section>`);
+      ${S.precisa && !pas ? `<p style="margin-top:10px">Na próxima noite, o relógio aconselha <b>${hm(S.precisa * 60)}</b> de sono.</p>` : ''}</section>`);
   }
-  const seg = iso(segunda(dia(D.hoje))), im = D.dias.filter(x => x.d >= seg && x.int).reduce((a, x) => a + x.int.mod + 2 * x.int.vig, 0), mi = h.int && h.int.meta;
+  const seg = iso(segunda(dia(D.hoje))), im = D.dias.filter(x => x.d >= seg && x.d <= D.hoje && x.int).reduce((a, x) => a + x.int.mod + 2 * x.int.vig, 0), mi = h.int && h.int.meta;
   const p = [];
   if (h.passos != null) p.push(`<div><dt>Passos</dt><dd>${mil(h.passos)}${h.meta ? ` <small>de ${mil(h.meta)}</small><div class="meta"><i style="width:${Math.min(100, h.passos / h.meta * 100)}%"></i></div>` : ''}</dd></div>`);
-  if (h.int) p.push(`<div><dt>Minutos a mexer, esta semana</dt><dd>${im}${mi ? ` <small>de ${mi}</small><div class="meta"><i style="width:${Math.min(100, im / mi * 100)}%"></i></div>` : ''}</dd></div>`);
+  if (h.int) p.push(`<div><dt>Minutos a mexer, ${pas ? 'na' : 'esta'} semana</dt><dd>${im}${mi ? ` <small>de ${mi}</small><div class="meta"><i style="width:${Math.min(100, im / mi * 100)}%"></i></div>` : ''}</dd></div>`);
   if (h.stress != null) p.push(`<div><dt>Stress médio</dt><dd>${h.stress} <small>${h.stress <= 25 ? 'em descanso' : h.stress <= 50 ? 'baixo' : h.stress <= 75 ? 'médio' : 'alto'}</small></dd></div>`);
   if (h.sesta) p.push(`<div><dt>Sesta</dt><dd>${hm(h.sesta)}</dd></div>`);
-  if (p.length) out.push(`<section class="card"><h2>O teu dia até agora</h2><dl class="par">${p.join('')}</dl>
+  if (p.length) out.push(`<section class="card"><h2>${pas ? 'O resto do dia' : 'O teu dia até agora'}</h2><dl class="par">${p.join('')}</dl>
     <details class="mais" data-ab="dia"><summary>O que quer dizer</summary><ul><li>Minutos a mexer: esforço que faz o coração acelerar. Os minutos intensos contam a dobrar.</li><li>Stress: vai de 0 a 100. É o stress do corpo e mede-se pelo coração, por isso o cansaço, o café ou uma refeição grande também contam.</li></ul></details></section>`);
-  out.push(`<details class="mais" data-ab="conta"><summary>Como é feita a resposta do dia</summary><ul><li>É uma conta desta app, não da Garmin. A «Prontidão para treinar» do relógio pode dizer outra coisa.</li><li>Dois números fracos: calma. Um fraco, ou uma corrida muito dura ontem: sem exageros. A maioria bons e nenhum fraco: podes puxar.</li><li>Se te sentes doente ou com dores, isso conta mais do que qualquer número.</li></ul></details>`);
+  if (!pas) out.push(`<details class="mais" data-ab="conta"><summary>Como é feita a resposta do dia</summary><ul><li>É uma conta desta app, não da Garmin. A «Prontidão para treinar» do relógio pode dizer outra coisa.</li><li>Dois números fracos: calma. Um fraco, ou uma corrida muito dura ontem: sem exageros. A maioria bons e nenhum fraco: podes puxar.</li><li>Na fila dos dias, a bola verde é um dia para puxar, a azul é um dia normal e a laranja é um dia para ir com calma.</li><li>Se te sentes doente ou com dores, isso conta mais do que qualquer número.</li></ul></details>`);
   return out.join('');
 }
 
@@ -534,29 +613,26 @@ function dentro(r) {
   if (r.zonas) o.push(`<h3>Quanto esforço fizeste</h3>${partes(['Muito leve', 'Leve', 'Moderado', 'Duro', 'Máximo'].map((n, i) => ({n, v: r.zonas[i], c: '--z' + (i + 1)})), 'Tempo em cada zona')}
     <p class="nota" style="margin-top:8px">São as 5 zonas do coração. Para ganhar resistência, a maior parte do tempo deve ser leve: consegues falar enquanto corres.</p>`);
   if (r.kms && r.kms.length > 1) o.push(kmsTab(r));
-  const s = (r.serie || []).filter(p => p[1]), km = r.dist / 1000, xs = [[0, '0', 'start'], [r.dist / 2, n1(km / 2)], [r.dist, n1(km) + ' km', 'end']];
-  if (s.length > 5) { const v = s.map(p => p[1]), a = Math.floor(Math.min(...v) / 20) * 20, b = Math.ceil(Math.max(...v) / 20) * 20;
-    o.push(`<h3>O coração durante a corrida</h3>` + linha('fc' + r.id, s, {x0: 0, x1: r.dist, y0: a, y1: b, ys: [a, (a + b) / 2, b], xs, dica: p => `${n1(p[0] / 1000)} km · ${p[1]} bat./min`, alt: `Batimentos entre ${Math.min(...v)} e ${Math.max(...v)}`})); }
-  if (r.mapa) { const xs2 = r.mapa.map(p => p[0]), ys = r.mapa.map(p => -p[1]), x = Math.min(...xs2), y = Math.min(...ys), w = Math.max(20, Math.max(...xs2) - x), h = Math.max(20, Math.max(...ys) - y);
-    o.push(`<h3>O percurso</h3><div class="mapa"><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Desenho do percurso"><path d="${rota(r)}" fill="none" stroke="var(--caixa)" stroke-width="9" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><path d="${rota(r)}" fill="none" stroke="var(--pista)" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div><p class="nota" style="margin-top:6px">Os primeiros e os últimos 300 metros ficam de fora, para não mostrar onde moras.</p>`); }
+  if (r.dist && ((r.serie || []).some(p => p[1]) || r.mapa)) o.unshift(`<div class="rv" data-rv="${esc(r.id)}"></div>`);
   return o.join('');
 }
 function semanas() {
   const s0 = segunda(dia(D.hoje)), S = [];
   for (let i = 7; i >= 0; i--) { const a = soma(s0, -7 * i), b = iso(soma(a, 7)), rs = D.corridas.filter(r => r.ini >= iso(a) && r.ini < b); S.push({a, n: rs.length, km: rs.reduce((x, r) => x + (r.dist || 0), 0) / 1000}); }
-  const W = larg(), H = 150, B = 22, T = 20, mx = Math.max(1, ...S.map(s => s.km)), sl = W / 8, u = S[7];
-  return `<section class="card"><h2>${u.n ? `Esta semana: ${n1(u.km)} km em ${u.n} ${u.n === 1 ? 'corrida' : 'corridas'}` : 'Esta semana ainda não correste'}</h2><p class="nota">Quilómetros por semana, nas últimas 8.</p>
-    <div class="graf" role="img" aria-label="${esc(S.map(s => `semana de ${curta(s.a)}: ${n1(s.km)} km`).join('; '))}"><svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>
+  const W = larg(), H = 150, B = 22, T = 20, mx = Math.max(1, ...S.map(s => s.km)), sl = W / 8, u = S[7], cal = VC === 'cal' && calendario();
+  const barras = () => `<p class="nota" style="margin-top:14px">Quilómetros por semana, nas últimas 8.</p><div class="graf" role="img" aria-label="${esc(S.map(s => `semana de ${curta(s.a)}: ${n1(s.km)} km`).join('; '))}"><svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>
     ${S.map((s, i) => { const h = s.km / mx * (H - B - T), x = i * sl + sl / 2, y = H - B - h, q = Math.min(4, h);
-      return (h > 0 ? `<path d="M${x - 14} ${H - B}V${y + q}q0 ${-q} ${q} ${-q}h${28 - 2 * q}q${q} 0 ${q} ${q}V${H - B}Z" fill="var(--correr)" opacity="${i === 7 ? 1 : .45}"/><text class="${i === 7 ? 'forte' : ''}" x="${x}" y="${y - 6}" text-anchor="middle">${n1(s.km, s.km < 10 ? 1 : 0)}</text>` : '') + (sl > 56 || i % 2 ? `<text x="${x}" y="${H - 5}" text-anchor="middle">${curta(s.a)}</text>` : ''); }).join('')}</svg></div></section>`;
+      return (h > 0 ? `<path class="barra" d="M${x - 14} ${H - B}V${y + q}q0 ${-q} ${q} ${-q}h${28 - 2 * q}q${q} 0 ${q} ${q}V${H - B}Z" fill="var(--correr)" opacity="${i === 7 ? 1 : .45}"/><text class="${i === 7 ? 'forte' : ''}" x="${x}" y="${y - 6}" text-anchor="middle">${n1(s.km, s.km < 10 ? 1 : 0)}</text>` : '') + (sl > 56 || i % 2 ? `<text x="${x}" y="${H - 5}" text-anchor="middle">${curta(s.a)}</text>` : ''); }).join('')}</svg></div>`;
+  return `<section class="card" id="cresumo"><h2>${u.n ? `Esta semana: ${n1(u.km)} km em ${u.n} ${u.n === 1 ? 'corrida' : 'corridas'}` : 'Esta semana ainda não correste'}</h2>
+    <div class="seletor" role="group" aria-label="Como ver as corridas" style="margin-top:12px">${[['cal', 'Calendário'], ['sem', 'Por semana']].map(x => `<button data-vc="${x[0]}" aria-pressed="${VC === x[0]}">${x[1]}</button>`).join('')}</div>${cal || barras()}</section>`;
 }
 function vCorridas() {
   $('#titulo').textContent = 'Corridas';
   const C = D.corridas;
   $('#sub').textContent = C.length ? `${C.length} ${C.length === 1 ? 'corrida' : 'corridas'}, ${n1(C.reduce((a, r) => a + (r.dist || 0), 0) / 1000)} km no total` : 'Cada corrida explicada em palavras simples';
-  if (!C.length) return `<section class="card"><h2>A primeira corrida aparece aqui sozinha</h2><p style="margin-top:8px">No relógio, carrega no botão de cima à direita, escolhe Corrida, espera que o GPS fique pronto e começa. No fim, guarda. Quando o Garmin Connect sincronizar, ela chega aqui em cerca de uma hora.</p>
-    <p style="margin-top:8px">Para já não precisas de correr depressa: um ritmo em que consigas conversar chega.</p>${DEMO ? '' : '<div class="botoes" style="margin-top:14px"><button class="bt" data-demo>Ver com um exemplo</button></div>'}</section>`;
-  return semanas() + '<section class="card lista">' + C.slice(0, 60).map(r => { const d = dia(r.ini), tp = tipo(r), c = comparar(r), m = c && Math.round(Math.abs(c.dr));
+  if (!C.length) return `<section class="card"><h2>A primeira corrida aparece aqui sozinha</h2><p style="margin-top:8px">No relógio, carrega no botão de cima à direita, escolhe Corrida, espera que o GPS fique pronto e começa. No fim, guarda. Quando o Garmin Connect sincronizar, ela aparece aqui na atualização seguinte, que pode demorar algumas horas.</p>
+    <p style="margin-top:8px">Para já não precisas de correr depressa: um ritmo em que consigas conversar chega.</p>${DEMO ? '' : '<div class="botoes" style="margin-top:14px"><button class="bt" data-demo>Ver com um exemplo</button></div>'}</section>` + (temPlano() ? `<section class="card" id="cresumo"><h2>O que aí vem</h2>${calendario()}</section>` : '');
+  return semanas() + cartaoRecordes() + '<section class="card lista">' + C.slice(0, 60).map(r => { const d = dia(r.ini), tp = tipo(r), c = comparar(r), m = c && Math.round(Math.abs(c.dr));
     return `<details class="cor" data-ab="r-${esc(r.id)}"${tp ? ` style="--serie:var(${tp[1]})"` : ''}><summary><span class="qd"><b>${DESC(SEM[d.getDay()].slice(0, 3))}</b>${curta(d)}</span>
       <span><span class="km">${n1((r.dist || 0) / 1000, 2)} <small>km</small></span><br><span class="rt">${r.dist ? `${rtxt(ritmo(r))} por km` : ''}</span>
       <span class="tp">${tp ? `<span class="tipo">${tp[0]}</span>` : ''}${c ? (m >= 5 ? `${m} s mais ${c.dr < 0 ? 'rápido' : 'lento'}` : 'Ritmo do costume') : ''}</span></span>
@@ -736,7 +812,7 @@ function veredicto(P, N, dias) {
   }
   const g = hoje / P.obj - 1, d = P.dist > 10000 ? hm(Math.max(60, hoje - P.obj)) : mmss(Math.max(1, hoje - P.obj)) + ' min';
   if (g <= 0) return ['Estás no caminho certo', `Pelas contas, hoje já farias cerca de ${tE(hoje, P.dist)}. Falta manter o treino e chegar sem lesões.`, ''];
-  if (g <= mg || topo <= P.obj && dias >= 28) return ['Está ao teu alcance', `Hoje farias cerca de ${tE(hoje, P.dist)}. Falta tirar ${d}${dias < 14 ? ', o que num dia bom é possível.' : `: em ${falta(dias)} de treino certo é possível.`}`, 'normal'];
+  if (g <= mg || topo <= P.obj && dias >= 28 && g <= mg * 1.5) return ['Está ao teu alcance', `Hoje farias cerca de ${tE(hoje, P.dist)}. Falta tirar ${d}${dias < 14 ? ', o que num dia bom é possível.' : `: em ${falta(dias)} de treino certo é possível.`}`, 'normal'];
   if (g <= mg * 2) return ['É difícil, mas não impossível', `Hoje farias cerca de ${tE(hoje, P.dist)}. Tirar ${d} em ${falta(dias)} é muito: só se tudo correr bem. Não aceleres o treino para compensar.`, 'normal'];
   return ['É cedo para esse tempo', `Hoje farias cerca de ${tE(hoje, P.dist)}. Tirar ${d} em ${falta(dias)} não é realista. Para esta prova, ${tE(hoje * (1 - mg), P.dist)} já seria um bom objetivo.`, 'calma'];
 }
@@ -840,10 +916,10 @@ const lista = a => a.length > 1 ? `<ol class="passos">${a.map(x => `<li>${x}</li
 /** O treino de hoje, ou o próximo. Aparece na Prova e no Hoje. */
 function cartaoTreino(P, W, R, noHoje) {
   const h = hojeN(), T = W.flatMap(w => w.ts), hj = T.find(s => s.n === h), px = T.find(s => s.n > h && !s.ok), s = hj && !hj.ok ? hj : px; if (!s) return '';
-  const calma = s.n === h && ['forte', 'prova', 'teste', 'longa'].includes(s.k) && D.hoje === iso(agora()) && analise().r.c === 'calma';
+  const duro = s.n === h && ['forte', 'prova', 'teste', 'longa'].includes(s.k) && D.hoje === iso(agora()), sn = leSinto()[D.hoje], calma = duro && (sn === 0 || analise().r.c === 'calma');
   return `<section class="card" id="ptreinoh" style="--serie:var(${TPL[s.k][1]})"><div class="cab"><h2>${s === hj ? 'O treino de hoje' : hj ? 'O treino de hoje está feito' : 'O próximo treino'}</h2><span class="tipo">${TPL[s.k][0]}</span></div>
     ${s === hj ? '' : `<p class="nota">${hj ? 'O próximo é ' : ''}${s.n === h + 1 && !hj ? 'Amanhã' : quandoT(s.n, h)}</p>`}<p class="gt">${nomeT(s)}</p>${s.k === 'meta' ? '<p style="margin-top:6px">Começa mais devagar do que te apetece.</p>' : lista(passosT(s, R))}
-    ${calma ? '<p class="aviso">Hoje os teus números pedem calma. Troca este treino por uma corrida leve, ou passa-o para amanhã.</p>' : ''}${noHoje ? '<div class="botoes" style="margin-top:12px"><button class="bt" data-sep="prova">Ver o plano</button></div>' : ''}</section>`;
+    ${calma ? `<p class="aviso">${sn === 0 ? 'Disseste que estás cansado.' : 'Hoje os teus números pedem calma.'} Troca este treino por uma corrida leve, ou passa-o para amanhã.</p>` : ''}${noHoje ? '<div class="botoes" style="margin-top:12px"><button class="bt" data-sep="prova">Ver o plano</button></div>' : ''}</section>`;
 }
 function linhaT(s, R, h) {
   const d = dn(s.n), r = s.feito, mao = s.k !== 'meta' && !r && s.n <= h;
@@ -868,7 +944,7 @@ function cartaoPlano(P, pl, W, R) {
   const cel = (s, w) => !s ? '<td>–</td>' : `<td${s.ok ? ' class="ok"' : ''}>${s.k === 'meta' ? '<b>Prova</b>' : `<b>${s.k === 'teste' ? s.tk : s.km}</b>${s.k === 'teste' ? '<small>a fundo</small>' : s.b ? `<small>${vz(s.b)} ${s.k === 'forte' ? 'min' : 'km'}</small>` : ''}`}${s.ok ? '<span class="so-leitor">, feito</span>' : ''}</td>`;
   const col = (w, i) => i === 2 && w.t === 'prova' ? w.ts[w.ts.length - 1] : w.ts.find(s => s.k !== 'meta' && s.n === w.seg + pl.dias[i]);
   return `<section class="card" id="pplano"><div class="cab"><h2>O plano</h2><span class="nota">${antes ? `${n} ${n === 1 ? 'semana' : 'semanas'}` : `Semana ${x.w} de ${n}`}</span></div>
-    <p class="nota">${antes ? `Começa na ${SEM[dn(x.seg).getDay()]}, ${curta(dn(x.seg))}. ` : tt && x.t !== 'prova' ? `Esta semana: ${fz} de ${tt} feitos. ` : ''}${nota}</p>${av ? `<p class="aviso">${av}</p>` : ''}
+    <p class="nota">${antes ? `Começa na ${SEM[dn(x.seg).getDay()]}, ${curta(dn(x.seg))}. ` : tt && x.t !== 'prova' ? `Esta semana: ${fz} de ${tt} feitos. ` : ''}${nota}</p>${barraSemanas(W, antes ? 0 : x.w)}${av ? `<p class="aviso">${av}</p>` : ''}
     <ul class="treinos">${x.ts.map(s => linhaT(s, R, h)).join('')}</ul><p class="nota">As corridas do relógio marcam-se sozinhas.</p>
     ${pl.certo ? '' : `<p class="nota" style="margin-top:8px">Supus que corres à ${DSEM(pl.dias[0])}, ${DSEM(pl.dias[1])} e ${DSEM(pl.dias[2])}, e que a tua corrida mais longa do último mês teve ${pl.base} km. Se não for assim, muda em «Acertar os dias e o começo».</p>`}
     ${x.t === 'teste' ? `<p style="margin-top:10px">${tx}</p>` : ''}
@@ -894,7 +970,7 @@ function vProva() {
   if (dias < 0) return `<section class="resp normal"><h2>A prova já passou</h2><p>Quando tiveres outra em vista, muda o objetivo. Põe lá também o tempo que fizeste, que é a melhor medida do teu nível.</p></section>${mudar}`;
   const N = nivel(P), [t, p, k] = dias === 0 ? ['É hoje', 'Começa mais devagar do que te apetece e deixa a força para o fim. Boa prova!', ''] : veredicto(P, N, dias), km = P.dist / 1000, rp = Math.floor(P.obj / km), o = [];
   o.push(`<section class="resp ${k}" id="presp"><h2>${t}</h2><p>${p}</p><div class="placar">${N.base ? `<div class="eu"><span>Hoje farias</span><b>${tE(tempoDe(N.base, P.dist), P.dist)}</b></div>` : ''}<div><span>Objetivo, ${curta(dia(P.data))}</span><b>${tE(P.obj, P.dist)}</b></div></div>${reta(dias)}${dias > 7 ? '<p class="nota" style="margin-top:8px">Cada traço é uma semana até à prova.</p>' : ''}</section>`);
-  if (dias > 0) { const pl = plano(P), W = cumpre(semPlano(P, pl, N), pl), R = ritmos(P, N); o.push(cartaoTreino(P, W, R), cartaoPlano(P, pl, W, R)); }
+  if (dias > 0) { const pl = plano(P), W = cumpre(semPlano(P, pl, N), pl), R = ritmos(P, N); o.push(cartaoTreino(P, W, R), cartaoPlano(P, pl, W, R), cartaoEse(P, N, dias)); }
   // ritmo da prova
   const pas = []; for (let x = 5; x < km - .5; x += 5) pas.push([x + ' km', x]); pas.push(['Meta', km]);
   o.push(`<section class="card" id="pritmo"><h2>O ritmo da prova</h2><p class="gd">${mmss(rp)} <small>por km, no máximo</small></p><p class="nota">Aponta para uns ${mmss(rp - 3)} no relógio: o GPS costuma medir um pouco mais do que a distância oficial.</p>
@@ -930,21 +1006,240 @@ function exemplo() {
     const km = [6.2, 5.1, 10.3, 5.2, 4.6, 8.4, 5, 6.1, 4.8, 5.3, 4.2, 5, 3.6, 3.1][j], duro = j % 4 === 1, rit = 352 + j * 3 - (duro ? 32 : 0), fc = duro ? 166 : 146, dist = km * 1000, kms = [], serie = [], mapa = [];
     for (let k = 0; k < km; k++) { const m = Math.min(1000, Math.round(dist - k * 1000)); if (m >= 100) kms.push([m, Math.round((rit + v(0, 9) - k) * m / 1000), fc - 8 + Math.min(12, k * 3) + v(0, 2)]); }
     const t = kms.reduce((a, k) => a + k[1], 0);
-    for (let k = 0; k < 100; k++) serie.push([Math.round(dist * (k + .5) / 100), Math.round(fc - 34 * Math.exp(-k / 7) + 5 * Math.sin(k / 9) + k / 14), 20]);
+    for (let k = 0; k < 100; k++) serie.push([Math.round(dist * (k + .5) / 100), Math.round(fc - 34 * Math.exp(-k / 7) + 5 * Math.sin(k / 9) + k / 14), Math.round(30 + 14 * Math.sin(k / 13 + j) + 6 * Math.sin(k / 5))]);
     for (let k = 0; k < 150; k++) { const a = k / 24, q = dist / 8; const f = j % 5, w = [.6, .95, .4, .8, .7][f], b = 1 + .22 * Math.sin((2 + f % 3) * a + f) + .1 * Math.sin(5 * a + j); mapa.push([Math.round(q * Math.cos(a) * b), Math.round(q * w * Math.sin(a) * b)]); }
     corridas.push({id: 'ex' + j, ini: iso(soma(h, -i)) + 'T18:3' + j % 10, dist, tempo: t, fc, fcmax: fc + 17, cad: v(166, 3), pot: v(270, 15), sobe: v(42, 25), kcal: Math.round(km * 68), ea: duro ? 3.8 : 2.7, ean: duro ? 1.9 : .3, carga: Math.round(km * (duro ? 26 : 15)), kms, serie, mapa,
       zonas: (duro ? [.06, .14, .34, .36, .1] : [.16, .6, .2, .04, 0]).map(x => Math.round(x * t))}); });
   const cg = corridas.map(r => [r.ini.slice(0, 10), r.carga, Math.round(r.tempo / 60)]).concat([4, 11, 18, 25, 32, 39].map(i => [iso(soma(h, -i)), 45, 50]));
-  return {plano: {dist: 21097.5, data: iso(soma(h, 65)), ini: iso(soma(segunda(h), -14)), base: 8, dias: [1, 3, 6], certo: true, feitos: {}}, prova: {dist: 21097.5, data: iso(soma(h, 65)), obj: 6300, ref: {dist: 10000, tempo: 2925, data: iso(soma(h, -40))}}, vo2: [45, 37, 27, 16, 10, 6, 1].map((i, j) => [iso(soma(h, -i)), 44.2 + j * .45]), idade: {fisica: 31, real: 34, pode: 28, vig: 2, vigmeta: 3}, cargas: cg,
+  return {zonas: {de: [100, 125, 150, 163, 178]}, sinto: Object.fromEntries([[1, 2], [2, 1], [3, 2], [4, 1], [6, 0], [7, 2], [8, 2]].map(([i, x]) => [iso(soma(h, -i)), x])), plano: {dist: 21097.5, data: iso(soma(h, 65)), ini: iso(soma(segunda(h), -14)), base: 8, dias: [1, 3, 6], certo: true, feitos: {}}, prova: {dist: 21097.5, data: iso(soma(h, 65)), obj: 6300, ref: {dist: 10000, tempo: 2925, data: iso(soma(h, -40))}}, vo2: [45, 37, 27, 16, 10, 6, 1].map((i, j) => [iso(soma(h, -i)), 44.2 + j * .45]), idade: {fisica: 31, real: 34, pode: 28, vig: 2, vigmeta: 3}, cargas: cg,
     v: 1, gerado: h.toISOString(), hoje: iso(h), dias, curva: {d: iso(h), bb}, corridas, outras: 0, falhas: []};
 }
+
+// ======================= Interação: dias anteriores, céu, rever corridas, calendário, «e se», festa e movimento
+let DV = null, VC = 'cal', CM = null, CD = null, TOCA = null;
+const parado = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ler = (k, c, d) => { if (DEMO) return D[c] ?? d; try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const gravar = (k, c, v) => { if (DEMO) D[c] = v; else try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sem espaço ou bloqueado */ } };
+const noDia = (d, f) => { const g = D.hoje; D.hoje = d; try { return f(); } finally { D.hoje = g; } };
+
+/** Nascer e pôr do sol em Portugal (meio do país), em minutos do relógio do aparelho. */
+function sol(d) {
+  const r = Math.PI / 180, n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / DIA), de = -23.44 * Math.cos(2 * Math.PI / 365 * (n + 10)) * r, b = 2 * Math.PI * (n - 81) / 364, la = 39.5 * r;
+  const h = Math.acos((Math.sin(-.833 * r) - Math.sin(la) * Math.sin(de)) / (Math.cos(la) * Math.cos(de))) / r * 4, m = 752 - (9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)) - d.getTimezoneOffset();
+  return [m - h, m + h];
+}
+function fase(d) { const m = d.getHours() * 60 + d.getMinutes(), [a, b] = sol(d); return [m < a - 40 || m > b + 40 ? 'noite' : m < a + 60 ? 'nascer' : m > b - 60 ? 'por' : 'dia', Math.max(0, Math.min(1, (m - a) / (b - a)))]; }
+const TEMA = [...document.querySelectorAll('meta[name=theme-color]')].map(m => [m, m.content]);
+function ceu(sim) {
+  const h = $('header'), e = $('#ceu'), [f, k] = fase(agora());
+  if (h.dataset.f !== (sim ? f : '')) {
+    h.className = sim ? 'ceu ' + f : ''; h.dataset.f = sim ? f : '';
+    e.innerHTML = sim ? `${f === 'noite' ? '<i class="lua"></i>' : '<i class="sol"></i>'}<svg viewBox="0 0 400 60" preserveAspectRatio="none"><path class="s1" d="M0 26Q70 -4 160 18T300 14T400 8V60H0Z"/><path class="s2" d="M0 44Q110 20 230 38T400 32V60H0Z"/></svg>` : '';
+    TEMA.forEach(([m, c]) => { m.content = sim ? getComputedStyle(h).getPropertyValue('--c1').trim() || c : c; });
+  }
+  if (sim && f !== 'noite') { const o = e.querySelector('.sol'); o.style.left = 50 + 40 * k + '%'; o.style.bottom = 22 + Math.sin(k * Math.PI) * 62 + 'px'; }
+}
+/** A tira de dias por baixo do céu: cada bola é a resposta desse dia. */
+function tira() {
+  const e = $('#tira'), sim = SEP === 'hoje' && !!D; e.hidden = !sim; if (!sim) return;
+  const x = e.scrollLeft, novo = e.dataset.k !== D.gerado + D.hoje + DEMO, tem = d => { const q = diaDe(d); return q && (q.sono || q.rep || q.passos || q.bb); }, pri = D.dias.map(q => q.d).filter(tem)[0] || D.hoje, n = Math.max(7, nd(D.hoje) - nd(pri) + 1);
+  e.innerHTML = Array.from({length: n}, (_, i) => { const d = iso(dn(nd(D.hoje) - n + 1 + i)), q = dia(d), ok = d === D.hoje || tem(d), r = ok && noDia(d, analise).r, on = d === (DV || D.hoje);
+    return `<button data-dia="${d === D.hoje ? '' : d}" aria-pressed="${on}"${ok ? '' : ' disabled'} aria-label="${esc(`${SEM[q.getDay()]}, ${curta(q)}${r ? ': ' + (d === D.hoje ? r.t : r.tp || r.t) : ', sem dados'}`)}"><span>${SEM[q.getDay()].slice(0, 3)}</span><b>${q.getDate()}</b><i class="${!r || r.sem ? 'nada' : r.c || 'bom'}"></i></button>`; }).join('');
+  e.dataset.k = D.gerado + D.hoje + DEMO; e.scrollLeft = novo ? 1e5 : x;
+}
+const SENTE = [['Cansado', -5], ['Normal', 0], ['Com força', 5]], leSinto = () => ler('relogio-sinto', 'sinto', {});
+const cara = b => `<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="17" r="14"/><path d="M12 13.500v1M22 13.500v1M11.500 ${21.5 - b * .4}Q17 ${21.5 + b} 22.500 ${21.5 - b * .4}"/></svg>`;
+const RSINTO = [['Os teus números dizem o mesmo. Hoje descansa ou corre leve.', 'Os números estão normais, mas vale mais o que sentes: corre leve ou descansa.', 'Os números estão bons, mas vale mais o que sentes: corre leve ou descansa.'],
+  ['Os números pedem calma, mesmo que ainda não o sintas. Corre leve.', 'Os teus números dizem o mesmo.', 'Os números até estão bons. Se te sentires bem ao aquecer, podes puxar.'],
+  ['Os números pedem calma. O corpo às vezes avisa antes de o sentires: fica pelo leve.', 'Os números estão normais. Treina à vontade, sem ires ao limite.', 'Os teus números dizem o mesmo. Aproveita.']];
+const niv = r => r.sem ? null : r.c === 'calma' ? 0 : r.c === 'normal' ? 1 : 2;
+function cartaoSinto(r, pas) {
+  const S = leSinto(), v = S[D.hoje], q = niv(r); if (pas && v == null) return '';
+  const ig = Object.keys(S).filter(d => d <= D.hoje && diaDe(d)).sort().slice(-14).map(d => [S[d], niv(noDia(d, analise).r)]).filter(x => x[1] != null), n = ig.filter(x => x[0] === x[1]).length;
+  return `<section class="card" id="sinto"><h2>${pas ? 'Como te sentias' : 'Como te sentes hoje?'}</h2><div class="sent" role="group" aria-label="Como te sentes">${SENTE.map((x, i) => `<button data-sinto="${i}" data-sd="${D.hoje}" aria-pressed="${v === i}">${cara(x[1])}${x[0]}</button>`).join('')}</div>
+    ${v == null ? '<p class="nota" style="margin-top:12px">Fica só neste aparelho. Com umas respostas, digo-te quantas vezes o relógio acerta contigo.</p>' : `${pas || q == null ? '' : `<p style="margin-top:12px">${RSINTO[v][q]}</p>`}<p class="nota" style="margin-top:${pas || q == null ? 12 : 6}px">${ig.length < 3 ? 'Quando tiver 3 respostas, digo-te quantas vezes o relógio acerta contigo.' : n === ig.length ? `O relógio disse o mesmo que tu nas ${n} vezes em que respondeste.` : `O relógio disse o mesmo que tu em ${n} das últimas ${ig.length} respostas.`}</p>`}</section>`;
+}
+
+// ---------- rever a corrida
+const RVD = new WeakMap(), ZCOR = ['--accent', '--accent', '--amb', '--pista', '--pista'];
+function rvDados(r) {
+  if (RVD.has(r)) return RVD.get(r);
+  const C = [[0, 0]], ult = () => C[C.length - 1]; (r.kms || []).forEach(k => C.push([ult()[0] + k[0], ult()[1] + k[1]]));
+  if (ult()[0] < r.dist - 1) C.push([r.dist, ult()[1] + (r.dist - ult()[0]) * (r.tempo || 1) / r.dist]);
+  const S = (r.serie || []).filter(p => p[1]), M = r.mapa && r.mapa.length > 1 ? r.mapa.map(p => [p[0], -p[1]]) : null, L = [0];
+  if (M) for (let i = 1; i < M.length; i++) L.push(L[i - 1] + Math.hypot(M[i][0] - M[i - 1][0], M[i][1] - M[i - 1][1]));
+  const q = {C, S, M, L, T: ult()[1]}; RVD.set(r, q); return q;
+}
+/** Passa de uma coluna de uma lista para a outra (de metros para segundos, ou ao contrário). */
+function entre(A, a, b, x) { let i = 1; while (i < A.length - 1 && A[i][a] < x) i++; const p = A[i - 1], q = A[i], f = q[a] > p[a] ? (x - p[a]) / (q[a] - p[a]) : 1; return p[b] + Math.max(0, Math.min(1, f)) * (q[b] - p[b]); }
+const naRota = (r, d) => r.dist > 900 ? Math.max(0, Math.min(1, (d - 300) / (r.dist - 600))) : d / r.dist;   // o desenho não tem os primeiros e os últimos 300 m
+const fcEm = (q, d) => q.S.length ? q.S.reduce((a, p) => Math.abs(p[0] - d) < Math.abs(a[0] - d) ? p : a)[1] : null;
+const zonaEm = f => f && D.zonas && D.zonas.de ? Math.max(0, D.zonas.de.filter(l => f >= l).length - 1) : null;
+function rvFaz(e) {
+  const r = D.corridas.find(x => String(x.id) === e.dataset.rv); if (!r || e.firstChild) return;
+  const q = rvDados(r), W = larg(), H = 210, Wg = W - 68, Hg = 62; let o = '';
+  if (q.M) {
+    const xs = q.M.map(p => p[0]), ys = q.M.map(p => p[1]), a = Math.min(...xs), b = Math.min(...ys), w = Math.max(20, Math.max(...xs) - a), h = Math.max(20, Math.max(...ys) - b), k = Math.min((W - 52) / w, (H - 52) / h), ox = (W - w * k) / 2, oy = (H - h * k) / 2;
+    q.P = q.M.map(p => [ox + (p[0] - a) * k, oy + (p[1] - b) * k]); const tot = q.L[q.L.length - 1] || 1, dm = i => (r.dist > 900 ? 300 + q.L[i] / tot * (r.dist - 600) : q.L[i] / tot * r.dist), pt = i => q.P[i].map(v => v.toFixed(1)).join(' ');
+    o += `<div class="rv-m"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Desenho do percurso"><path d="M${q.P.map((_, i) => pt(i)).join('L')}" fill="none" stroke="var(--caixa)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><g class="rv-s" fill="none" stroke-width="5.500" stroke-linecap="round">${q.P.slice(1).map((_, i) => { const z = zonaEm(fcEm(q, dm(i))); return `<path d="M${pt(i)}L${pt(i + 1)}" stroke="var(${z == null ? '--pista' : ZCOR[z]})"/>`; }).join('')}</g><g class="rv-c">${boneco}</g></svg></div>`;
+  }
+  const v = q.S.map(p => p[1]), lo = Math.min(...v) - 4, hi = Math.max(...v) + 4, X = d => d / r.dist * Wg, Y = f => 6 + (1 - (f - lo) / (hi - lo)) * (Hg - 12), al = (r.serie || []).filter(p => p[2] != null), a0 = Math.min(...al.map(p => p[2])), a1 = Math.max(...al.map(p => p[2])), z = zonaEm(100) != null && q.S.length && q.M;
+  q.Y = Y; q.X = X;
+  o += `<div class="rv-b"><button class="rv-p" aria-label="Rever a corrida">${ic('play')}</button><div class="rv-g" role="slider" tabindex="0" aria-label="Ponto da corrida" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 ${Wg} ${Hg}" aria-hidden="true">
+      ${al.length > 5 && a1 - a0 >= 8 ? `<path d="M0 ${Hg}${al.map(p => `L${X(p[0]).toFixed(1)} ${(Hg - 4 - (p[2] - a0) / (a1 - a0) * Hg * .5).toFixed(1)}`).join('')}L${Wg} ${Hg}Z" fill="var(--parque)"/>` : ''}
+      ${q.S.length > 1 ? `<path d="${q.S.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('')}" fill="none" stroke="var(--m-rep)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` : `<path d="M0 ${Hg / 2}H${Wg}" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>`}
+      <path d="M0 ${Hg}H${Wg}" stroke="var(--line)"/><g class="rv-l"><path d="M0 0V${Hg}" stroke="var(--ink)" stroke-width="2"/><circle r="6" fill="var(--m-rep)" stroke="var(--card)" stroke-width="2.500"/></g></svg></div></div>
+    <dl class="rv-n"><div><dd data-n="t"></dd><dt>tempo</dt></div><div><dd data-n="k"></dd><dt>km</dt></div><div><dd data-n="r"></dd><dt>por km</dt></div>${q.S.length ? '<div><dd data-n="f"></dd><dt>batimentos</dt></div>' : ''}</dl>
+    ${z ? '<ul class="rv-z"><li><i style="background:var(--accent)"></i>Leve</li><li><i style="background:var(--amb)"></i>Moderado</li><li><i style="background:var(--pista)"></i>Duro</li></ul>' : ''}
+    <p class="nota" style="margin-top:8px">${q.S.length ? `Arrasta o dedo na linha do coração para ver cada ponto. Esteve entre ${Math.min(...v)} e ${Math.max(...v)}.` : 'Arrasta o dedo na linha para ver cada ponto.'}${q.M ? ' Os primeiros e os últimos 300 metros não aparecem no desenho, para não mostrar onde moras.' : ''}</p>`;
+  e.innerHTML = o; rvPoe(e, null);
+}
+/** Põe a corrida no metro d; com null mostra a corrida toda. */
+function rvPoe(e, d) {
+  const r = D.corridas.find(x => String(x.id) === e.dataset.rv); if (!r) return; const q = rvDados(r), fim = d == null, x = fim ? r.dist : Math.max(0, Math.min(r.dist, d)), $e = s => e.querySelector(s), f = fcEm(q, x);
+  e.dataset.d = fim ? '' : x;
+  if (q.M) {
+    const tot = q.L[q.L.length - 1], l = naRota(r, x) * tot; let i = 1; while (i < q.L.length - 1 && q.L[i] < l) i++;
+    const g = q.L[i] > q.L[i - 1] ? (l - q.L[i - 1]) / (q.L[i] - q.L[i - 1]) : 1, a = q.P[i - 1], b = q.P[i];
+    $e('.rv-c').setAttribute('transform', `translate(${(a[0] + (b[0] - a[0]) * g).toFixed(1)} ${(a[1] + (b[1] - a[1]) * g).toFixed(1)})`);
+    [...$e('.rv-s').children].forEach((p, j) => { const v = j < i - 1 || (j === i - 1 && g > .5); if ((p.style.visibility !== 'hidden') !== v) p.style.visibility = v ? '' : 'hidden'; });
+  }
+  $e('.rv-l').setAttribute('transform', `translate(${q.X(x).toFixed(1)} 0)`); const c = $e('.rv-l circle'); c.setAttribute('cy', f ? q.Y(f).toFixed(1) : 31); $e('.rv-l').style.opacity = fim ? 0 : 1;
+  const k = (r.kms || [])[Math.min((r.kms || []).length - 1, Math.floor(x / 1000))], rt = fim || !k ? ritmo(r) : k[1] / (k[0] / 1000), T = {t: mmss(fim ? r.tempo || q.T : entre(q.C, 0, 1, x)), k: n1(x / 1000, 2), r: mmss(rt), f: fim ? r.fc || f : f};
+  Object.keys(T).forEach(n => { const y = $e(`[data-n=${n}]`); if (y) y.textContent = T[n] ?? '–'; });
+  const g = $e('.rv-g'); g.setAttribute('aria-valuenow', Math.round(x / r.dist * 100)); g.setAttribute('aria-valuetext', `${fim ? 'Corrida toda: ' : ''}${T.k} km, ${T.r} por km${T.f ? `, ${T.f} batimentos` : ''}`);
+}
+function rvBotao(e, toca) { const b = e.querySelector('.rv-p'); b.innerHTML = ic(toca ? 'pausa' : 'play'); b.setAttribute('aria-label', toca ? 'Parar' : 'Rever a corrida'); }
+function rvPara() { if (TOCA) { rvBotao(TOCA.e, false); TOCA = null; } }
+/** O corredor refaz o percurso com o ritmo de cada quilómetro: entre 6 e 14 segundos ao todo. */
+function rvToca(e) {
+  if (TOCA && TOCA.e === e) return rvPara(); rvPara();
+  const r = D.corridas.find(x => String(x.id) === e.dataset.rv), q = rvDados(r), dur = Math.max(6, Math.min(14, r.dist / 1000)) * 1000, i0 = e.dataset.d ? entre(q.C, 0, 1, +e.dataset.d) / q.T : 0, eu = TOCA = {e}, t0 = performance.now(); rvBotao(e, true);
+  requestAnimationFrame(function passo(t) { if (TOCA !== eu) return; if (!e.isConnected) { TOCA = null; return; } const k = i0 + Math.max(0, t - t0) / dur; if (k >= 1) { rvPoe(e, null); return rvPara(); } rvPoe(e, entre(q.C, 1, 0, k * q.T)); requestAnimationFrame(passo); });
+}
+function rvArrasta(ev) { const g = ev.target.closest('.rv-g'), e = g.closest('.rv'), b = g.getBoundingClientRect(), r = D.corridas.find(x => String(x.id) === e.dataset.rv); rvPara(); rvPoe(e, Math.max(0, Math.min(1, (ev.clientX - b.left) / b.width)) * r.dist); }
+document.addEventListener('pointerdown', ev => { const g = ev.target.closest && ev.target.closest('.rv-g'); if (g && ev.isPrimary) { g.dataset.a = 1; try { g.setPointerCapture(ev.pointerId); } catch (x) { /* nada */ } rvArrasta({target: g, clientX: ev.clientX}); } });
+document.addEventListener('pointermove', ev => { const g = ev.target.closest && ev.target.closest('.rv-g'); if (g && g.dataset.a) rvArrasta({target: g, clientX: ev.clientX}); });
+['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, ev => { const g = ev.target.closest && ev.target.closest('.rv-g'); if (g) delete g.dataset.a; }));
+
+// ---------- calendário dos treinos
+const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+function treinosPlano() { const P = prova(); if (!P || nd(P.data) < hojeN()) return []; const N = nivel(P), pl = plano(P); return cumpre(semPlano(P, pl, N), pl).flatMap(w => w.ts); }
+const temPlano = () => treinosPlano().length > 0;
+function calendario() {
+  const h = hojeN(), T = treinosPlano(), m0 = CM || iso(dn(h)).slice(0, 7), C = D.corridas, todos = C.map(r => r.ini.slice(0, 7)).concat(T.map(x => iso(dn(x.n)).slice(0, 7)), iso(dn(h)).slice(0, 7)).sort(), p = dia(m0 + '-01'), i0 = !C.length && m0 === iso(dn(h)).slice(0, 7) && !T.some(x => x.mao && x.n < segN(h)) ? segunda(dn(h)) : segunda(p), dias = Math.ceil((nd(iso(new Date(p.getFullYear(), p.getMonth() + 1, 1))) - nd(iso(i0))) / 7) * 7;
+  const viz = n => iso(new Date(p.getFullYear(), p.getMonth() + n, 1)).slice(0, 7), R = C.filter(r => r.ini.slice(0, 7) === m0), km = R.reduce((a, r) => a + (r.dist || 0), 0) / 1000, nav = (n, t, i) => { const v = viz(n), ok = n < 0 ? v >= todos[0] : v <= todos[todos.length - 1]; return `<button class="bt-ic" data-mes="${v}" aria-label="${t}"${ok ? '' : ' disabled'}>${ic(i)}</button>`; };
+  const bola = k => Math.min(38, Math.round(21 + Math.sqrt(k) * 4.2)); let g = '';
+  for (let i = 0; i < dias; i++) {
+    const d = soma(i0, i), s = iso(d), n = nd(s), rs = C.filter(r => r.ini.slice(0, 10) === s), x = T.find(y => y.n === n), fora = d.getMonth() !== p.getMonth(), nm = `${SEM[d.getDay()]}, ${curta(d)}`; let c = '', q = '';
+    if (!fora && rs.length) { const k = rs.reduce((a, r) => a + (r.dist || 0), 0) / 1000, r = rs.reduce((a, b) => (b.dist || 0) > (a.dist || 0) ? b : a), tp = tipo(r); c = `<i style="--serie:var(${tp ? tp[1] : '--correr'});--t:${bola(k)}px">${Math.round(k)}</i>`; q = `data-corrida="${esc(r.id)}" aria-label="${esc(`${nm}: ${n1(k)} km${tp ? ', ' + tp[0].toLowerCase() : ''}`)}"`; }
+    else if (!fora && x && (x.n >= h || x.mao)) { const f = x.mao ? ic('certo') : x.k === 'meta' ? ic('prova') : x.k === 'teste' ? x.tk : x.km; c = `<i class="${x.mao ? 'feito' : 'falta'}" style="--serie:var(${TPL[x.k][1]});--t:${bola(x.k === 'meta' ? 18 : x.km)}px">${f}</i>`; q = `data-cd="${s}" aria-pressed="${CD === s}" aria-label="${esc(`${nm}: ${nomeT(x)}`)}"`; }
+    g += `<${q ? `button ${q}` : 'div'} class="d${n === h ? ' hj' : ''}${fora ? ' fora' : ''}"><span>${d.getDate()}</span>${c}</${q ? 'button' : 'div'}>`;
+  }
+  const s = CD && CD.slice(0, 7) === m0 && T.find(y => iso(dn(y.n)) === CD);
+  return `<div class="cal-t"><h3>${MESES[p.getMonth()]}${p.getFullYear() !== dn(h).getFullYear() ? ' ' + p.getFullYear() : ''}</h3><span class="nota">${R.length ? `${n1(km, 0)} km` : ''}</span>${nav(-1, 'Mês anterior', 'esq')}${nav(1, 'Mês seguinte', 'dir')}</div>
+    <div class="cal"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span>${g}</div>
+    <p id="cal-d" role="status">${s ? `<b>${DESC(SEM[dn(s.n).getDay()])}, ${curta(dn(s.n))}.</b> ${s.mao ? 'Marcado como feito: ' : ''}${nomeT(s)}. <button class="link" data-sep="prova">Ver o plano</button>` : ''}</p>
+    <p class="nota">${C.length ? 'O número é a distância em km. Toca numa corrida para a abrires.' : 'O número é a distância em km.'}${T.length ? ' A tracejado está o que falta do plano.' : ''}</p>`;
+}
+
+// ---------- recordes: os melhores quilómetros seguidos dentro de cada corrida
+const RECS = [[1, '1 km'], [5, '5 km'], [10, '10 km'], [21.0975, 'Meia maratona']];
+function melhorEm(r, km) {
+  const k = r.kms || [], n = Math.floor(km), rs = km - n; let m = null;
+  for (let i = 0; i + n <= k.length; i++) { const j = k.slice(i, i + n); if (j.some(x => x[0] < 995)) break; let t = j.reduce((a, x) => a + x[1], 0); if (rs) { const u = k[i + n]; if (!u || u[0] < rs * 1000 - 1) continue; t += u[1] / u[0] * rs * 1000; } if (m == null || t < m) m = t; }
+  return m;
+}
+/** [km, nome, {t, r, antes}]: o melhor de cada distância e o recorde anterior a essa corrida. */
+function recordes() {
+  const C = D.corridas.slice().sort((a, b) => a.ini < b.ini ? -1 : 1);
+  return RECS.map(([km, nm]) => { let b = null; C.forEach(r => { const t = melhorEm(r, km); if (t != null && (!b || t < b.t)) b = {t, r, antes: b ? b.t : null}; }); return b && [km, nm, b]; }).filter(Boolean);
+}
+function cartaoRecordes() {
+  const R = recordes(), h = hojeN(), L = D.corridas.reduce((a, r) => !a || (r.dist || 0) > (a.dist || 0) ? r : a, null); if (!R.length) return '';
+  const li = (nm, v, r, novo) => `<button data-corrida="${esc(r.id)}"><span>${nm}</span><b>${v}</b><small>${novo ? '<span class="est bom">Novo</span>' : curta(dia(r.ini))}</small></button>`;
+  return `<section class="card" id="crec"><h2>Os teus recordes</h2><p class="nota">Desde que há corridas no relógio, a contar os melhores quilómetros seguidos.</p><div class="rec">${R.map(([, nm, b]) => li(nm, mmss(b.t), b.r, b.antes && nd(b.r.ini) > h - 7)).join('')}${li('Mais longa', `${n1(L.dist / 1000)} km`, L)}</div></section>`;
+}
+function abreCorrida(id) { SEP = 'corridas'; ABERTOS.add('r-' + id); mostra(); const e = document.querySelector(`[data-ab="r-${CSS.escape(String(id))}"]`); if (e) { e.scrollIntoView({block: 'start', behavior: parado() ? 'auto' : 'smooth'}); e.querySelector('summary').focus({preventScroll: true}); } }
+
+// ---------- «e se fosse outro tempo?»
+const ESE = {'É cedo para esse tempo': '--bad', 'É difícil, mas não impossível': '--amb', 'Está ao teu alcance': '--accent', 'Estás no caminho certo': '--good', 'Já mostraste que consegues': '--good', 'Falta saber o teu nível': '--muted'};
+function cartaoEse(P, N, dias) {
+  const ps = P.dist >= 15000 ? 60 : P.dist >= 10000 ? 30 : 10, hj = N.base ? tempoDe(N.base, P.dist) : P.obj, lo = P.obj - Math.ceil((P.obj - Math.max(Math.min(P.obj, hj) * .92, .14 * P.dist)) / ps) * ps, hi = P.obj + Math.ceil((Math.max(P.obj, hj) * 1.08 - P.obj) / ps) * ps, Z = [];
+  for (let o = lo; o <= hi; o += ps) { const v = veredicto({...P, obj: o}, N, dias)[0], w = o === lo || o === hi ? .5 : 1; if (!Z.length || Z[Z.length - 1][0] !== v) Z.push([v, 0]); Z[Z.length - 1][1] += w; }
+  return `<section class="card" id="pese"><h2>E se fosse outro tempo?</h2><p class="nota">Arrasta o corredor. Só muda o objetivo se carregares no botão.</p>
+    <div class="ese-t"><output id="ese-t" for="ese"></output><span id="ese-v"></span></div>
+    <input type="range" id="ese" min="${lo}" max="${hi}" step="${ps}" value="${P.obj}" aria-label="Tempo na prova">
+    ${N.base ? `<div class="ese-z" aria-hidden="true">${Z.map(z => `<i style="flex:${z[1]};--c:var(${ESE[z[0]]})" data-z="${esc(z[0])}"></i>`).join('')}</div>` : ''}<div class="ese-x" aria-hidden="true"><span>${tE(lo, P.dist)}</span><span>${tE(hi, P.dist)}</span></div>
+    <dl class="rv-n" id="ese-n"></dl><div class="botoes"><button class="bt" data-ese hidden>Passar a ser o meu objetivo</button></div></section>`;
+}
+function esePoe() {
+  const e = $('#ese'); if (!e) return; const P = prova(), N = nivel(P), o = +e.value, v = veredicto({...P, obj: o}, N, nd(P.data) - nd(D.hoje))[0], n = nivelDe(P.dist, o);
+  $('#ese-t').textContent = tE(o, P.dist); $('#ese-v').textContent = v; $('#ese-v').style.setProperty('--c', `var(${ESE[v]})`); e.setAttribute('aria-valuetext', `${tE(o, P.dist)}. ${v}`);
+  document.querySelectorAll('.ese-z i').forEach(i => i.classList.toggle('on', i.dataset.z === v));
+  $('#ese-n').innerHTML = `<div><dd>${mmss(Math.floor(o / (P.dist / 1000)))}</dd><dt>por km</dt></div>` + [[5000, 'é como 5 km em'], [10000, 'é como 10 km em'], [21097.5, 'é como a meia em']].filter(x => x[0] !== P.dist && !(P.dist > 30000 && x[0] === 5000)).slice(P.dist === 5000 ? 0 : 0, 2).map(x => `<div><dd>${tE(tempoDe(n, x[0]), x[0])}</dd><dt>${x[1].replace('é como ', 'nos ').replace('nos a meia em', 'na meia').replace(' em', '')}</dt></div>`).join('');
+  $('[data-ese]').hidden = o === P.obj;
+}
+
+// ---------- festa: semana do plano completa, recorde novo, primeira corrida
+function barraSemanas(W, w) {
+  const c = x => x.ts.some(s => s.k !== 'meta') && x.ts.every(s => s.k === 'meta' || s.ok), n = W.filter(c).length;
+  return `<div class="mds" role="img" aria-label="${n} de ${W.length} semanas completas">${W.map(x => `<i class="${c(x) ? 'sim' : ''}${x.w === w ? ' agora' : ''}"></i>`).join('')}</div>`;
+}
+function novidades() {
+  const h = hojeN(), L = [], P = prova(), C = D.corridas;
+  if (C.length === 1 && nd(C[0].ini) > h - 7) L.push({id: 'primeira', t: 'A primeira corrida', p: `${n1((C[0].dist || 0) / 1000)} km já cá estão. Agora é continuar.`});
+  if (P && nd(P.data) >= h) { const pl = plano(P), W = cumpre(semPlano(P, pl, nivel(P)), pl);
+    const F = W.filter(w => { const T = w.ts.filter(s => s.k !== 'meta'); return T.length && T.every(s => s.ok) && w.seg + 14 > h && w.seg <= h; }).slice(-1);
+    F.forEach(w => { const T = w.ts.filter(s => s.k !== 'meta'), f = W.length - w.w;
+      L.push({id: `s-${iso(dn(w.seg))}`, t: `Semana ${w.w} completa`, p: `${T.length === 1 ? 'Um treino' : `${T.length} treinos`} e ${n1(T.reduce((a, s) => a + (s.feito ? s.feito.km : s.km), 0))} km. ${f > 1 ? `Faltam ${f} semanas até à prova.` : f === 1 ? 'Falta a semana da prova.' : 'Agora é só a prova.'}`}); }); }
+  if (C.length > 3) recordes().forEach(([km, nm, b]) => { if (b.antes && nd(b.r.ini) > h - 7) L.push({id: `r-${km}-${b.r.id}`, t: `Recorde: ${nm}`, p: `${mmss(b.t)}. Tiraste ${b.antes - b.t < 60 ? `${Math.max(1, Math.round(b.antes - b.t))} s` : mmss(b.antes - b.t)} ao anterior.`}); });
+  return L;
+}
+function festa() {
+  if (EDITA || document.hidden || $('#festa')) return; const visto = ler('relogio-festa', 'festa', null), L = novidades(), nov = L.filter(x => !(visto || []).includes(x.id));
+  if (DEMO && !visto) return gravar('', 'festa', L.map(x => x.id));          // no exemplo só se festeja o que se marcar
+  if (!nov.length) return; gravar('relogio-festa', 'festa', (visto || []).concat(nov.map(x => x.id)).slice(-80));
+  const e = document.createElement('dialog'), W = 320, cs = ['--pista', '--accent', '--amb', '--good']; e.id = 'festa'; e.setAttribute('aria-labelledby', 'fe-t');
+  e.innerHTML = `<div class="pista"><svg viewBox="0 0 ${W} 96" aria-hidden="true">${relva(W, 96)}<rect y="22" width="${W}" height="52" fill="var(--pista)"/>${[22, 39.3, 56.6, 74].map(y => `<path d="M0 ${y}H${W}" stroke="var(--risca)" stroke-width="1.200"/>`).join('')}${[0, 1, 2, 3, 4].map(i => [0, 1].map(j => `<rect x="${212 + j * 7}" y="${22 + i * 10.4}" width="7" height="10.400" fill="${(i + j) % 2 ? '#121A26' : '#FFFFFF'}"/>`).join('')).join('')}<g class="fe-c"><g transform="translate(262 48) scale(1.250)">${boneco}</g></g></svg></div>
+    ${parado() ? '' : `<div class="conf" aria-hidden="true">${Array.from({length: 34}, (_, i) => `<i style="left:${(i * 37 + 11) % 100}%;background:var(${cs[i % 4]});animation-delay:${.75 + (i * 53 % 60) / 100}s;--r:${(i * 71) % 360}deg;--x:${(i * 29) % 60 - 30}px"></i>`).join('')}</div>`}
+    <h2 id="fe-t">${nov[0].t}</h2><p>${nov[0].p}</p>${nov.length > 1 ? `<ul>${nov.slice(1).map(x => `<li><b>${x.t}</b> ${x.p}</li>`).join('')}</ul>` : ''}<button class="bt cheio" data-fecha>Boa!</button>`;
+  document.body.append(e); e.addEventListener('close', () => e.remove()); e.addEventListener('click', x => { if (x.target === e) e.close(); }); e.showModal();
+}
+
+// ---------- movimento: entrada dos ecrãs, números que sobem e deslizar entre separadores
+const ORD = ['hoje', 'corridas', 'forma', 'saude', 'prova'];
+function vai(sep) { const a = ORD.indexOf(SEP), b = ORD.indexOf(sep); SEP = sep; EDITA = false; DV = null; mostra(); scrollTo(0, 0); entra(Math.sign(b - a)); }
+let ENTRA = 0;
+function entra(lado) {
+  if (parado()) return; const v = $('#v'); clearTimeout(ENTRA); v.classList.remove('entra'); void v.offsetWidth; v.style.setProperty('--dx', lado * 28 + 'px'); v.classList.add('entra'); ENTRA = setTimeout(() => v.classList.remove('entra'), 1300); conta();
+}
+function conta() {
+  const F = [[/^\d+$/, x => +x, v => String(Math.round(v))], [/^\d+,\d$/, x => +x.replace(',', '.'), v => n1(v)], [/^\d+\u00a0h(\u00a0\d+)?$/, x => { const m = x.split(/\u00a0h\u00a0?/); return (+m[0] * 60 + +(m[1] || 0)) * 60; }, hm], [/^\d+:\d\d(:\d\d)?$/, x => x.split(':').reduce((a, y) => a * 60 + +y, 0), mmss]], L = [];
+  document.querySelectorAll('#v .gd,#v .placar b,#v .ind .val,#v .rec b').forEach(e => { const n = e.firstChild; if (!n || n.nodeType !== 3) return; const x = n.data.trim(), f = F.find(q => q[0].test(x)); if (f) L.push([n, n.data, f[1](x), f[2]]); });
+  if (!L.length) return; const t0 = performance.now(), T = 650;
+  (function passo(t) { const k = Math.min(1, Math.max(0, (t - t0) / T)), q = 1 - (1 - k) ** 4; L.forEach(x => { x[0].data = k < 1 ? x[3](x[2] * q) + (x[1].endsWith(' ') ? ' ' : '') : x[1]; }); if (k < 1) requestAnimationFrame(passo); })(t0);
+}
+let DED = null;
+document.addEventListener('touchstart', e => { DED = null; if (!D || EDITA || e.touches.length !== 1 || !e.target.closest('main') || e.target.closest('.graf,.rv-g,input,select,form')) return; const p = e.touches[0]; if (p.clientX < 22 || p.clientX > innerWidth - 22) return; DED = {x: p.clientX, y: p.clientY, t: e.timeStamp, h: null, dx: 0}; }, {passive: true});
+document.addEventListener('touchmove', e => {
+  if (!DED) return; const p = e.touches[0], dx = p.clientX - DED.x, dy = p.clientY - DED.y;
+  if (DED.h == null && Math.hypot(dx, dy) > 12) DED.h = Math.abs(dx) > Math.abs(dy) * 1.5; if (!DED.h) { if (DED.h === false) DED = null; return; }
+  DED.dx = dx; const i = ORD.indexOf(SEP), fim = dx > 0 ? i === 0 : i === ORD.length - 1; if (!parado()) { $('#v').style.transition = 'none'; $('#v').style.transform = `translateX(${dx * (fim ? .12 : .4)}px)`; }
+}, {passive: true});
+function largaDedo(e) {
+  const d = DED; DED = null; if (!d || !d.h) return; const v = $('#v'), i = ORD.indexOf(SEP) - Math.sign(d.dx), vai2 = e.type === 'touchend' && ORD[i] && (Math.abs(d.dx) > 80 || Math.abs(d.dx) > 40 && Math.abs(d.dx) / (e.timeStamp - d.t) > .45);
+  if (vai2) { v.style.transition = v.style.transform = ''; vai(ORD[i]); } else { v.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1)'; v.style.transform = ''; }
+}
+document.addEventListener('touchend', largaDedo); document.addEventListener('touchcancel', largaDedo);
 
 // ======================= Ecrãs
 function mostra() {
   SUJO = false;
   const nav = !!D; $('#nav').hidden = !nav; $('#sair').hidden = !D || DEMO;
-  if (!D) return;
-  const av = [];
+  if (!D) { ceu(false); tira(); return; }
+  if (SEP !== 'hoje') DV = null;
+  rvPara(); const av = [];
   if (DEMO) av.push('<div class="faixa"><span><b>Exemplo.</b> Estes dados são inventados, não são os teus.</span><button class="link" data-voltar>Sair do exemplo</button></div>');
   else {
     const f = Math.ceil((dia(CHAVE_ATE) - agora()) / 864e5);
@@ -954,7 +1249,8 @@ function mostra() {
   $('#v').innerHTML = av.join('') + {hoje: vHoje, corridas: vCorridas, forma: vForma, saude: vSaude, prova: vProva}[SEP]();
   $('#v').querySelectorAll('details[data-ab]').forEach(d => { d.open = ABERTOS.has(d.dataset.ab); });
   document.querySelectorAll('#nav button').forEach(b => b.dataset.sep === SEP ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  quando(); corre();
+  $('#nav div').style.setProperty('--i', ORD.indexOf(SEP)); ceu(SEP === 'hoje'); tira(); esePoe();
+  quando(); corre(); setTimeout(() => D && festa(), 350);
 }
 function quando() {
   if (!D || DEMO) { $('#quando').textContent = DEMO ? 'Exemplo' : ''; return; }
@@ -969,7 +1265,7 @@ function porta(tipo, erro) {
   $('#v').innerHTML = tipo === 'frase' ? `<section class="card"><h2>Abre com a tua frase-passe</h2><p class="nota">Só é preciso uma vez em cada aparelho.</p>
       <form class="entrada" id="f"><label for="fp">Frase-passe</label><div class="campo"><input id="fp" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="ferro"><button type="button" id="olho" aria-pressed="false">Ver</button></div>
       <p class="erro" id="ferro" role="alert">${erro || ''}</p><div class="botoes"><button class="bt cheio" id="abre">Abrir</button>${ex}</div></form></section>`
-    : tipo === 'vazio' ? `<section class="card"><h2>Ainda não chegaram dados</h2><p style="margin:8px 0 14px">Falta guardar a frase-passe no GitHub ou esperar pela primeira recolha, que é de hora a hora. Entretanto podes ver como a app vai ficar.</p><div class="botoes"><button class="bt cheio" data-demo>Ver com um exemplo</button><button class="bt" data-tentar>Tentar de novo</button></div></section>`
+    : tipo === 'vazio' ? `<section class="card"><h2>Ainda não chegaram dados</h2><p style="margin:8px 0 14px">Falta guardar a frase-passe no GitHub ou esperar pela primeira recolha, que pode demorar algumas horas. Entretanto podes ver como a app vai ficar.</p><div class="botoes"><button class="bt cheio" data-demo>Ver com um exemplo</button><button class="bt" data-tentar>Tentar de novo</button></div></section>`
     : `<section class="card"><h2>Não consegui ir buscar os dados</h2><p style="margin:8px 0 14px">Vê se tens internet e tenta outra vez.</p><div class="botoes"><button class="bt cheio" data-tentar>Tentar de novo</button>${ex}</div></section>`;
 }
 async function carrega() {
@@ -982,7 +1278,7 @@ async function carrega() {
   ENV = env;
   const k = await cofre('get').catch(() => null);
   if (!k) { if (!D) porta('frase'); return; }
-  try { D = await decifrar(env, k); mostra(); } catch (e) { porta('frase', 'A frase-passe mudou. Escreve a nova.'); }
+  try { const pri = !D; D = await decifrar(env, k); mostra(); if (pri) entra(0); } catch (e) { porta('frase', 'A frase-passe mudou. Escreve a nova.'); }
 }
 document.addEventListener('submit', async e => {
   if (e.target.id === 'fpr') { e.preventDefault(); guardaProva(); return; }
@@ -990,26 +1286,36 @@ document.addEventListener('submit', async e => {
   if (e.target.id !== 'f') return;
   e.preventDefault();
   const b = $('#abre'), er = $('#ferro'); b.disabled = true; b.textContent = 'A abrir…'; er.textContent = '';
-  try { const k = await derivar($('#fp').value, ENV), d = await decifrar(ENV, k); await cofre('put', k).catch(() => 0); D = d; SEP = 'hoje'; mostra(); scrollTo(0, 0); }
+  try { const k = await derivar($('#fp').value, ENV), d = await decifrar(ENV, k); await cofre('put', k).catch(() => 0); D = d; SEP = 'hoje'; mostra(); scrollTo(0, 0); entra(0); }
   catch (x) { er.textContent = 'Não abriu. Confirma as palavras, os espaços e as maiúsculas.'; b.disabled = false; b.textContent = 'Abrir'; $('#fp').focus(); }
 });
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'olho') { const i = $('#fp'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Esconder' : 'Ver'; b.setAttribute('aria-pressed', v); }
-  else if (b.dataset.sep) { SEP = b.dataset.sep; EDITA = false; mostra(); scrollTo(0, 0); }
+  else if (b.dataset.sep) vai(b.dataset.sep);
+  else if (b.dataset.dia != null) { const a = DV || D.hoje; DV = b.dataset.dia || null; const lado = Math.sign(nd(DV || D.hoje) - nd(a)); if (!lado) return; mostra(); entra(lado); const x = document.querySelector('#tira [aria-pressed=true]'); if (x) x.focus({preventScroll: !b.closest('#tira')}); if (!b.closest('#tira')) scrollTo(0, 0); }
+  else if (b.dataset.sinto) { const S = {...leSinto()}, k = b.dataset.sd, v = +b.dataset.sinto; if (S[k] === v) delete S[k]; else S[k] = v; gravar('relogio-sinto', 'sinto', S); mostra(); const x = $(`[data-sinto="${v}"]`); if (x) x.focus({preventScroll: true}); }
+  else if (b.dataset.corrida) abreCorrida(b.dataset.corrida);
+  else if (b.dataset.vc) { VC = b.dataset.vc; mostra(); $(`[data-vc="${VC}"]`).focus({preventScroll: true}); }
+  else if (b.dataset.mes) { const n = b.nextElementSibling && b.nextElementSibling.dataset.mes ? 0 : 1; CM = b.dataset.mes; mostra(); const x = document.querySelectorAll('[data-mes]')[n]; (x.disabled ? document.querySelectorAll('[data-mes]')[1 - n] : x).focus({preventScroll: true}); }
+  else if (b.dataset.cd) { CD = CD === b.dataset.cd ? null : b.dataset.cd; mostra(); const x = document.querySelector(`[data-cd="${b.dataset.cd}"]`); if (x) x.focus({preventScroll: true}); }
+  else if (b.classList.contains('rv-p')) rvToca(b.closest('.rv'));
+  else if ('ese' in b.dataset) { const P = {...prova(), obj: +$('#ese').value}; gravar(PV, 'prova', P); mostra(); $('#presp').scrollIntoView({block: 'center', behavior: parado() ? 'auto' : 'smooth'}); }
+  else if ('fecha' in b.dataset) $('#festa').close();
   else if (b.dataset.per) { PER = +b.dataset.per; mostra(); $(`[data-per="${PER}"]`).focus(); }
   else if ('pedita' in b.dataset || 'pcancela' in b.dataset) { EDITA = 'pedita' in b.dataset; mostra(); scrollTo(0, 0); }
   else if (b.dataset.feito) { const v = plano(prova()), k = b.dataset.feito; gravaPlano({...v, feitos: {...v.feitos, [k]: !v.feitos[k]}}); mostra(); $(`[data-feito="${k}"]`).focus({preventScroll: true}); }
   else if (b.dataset.ir) $('#' + b.dataset.ir).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center'});
-  else if ('demo' in b.dataset) { DEMO = true; EDITA = false; D = exemplo(); mostra(); scrollTo(0, 0); }
-  else if ('voltar' in b.dataset) { DEMO = false; EDITA = false; D = null; ABERTOS.clear(); SEP = 'hoje'; carrega(); }
+  else if ('demo' in b.dataset) { DEMO = true; EDITA = false; DV = CM = CD = null; VOLTA = 0; D = exemplo(); mostra(); scrollTo(0, 0); entra(0); }
+  else if ('voltar' in b.dataset) { DEMO = false; EDITA = false; D = DV = CM = CD = null; VOLTA = 0; ABERTOS.clear(); SEP = 'hoje'; carrega(); }
   else if ('tentar' in b.dataset) { b.disabled = true; carrega(); }
   else if (b.id === 'sair') { await cofre('delete').catch(() => 0); try { localStorage.removeItem('relogio-cifrado'); } catch (x) { /* nada */ } ABERTOS.clear(); porta('frase'); }
 });
-document.addEventListener('input', e => { if (e.target.closest('#fpl')) SUJO = true; });
-document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.ab; if (k) ABERTOS[e.target.open ? 'add' : 'delete'](k); }, true);
+document.addEventListener('input', e => { if (e.target.closest('#fpl')) SUJO = true; if (e.target.id === 'ese') { SUJO = true; esePoe(); } });
+document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.rv-g'), k = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (!g || !k) return; e.preventDefault(); const v = g.closest('.rv'), r = D.corridas.find(x => String(x.id) === v.dataset.rv); rvPara(); rvPoe(v, (v.dataset.d === '' ? (k > 0 ? 0 : r.dist) : +v.dataset.d) + k * r.dist / 40); });
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.ab; if (k) ABERTOS[e.target.open ? 'add' : 'delete'](k); if (e.target.open) e.target.querySelectorAll('.rv').forEach(rvFaz); }, true);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !DEMO && D && !EDITA && !SUJO && Date.now() - LIDO > 3e5) carrega(); });
-setInterval(quando, 6e4);
+setInterval(() => { quando(); if (D) ceu(SEP === 'hoje'); }, 6e4);
 let LG = larg(); addEventListener('resize', () => { if (D && !EDITA && !SUJO && larg() !== LG) { LG = larg(); mostra(); } });
 $('#logo').innerHTML = ic('relogio'); $('#sair').innerHTML = ic('cadeado');
 $('#nav div').innerHTML = [['hoje', 'Hoje', 'hoje'], ['corridas', 'Corridas', 'corrida'], ['forma', 'Forma', 'forma'], ['saude', 'Saúde', 'saude'], ['prova', 'Prova', 'prova']].map(([k, n, i]) => `<button data-sep="${k}">${ic(i)}${n}</button>`).join('');

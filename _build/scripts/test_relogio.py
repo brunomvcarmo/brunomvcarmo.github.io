@@ -12,7 +12,9 @@ import pathlib
 import sys
 import tempfile
 import threading
+import traceback
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
@@ -234,192 +236,373 @@ def contas_plano(pg):
     print('  carga máxima a seguir o plano:', round(t['ra'], 2))
 
 
-def app(ficheiro):
-    from playwright.sync_api import sync_playwright
-    FOTOS.mkdir(exist_ok=True)
+class Paginas:
+    """Um Chromium e um servidor por parte do teste, para as partes correrem ao mesmo tempo."""
 
-    class H(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=str(RAIZ)))
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    url = f'http://127.0.0.1:{srv.server_port}/relogio/index.html'
-    with sync_playwright() as pw:
+    def __init__(self):
+        from playwright.sync_api import sync_playwright
+
+        class H(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+        self.srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=str(RAIZ)))
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.pw = sync_playwright()
+
+    def __enter__(self):
+        pw = self.pw.__enter__()
         try:
-            br = pw.chromium.launch()
+            self.br = pw.chromium.launch()
         except Exception:  # noqa: BLE001
-            br = pw.chromium.launch(executable_path='/opt/pw-browsers/chromium')
+            self.br = pw.chromium.launch(executable_path='/opt/pw-browsers/chromium')
+        return self.pagina
 
-        def pagina(larg, tema='light', corpo=None, estado=200, ctx=None):
-            ctx = ctx or br.new_context(viewport={'width': larg, 'height': 844}, color_scheme=tema, locale='pt-PT', timezone_id='Europe/Lisbon')
-            pg = ctx.new_page()
-            pg.on('pageerror', lambda e: ok(False, f'JS {larg}: {e}'))
-            pg.route('**/fonts.g*/**', lambda r: r.abort())
-            pg.route('**/raw.githubusercontent.com/**', lambda r: r.fulfill(status=estado, body=corpo or '', headers={'access-control-allow-origin': '*'}))
-            pg.goto(url)
-            return pg, ctx
+    def __exit__(self, *a):
+        self.br.close()
+        self.pw.__exit__(*a)
+        self.srv.shutdown()
 
-        def largura(pg, m):
-            ok(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'passa da largura: {m}')
-            mau = pg.evaluate("[...document.querySelectorAll('main *')].filter(e => !e.closest('svg') && e.children.length === 0 && e.offsetParent && !e.classList.contains('so-leitor') && e.checkVisibility() && !(e.closest('details:not([open])') && !e.closest('summary')) && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.className + ':' + e.textContent.slice(0, 30))")
-            ok(not mau, f'texto cortado ({m}): {mau[:3]}')
+    def pagina(self, larg, tema='light', corpo=None, estado=200, ctx=None, movimento=False, hora=None, **k):
+        ctx = ctx or self.br.new_context(viewport={'width': larg, 'height': 844}, color_scheme=tema, locale='pt-PT', timezone_id='Europe/Lisbon',
+                                         reduced_motion='no-preference' if movimento else 'reduce', **k)
+        pg = ctx.new_page()
+        pg.set_default_timeout(8000)
+        pg.on('pageerror', lambda e: ok(False, f'JS {larg}: {e}'))
+        pg.route('**/fonts.g*/**', lambda r: r.abort())
+        pg.route('**/raw.githubusercontent.com/**', lambda r: r.fulfill(status=estado, body=corpo or '', headers={'access-control-allow-origin': '*'}))
+        if hora:
+            pg.add_init_script(f"window.__REL_AGORA = '{hora}'")
+        pg.goto(f'http://127.0.0.1:{self.srv.server_port}/relogio/index.html')
+        return pg, ctx
 
-        # sem dados → exemplo
-        for larg in (390, 1280):
-            for tema in ('light', 'dark'):
-                pg, ctx = pagina(larg, tema, estado=404)
-                pg.get_by_text('Ainda não chegaram dados').wait_for()
-                pg.screenshot(path=FOTOS / f'relogio-vazio-{larg}-{tema}.png')
-                pg.click('[data-demo]')
-                ok('inventados' in pg.inner_text('.faixa'), 'exemplo sem aviso')
-                ok(pg.locator('.ind details').count() == 4, 'faltam os 4 números')
-                largura(pg, f'Hoje {larg}')
-                pg.screenshot(path=FOTOS / f'relogio-hoje-{larg}-{tema}.png', full_page=True)
-                for s in pg.locator('main details > summary').all():
-                    s.click()
-                largura(pg, f'Hoje aberto {larg}')
-                pg.locator('.graf[data-g=bb]').hover()
-                ok('·' in pg.inner_text('.graf[data-g=bb] .dica'), 'dica do gráfico')
-                if larg == 390:
-                    pg.screenshot(path=FOTOS / f'relogio-hoje-aberto-{larg}-{tema}.png', full_page=True)
-                pg.click('[data-sep=corridas]')
-                ok(pg.locator('.cor').count() == 14, 'corridas do exemplo')
-                largura(pg, f'Corridas {larg}')
-                pg.locator('.cor > summary').first.click()
-                largura(pg, f'Corrida aberta {larg}')
-                pg.screenshot(path=FOTOS / f'relogio-corridas-{larg}-{tema}.png', full_page=True)
-                for sep, cartoes in (('forma', 4), ('prova', 5), ('saude', 6)):
-                    pg.click(f'[data-sep={sep}]')
-                    ok(pg.locator('main .card').count() == cartoes, f'{sep}: cartões')
-                    largura(pg, f'{sep} {larg}')
-                    pg.screenshot(path=FOTOS / f'relogio-{sep}-{larg}-{tema}.png', full_page=True)
-                    for s in pg.locator('main details > summary').all():
-                        s.click()
-                    largura(pg, f'{sep} aberto {larg}')
-                    for g in pg.locator('.graf[data-g]').all():
-                        g.hover()
-                        ok('·' in g.locator('.dica').inner_text(), f'dica {sep}')
-                    ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.querySelector('main').innerHTML)"), f'NaN em {sep}')
-                pg.click('[data-per="91"]')
-                ok(pg.locator('#m-rep .dias tr').count() == 91, '3 meses')
-                largura(pg, f'Saúde 3 meses {larg}')
-                pg.click('[data-ir=m-stress]')
-                pg.wait_for_timeout(700)
-                ok(pg.evaluate("(b => b.top >= 0 && b.top < innerHeight)(document.querySelector('#m-stress').getBoundingClientRect())"), 'atalho para o Stress')
-                # o corredor está no sítio certo da pista: a meta em 0 e 100, o lado de lá a meio da reta em 50
-                q = pg.evaluate("[0, .25, .5, .75, 1].map(t => naPista(326, 212, t).map(Math.round))")
-                ok(q[0] == q[4] and q[0][1] == 182 and q[2][1] == 30 and q[1][0] > 163 > q[3][0], f'pista {q}')
-                contas(pg)
-                contas_prova(pg)
-                contas_plano(pg)
-                pg.click('[data-sep=corridas]')
-                ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.body.innerText + document.querySelector('main').innerHTML)"), 'NaN/undefined no ecrã')
-                pg.click('[data-voltar]')
-                pg.get_by_text('Ainda não chegaram dados').wait_for()
-                ctx.close()
 
-        # dados cifrados a sério
-        corpo = ficheiro.read_text()
-        pg, ctx = pagina(390, corpo=corpo)
-        pg.fill('#fp', 'errada errada errada')
-        pg.click('#abre')
-        pg.get_by_text('Não abriu').wait_for()
-        ok(pg.locator('.resp').count() == 0, 'abriu com a frase errada')
-        pg.screenshot(path=FOTOS / 'relogio-frase-390.png')
-        pg.fill('#fp', ' ' + FRASE + ' ')
-        pg.click('#abre')
-        pg.locator('.resp').wait_for()
-        t = pg.inner_text('main')
-        ok('Hoje podes puxar' in t and '84' in t and 'Noite 6 de cerca de 21' in t, 'resposta com dados a sério')
-        ok('das 23:40 às 07:25' in t and '7\u00a0654' in t, 'sono/passos')
-        pg.wait_for_function("document.querySelector('#volta .n').textContent === '71' && document.querySelector('#volta .feito').getAttribute('stroke-dasharray') === '71 200'", timeout=4000)   # o corredor acaba no valor de agora
-        pg.screenshot(path=FOTOS / 'relogio-real-390.png', full_page=True)
-        pg.click('[data-sep=corridas]')
-        pg.locator('.cor > summary').first.click()
-        t = pg.inner_text('main')
-        ok('5,30 km' in t and '5:00' in t and '88' in t, 'corrida')
-        ok('1 atividade de outro desporto' in t, 'outras atividades')
-        pg.screenshot(path=FOTOS / 'relogio-real-corrida-390.png', full_page=True)
-        pg.click('[data-sep=forma]')
-        t = pg.inner_text('main')
-        ok('Ainda estou a conhecer o teu treino' in t and '128 de carga' in t and '46,3' in t and '3 anos abaixo da tua idade, 34' in t, 'Forma com poucos dados')
-        pg.click('[data-sep=saude]')
-        t = pg.inner_text('main')
-        ok('aprender o teu normal' in t and 'Já tenho 6 dias' in t and 'média de 6 dias' in t, 'Saúde com poucos dados')
-        pg.screenshot(path=FOTOS / 'relogio-real-saude-390.png', full_page=True)
-        # prova: escrever o objetivo, com erros pelo meio
-        pg.click('[data-sep=prova]')
-        largura(pg, 'formulário da prova')
-        pg.screenshot(path=FOTOS / 'relogio-prova-form-390.png', full_page=True)
-        pg.click('#fpr .cheio')
-        ok('Escolhe um dia' in pg.inner_text('#perro'), 'aceitou sem data')
-        pg.fill('#p-data', str(HOJE + timedelta(days=66)))
-        pg.fill('#p-o1', '30')
-        pg.click('#fpr .cheio')
-        ok('não bate certo' in pg.inner_text('#perro'), 'aceitou meia maratona em 30 min')
-        pg.fill('#p-o0', '1')
-        pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
-        ok(pg.input_value('#p-o0') == '1', 'perdeu o que se estava a escrever')
-        pg.click('#fpr .cheio')
-        t = pg.inner_text('main')
-        ok('4:15' in t and '1:30:00' in t and '21:19' in t, 'ritmo da prova')
-        ok('faltam 9 semanas e 3 dias' in pg.inner_text('#sub'), 'contagem: ' + pg.inner_text('#sub'))
-        ok('46,3' in t and 'O teu melhor treino' in t, 'de onde vem')
-        largura(pg, 'prova real')
-        pg.screenshot(path=FOTOS / 'relogio-prova-real-390.png', full_page=True)
-        # o plano: começo guardado, acertar os dias, marcar à mão e no separador Hoje
-        guardado = 'JSON.parse(localStorage.getItem("relogio-plano"))'
-        ini = pg.evaluate(guardado)['ini']
-        ok(date.fromisoformat(ini).weekday() == 0 and abs((date.fromisoformat(ini) - HOJE).days) < 7, f'começo do plano {ini}')
-        ok('Supus que corres' in t and pg.locator('#pplano .treinos li').count() == 3, 'primeiro plano')
-        pg.click('[data-ab=q-acerta] > summary')
-        pg.fill('#pl-base', '99')
-        pg.click('#fpl .cheio')
-        ok('de 2 a 40' in pg.inner_text('#plerro'), 'aceitou 99 km')
-        pg.fill('#pl-base', '9')
-        pg.select_option('#pl-dias', '1')
-        pg.click('#fpl .cheio')
-        t = pg.inner_text('#pplano')
-        ok('10 km, devagar' in t and 'sáb' in t and 'Supus' not in t, 'plano acertado')
-        largura(pg, 'plano')
-        pg.evaluate(f'(x => {{ x.ini = iso(soma(segunda(agora()), -14)); localStorage.setItem("relogio-plano", JSON.stringify(x)); mostra(); }})({guardado})')
-        ok('Semana 3 de' in pg.inner_text('#pplano'), 'semana do plano')
-        k = pg.evaluate("(() => { const P = prova(), a = plano(P), s = semPlano(P, a, nivel(P))[2].ts[0]; a.ini = iso(dn(nd(a.ini) - 7)); gravaPlano(a); mostra(); return s.n; })()")
-        ok(k and pg.evaluate("plano(prova()).ini") < ini, 'começo mudado')
-        pg.evaluate("(() => { const a = plano(prova()); a.dias = [0, 2, 5]; D.corridas = []; gravaPlano(a); mostra(); })()")   # sem corridas, a segunda já passou ou é hoje
-        b = pg.locator('[data-feito]').first
-        b.click()
-        ok(pg.locator('[data-feito]').first.get_attribute('aria-pressed') == 'true' and len(pg.evaluate(guardado)['feitos']) == 1, 'marcar à mão')
-        pg.locator('[data-feito]').first.click()
-        ok(pg.locator('[data-feito]').first.get_attribute('aria-pressed') == 'false', 'desmarcar')
-        pg.click('[data-sep=hoje]')
-        ok(pg.locator('#ptreinoh').count() == 1, 'treino no Hoje')
-        largura(pg, 'treino no Hoje')
-        pg.click('#ptreinoh [data-sep=prova]')
-        pg.click('[data-pedita]')
-        ok(pg.input_value('#p-o1') == '30', 'formulário sem o objetivo')
-        pg.select_option('#p-rd', '10000')
-        pg.fill('#p-r1', '42')
-        pg.fill('#p-rq', str(HOJE - timedelta(days=200)))
-        pg.click('#fpr .cheio')
-        t = pg.inner_text('main')
-        ok('Está ao teu alcance' in t and 'já tem 7 meses' in t, 'com um tempo antigo')
-        ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.querySelector('main').innerHTML)"), 'NaN na prova')
-        pg.close()
-        pg, _ = pagina(390, corpo=corpo, ctx=ctx)       # volta a abrir sozinha
-        pg.locator('.resp').wait_for()
-        ok(pg.evaluate("indexedDB.databases().then(async () => { const k = await cofre('get'); return k.extractable === false && !JSON.stringify(localStorage).includes('barco'); })"), 'chave copiável ou frase guardada')
-        pg.close()
-        pg, _ = pagina(390, estado=500, ctx=ctx)        # sem rede: a última cópia cifrada
-        pg.locator('.resp').wait_for()
-        pg.click('#sair')
-        pg.get_by_text('Abre com a tua frase-passe').wait_for()
-        ok(pg.evaluate("cofre('get').then(k => k === undefined && !localStorage.getItem('relogio-cifrado'))"), 'bloquear não apagou')
-        br.close()
-    srv.shutdown()
+def largura(pg, m):
+    ok(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'passa da largura: {m}')
+    mau = pg.evaluate("[...document.querySelectorAll('main *,#tira *')].filter(e => !e.closest('svg') && e.children.length === 0 && e.offsetParent && !e.classList.contains('so-leitor') && e.checkVisibility() && !(e.closest('details:not([open])') && !e.closest('summary')) && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.className + ':' + e.textContent.slice(0, 30))")
+    ok(not mau, f'texto cortado ({m}): {mau[:3]}')
+
+
+def exemplo(pagina, larg, tema):
+    """Todos os separadores com os dados inventados."""
+    pg, ctx = pagina(larg, tema, estado=404)
+    pg.get_by_text('Ainda não chegaram dados').wait_for()
+    pg.screenshot(path=FOTOS / f'relogio-vazio-{larg}-{tema}.png')
+    pg.click('[data-demo]')
+    ok('inventados' in pg.inner_text('.faixa'), 'exemplo sem aviso')
+    ok(pg.locator('.ind details').count() == 4, 'faltam os 4 números')
+    largura(pg, f'Hoje {larg}')
+    pg.screenshot(path=FOTOS / f'relogio-hoje-{larg}-{tema}.png', full_page=True)
+    for s in pg.locator('main details > summary').all():
+        s.click()
+    largura(pg, f'Hoje aberto {larg}')
+    pg.locator('.graf[data-g=bb]').hover()
+    ok('·' in pg.inner_text('.graf[data-g=bb] .dica'), 'dica do gráfico')
+    if larg == 390:
+        pg.screenshot(path=FOTOS / f'relogio-hoje-aberto-{larg}-{tema}.png', full_page=True)
+    pg.click('[data-sep=corridas]')
+    ok(pg.locator('.cor').count() == 14, 'corridas do exemplo')
+    largura(pg, f'Corridas {larg}')
+    pg.locator('.cor > summary').first.click()
+    largura(pg, f'Corrida aberta {larg}')
+    pg.screenshot(path=FOTOS / f'relogio-corridas-{larg}-{tema}.png', full_page=True)
+    for sep, cartoes in (('forma', 4), ('prova', 6), ('saude', 6)):
+        pg.click(f'[data-sep={sep}]')
+        ok(pg.locator('main .card').count() == cartoes, f'{sep}: cartões')
+        largura(pg, f'{sep} {larg}')
+        pg.screenshot(path=FOTOS / f'relogio-{sep}-{larg}-{tema}.png', full_page=True)
+        for s in pg.locator('main details > summary').all():
+            s.click()
+        largura(pg, f'{sep} aberto {larg}')
+        for g in pg.locator('.graf[data-g]').all():
+            g.hover()
+            ok('·' in g.locator('.dica').inner_text(), f'dica {sep}')
+        ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.querySelector('main').innerHTML)"), f'NaN em {sep}')
+    pg.click('[data-per="91"]')
+    ok(pg.locator('#m-rep .dias tr').count() == 91, '3 meses')
+    largura(pg, f'Saúde 3 meses {larg}')
+    pg.click('[data-ir=m-stress]')
+    pg.wait_for_timeout(700)
+    ok(pg.evaluate("(b => b.top >= 0 && b.top < innerHeight)(document.querySelector('#m-stress').getBoundingClientRect())"), 'atalho para o Stress')
+    # o corredor está no sítio certo da pista: a meta em 0 e 100, o lado de lá a meio da reta em 50
+    q = pg.evaluate("[0, .25, .5, .75, 1].map(t => naPista(326, 212, t).map(Math.round))")
+    ok(q[0] == q[4] and q[0][1] == 182 and q[2][1] == 30 and q[1][0] > 163 > q[3][0], f'pista {q}')
+    contas(pg)
+    contas_prova(pg)
+    contas_plano(pg)
+    pg.click('[data-sep=corridas]')
+    ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.body.innerText + document.querySelector('main').innerHTML)"), 'NaN/undefined no ecrã')
+    pg.click('[data-voltar]')
+    pg.get_by_text('Ainda não chegaram dados').wait_for()
+    ctx.close()
+
+
+def real(pagina, ficheiro):
+    """A app com o ficheiro cifrado: frase-passe, corrida, prova, plano, cópia sem rede."""
+    # dados cifrados a sério
+    corpo = ficheiro.read_text()
+    pg, ctx = pagina(390, corpo=corpo)
+    pg.fill('#fp', 'errada errada errada')
+    pg.click('#abre')
+    pg.get_by_text('Não abriu').wait_for()
+    ok(pg.locator('.resp').count() == 0, 'abriu com a frase errada')
+    pg.screenshot(path=FOTOS / 'relogio-frase-390.png')
+    pg.fill('#fp', ' ' + FRASE + ' ')
+    pg.click('#abre')
+    pg.locator('#festa').wait_for()
+    ok('A primeira corrida' in pg.inner_text('#festa') and '5,3 km' in pg.inner_text('#festa'), 'festa da primeira corrida')
+    pg.click('[data-fecha]')
+    pg.locator('.resp').wait_for()
+    t = pg.inner_text('main')
+    ok('Hoje podes puxar' in t and '84' in t and 'Noite 6 de cerca de 21' in t, 'resposta com dados a sério')
+    ok('das 23:40 às 07:25' in t and '7\u00a0654' in t, 'sono/passos')
+    pg.wait_for_function("document.querySelector('#volta .n').textContent === '71' && document.querySelector('#volta .feito').getAttribute('stroke-dasharray') === '71 200'", timeout=4000)   # o corredor acaba no valor de agora
+    pg.screenshot(path=FOTOS / 'relogio-real-390.png', full_page=True)
+    pg.click('[data-sep=corridas]')
+    pg.locator('.cor > summary').first.click()
+    t = pg.inner_text('main')
+    ok('5,30 km' in t and '5:00' in t and '88' in t, 'corrida')
+    ok('1 atividade de outro desporto' in t, 'outras atividades')
+    pg.screenshot(path=FOTOS / 'relogio-real-corrida-390.png', full_page=True)
+    pg.click('[data-sep=forma]')
+    t = pg.inner_text('main')
+    ok('Ainda estou a conhecer o teu treino' in t and '128 de carga' in t and '46,3' in t and '3 anos abaixo da tua idade, 34' in t, 'Forma com poucos dados')
+    pg.click('[data-sep=saude]')
+    t = pg.inner_text('main')
+    ok('aprender o teu normal' in t and 'Já tenho 6 dias' in t and 'média de 6 dias' in t, 'Saúde com poucos dados')
+    pg.screenshot(path=FOTOS / 'relogio-real-saude-390.png', full_page=True)
+    # prova: escrever o objetivo, com erros pelo meio
+    pg.click('[data-sep=prova]')
+    largura(pg, 'formulário da prova')
+    pg.screenshot(path=FOTOS / 'relogio-prova-form-390.png', full_page=True)
+    pg.click('#fpr .cheio')
+    ok('Escolhe um dia' in pg.inner_text('#perro'), 'aceitou sem data')
+    pg.fill('#p-data', str(HOJE + timedelta(days=66)))
+    pg.fill('#p-o1', '30')
+    pg.click('#fpr .cheio')
+    ok('não bate certo' in pg.inner_text('#perro'), 'aceitou meia maratona em 30 min')
+    pg.fill('#p-o0', '1')
+    pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    ok(pg.input_value('#p-o0') == '1', 'perdeu o que se estava a escrever')
+    pg.click('#fpr .cheio')
+    t = pg.inner_text('main')
+    ok('4:15' in t and '1:30:00' in t and '21:19' in t, 'ritmo da prova')
+    ok('faltam 9 semanas e 3 dias' in pg.inner_text('#sub'), 'contagem: ' + pg.inner_text('#sub'))
+    ok('46,3' in t and 'O teu melhor treino' in t, 'de onde vem')
+    largura(pg, 'prova real')
+    pg.screenshot(path=FOTOS / 'relogio-prova-real-390.png', full_page=True)
+    # o plano: começo guardado, acertar os dias, marcar à mão e no separador Hoje
+    guardado = 'JSON.parse(localStorage.getItem("relogio-plano"))'
+    ini = pg.evaluate(guardado)['ini']
+    ok(date.fromisoformat(ini).weekday() == 0 and abs((date.fromisoformat(ini) - HOJE).days) < 7, f'começo do plano {ini}')
+    ok('Supus que corres' in t and pg.locator('#pplano .treinos li').count() == 3, 'primeiro plano')
+    pg.click('[data-ab=q-acerta] > summary')
+    pg.fill('#pl-base', '99')
+    pg.click('#fpl .cheio')
+    ok('de 2 a 40' in pg.inner_text('#plerro'), 'aceitou 99 km')
+    pg.fill('#pl-base', '9')
+    pg.select_option('#pl-dias', '1')
+    pg.click('#fpl .cheio')
+    t = pg.inner_text('#pplano')
+    ok('10 km, devagar' in t and 'sáb' in t and 'Supus' not in t, 'plano acertado')
+    largura(pg, 'plano')
+    pg.evaluate(f'(x => {{ x.ini = iso(soma(segunda(agora()), -14)); localStorage.setItem("relogio-plano", JSON.stringify(x)); mostra(); }})({guardado})')
+    ok('Semana 3 de' in pg.inner_text('#pplano'), 'semana do plano')
+    k = pg.evaluate("(() => { const P = prova(), a = plano(P), s = semPlano(P, a, nivel(P))[2].ts[0]; a.ini = iso(dn(nd(a.ini) - 7)); gravaPlano(a); mostra(); return s.n; })()")
+    ok(k and pg.evaluate("plano(prova()).ini") < ini, 'começo mudado')
+    pg.evaluate("(() => { const a = plano(prova()); a.dias = [0, 2, 5]; D.corridas = []; gravaPlano(a); mostra(); })()")   # sem corridas, a segunda já passou ou é hoje
+    b = pg.locator('[data-feito]').first
+    b.click()
+    ok(pg.locator('[data-feito]').first.get_attribute('aria-pressed') == 'true' and len(pg.evaluate(guardado)['feitos']) == 1, 'marcar à mão')
+    pg.locator('[data-feito]').first.click()
+    ok(pg.locator('[data-feito]').first.get_attribute('aria-pressed') == 'false', 'desmarcar')
+    pg.click('[data-sep=hoje]')
+    ok(pg.locator('#ptreinoh').count() == 1, 'treino no Hoje')
+    largura(pg, 'treino no Hoje')
+    pg.click('#ptreinoh [data-sep=prova]')
+    pg.click('[data-pedita]')
+    ok(pg.input_value('#p-o1') == '30', 'formulário sem o objetivo')
+    pg.select_option('#p-rd', '10000')
+    pg.fill('#p-r1', '42')
+    pg.fill('#p-rq', str(HOJE - timedelta(days=200)))
+    pg.click('#fpr .cheio')
+    t = pg.inner_text('main')
+    ok('Está ao teu alcance' in t and 'já tem 7 meses' in t, 'com um tempo antigo')
+    ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.querySelector('main').innerHTML)"), 'NaN na prova')
+    pg.close()
+    pg, _ = pagina(390, corpo=corpo, ctx=ctx)       # volta a abrir sozinha
+    pg.locator('.resp').wait_for()
+    ok(pg.evaluate("indexedDB.databases().then(async () => { const k = await cofre('get'); return k.extractable === false && !JSON.stringify(localStorage).includes('barco'); })"), 'chave copiável ou frase guardada')
+    pg.close()
+    pg, _ = pagina(390, estado=500, ctx=ctx)        # sem rede: a última cópia cifrada
+    pg.locator('.resp').wait_for()
+    pg.click('#sair')
+    pg.get_by_text('Abre com a tua frase-passe').wait_for()
+    ok(pg.evaluate("cofre('get').then(k => k === undefined && !localStorage.getItem('relogio-cifrado'))"), 'bloquear não apagou')
+
+
+ECRA_MAU = "/NaN|undefined|null|Infinity/.test(document.body.innerText + document.querySelector('main').innerHTML + document.querySelector('#tira').innerHTML)"
+
+
+def vivo_contas(pagina):
+    """Céu, dias anteriores, como te sentes, rever, calendário, recordes, «e se» e festa: contas e cliques."""
+    pg, ctx = pagina(360, estado=404, hora='2027-06-09T10:00:00')
+    pg.click('[data-demo]')
+    # sol: horas de Lisboa publicadas, com 15 minutos de folga
+    s = pg.evaluate("['2026-12-25', '2026-06-21', '2027-03-20'].map(d => sol(new Date(d + 'T12:00')))")
+    for (n, p), (n0, p0) in zip(s, ((472, 1040), (372, 1265), (399, 1125))):
+        ok(abs(n - n0) < 15 and abs(p - p0) < 15, f'sol {n:.0f} {p:.0f} em vez de {n0} {p0}')
+    ok(pg.evaluate("['03:00', '07:50', '12:00', '17:10', '21:00'].map(h => fase(new Date('2026-12-25T' + h))[0])") == ['noite', 'nascer', 'dia', 'por', 'noite'], 'fases do dia')
+    # os 92 dias, um a um
+    m = pg.evaluate("""() => { const h = D.hoje, o = []; for (const d of D.dias.map(x => x.d).slice(0, -1)) { DV = d; mostra();
+        if (D.hoje !== h || $('#sub').textContent !== curta(dia(d)) || document.querySelectorAll('#tira [aria-pressed=true]').length !== 1 || /Hoje|\\bhoje podes/.test($('#resp h2').textContent) || /NaN|undefined|null|Infinity/.test($('#v').innerHTML)) o.push(d); } DV = null; mostra(); return o; }""")
+    ok(not m, f'dias anteriores: {m[:4]}')
+    ok(pg.inner_text('#titulo') == 'Bom dia' and pg.locator('#tira button').count() == 92, 'topo de hoje')
+    pg.locator('#tira button').nth(88).click()
+    ok('Estás a ver domingo, 6 jun' in pg.inner_text('main') and pg.inner_text('#titulo') == 'Domingo', 'dia anterior')
+    largura(pg, 'dia anterior 360')
+    pg.get_by_text('Voltar a hoje').click()
+    ok(pg.inner_text('#titulo') == 'Bom dia', 'voltar a hoje')
+    # como te sentes
+    pg.click('[data-sinto="0"]')
+    ok(pg.locator('[data-sinto="0"]').get_attribute('aria-pressed') == 'true' and 'vale mais o que sentes' in pg.inner_text('#sinto') and 'das últimas 8 respostas' in pg.inner_text('#sinto'), 'como te sentes')
+    largura(pg, 'sentes 360')
+    pg.click('[data-sinto="0"]')
+    ok(pg.locator('#sinto [aria-pressed=true]').count() == 0, 'tirar a resposta')
+    t = pg.evaluate("""() => { const P = prova(), N = nivel(P), W = [{ts: [{k: 'forte', b: [3, 5], km: 6, n: nd(D.hoje)}]}], R = ritmos(P, N), a = cartaoTreino(P, W, R).includes('aviso'); D.sinto[D.hoje] = 0; const b = cartaoTreino(P, W, R); delete D.sinto[D.hoje]; return [a, b.includes('Disseste que estás cansado')]; }""")
+    ok(t == [False, True], f'treino duro e cansado {t}')
+    # rever: o quilómetro 1 bate certo com a tabela, e nada rebenta em nenhuma corrida
+    m = pg.evaluate("""() => { const o = []; SEP = 'corridas'; D.corridas.push({...D.corridas[0], id: 'semmapa', mapa: null}, {...D.corridas[0], id: 'semcoracao', serie: [], zonas: null, fc: null}, {...D.corridas[0], id: 'curta', dist: 700, tempo: 250, kms: [[700, 250, 140]]}, {...D.corridas[0], id: 'semnada', mapa: null, serie: [], kms: []});
+      D.corridas.forEach(r => ABERTOS.add('r-' + r.id)); mostra(); document.querySelectorAll('.rv').forEach(rvFaz);
+      document.querySelectorAll('.rv').forEach(e => { const r = D.corridas.find(x => x.id === e.dataset.rv), q = rvDados(r), n = k => (e.querySelector(`[data-n=${k}]`) || {}).textContent;
+        if (n('t') !== mmss(r.tempo) || n('k') !== n1(r.dist / 1000, 2)) o.push(r.id + ' repouso');
+        if (r.kms.length > 1) { rvPoe(e, 1000); if (n('t') !== mmss(r.kms[0][1]) || Math.abs(entre(q.C, 1, 0, entre(q.C, 0, 1, 2345)) - 2345) > .01) o.push(r.id + ' km 1 ' + n('t')); }
+        for (const d of [0, 1, r.dist / 3, r.dist - 1, r.dist]) { rvPoe(e, d); if (/NaN|undefined|null|Infinity/.test(e.innerHTML)) o.push(r.id + ' ' + d); }
+        if (q.M) { rvPoe(e, r.dist / 2); const v = [...e.querySelector('.rv-s').children].filter(p => p.style.visibility !== 'hidden').length / (q.M.length - 1); if (v < .35 || v > .65) o.push(r.id + ' meio ' + v); } });
+      ok2 = document.querySelectorAll('.rv').length; D.corridas.splice(-4); ABERTOS.clear(); mostra(); return [o, ok2]; }""")
+    ok(m == [[], 17], f'rever: {m}')
+    # calendário
+    vai = pg.evaluate("(() => { CM = null; mostra(); return [document.querySelectorAll('.cal i:not(.falta)').length, D.corridas.filter(r => r.ini.slice(0, 7) === '2027-06').length]; })()")
+    ok(vai[0] == vai[1] > 0, f'corridas no calendário {vai}')
+    pg.locator('.cal .falta').first.click()
+    ok('Ver o plano' in pg.inner_text('#cal-d'), 'treino no calendário')
+    largura(pg, 'calendário 360')
+    n = 0
+    while pg.locator('[data-mes]').nth(1).is_enabled() and n < 9:
+        pg.locator('[data-mes]').nth(1).click()
+        n += 1
+    ok(n == 2 and 'Agosto' in pg.inner_text('.cal-t') and pg.locator('.cal [aria-label*="O dia da prova"]').count() == 1, f'mês da prova {n}')
+    pg.evaluate("CM = null; mostra()")
+    pg.locator('.cal [data-corrida]').last.click()
+    ok(pg.locator('.cor[open]').count() == 1 and pg.locator('.cor[open] .rv-g').count() == 1, 'abrir a corrida pelo calendário')
+    largura(pg, 'rever 360')
+    pg.click('[data-vc=sem]')
+    ok(pg.locator('#cresumo .barra').count() == 8, 'por semana')
+    # sem corridas, só com o plano: o calendário começa na semana de hoje
+    t = pg.evaluate("(() => { const c = D.corridas; D.corridas = []; VC = 'cal'; mostra(); const r = [document.querySelector('.cal .d span').textContent, document.querySelectorAll('.cal .falta').length > 1, document.querySelectorAll('.cal .hj').length]; D.corridas = c; mostra(); return r; })()")
+    ok(t == ['7', True, 1], f'calendário sem corridas {t}')
+    # recordes e novidades com casos conhecidos
+    t = pg.evaluate("""() => { const g = D, K = (...a) => a.map(x => [1000, x, 150]), c = (d, k, id) => ({id: id || d, ini: d + 'T08:00', dist: k.reduce((a, x) => a + x[0], 0), tempo: k.reduce((a, x) => a + x[1], 0), kms: k, zonas: null});
+      const o = {}, P = {dist: 21097.5, data: '2027-08-15', obj: 6300, ref: null}, pl = {dist: 21097.5, data: '2027-08-15', ini: '2027-05-31', base: 6, dias: [0, 1, 6], certo: true, feitos: {}};
+      D = {hoje: '2027-06-09', dias: [], vo2: [], cargas: [], falhas: [], prova: P, plano: pl, corridas: [c('2027-06-08', K(400, 300, 310, 320, 330, 340).concat([[400, 90, 150]])), c('2027-06-05', K(360, 350, 340, 335, 345)), c('2027-06-01', K(350, 350)), c('2027-05-30', K(500, 400))]};
+      o.rec = recordes().map(x => [x[1], x[2].t, x[2].antes]); o.meia = melhorEm(c('x', K(...Array(21).fill(300)).concat([[97.5, 30, 1]])), 21.0975); o.semmeia = melhorEm(c('x', K(...Array(21).fill(300))), 21.0975);
+      o.nov = novidades().map(x => x.t); semPlano(P, pl, nivel(P))[0].ts.forEach(s => { pl.feitos[iso(dn(s.n))] = true; }); o.nov2 = novidades().map(x => x.id)[0]; D.corridas = D.corridas.slice(-1); D.corridas[0].ini = '2027-06-08T08:00'; o.pri = novidades()[0].id; D = g; return o; }""")
+    ok(t['rec'] == [['1 km', 300, 335], ['5 km', 1600, 1730]], f"recordes {t['rec']}")
+    ok(abs(t['meia'] - 6330) < .01 and t['semmeia'] is None, f"meia {t['meia']} {t['semmeia']}")
+    ok(t['nov'] == ['Recorde: 1 km', 'Recorde: 5 km'] and t['nov2'] == 's-2027-05-31' and t['pri'] == 'primeira', f"novidades {t['nov']} {t['nov2']} {t['pri']}")
+    # e se: em todas as distâncias o objetivo está na régua e o veredicto é o da Prova
+    m = pg.evaluate("""() => { const g = D.prova, o = []; vai('prova'); for (const [d, , ] of DISTS) for (const q of [220, 298, 400]) for (const ref of [g.ref, null]) { D.prova = {...g, dist: d, obj: Math.round(d / 1000 * q) + 7, ref}; D.plano = null; mostra(); const e = $('#ese'), P = prova();
+        if (+e.value !== P.obj || !$('[data-ese]').hidden) o.push([d, q, e.value]);
+        for (const v of [e.min, e.max]) { e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); if ($('#ese-v').textContent !== veredicto({...P, obj: +v}, nivel(P), nd(P.data) - nd(D.hoje))[0] || /NaN|Infinity|undefined/.test($('#pese').innerHTML)) o.push([d, q, v]); } }
+      D.prova = g; D.plano = null; mostra(); return o; }""")
+    ok(not m, f'e se: {m[:4]}')
+    z = pg.evaluate("[...document.querySelectorAll('.ese-z i')].map(i => i.dataset.z)")
+    ok(z == ['É cedo para esse tempo', 'É difícil, mas não impossível', 'Está ao teu alcance', 'Estás no caminho certo'], f'zonas {z}')
+    pg.evaluate("(e => { e.value = 6600; e.dispatchEvent(new Event('input', {bubbles: true})); })($('#ese'))")
+    ok('1\u00a0h\u00a050' in pg.inner_text('#ese-t') and '1\u00a0h\u00a045' in pg.inner_text('#presp'), 'a régua não pode mudar o objetivo sozinha')
+    largura(pg, 'e se 360')
+    pg.click('[data-ese]')
+    ok('1\u00a0h\u00a050' in pg.inner_text('#presp') and pg.locator('[data-ese]').is_hidden(), 'passar a ser o objetivo')
+    ok(not pg.evaluate(ECRA_MAU), 'NaN no fim')
+    ctx.close()
+
+
+def vivo_movimento(pagina):
+    """Com movimento e toque: rever a tocar, arrastar, deslizar entre separadores, festa."""
+    pg, ctx = pagina(390, estado=404, movimento=True, has_touch=True, is_mobile=True)
+    pg.click('[data-demo]')
+    ok(pg.evaluate("document.querySelector('#v').classList.contains('entra')"), 'sem entrada')
+    pg.wait_for_function("!document.querySelector('#v').classList.contains('entra')")
+    ok(pg.text_content('#volta .n') == str(pg.evaluate("$('#volta').dataset.v")) and pg.inner_text('.ind .val').startswith(str(pg.evaluate('diaDe(D.hoje).sono.nota'))), 'os números não chegaram ao fim')
+    toque = ctx.new_cdp_session(pg)
+
+    def desliza(x0, y0, x1, y1, passos=6):
+        toque.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x0, 'y': y0}]})
+        for i in range(1, passos + 1):
+            toque.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': x0 + (x1 - x0) * i / passos, 'y': y0 + (y1 - y0) * i / passos}]})
+        toque.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+        pg.wait_for_timeout(60)
+        return pg.evaluate('SEP')
+    ok(desliza(100, 400, 320, 400) == 'hoje', 'deslizou para fora')
+    ok(desliza(300, 400, 280, 150) == 'hoje', 'subir a página mudou de separador')
+    pg.evaluate('scrollTo(0, 0)')
+    ok(desliza(320, 400, 120, 410) == 'corridas', 'deslizar para a esquerda')
+    ok(desliza(100, 300, 320, 300) == 'hoje', 'deslizar para a direita')
+    pg.evaluate("document.querySelector('.graf').scrollIntoView({block: 'center', behavior: 'instant'})")
+    y = pg.evaluate("(b => b.top + b.height / 2)(document.querySelector('.graf').getBoundingClientRect())")
+    ok(desliza(320, y, 100, y) == 'hoje', 'o dedo no gráfico mudou de separador')
+    ok(pg.evaluate("$('#v').style.transform") == '', 'ecrã torto depois de deslizar')
+    # rever
+    pg.evaluate("abreCorrida('ex2')")
+    pg.locator('.rv-g').wait_for()
+    pg.wait_for_timeout(700)
+    pg.click('.rv-p')
+    pg.wait_for_function("+document.querySelector('.cor[open] .rv').dataset.d > 200")
+    a = pg.evaluate("+document.querySelector('.cor[open] .rv').dataset.d")
+    pg.click('.rv-p')
+    b = pg.evaluate("document.querySelector('.cor[open] .rv').dataset.d")
+    pg.wait_for_timeout(120)
+    ok(a <= float(b) < 9000 and pg.evaluate("document.querySelector('.cor[open] .rv').dataset.d") == b, f'parar a corrida {a} {b}')
+    q = pg.locator('.rv-g').bounding_box()
+    desliza(q['x'] + 10, q['y'] + 20, q['x'] + q['width'] * .5, q['y'] + 22)
+    d = pg.evaluate("+document.querySelector('.cor[open] .rv').dataset.d / 10300")
+    ok(abs(d - .5) < .03 and pg.evaluate('SEP') == 'corridas', f'arrastar na corrida {d}')
+    pg.focus('.rv-g')
+    pg.keyboard.press('ArrowRight')
+    ok(abs(pg.evaluate("+document.querySelector('.cor[open] .rv').dataset.d / 10300") - d - .025) < .001 and 'por km' in pg.get_attribute('.rv-g', 'aria-valuetext'), 'setas na corrida')
+    pg.evaluate("rvPoe(document.querySelector('.cor[open] .rv'), 9900)")
+    pg.click('.rv-p')
+    pg.wait_for_function("document.querySelector('.cor[open] .rv').dataset.d === ''")
+    ok(pg.get_attribute('.rv-p', 'aria-label') == 'Rever a corrida', 'fim da corrida')
+    # festa: marcar o último treino da semana
+    pg.evaluate("(() => { D.corridas = []; const h = hojeN(), s = segN(h) - 7; D.plano = {dist: D.prova.dist, data: D.prova.data, ini: iso(dn(s)), base: 8, dias: [1, 3, 6], certo: true, feitos: {}}; D.festa = []; const T = semPlano(prova(), D.plano, nivel(prova()))[0].ts; T.slice(1).forEach(x => { D.plano.feitos[iso(dn(x.n))] = true; }); vai('prova'); window.__falta = iso(dn(T[0].n)); })()")
+    pg.wait_for_timeout(500)
+    ok(pg.locator('#festa').count() == 0, 'festa antes do tempo')
+    pg.evaluate("(() => { D.plano.feitos[window.__falta] = true; mostra(); })()")
+    pg.locator('#festa').wait_for()
+    pg.wait_for_timeout(1200)
+    ok('Semana 1 completa' in pg.inner_text('#festa') and '3 treinos' in pg.inner_text('#festa'), 'festa da semana')
+    pg.screenshot(path=FOTOS / 'relogio-festa-390.png')
+    pg.click('[data-fecha]')
+    pg.evaluate('mostra()')
+    pg.wait_for_timeout(500)
+    ok(pg.locator('#festa').count() == 0, 'festa repetida')
+    ok(pg.get_attribute('.mds', 'aria-label').startswith('1 de '), 'semanas completas')
+    ctx.close()
+
+
+def parte(f, *a):
+    try:
+        with Paginas() as pagina:
+            f(pagina, *a)
+    except Exception as e:  # noqa: BLE001
+        ok(False, f'{f.__name__} {a[:2]}: {type(e).__name__} {str(e)[:400]} (linha {[x.lineno for x in traceback.extract_tb(e.__traceback__) if x.filename == __file__][-1:]})')
 
 
 if __name__ == '__main__':
-    app(recolha())
+    FOTOS.mkdir(exist_ok=True)
+    ficheiro = recolha()
+    P = [(vivo_movimento,), (vivo_contas,), (real, ficheiro)] + [(exemplo, larg, tema) for larg in (390, 1280) for tema in ('light', 'dark')]
+    with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as ex:
+        list(ex.map(lambda x: parte(*x), P))
     print('ERRORS', len(ERR))
     sys.exit(bool(ERR))

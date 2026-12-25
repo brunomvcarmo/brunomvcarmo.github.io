@@ -4,7 +4,11 @@ name: Relógio (dados do Garmin)
 
 on:
   schedule:
-    - cron: '23 5-23 * * *'   # de hora a hora, das 5h às 23h UTC
+    - cron: '23 5-23 * * *'   # de hora a hora, das 5h às 23h UTC (o GitHub salta a maior parte)
+  workflow_run:               # por isso vai também à boleia das outras tarefas do repositório
+    workflows: ['Previsões de resultados', 'Atualizar dados FPL', 'Pontos ao vivo']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   push:
     branches: [main]
@@ -29,21 +33,29 @@ jobs:
           python-version: '3.12'
       - run: pip install --quiet garmin-connect-personal-api-python==1.1.0 garmin-fit-sdk==21.223.0 cryptography==51.0.1
       - name: Ir buscar o ficheiro anterior
+        id: antes
+        env:
+          BOLEIA: ${{ github.event_name == 'workflow_run' }}
         run: |
           mkdir -p "$RUNNER_TEMP/rel"
           existe=0; git ls-remote --exit-code origin refs/heads/relogio-dados > /dev/null || existe=$?
           if [ "$existe" = 0 ]; then
             git fetch --quiet --depth 1 origin relogio-dados
             git show FETCH_HEAD:dados.json > "$RUNNER_TEMP/rel/dados.json"
+            # à boleia, não repetir se os dados têm menos de 40 minutos
+            idade=$(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) ))
+            if [ "$BOLEIA" = true ] && [ "$idade" -lt 2400 ]; then echo "Ainda está fresco."; echo "saltar=sim" >> "$GITHUB_OUTPUT"; fi
           elif [ "$existe" != 2 ]; then
             exit 1   # falha de rede: não recomeçar do zero por engano
           fi
       - name: Dados do Garmin
+        if: steps.antes.outputs.saltar != 'sim'
         env:
           GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
           RELOGIO_FRASE: ${{ secrets.RELOGIO_FRASE }}
         run: python scripts/relogio.py "$RUNNER_TEMP/rel/dados.json"
       - name: Guardar cifrado
+        if: steps.antes.outputs.saltar != 'sim'
         run: |
           f="$RUNNER_TEMP/rel/dados.json"
           [ -f "$f" ] || { echo "Nada para guardar."; exit 0; }
