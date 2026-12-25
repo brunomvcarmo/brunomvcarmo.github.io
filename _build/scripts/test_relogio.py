@@ -62,12 +62,13 @@ class Erro(Exception):
 
 class Garmin:
     """Responde com os campos que o teste da ligação mostrou."""
-    def __init__(self, corridas=True, parte=()):
-        self.corridas, self.parte, self.descargas = corridas, parte, 0
+    def __init__(self, corridas=True, parte=(), dias=6):
+        self.corridas, self.parte, self.dias, self.descargas, self.pedidos = corridas, parte, dias, 0, []
 
     def _ds(self, a, b):
         assert (b - a).days <= 27
-        return [a + timedelta(days=i) for i in range((b - a).days + 1) if a + timedelta(days=i) > HOJE - timedelta(days=6)]
+        self.pedidos.append(a)
+        return [a + timedelta(days=i) for i in range((b - a).days + 1) if a + timedelta(days=i) > HOJE - timedelta(days=self.dias)]
 
     def get_daily_summaries(self, a, b):
         if 'resumo' in self.parte:
@@ -93,6 +94,12 @@ class Garmin:
             {'bodyBatteryValueDescriptorIndex': 0, 'bodyBatteryValueDescriptorKey': 'timestamp'}, {'bodyBatteryValueDescriptorIndex': 1, 'bodyBatteryValueDescriptorKey': 'bodyBatteryLevel'}],
             'bodyBatteryValuesArray': [[t + i * 1800000, 40 + min(i, 15) * 3 - max(0, i - 15)] for i in range(30)]}]
 
+    def get_daily_vo2_max(self, a, b):
+        return [{'userId': 1, 'generic': {'calendarDate': str(HOJE), 'vo2MaxPreciseValue': 46.34, 'vo2MaxValue': 46}, 'cycling': None}] if b == HOJE and self.corridas else []
+
+    def get_fitness_age(self, _):
+        return {'fitnessAge': 30.6, 'chronologicalAge': 34, 'achievableFitnessAge': 28.2, 'components': {'vigorousDaysAvg': {'value': 1.5, 'targetValue': 3}}}
+
     def get_heart_rate_zones(self):
         return [{'sport': 'DEFAULT', 'zone1Floor': 95, 'zone2Floor': 114, 'zone3Floor': 133, 'zone4Floor': 152, 'zone5Floor': 171, 'maxHeartRateUsed': 190}]
 
@@ -103,7 +110,7 @@ class Garmin:
             return []
         return [{'activityId': 101, 'activityName': '<b>SEGREDO</b>', 'activityType': {'typeKey': 'running'}, 'startTimeLocal': f'{HOJE} 07:10:00', 'distance': 5300.0, 'duration': 1590.0,
                  'averageHR': 145, 'maxHR': 162, 'aerobicTrainingEffect': 3.2, 'activityTrainingLoad': 88.4, 'startLatitude': 38.7},
-                {'activityId': 102, 'activityType': {'typeKey': 'cycling'}, 'startTimeLocal': f'{HOJE} 09:10:00', 'distance': 9000}]
+                {'activityId': 102, 'activityType': {'typeKey': 'cycling'}, 'startTimeLocal': f'{HOJE} 09:10:00', 'distance': 9000, 'duration': 1800, 'activityTrainingLoad': 40}]
 
     def download_activity(self, _):
         self.descargas += 1
@@ -125,6 +132,9 @@ def recolha():
     ok(len(d['dias']) == 6 and d['dias'][-1]['passos'] == 7654 and d['dias'][-1]['meta'] == 8000, 'dias')
     ok(d['dias'][0].get('stress') is None and d['dias'][-1]['sono']['ini'] == '23:40', 'stress negativo / hora do sono')
     ok(len(d['corridas']) == 1 and d['outras'] == 1, 'só corridas')
+    ok(d['vo2'] == [[str(HOJE), 46.3]] and d['idade'] == {'fisica': 31, 'real': 34, 'pode': 28, 'vig': 1.5, 'vigmeta': 3}, f"vo2/idade {d['vo2']} {d['idade']}")
+    ok(d['cargas'] == [[str(HOJE), 88, 26], [str(HOJE), 40, 30]], f"cargas {d['cargas']}")
+    ok(min(g.pedidos) == HOJE - timedelta(days=R.DIAS - 1), 'a 1.ª recolha não pediu tudo')
     c = d['corridas'][0]
     ok([k[0] for k in c['kms']] == [1000] * 5 + [300], f"quilómetros {c['kms']}")
     ok(all(abs(k[1] - 300) <= 1 for k in c['kms'][:5]) and abs(c['kms'][5][1] - 90) <= 1, f"a pausa contou no ritmo {c['kms']}")
@@ -135,9 +145,15 @@ def recolha():
         ok(R.principal(f, Garmin(parte=('resumo', 'atividades'))) == 0, 'recolha com falhas')
     d2, e2 = ler()
     ok(d2['dias'] == d['dias'] and d2['corridas'] == d['corridas'] and d2['falhas'] == ['atividades', 'resumo do dia'], 'perdeu dados com falhas')
+    ok(d2['cargas'] == d['cargas'] and d2['vo2'] == d['vo2'], 'perdeu a carga com falhas')
     ok(e1['sal'] == e2['sal'] and e1['iv'] != e2['iv'], 'sal/iv')
     with contextlib.redirect_stdout(saida):
+        g.pedidos = []
+        R.principal(f, g)                    # depois de uma falha volta a pedir tudo
+        ok(min(g.pedidos) == HOJE - timedelta(days=R.DIAS - 1), 'não recuperou da falha')
+        g.pedidos = []
         R.principal(f, g)
+        ok(min(g.pedidos) == HOJE - timedelta(days=R.RECENTES - 1), 'pediu dias a mais')
         ok(g.descargas == 1, 'descarregou outra vez a mesma corrida')
         R.principal(f, Garmin(corridas=False))
     ok(ler()[0]['corridas'] == [], 'corrida apagada no Garmin ficou')
@@ -148,6 +164,26 @@ def recolha():
     t = saida.getvalue()
     ok(not any(x in t for x in ('SEGREDO', '7654', '5300', str(HOJE), FRASE)), 'valores no registo público')
     return f
+
+
+def contas(pg):
+    """As frases da Forma e da Saúde com casos em que se sabe a resposta."""
+    t = pg.evaluate('''() => {
+      const guarda = D, o = {}, h = nd('2026-12-25'), i = n => iso(dn(h - n));
+      const base = x => ({hoje: '2026-12-25', dias: [], corridas: [], vo2: [], cargas: [], falhas: [], ...x});
+      const forma = c => { D = base({cargas: c}); const e = document.createElement('div'); e.innerHTML = vForma(); return e.querySelector('h2').textContent; };
+      const sem = f => [0, 1, 2, 3].flatMap(w => [1, 3, 5].map(d => [i(w * 7 + d), f(w), 40]));
+      o.ponto = forma(sem(() => 100)); o.demais = forma(sem(w => w ? 60 : 200)); o.leve = forma(sem(w => w ? 100 : 40)); o.nada = forma([]);
+      o.minutos = (D = base({cargas: sem(() => null)}), cargas().ag);
+      const saude = f => { D = base({dias: Array.from({length: 35}, (_, n) => ({d: i(34 - n), ...f(34 - n)}))}); const e = document.createElement('div'); e.innerHTML = vSaude(); return e.querySelector('h2').textContent; };
+      const s = (t, r) => ({sono: {total: t, ini: '23:30'}, rep: r, stress: 30});
+      o.igual = saude(() => s(27000, 55)); o.pior = saude(n => n < 7 ? s(21000, 60) : s(27000, 55)); o.boa = saude(n => n < 7 ? s(29000, 51) : s(27000, 55));
+      o.umdia = (D = base({dias: [{d: '2026-12-25', ...s(27000, 55), passos: 900, meta: 8000}]}), vSaude());
+      D = guarda; return o; }''')
+    u = t.pop('umdia')
+    ok('Já tenho 1 dia ' in u and not any(x in u for x in ('NaN', 'undefined', 'null', 'Infinity')), 'Saúde com um só dia')
+    ok(t == {'ponto': 'O treino está no ponto', 'demais': 'Estás a subir depressa demais', 'leve': 'Uma semana mais leve', 'nada': 'Começa por uma corrida', 'minutos': 120,
+             'igual': 'Está tudo no teu normal', 'pior': 'Uma semana mais pesada', 'boa': 'Uma boa semana'}, f'contas: {t}')
 
 
 def app(ficheiro):
@@ -177,7 +213,7 @@ def app(ficheiro):
 
         def largura(pg, m):
             ok(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'passa da largura: {m}')
-            mau = pg.evaluate("[...document.querySelectorAll('main *')].filter(e => !e.closest('svg') && e.children.length === 0 && e.offsetParent && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.className + ':' + e.textContent.slice(0, 30))")
+            mau = pg.evaluate("[...document.querySelectorAll('main *')].filter(e => !e.closest('svg') && e.children.length === 0 && e.offsetParent && e.checkVisibility() && !(e.closest('details:not([open])') && !e.closest('summary')) && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => e.className + ':' + e.textContent.slice(0, 30))")
             ok(not mau, f'texto cortado ({m}): {mau[:3]}')
 
         # sem dados → exemplo
@@ -204,6 +240,23 @@ def app(ficheiro):
                 pg.locator('.cor > summary').first.click()
                 largura(pg, f'Corrida aberta {larg}')
                 pg.screenshot(path=FOTOS / f'relogio-corridas-{larg}-{tema}.png', full_page=True)
+                for sep, cartoes in (('forma', 4), ('saude', 6)):
+                    pg.click(f'[data-sep={sep}]')
+                    ok(pg.locator('main .card').count() == cartoes, f'{sep}: cartões')
+                    largura(pg, f'{sep} {larg}')
+                    pg.screenshot(path=FOTOS / f'relogio-{sep}-{larg}-{tema}.png', full_page=True)
+                    for s in pg.locator('main details > summary').all():
+                        s.click()
+                    largura(pg, f'{sep} aberto {larg}')
+                    for g in pg.locator('.graf[data-g]').all():
+                        g.hover()
+                        ok('·' in g.locator('.dica').inner_text(), f'dica {sep}')
+                    ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.querySelector('main').innerHTML)"), f'NaN em {sep}')
+                pg.click('[data-per="91"]')
+                ok(pg.locator('#m-rep .dias tr').count() == 91, '3 meses')
+                largura(pg, f'Saúde 3 meses {larg}')
+                contas(pg)
+                pg.click('[data-sep=corridas]')
                 ok(not pg.evaluate("/NaN|undefined|null|Infinity/.test(document.body.innerText + document.querySelector('main').innerHTML)"), 'NaN/undefined no ecrã')
                 pg.click('[data-voltar]')
                 pg.get_by_text('Ainda não chegaram dados').wait_for()
@@ -230,6 +283,13 @@ def app(ficheiro):
         ok('5,30 km' in t and '5:00' in t and '88' in t, 'corrida')
         ok('1 atividade de outro desporto' in t, 'outras atividades')
         pg.screenshot(path=FOTOS / 'relogio-real-corrida-390.png', full_page=True)
+        pg.click('[data-sep=forma]')
+        t = pg.inner_text('main')
+        ok('Ainda estou a conhecer o teu treino' in t and '128 de carga' in t and '46,3' in t and '3 anos abaixo da tua idade, 34' in t, 'Forma com poucos dados')
+        pg.click('[data-sep=saude]')
+        t = pg.inner_text('main')
+        ok('aprender o teu normal' in t and 'Já tenho 6 dias' in t and 'média de 6 dias' in t, 'Saúde com poucos dados')
+        pg.screenshot(path=FOTOS / 'relogio-real-saude-390.png', full_page=True)
         pg.close()
         pg, _ = pagina(390, corpo=corpo, ctx=ctx)       # volta a abrir sozinha
         pg.locator('.resp').wait_for()

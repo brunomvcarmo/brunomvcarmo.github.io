@@ -19,7 +19,8 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 VERSAO = 1
-DIAS = 35            # dias de saúde guardados
+DIAS = 92            # dias de saúde guardados
+RECENTES = 7         # dias pedidos de cada vez, depois da primeira recolha
 FRASE_MIN = 16       # letras da frase-passe
 ITER = 600_000
 AAD = b'relogio-v1'
@@ -165,6 +166,28 @@ def ler_zonas(r):
         return None
     de = [num(z.get(f'zone{i}Floor'), 0) for i in range(1, 6)]
     return None if None in de else {'de': de, 'max': num(z.get('maxHeartRateUsed'), 0)}
+
+
+# ---------- forma
+
+def ler_vo2(r):
+    """{dia: VO2 máx. de corrida}. A Garmin só dá valor nos dias em que o recalcula."""
+    out = {}
+    for x in lista(r, 'data', 'maxMetData'):
+        g = next((x[k] for k in ('generic', 'running') if isinstance(x.get(k), dict)), x)
+        v = num(g.get('vo2MaxPreciseValue')) or num(g.get('vo2MaxValue'))
+        d = g.get('calendarDate') or x.get('calendarDate')
+        if v and d:
+            out[str(d)[:10]] = round(v, 1)
+    return out
+
+
+def ler_idade(x):
+    if not isinstance(x, dict) or num(x.get('fitnessAge')) is None:
+        return None
+    c = x.get('components') or {}
+    return {'fisica': num(x['fitnessAge'], 0), 'real': num(x.get('chronologicalAge'), 0), 'pode': num(x.get('achievableFitnessAge'), 0),
+            'vig': num(ver(c, 'vigorousDaysAvg', 'value'), 1), 'vigmeta': num(ver(c, 'vigorousDaysAvg', 'targetValue'), 1)}
 
 
 # ---------- corridas
@@ -323,7 +346,11 @@ def recolher(c, hoje, antes):
         if cal and valor is not None:
             dias.setdefault(str(cal)[:10], {})[chave] = valor
 
+    # Só na primeira vez (ou depois de uma falha) se pede tudo; depois chegam os últimos dias.
     a = ini
+    if dias and not antes.get('falhas'):
+        a = max(ini, min(hoje - timedelta(days=RECENTES - 1), date.fromisoformat(antes['hoje']) - timedelta(days=1)))
+    vo2 = dict(antes.get('vo2') or [])
     while a <= hoje:                       # a Garmin limita cada pedido a cerca de 28 dias
         b = min(a + timedelta(days=27), hoje)
         for x in lista(pede('resumo do dia', lambda a=a, b=b: c.get_daily_summaries(a, b)), 'data'):
@@ -336,6 +363,7 @@ def recolher(c, hoje, antes):
             junta(x.get('calendarDate'), 'vfc', dia_vfc(x))
         for x in lista(pede('passos', lambda a=a, b=b: c.get_daily_steps(a, b)), 'values'):
             junta(x.get('calendarDate'), 'meta', num(x.get('stepGoal'), 0))
+        vo2.update(ler_vo2(pede('vo2', lambda a=a, b=b: c.get_daily_vo2_max(a, b))))
         a = b + timedelta(days=1)
 
     curva = antes.get('curva') if ver(antes, 'curva', 'd') == str(hoje) else None
@@ -345,8 +373,10 @@ def recolher(c, hoje, antes):
 
     zonas = ler_zonas(pede('zonas', c.get_heart_rate_zones)) or antes.get('zonas')
 
+    idade = ler_idade(pede('idade física', lambda: c.get_fitness_age(hoje))) or antes.get('idade')
+
     corridas = {r['id']: r for r in antes.get('corridas', [])}
-    outras, ini_l = 0, 0
+    outras, ini_l, cargas = 0, 0, []
     vistas = set()
     while ini_l < 2000:
         r = pede('atividades', lambda: c.search_activities(start=ini_l, limit=100))
@@ -355,6 +385,9 @@ def recolher(c, hoje, antes):
             break
         pag = lista(r, 'activities', 'activityList', 'data')
         for x in pag:
+            q = resumo_corrida(x)            # a carga conta com todos os desportos
+            if q['ini'][:10] >= str(ini) and q['tempo']:
+                cargas.append([q['ini'][:10], q['carga'], round(q['tempo'] / 60)])
             if not e_corrida(x):
                 outras += 1
                 continue
@@ -368,7 +401,7 @@ def recolher(c, hoje, antes):
     if vistas is not None:                  # corridas apagadas no Garmin saem daqui também
         corridas = {k: v for k, v in corridas.items() if k in vistas}
     else:
-        outras = antes.get('outras', 0)
+        outras, cargas = antes.get('outras', 0), antes.get('cargas', [])
     ordem = sorted(corridas.values(), key=lambda r: r['ini'], reverse=True)[:MAX_CORRIDAS]
     for r in [r for r in ordem if 'kms' not in r][:40]:
         d = pede('ficheiro da corrida', lambda r=r: detalhe(ler_fit(c.download_activity(int(r['id']))), zonas))
@@ -378,6 +411,7 @@ def recolher(c, hoje, antes):
     return {
         'v': VERSAO, 'gerado': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'hoje': str(hoje),
         'dias': [{'d': d, **dias[d]} for d in sorted(dias) if str(ini) <= d <= str(hoje)],
+        'vo2': sorted([d, v] for d, v in vo2.items()), 'idade': idade, 'cargas': sorted(cargas, key=lambda q: q[0]),
         'curva': curva, 'zonas': zonas, 'corridas': ordem, 'outras': outras, 'falhas': sorted(set(falhas)),
     }
 
@@ -386,7 +420,8 @@ def principal(ficheiro, cliente=None):
     frase = os.environ.get('RELOGIO_FRASE', '').strip()
     chave_api = os.environ.get('GARMIN_PERSONAL_API_KEY', '').strip()
     if not frase or not (chave_api or cliente):
-        print('::warning::Falta um segredo (GARMIN_PERSONAL_API_KEY ou RELOGIO_FRASE). Nada foi feito.')
+        falta = [n for n, v in (('GARMIN_PERSONAL_API_KEY', chave_api or cliente), ('RELOGIO_FRASE', frase)) if not v]
+        print('::warning::Falta o segredo ' + ' e '.join(falta) + '. Nada foi feito.')
         return 0
     if len(frase) < FRASE_MIN:
         print(f'::error::A RELOGIO_FRASE tem de ter pelo menos {FRASE_MIN} letras.')
