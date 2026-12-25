@@ -7,10 +7,11 @@
 web
 
 ## Users
-O site tem duas apps estáticas, cada uma num só ficheiro HTML, servidas pelo GitHub Pages:
+O site tem três apps estáticas, cada uma num só ficheiro HTML, servidas pelo GitHub Pages:
 
 - **App FPL** (`index.html`, https://brunomvcarmo.github.io): o Bruno (Brunorussia FC) e o Marco (Xarola Team) usam-na para decidir antes de cada jornada da Fantasy Premier League: que trocas fazer, quem é o capitão, quando usar as chips, como estão contra os rivais da liga privada (20 gestores, com H2H) e, durante a jornada, os pontos ao vivo.
 - **Previsões** (`previsoes/`, https://brunomvcarmo.github.io/previsoes/): só o Bruno. Vê os resultados prováveis dos jogos de 14 competições de futebol europeu, as tabelas simuladas, a página de cada equipa e as apostas (múltipla, raspadinha, apostas guardadas).
+- **Relógio** (`relogio/`, https://brunomvcarmo.github.io/relogio/): só o dono do relógio (Garmin Forerunner 265, iPhone). Quer perceber os dados do Garmin Connect sem termos técnicos: como está hoje e como correram as corridas. Os dados são de saúde: cifrados, abrem com uma frase-passe.
 - Os dois usam tanto o telemóvel como o computador: os dois tamanhos contam o mesmo (confirmado pelo Bruno).
 - Não são programadores: tudo tem de se perceber sem explicações técnicas.
 

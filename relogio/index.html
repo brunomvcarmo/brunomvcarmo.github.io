@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Relógio</title>
+<meta name="theme-color" content="#F1F4F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1218" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Relógio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F1F4F9; --card:#FFFFFF; --ink:#121A26; --muted:#566172; --line:#E0E6EF; --soft:#F1F4F9;
+  --accent:#1D4FA8; --forte:#1D4FA8; --accent-weak:#E3ECFA; --on-accent:#FFFFFF;
+  --good:#0A7050; --good-weak:#E0F3EB; --mid:#566172; --mid-weak:#EAEEF4; --bad:#A8431A; --bad-weak:#FBE9E0;
+  --s-prof:#1D4FA8; --s-leve:#7AA7E6; --s-rem:#6A4CE2; --s-acord:#E2872B;
+  --z1:#86B0EC; --z2:#5F93E2; --z3:#3A75D0; --z4:#2057AE; --z5:#123A7D;
+}
+@media (prefers-color-scheme: dark){:root{
+  color-scheme:dark;
+  --bg:#0E1218; --card:#171D26; --ink:#E8EDF5; --muted:#A3AFC0; --line:#283140; --soft:#1F2733;
+  --accent:#8DB4F5; --forte:#234F96; --accent-weak:#1C2C47; --on-accent:#0E1218;
+  --good:#5CCBA2; --good-weak:#17332A; --mid:#A3AFC0; --mid-weak:#242D3A; --bad:#F2A17C; --bad-weak:#3B251B;
+  --s-prof:#3568C4; --s-leve:#6C9FE4; --s-rem:#A85CDC; --s-acord:#D98032;
+  --z1:#2F5CA8; --z2:#4678CB; --z3:#6796E6; --z4:#91B6F3; --z5:#C3D8FB;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+::selection{background:var(--accent);color:var(--on-accent)}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;font-weight:600;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{padding-top:calc(12px + env(safe-area-inset-top))}
+.lin{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--muted);font-size:13px}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
+.logo .ic{width:18px;height:18px}
+.lin .bt-ic{margin-left:auto}
+.bt-ic{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:10px;color:var(--muted);cursor:pointer}
+.bt-ic:hover{background:var(--mid-weak)}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin-top:8px}
+.sub{color:var(--muted);margin-top:4px}
+main{display:grid;gap:16px;padding-top:20px!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.card h2{font-size:18px;line-height:1.3}
+.card h3{font-size:15px;line-height:1.35;margin:24px 0 8px}
+.nota{color:var(--muted);font-size:13px}
+.card h2+.nota{margin-top:2px}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.bt:hover{background:var(--soft)}
+.bt.cheio{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.bt.cheio:hover{filter:brightness(1.08)}
+.bt:disabled{opacity:.6;cursor:progress}
+.faixa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid var(--line);background:var(--accent-weak);border-radius:14px;padding:10px 14px;font-size:14px}
+.faixa.alerta{background:var(--bad-weak)}
+.faixa span{flex:1 1 200px}
+.link{border:0;background:none;color:var(--accent);font-weight:600;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+.entrada{display:grid;gap:12px;margin-top:14px}
+.entrada label{font-weight:600}
+.campo{display:flex;border:1px solid var(--muted);border-radius:10px;background:var(--card);overflow:hidden}
+.campo:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.campo input{flex:1;min-width:0;border:0;background:none;padding:12px;font-size:16px;outline:0}
+.campo button{border:0;background:none;padding:0 14px;color:var(--accent);font-weight:600;cursor:pointer}
+.erro{color:var(--bad);font-weight:600}
+.botoes{display:flex;flex-wrap:wrap;gap:10px}
+
+/* a resposta do dia */
+.resp{background:var(--forte);color:#FFFFFF;border-radius:14px;padding:22px 18px}
+.resp.calma{background:var(--bad-weak);color:var(--ink);border:1px solid var(--line)}
+.resp.normal{background:var(--accent-weak);color:var(--ink);border:1px solid var(--line)}
+.resp h2{font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.resp p{margin-top:8px;max-width:58ch}
+
+/* os 4 números: uma linha cada, que abre com a explicação */
+.ind{padding:4px 16px}
+.ind details+details{border-top:1px solid var(--line)}
+.ind summary{display:grid;grid-template-columns:22px 1fr auto 18px;gap:12px;align-items:center;padding:14px 0;min-height:64px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.ind summary>.ic:first-child{color:var(--accent)}
+.ind .nm{font-weight:600;line-height:1.3}
+.ind .nm small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.ind .val{text-align:right;font-size:20px;font-weight:600;line-height:1.2}
+.ind .val small{font-size:13px;font-weight:400;color:var(--muted)}
+.est{display:inline-block;margin-top:3px;font-size:12px;font-weight:600;line-height:1;padding:4px 7px;border-radius:6px;background:var(--mid-weak);color:var(--mid)}
+.est.bom{background:var(--good-weak);color:var(--good)}
+.est.fraco{background:var(--bad-weak);color:var(--bad)}
+.seta{width:18px;height:18px;color:var(--muted);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+details[open]>summary .seta{transform:rotate(180deg)}
+.exp{padding:0 0 18px 34px;display:grid;gap:8px;font-size:14px;max-width:60ch}
+.exp b{font-weight:600}
+.mais>summary{color:var(--accent);font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none;margin-top:6px}
+.mais ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:14px}
+.par dt,.par dd{margin:0}
+.par div{display:flex;flex-direction:column}
+.par dt{font-size:13px;color:var(--muted)}
+.par dd{font-size:18px;font-weight:600;line-height:1.3}
+.par dd small{font-size:13px;font-weight:400;color:var(--muted)}
+.meta{height:8px;border-radius:4px;background:var(--accent-weak);margin-top:6px;overflow:hidden}
+.meta i{display:block;height:100%;background:var(--accent);border-radius:4px}
+
+/* gráficos */
+.seg{display:flex;gap:2px;height:12px;margin-top:14px}
+.seg i{border-radius:3px;min-width:2px}
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:6px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:13px}
+.leg li{display:flex;align-items:center;gap:7px}
+.leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.leg b{font-weight:600;margin-left:auto;font-variant-numeric:tabular-nums}
+.graf{position:relative;margin-top:12px;touch-action:pan-y}
+.graf svg{width:100%;height:auto;overflow:visible}
+.graf text{fill:var(--muted);font-size:12px;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.graf .forte{fill:var(--ink);font-weight:600}
+.dica{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;font-weight:600;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translateX(-50%)}
+
+/* corridas */
+.cor{padding:0}
+.cor>summary{list-style:none;cursor:pointer;padding:16px;display:grid;grid-template-columns:1fr 18px;gap:4px 12px;align-items:start}
+.cor .qd{font-size:13px;color:var(--muted)}
+.cor .nums{display:flex;flex-wrap:wrap;gap:2px 16px;font-weight:600;font-size:18px;grid-column:1/-1}
+.cor .nums small{font-size:13px;font-weight:400;color:var(--muted)}
+.cor .fr{grid-column:1/-1}
+.cor .dentro{padding:0 16px 18px;border-top:1px solid var(--line)}
+.kms{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.kms th{font-weight:400;color:var(--muted);font-size:13px;text-align:right;padding:4px 0}
+.kms td{text-align:right;padding:5px 0;border-top:1px solid var(--line)}
+.kms th:first-child,.kms td:first-child{text-align:left}
+.kms .dv{width:38%;padding:0 12px}
+.dv span{display:block;position:relative;height:10px}
+.dv span::before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;background:var(--line)}
+.dv i{position:absolute;top:0;height:10px;background:var(--accent)}
+.dv i.r{right:50%;border-radius:4px 0 0 4px}
+.dv i.l{left:50%;border-radius:0 4px 4px 0;background:var(--s-acord)}
+.mapa{height:200px;background:var(--soft);border-radius:10px;padding:14px}
+.mapa svg{width:100%;height:100%}
+
+nav{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5;pointer-events:none}
+nav div{pointer-events:auto;display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;box-shadow:0 6px 20px rgba(10,20,40,.14)}
+nav button{border:0;background:none;border-radius:11px;min-width:112px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+nav button[aria-current]{background:var(--accent-weak);color:var(--accent)}
+.esq{height:120px;border-radius:14px;background:var(--mid-weak);animation:p 1.2s ease-in-out infinite alternate}
+@keyframes p{to{opacity:.5}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:720px){h1{font-size:32px}.card{padding:22px 22px}.ind{padding:6px 22px}.cor{padding:0}.cor>summary{padding:18px 22px}.cor .dentro{padding:0 22px 22px}.resp{padding:28px 26px}.par{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="lin"><span class="logo" id="logo"></span><span id="quando" aria-live="polite"></span>
+    <button class="bt-ic" id="sair" hidden aria-label="Bloquear neste aparelho" title="Bloquear neste aparelho"></button></div>
+  <h1 id="titulo">Relógio</h1>
+  <p class="sub" id="sub"></p>
+</header>
+<main class="wrap" id="v"><div class="esq"></div><div class="esq"></div></main>
+<nav aria-label="Separadores" id="nav" hidden><div></div></nav>
+<script>
+'use strict';
+// ======================= Configuração
+const URL_DADOS = window.__REL_URL || 'https://raw.githubusercontent.com/brunomvcarmo/brunomvcarmo.github.io/relogio-dados/dados.json';
+const CHAVE_ATE = '2027-12-25';   // validade da chave da Garmin (criada a 25/12/2026 por 1 ano); mudar quando se fizer outra
+const AAD = new TextEncoder().encode('relogio-v1');
+const $ = s => document.querySelector(s);
+const agora = () => window.__REL_AGORA ? new Date(window.__REL_AGORA) : new Date();
+let D = null, DEMO = false, ENV = null, SEP = 'hoje', LIDO = 0;
+const ABERTOS = new Set();
+
+// ======================= Ajudas
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const n1 = (v, c = 1) => v.toLocaleString('pt-PT', {minimumFractionDigits: c, maximumFractionDigits: c});
+const mil = v => String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+const med = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const hm = s => { const m = Math.round(s / 60), h = Math.floor(m / 60); return h ? `${h} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}` : `${m} min`; };
+const mmss = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dia = s => { const [a, m, d] = s.slice(0, 10).split('-').map(Number); return new Date(a, m - 1, d); };
+const soma = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const segunda = d => soma(d, -((d.getDay() + 6) % 7));
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const SEM = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const curta = d => `${d.getDate()} ${MES[d.getMonth()]}`;
+const ICS = {
+  relogio: '<rect x="6" y="6" width="12" height="12" rx="4"/><path d="M9 6l.6-3h4.8l.6 3M9 18l.6 3h4.8l.6-3M12 9.5V12l1.6 1.2"/>',
+  hoje: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',
+  corrida: '<circle cx="15" cy="4.5" r="1.8"/><path d="M7 9.5l4-2 3 2-2.5 4.5 3.5 2.5-1 5M11.500 14L9 17.500H5M14 9.500l1.500 2H19"/>',
+  sono: '<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',
+  bateria: '<rect x="3" y="7.500" width="16" height="9" rx="2.500"/><path d="M21.500 10.500v3M6.500 10.500v3M10 10.500v3M13.500 10.500v3"/>',
+  coracao: '<path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.400 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/>',
+  onda: '<path d="M3 12h3.500l2-6 4 12 2.500-8 1.500 2H21"/>',
+  seta: '<path d="M6 9.500l6 6 6-6"/>',
+  cadeado: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
+};
+const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICS[n]}</svg>`;
+
+// ======================= Cofre: a chave fica neste aparelho e não se consegue copiar para fora
+const bd = () => new Promise((ok, no) => { const r = indexedDB.open('relogio', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+async function cofre(op, v) {
+  const b = await bd();
+  return new Promise((ok, no) => { const s = b.transaction('k', op === 'get' ? 'readonly' : 'readwrite').objectStore('k');
+    const r = op === 'put' ? s.put(v, 'chave') : s[op]('chave'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+}
+const de64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function derivar(frase, env) {
+  const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(frase.trim()), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: de64(env.sal), iterations: env.iter}, m, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+}
+async function decifrar(env, k) {
+  const b = await crypto.subtle.decrypt({name: 'AES-GCM', iv: de64(env.iv), additionalData: AAD}, k, de64(env.dados));
+  return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+}
+
+// ======================= Contas do dia
+const CLS = {bom: 'Bom', normal: 'Normal', fraco: 'Fraco', '': 'A aprender'};
+function diaDe(d) { return D.dias.find(x => x.d === d); }
+function analise() {
+  const h = diaDe(D.hoje) || {}, ant = D.dias.filter(x => x.d < D.hoje), I = [];
+  if (h.sono) {
+    const s = h.sono, e = s.nota == null ? '' : s.nota >= 80 ? 'bom' : s.nota >= 60 ? 'normal' : 'fraco';
+    I.push({k: 'sono', ic: 'sono', nm: 'Sono', sub: `${hm(s.total)}${s.ini ? `, das ${s.ini} às ${s.fim}` : ''}`, v: s.nota ?? '–', u: '/100', e,
+      bom: 'dormiste bem', mau: 'dormiste mal',
+      oque: 'A nota que o relógio dá à tua noite: quanto dormiste, quanto foi sono profundo e REM, e se foi agitada.',
+      teu: s.nota == null ? 'Esta noite não teve nota.' : s.nota >= 80 ? `${s.nota} é uma boa noite. A partir de 80 está bem.` : s.nota >= 60 ? `${s.nota} é uma noite razoável. A partir de 80 seria boa.` : `${s.nota} é uma noite fraca. Abaixo de 60 o corpo recupera pouco.`,
+      faz: s.precisa ? `O relógio diz que na próxima noite precisas de ${hm(s.precisa * 60)}.` : 'Tenta deitar-te sempre à mesma hora: é o que mais ajuda.'});
+  }
+  const c = D.curva && D.curva.d === D.hoje ? D.curva.bb : [];
+  let bb = h.bb && h.bb.max;
+  if (h.sono && h.sono.fim && c.length) {
+    const m = h.sono.fim.split(':').reduce((a, x) => a * 60 + +x, 0), p = c.reduce((a, x) => Math.abs(x[0] - m) < Math.abs(a[0] - m) ? x : a);
+    if (Math.abs(p[0] - m) <= 30) bb = p[1];
+  }
+  if (bb != null) I.push({k: 'bb', ic: 'bateria', nm: 'Body Battery', sub: 'Energia ao acordar', v: bb, u: '/100', e: bb >= 75 ? 'bom' : bb >= 50 ? 'normal' : 'fraco',
+    bom: 'acordaste com energia', mau: 'acordaste com pouca energia',
+    oque: 'A bateria do teu corpo. Enche a dormir e a descansar; gasta-se com o esforço e o stress.',
+    teu: bb >= 75 ? `Acordaste com ${bb}: bateria cheia.` : bb >= 50 ? `Acordaste com ${bb}: dá para um dia normal.` : `Acordaste com ${bb}: a noite não chegou para recarregar.`,
+    faz: bb >= 75 ? 'É um bom dia para o treino mais difícil da semana.' : bb >= 50 ? 'Treina se quiseres, sem ires ao limite.' : 'Troca o treino duro por uma corrida leve ou por descanso.'});
+  if (h.rep) {
+    const v = ant.map(x => x.rep).filter(Boolean).slice(-14), b = v.length >= 5 ? Math.round(med(v)) : null, dif = b == null ? 0 : h.rep - b;
+    I.push({k: 'rep', ic: 'coracao', nm: 'Coração em repouso', sub: b == null ? 'Ainda a aprender o teu normal' : `O teu normal é ${b}`, v: h.rep, u: ' bat./min', e: b == null ? '' : dif <= 2 ? 'bom' : dif <= 5 ? 'normal' : 'fraco',
+      bom: 'o coração está calmo', mau: 'o coração está mais acelerado do que é normal em ti',
+      oque: 'Quantas vezes o coração bate por minuto quando estás parado. Com o treino costuma descer ao longo dos meses.',
+      teu: b == null ? `Preciso de 5 dias para saber o teu normal. Já tenho ${v.length}.` : dif > 5 ? `Está ${dif} acima do teu normal.` : dif > 2 ? `Está ${dif} acima do teu normal, uma diferença pequena.` : 'Está no teu normal ou abaixo.',
+      faz: dif > 5 ? 'Costuma ser cansaço, álcool, calor ou uma doença a chegar. Descansa e vê amanhã.' : 'Não precisas de fazer nada. O que interessa é compará-lo contigo, não com outras pessoas.'});
+  }
+  const x = h.vfc;
+  if (x && x.noite) {
+    const est = {BALANCED: 'bom', UNBALANCED: x.semana && x.semana < x.de ? 'fraco' : 'normal', LOW: 'fraco', POOR: 'fraco'}[x.estado] || '', nts = D.dias.filter(d => d.vfc && d.vfc.noite).length;
+    I.push({k: 'vfc', ic: 'onda', nm: 'Variação do coração', sub: est && x.de ? `O teu normal é ${x.de} a ${x.ate}` : `Noite ${Math.min(nts, 21)} de cerca de 21 para aprender`, v: est && x.semana ? x.semana : x.noite, u: ' ms', e: est,
+      bom: 'recuperaste bem dos últimos dias', mau: 'o corpo ainda não recuperou dos últimos dias',
+      oque: 'No Garmin chama-se VFC ou HRV. O tempo entre dois batimentos nunca é igual, e quando estás recuperado varia mais. O relógio mede-o enquanto dormes.',
+      teu: !est ? `Esta noite foi ${x.noite}. Sozinho, este número diz pouco: o relógio precisa de cerca de 3 semanas para saber o teu normal.` : est === 'bom' ? 'A média dos últimos 7 dias está dentro do teu normal.' : est === 'normal' ? 'A média dos últimos 7 dias está um pouco fora do teu normal.' : 'A média dos últimos 7 dias está abaixo do teu normal.',
+      faz: !est ? 'Dorme com o relógio todas as noites.' : est === 'bom' ? 'Continua assim.' : est === 'normal' ? 'Não é preocupante. Vê como evolui nos próximos dias.' : 'Um ou dois dias mais leves costumam chegar para voltar ao sítio.'});
+  }
+  const com = I.filter(i => i.e), fr = com.filter(i => i.e === 'fraco'), bo = com.filter(i => i.e === 'bom'), ontem = iso(soma(dia(D.hoje), -1));
+  const duro = D.corridas.find(r => r.ini.slice(0, 10) === ontem && r.ea >= 4);
+  const junta = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
+  const maiu = s => s[0].toUpperCase() + s.slice(1) + '.';
+  let r;
+  if (com.length < 2) r = {t: 'Ainda te estou a conhecer', c: 'normal', p: 'Faltam dados para dizer como estás hoje. Usa o relógio de dia e de noite, e em poucos dias começo a dar-te uma resposta.'};
+  else if (fr.length >= 2) r = {t: 'Hoje vai com calma', c: 'calma', p: maiu(junta(fr.map(i => i.mau))) + ' Descansa ou corre devagar.'};
+  else if (fr.length === 1) r = {t: 'Dia normal, sem exageros', c: 'normal', p: maiu(fr[0].mau) + ' O resto está bem, mas guarda o treino mais duro para outro dia.'};
+  else if (duro) r = {t: 'Dia normal, sem exageros', c: 'normal', p: 'Os números estão bem, mas ontem puxaste muito na corrida. Hoje sabe melhor um dia leve.'};
+  else if (bo.length * 2 > com.length) r = {t: 'Hoje podes puxar', c: '', p: maiu(junta(bo.slice(0, 2).map(i => i.bom))) + ' É um bom dia para um treino mais exigente.'};
+  else r = {t: 'Dia normal', c: 'normal', p: 'Não há nada fora do sítio. Treina como tinhas pensado.'};
+  return {I, r, h, c};
+}
+
+// ======================= Gráficos
+const GRAFS = {};
+// largura real do gráfico, para as letras ficarem com o tamanho certo no telemóvel
+const larg = () => Math.max(250, Math.min(innerWidth >= 720 ? 642 : 686, innerWidth - (innerWidth >= 720 ? 78 : 66)));
+/** Linha com área: pts [[x, y]], eixo x com etiquetas próprias, dica ao passar o dedo. */
+function linha(id, pts, o) {
+  const W = larg(), H = o.h || 170, L = 34, R = 10, T = 14, B = 24, x0 = o.x0 ?? pts[0][0], x1 = o.x1 ?? pts[pts.length - 1][0];
+  const X = v => L + (v - x0) / (x1 - x0 || 1) * (W - L - R), Y = v => T + (1 - (v - o.y0) / (o.y1 - o.y0 || 1)) * (H - T - B);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(''), f = pts[pts.length - 1];
+  GRAFS[id] = {pts: pts.map(p => [X(p[0]) / W, Y(p[1]) / H, o.dica(p)])};
+  return `<div class="graf" data-g="${id}" role="img" aria-label="${esc(o.alt)}"><svg viewBox="0 0 ${W} ${H}">
+    ${o.ys.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 7}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+    ${o.xs.map(([v, t, a]) => `<text x="${X(v)}" y="${H - 4}" text-anchor="${a || 'middle'}">${t}</text>`).join('')}
+    <path d="${d}L${X(f[0])} ${Y(o.y0)}L${X(pts[0][0])} ${Y(o.y0)}Z" fill="var(--accent)" opacity=".1"/>
+    <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${o.fim ? `<circle cx="${X(f[0])}" cy="${Y(f[1])}" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2.500"/>` : ''}
+    <circle class="pt" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2.500" visibility="hidden"/></svg><span class="dica" hidden></span></div>`;
+}
+document.addEventListener('pointermove', dica); document.addEventListener('pointerdown', dica);
+function dica(e) {
+  const g = e.target.closest && e.target.closest('.graf[data-g]');
+  document.querySelectorAll('.graf[data-g]').forEach(x => { if (x !== g) { x.querySelector('.dica').hidden = true; x.querySelector('.pt').setAttribute('visibility', 'hidden'); } });
+  if (!g || !GRAFS[g.dataset.g]) return;
+  const b = g.getBoundingClientRect(), fx = (e.clientX - b.left) / b.width, p = GRAFS[g.dataset.g].pts.reduce((a, x) => Math.abs(x[0] - fx) < Math.abs(a[0] - fx) ? x : a);
+  const vb = g.querySelector('svg').viewBox.baseVal, pt = g.querySelector('.pt'), t = g.querySelector('.dica');
+  pt.setAttribute('cx', p[0] * vb.width); pt.setAttribute('cy', p[1] * vb.height); pt.setAttribute('visibility', 'visible');
+  t.textContent = p[2]; t.hidden = false;
+  const m = t.offsetWidth / 2 / b.width; t.style.left = Math.max(m, Math.min(1 - m, p[0])) * 100 + '%';
+  t.style.top = Math.max(-6, p[1] * b.height - 40) + 'px';
+}
+/** Barra de partes de um todo, com legenda e valores. */
+function partes(ps, rot) {
+  const t = ps.reduce((a, p) => a + p.v, 0);
+  return `<div class="seg" role="img" aria-label="${esc(rot + ': ' + ps.map(p => `${p.n} ${hm(p.v)}`).join(', '))}">${ps.filter(p => p.v > 0).map(p => `<i style="flex:${p.v / t};background:var(${p.c})" title="${esc(p.n)}: ${hm(p.v)}"></i>`).join('')}</div>
+    <ul class="leg">${ps.map(p => `<li><i style="background:var(${p.c})"></i>${p.n}<b>${hm(p.v)}</b></li>`).join('')}</ul>`;
+}
+
+// ======================= Hoje
+function vHoje() {
+  const velho = D.hoje !== iso(agora()), {I, r, h, c} = analise(), S = h.sono, out = [];
+  $('#titulo').textContent = 'Hoje';
+  const dh = dia(D.hoje); $('#sub').textContent = `${SEM[dh.getDay()]}, ${curta(dh)}`;
+  if (velho) out.push(`<div class="faixa alerta"><span>Estes dados são de ${SEM[dh.getDay()]}, ${curta(dh)}. Abre o Garmin Connect para o relógio sincronizar; aqui atualiza de hora a hora.</span></div>`);
+  else if (!S && agora().getHours() >= 6) out.push('<div class="faixa"><span>A noite de hoje ainda não chegou. Abre o Garmin Connect para o relógio sincronizar.</span></div>');
+  out.push(`<section class="resp ${r.c}" id="resp"><h2>${r.t}</h2><p>${r.p}</p></section>`);
+  if (I.length) out.push(`<section class="card ind" aria-label="Os números de hoje">${I.map(i => `<details data-ab="i-${i.k}"><summary>${ic(i.ic)}<span class="nm">${i.nm}<small>${i.sub}</small></span>
+      <span class="val">${i.v}<small>${i.u}</small><br><span class="est ${i.e}">${CLS[i.e]}</span></span>${ic('seta', 'seta')}</summary>
+      <div class="exp"><p><b>O que é.</b> ${i.oque}</p><p><b>O teu.</b> ${i.teu}</p><p><b>O que fazer.</b> ${i.faz}</p></div></details>`).join('')}</section>`);
+  if (c.length > 2) {
+    const vs = c.map(p => p[1]), hr = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, u = c[c.length - 1];
+    out.push(`<section class="card"><h2>A tua energia ao longo do dia</h2><p class="nota">Body Battery: ${u[1]} às ${hr(u[0])}. Hoje esteve entre ${Math.min(...vs)} e ${Math.max(...vs)}.</p>
+      ${linha('bb', c, {x0: 0, x1: 1440, y0: 0, y1: 100, ys: [0, 50, 100], xs: [[0, '0h', 'start'], [360, '6h'], [720, '12h'], [1080, '18h'], [1440, '24h', 'end']], fim: 1, dica: p => `${hr(p[0])} · ${p[1]}`, alt: `Body Battery de hoje, entre ${Math.min(...vs)} e ${Math.max(...vs)}, agora em ${u[1]}`})}</section>`);
+  }
+  if (S) {
+    const falta = S.precisava ? S.precisava * 60 - S.total : 0;
+    out.push(`<section class="card"><h2>A tua noite</h2><p class="nota">Dormiste ${hm(S.total)}${S.precisava ? (falta > 900 ? `. Precisavas de ${hm(S.precisava * 60)}: faltaram ${hm(falta)}` : `, o que precisavas`) : ''}.</p>
+      ${partes([{n: 'Profundo', v: S.prof, c: '--s-prof'}, {n: 'Leve', v: S.leve, c: '--s-leve'}, {n: 'REM', v: S.rem, c: '--s-rem'}, {n: 'Acordado', v: S.acord, c: '--s-acord'}], 'Fases do sono')}
+      <details class="mais" data-ab="fases"><summary>O que são estas fases</summary><ul><li>Profundo: o corpo recupera e repara os músculos.</li><li>REM: é quando sonhas; ajuda a memória e o humor.</li><li>Leve: é normal que seja mais ou menos metade da noite.</li></ul></details>
+      ${S.precisa ? `<p style="margin-top:10px">Na próxima noite, o relógio aconselha <b>${hm(S.precisa * 60)}</b> de sono.</p>` : ''}</section>`);
+  }
+  const seg = iso(segunda(dia(D.hoje))), im = D.dias.filter(x => x.d >= seg && x.int).reduce((a, x) => a + x.int.mod + 2 * x.int.vig, 0), mi = h.int && h.int.meta;
+  const p = [];
+  if (h.passos != null) p.push(`<div><dt>Passos</dt><dd>${mil(h.passos)}${h.meta ? ` <small>de ${mil(h.meta)}</small><div class="meta"><i style="width:${Math.min(100, h.passos / h.meta * 100)}%"></i></div>` : ''}</dd></div>`);
+  if (h.int) p.push(`<div><dt>Minutos a mexer, esta semana</dt><dd>${im}${mi ? ` <small>de ${mi}</small><div class="meta"><i style="width:${Math.min(100, im / mi * 100)}%"></i></div>` : ''}</dd></div>`);
+  if (h.stress != null) p.push(`<div><dt>Stress médio</dt><dd>${h.stress} <small>${h.stress <= 25 ? 'em descanso' : h.stress <= 50 ? 'baixo' : h.stress <= 75 ? 'médio' : 'alto'}</small></dd></div>`);
+  if (h.sesta) p.push(`<div><dt>Sesta</dt><dd>${hm(h.sesta)}</dd></div>`);
+  if (p.length) out.push(`<section class="card"><h2>O teu dia até agora</h2><dl class="par">${p.join('')}</dl>
+    <details class="mais" data-ab="dia"><summary>O que quer dizer</summary><ul><li>Minutos a mexer: esforço que faz o coração acelerar. Os minutos intensos contam a dobrar.</li><li>Stress: vai de 0 a 100. É o stress do corpo e mede-se pelo coração, por isso o cansaço, o café ou uma refeição grande também contam.</li></ul></details></section>`);
+  out.push(`<details class="mais" data-ab="conta"><summary>Como é feita a resposta do dia</summary><ul><li>É uma conta desta app, não da Garmin. A «Prontidão para treinar» do relógio pode dizer outra coisa.</li><li>Dois números fracos: calma. Um fraco, ou uma corrida muito dura ontem: sem exageros. A maioria bons e nenhum fraco: podes puxar.</li><li>Se te sentes doente ou com dores, isso conta mais do que qualquer número.</li></ul></details>`);
+  return out.join('');
+}
+
+// ======================= Corridas
+const ritmo = r => r.dist ? r.tempo / (r.dist / 1000) : null;
+const rtxt = s => mmss(s);
+function comparar(r) {
+  const s = D.corridas.filter(x => x.ini < r.ini && x.dist && Math.abs(x.dist / r.dist - 1) <= .25).slice(0, 5);
+  if (!s.length) return null;
+  const dr = ritmo(r) - med(s.map(ritmo)), f = s.filter(x => x.fc).map(x => x.fc);
+  return {n: s.length, dr, df: r.fc && f.length ? r.fc - med(f) : null};
+}
+function frase(r) {
+  const z = r.zonas, t = z && z.reduce((a, b) => a + b, 0), a = [];
+  if (t) {
+    const leve = (z[0] + z[1]) / t, duro = (z[3] + z[4]) / t;
+    a.push(leve >= .7 ? 'Corrida calma: boa para ganhar resistência.' : duro >= .3 ? 'Corrida puxada: dá um dia leve ao corpo a seguir.' : 'Corrida moderada.');
+  }
+  const c = comparar(r);
+  if (c) {
+    const m = Math.round(Math.abs(c.dr)), f = c.df == null ? 0 : Math.round(c.df);
+    if (m >= 5) a.push(c.dr < 0 ? `Foste ${m} s por km mais rápido do que é costume${f <= -2 ? ', e com o coração mais calmo' : f >= 4 ? ', mas com mais esforço' : ''}.` : `Foste ${m} s por km mais lento do que é costume${f <= -4 ? ', com menos esforço' : ''}.`);
+    else a.push(f <= -3 ? 'Ritmo do costume, com o coração mais calmo: sinal de boa forma.' : 'Ritmo do costume.');
+  }
+  return a.join(' ') || 'A tua primeira corrida desta distância.';
+}
+function kmsTab(r) {
+  const m = ritmo(r), l = r.kms.map(k => [k[0], k[1] / (k[0] / 1000), k[2]]), mx = Math.max(10, ...l.map(k => Math.abs(k[1] - m)));
+  return `<h3>Quilómetro a quilómetro</h3><table class="kms"><thead><tr><th>Km</th><th>Ritmo</th><th class="dv" style="text-align:center">Mais rápido · mais lento</th><th>Bat./min</th></tr></thead><tbody>${l.map((k, i) => {
+    const d = k[1] - m, w = Math.abs(d) / mx * 50;
+    return `<tr><td>${k[0] < 995 ? n1(k[0] / 1000, 2) : i + 1}</td><td>${rtxt(k[1])}</td><td class="dv"><span title="${d < 0 ? '−' : '+'}${Math.round(Math.abs(d))} s do que a média"><i class="${d < 0 ? 'r' : 'l'}" style="width:${w.toFixed(1)}%"></i></span></td><td>${k[2] ?? '–'}</td></tr>`; }).join('')}</tbody></table>
+    <p class="nota" style="margin-top:6px">As barras comparam cada quilómetro com a tua média desta corrida (${rtxt(m)}).</p>`;
+}
+const EF = v => v < 1 ? 'quase nenhum' : v < 2 ? 'pequeno' : v < 3 ? 'mantém a forma' : v < 4 ? 'melhora a forma' : v < 5 ? 'melhora muito' : 'demasiado';
+function dentro(r) {
+  const o = [], c = comparar(r), dd = [];
+  const pd = (t, v, s = '') => dd.push(`<div><dt>${t}</dt><dd>${v}${s ? ` <small>${s}</small>` : ''}</dd></div>`);
+  if (r.fc) pd('Coração, média', r.fc, r.fcmax ? `bat./min, máximo ${r.fcmax}` : 'bat./min');
+  if (r.ea != null) pd('Efeito na resistência', n1(r.ea), `de 5, ${EF(r.ea)}`);
+  if (r.carga) pd('Carga do treino', r.carga);
+  if (r.cad) pd('Passadas', r.cad, 'por minuto');
+  if (r.sobe != null) pd('Subida', r.sobe, 'm');
+  if (r.pot) pd('Potência', r.pot, 'W');
+  if (r.kcal) pd('Calorias', mil(r.kcal));
+  o.push(`<dl class="par">${dd.join('')}</dl>`);
+  if (c) o.push(`<p style="margin-top:14px">Comparada com ${c.n === 1 ? 'a última corrida parecida' : `as últimas ${c.n} corridas parecidas`}: ${Math.abs(Math.round(c.dr))} s por km ${c.dr <= 0 ? 'mais rápido' : 'mais lento'}${c.df == null ? '' : ` e ${Math.abs(Math.round(c.df))} batimentos ${c.df <= 0 ? 'abaixo' : 'acima'}`}.</p>`);
+  if (r.zonas) o.push(`<h3>Quanto esforço fizeste</h3>${partes(['Muito leve', 'Leve', 'Moderado', 'Duro', 'Máximo'].map((n, i) => ({n, v: r.zonas[i], c: '--z' + (i + 1)})), 'Tempo em cada zona')}
+    <p class="nota" style="margin-top:8px">São as 5 zonas do coração. Para ganhar resistência, a maior parte do tempo deve ser leve: consegues falar enquanto corres.</p>`);
+  if (r.kms && r.kms.length > 1) o.push(kmsTab(r));
+  const s = (r.serie || []).filter(p => p[1]), km = r.dist / 1000, xs = [[0, '0', 'start'], [r.dist / 2, n1(km / 2)], [r.dist, n1(km) + ' km', 'end']];
+  if (s.length > 5) { const v = s.map(p => p[1]), a = Math.floor(Math.min(...v) / 20) * 20, b = Math.ceil(Math.max(...v) / 20) * 20;
+    o.push(`<h3>O coração durante a corrida</h3>` + linha('fc' + r.id, s, {x0: 0, x1: r.dist, y0: a, y1: b, ys: [a, (a + b) / 2, b], xs, dica: p => `${n1(p[0] / 1000)} km · ${p[1]} bat./min`, alt: `Batimentos entre ${Math.min(...v)} e ${Math.max(...v)}`})); }
+  if (r.mapa) { const xs2 = r.mapa.map(p => p[0]), ys = r.mapa.map(p => -p[1]), x = Math.min(...xs2), y = Math.min(...ys), w = Math.max(20, Math.max(...xs2) - x), h = Math.max(20, Math.max(...ys) - y);
+    o.push(`<h3>O percurso</h3><div class="mapa"><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Desenho do percurso"><path d="${r.mapa.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + -p[1]).join('')}" fill="none" stroke="var(--accent)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div><p class="nota" style="margin-top:6px">Os primeiros e os últimos 300 metros ficam de fora, para não mostrar onde moras.</p>`); }
+  return o.join('');
+}
+function semanas() {
+  const s0 = segunda(dia(D.hoje)), S = [];
+  for (let i = 7; i >= 0; i--) { const a = soma(s0, -7 * i), b = iso(soma(a, 7)), rs = D.corridas.filter(r => r.ini >= iso(a) && r.ini < b); S.push({a, n: rs.length, km: rs.reduce((x, r) => x + (r.dist || 0), 0) / 1000}); }
+  const W = larg(), H = 150, B = 22, T = 20, mx = Math.max(1, ...S.map(s => s.km)), sl = W / 8, u = S[7];
+  return `<section class="card"><h2>${u.n ? `Esta semana: ${n1(u.km)} km em ${u.n} ${u.n === 1 ? 'corrida' : 'corridas'}` : 'Esta semana ainda não correste'}</h2><p class="nota">Quilómetros por semana, nas últimas 8.</p>
+    <div class="graf" role="img" aria-label="${esc(S.map(s => `semana de ${curta(s.a)}: ${n1(s.km)} km`).join('; '))}"><svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>
+    ${S.map((s, i) => { const h = s.km / mx * (H - B - T), x = i * sl + sl / 2, y = H - B - h, q = Math.min(4, h);
+      return (h > 0 ? `<path d="M${x - 14} ${H - B}V${y + q}q0 ${-q} ${q} ${-q}h${28 - 2 * q}q${q} 0 ${q} ${q}V${H - B}Z" fill="var(--accent)" opacity="${i === 7 ? 1 : .45}"/><text class="${i === 7 ? 'forte' : ''}" x="${x}" y="${y - 6}" text-anchor="middle">${n1(s.km, s.km < 10 ? 1 : 0)}</text>` : '') + (sl > 56 || i % 2 ? `<text x="${x}" y="${H - 5}" text-anchor="middle">${curta(s.a)}</text>` : ''); }).join('')}</svg></div></section>`;
+}
+function vCorridas() {
+  $('#titulo').textContent = 'Corridas';
+  const C = D.corridas;
+  $('#sub').textContent = C.length ? `${C.length} ${C.length === 1 ? 'corrida' : 'corridas'}, ${n1(C.reduce((a, r) => a + (r.dist || 0), 0) / 1000)} km no total` : 'Cada corrida explicada em palavras simples';
+  if (!C.length) return `<section class="card"><h2>A primeira corrida aparece aqui sozinha</h2><p style="margin-top:8px">No relógio, carrega no botão de cima à direita, escolhe Corrida, espera que o GPS fique pronto e começa. No fim, guarda. Quando o Garmin Connect sincronizar, ela chega aqui em cerca de uma hora.</p>
+    <p style="margin-top:8px">Para já não precisas de correr depressa: um ritmo em que consigas conversar chega.</p>${DEMO ? '' : '<div class="botoes" style="margin-top:14px"><button class="bt" data-demo>Ver com um exemplo</button></div>'}</section>`;
+  return semanas() + C.slice(0, 60).map(r => { const d = dia(r.ini);
+    return `<details class="card cor" data-ab="r-${esc(r.id)}"><summary><span class="qd">${SEM[d.getDay()]}, ${curta(d)}${d.getFullYear() !== agora().getFullYear() ? ' ' + d.getFullYear() : ''}, ${esc(r.ini.slice(11, 16))}</span>${ic('seta', 'seta')}
+      <span class="nums"><span>${n1((r.dist || 0) / 1000, 2)} <small>km</small></span><span>${r.dist ? rtxt(ritmo(r)) : '–'} <small>por km</small></span><span>${mmss(r.tempo || 0)} <small>tempo</small></span></span><span class="fr">${frase(r)}</span></summary><div class="dentro">${dentro(r)}</div></details>`; }).join('')
+    + (D.outras ? `<p class="nota">${D.outras === 1 ? 'Há 1 atividade de outro desporto que não aparece' : `Há ${D.outras} atividades de outros desportos que não aparecem`} aqui.</p>` : '');
+}
+
+// ======================= Exemplo (dados inventados)
+function exemplo() {
+  let s = 7; const al = () => (s = (s * 16807) % 2147483647) / 2147483647, h = agora(), dias = [], bb = [];
+  const v = (m, a) => Math.round(m + (al() - .5) * 2 * a);
+  for (let i = 34; i >= 0; i--) { const t = v(27000, 3000);
+    dias.push({d: iso(soma(h, -i)), rep: i ? v(54, 2) : 53, bb: {max: i ? v(80, 12) : 84, min: v(22, 8), ult: 58}, stress: v(31, 8), passos: i ? v(9200, 3000) : 6840, meta: 8500, sesta: i === 3 ? 1500 : 0,
+      int: {mod: v(14, 8), vig: v(6, 5), meta: 150}, vfc: {noite: v(62, 7), semana: 61, estado: 'BALANCED', de: 54, ate: 70},
+      sono: {nota: i ? v(76, 12) : 83, total: t, prof: Math.round(t * .2), leve: Math.round(t * .56), rem: Math.round(t * .24), acord: 1100, ini: '23:52', fim: '07:28', precisava: 470, precisa: 480}}); }
+  for (let m = 0; m <= 1080; m += 6) bb.push([m, Math.round(m < 448 ? 31 + 53 * m / 448 : 84 - 26 * (m - 448) / 632 + 2 * Math.sin(m / 40))]);
+  const corridas = []; [1, 3, 6, 8, 10, 13, 16, 20, 23, 27, 30, 37, 41, 45].forEach((i, j) => {
+    const km = [6.2, 5.1, 10.3, 5.2, 4.6, 8.4, 5, 6.1, 4.8, 5.3, 4.2, 5, 3.6, 3.1][j], duro = j % 4 === 1, rit = 352 + j * 3 - (duro ? 32 : 0), fc = duro ? 166 : 146, dist = km * 1000, kms = [], serie = [], mapa = [];
+    for (let k = 0; k < km; k++) { const m = Math.min(1000, Math.round(dist - k * 1000)); if (m >= 100) kms.push([m, Math.round((rit + v(0, 9) - k) * m / 1000), fc - 8 + Math.min(12, k * 3) + v(0, 2)]); }
+    const t = kms.reduce((a, k) => a + k[1], 0);
+    for (let k = 0; k < 100; k++) serie.push([Math.round(dist * (k + .5) / 100), Math.round(fc - 34 * Math.exp(-k / 7) + 5 * Math.sin(k / 9) + k / 14), 20]);
+    for (let k = 0; k < 150; k++) { const a = k / 24, q = dist / 8; mapa.push([Math.round(q * Math.cos(a) * (1 + .25 * Math.sin(3 * a))), Math.round(q * .6 * Math.sin(a) * (1 + .2 * Math.cos(2 * a)))]); }
+    corridas.push({id: 'ex' + j, ini: iso(soma(h, -i)) + 'T18:3' + j % 10, dist, tempo: t, fc, fcmax: fc + 17, cad: v(166, 3), pot: v(270, 15), sobe: v(42, 25), kcal: Math.round(km * 68), ea: duro ? 3.8 : 2.7, ean: duro ? 1.9 : .3, carga: Math.round(km * (duro ? 26 : 15)), kms, serie, mapa,
+      zonas: (duro ? [.06, .14, .34, .36, .1] : [.16, .6, .2, .04, 0]).map(x => Math.round(x * t))}); });
+  return {v: 1, gerado: h.toISOString(), hoje: iso(h), dias, curva: {d: iso(h), bb}, corridas, outras: 0, falhas: []};
+}
+
+// ======================= Ecrãs
+function mostra() {
+  const nav = !!D; $('#nav').hidden = !nav; $('#sair').hidden = !D || DEMO;
+  if (!D) return;
+  const av = [];
+  if (DEMO) av.push('<div class="faixa"><span><b>Exemplo.</b> Estes dados são inventados, não são os teus.</span><button class="link" data-voltar>Sair do exemplo</button></div>');
+  else {
+    const f = Math.ceil((dia(CHAVE_ATE) - agora()) / 864e5);
+    if (f <= 21) av.push(`<div class="faixa alerta"><span>${f > 0 ? `A chave da Garmin acaba daqui a ${f} ${f === 1 ? 'dia' : 'dias'}.` : 'A chave da Garmin já acabou, por isso os dados deixaram de chegar.'} Cria outra no Garmin Connect e guarda-a no GitHub.</span></div>`);
+    if (D.falhas && D.falhas.length) av.push(`<div class="faixa"><span>Da última vez a Garmin não respondeu a tudo (${esc(D.falhas.join(', '))}). O resto está atualizado.</span></div>`);
+  }
+  $('#v').innerHTML = av.join('') + (SEP === 'hoje' ? vHoje() : vCorridas());
+  $('#v').querySelectorAll('details[data-ab]').forEach(d => { d.open = ABERTOS.has(d.dataset.ab); });
+  document.querySelectorAll('#nav button').forEach(b => b.dataset.sep === SEP ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  quando();
+}
+function quando() {
+  if (!D || DEMO) { $('#quando').textContent = DEMO ? 'Exemplo' : ''; return; }
+  const m = Math.max(0, Math.round((agora() - new Date(D.gerado)) / 6e4));
+  $('#quando').textContent = 'Atualizado ' + (m < 2 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} ${m < 2160 ? 'dia' : 'dias'}`);
+}
+function porta(tipo, erro) {
+  D = null; DEMO = false; mostra(); quando();
+  $('#titulo').textContent = 'Relógio';
+  $('#sub').textContent = 'Os dados do teu relógio, fáceis de ler';
+  const ex = '<button class="bt" type="button" data-demo>Ver com um exemplo</button>';
+  $('#v').innerHTML = tipo === 'frase' ? `<section class="card"><h2>Abre com a tua frase-passe</h2><p class="nota">Só é preciso uma vez em cada aparelho.</p>
+      <form class="entrada" id="f"><label for="fp">Frase-passe</label><div class="campo"><input id="fp" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="ferro"><button type="button" id="olho" aria-pressed="false">Ver</button></div>
+      <p class="erro" id="ferro" role="alert">${erro || ''}</p><div class="botoes"><button class="bt cheio" id="abre">Abrir</button>${ex}</div></form></section>`
+    : tipo === 'vazio' ? `<section class="card"><h2>Ainda não chegaram dados</h2><p style="margin:8px 0 14px">Falta guardar a frase-passe no GitHub ou esperar pela primeira recolha, que é de hora a hora. Entretanto podes ver como a app vai ficar.</p><div class="botoes"><button class="bt cheio" data-demo>Ver com um exemplo</button><button class="bt" data-tentar>Tentar de novo</button></div></section>`
+    : `<section class="card"><h2>Não consegui ir buscar os dados</h2><p style="margin:8px 0 14px">Vê se tens internet e tenta outra vez.</p><div class="botoes"><button class="bt cheio" data-tentar>Tentar de novo</button>${ex}</div></section>`;
+}
+async function carrega() {
+  LIDO = Date.now();
+  let env = null, falta = false;
+  try { const r = await fetch(URL_DADOS, {cache: 'no-cache'}); if (r.ok) env = await r.json(); else falta = r.status === 404; } catch (e) { /* sem rede: usa a cópia cifrada */ }
+  try { if (env) localStorage.setItem('relogio-cifrado', JSON.stringify(env)); else env = JSON.parse(localStorage.getItem('relogio-cifrado')); } catch (e) { /* sem espaço ou bloqueado */ }
+  if (DEMO) return;
+  if (!env) { if (!D) porta(falta ? 'vazio' : 'erro'); return; }
+  ENV = env;
+  const k = await cofre('get').catch(() => null);
+  if (!k) { if (!D) porta('frase'); return; }
+  try { D = await decifrar(env, k); mostra(); } catch (e) { porta('frase', 'A frase-passe mudou. Escreve a nova.'); }
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'f') return;
+  e.preventDefault();
+  const b = $('#abre'), er = $('#ferro'); b.disabled = true; b.textContent = 'A abrir…'; er.textContent = '';
+  try { const k = await derivar($('#fp').value, ENV), d = await decifrar(ENV, k); await cofre('put', k).catch(() => 0); D = d; SEP = 'hoje'; mostra(); scrollTo(0, 0); }
+  catch (x) { er.textContent = 'Não abriu. Confirma as palavras, os espaços e as maiúsculas.'; b.disabled = false; b.textContent = 'Abrir'; $('#fp').focus(); }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'olho') { const i = $('#fp'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Esconder' : 'Ver'; b.setAttribute('aria-pressed', v); }
+  else if (b.dataset.sep) { SEP = b.dataset.sep; mostra(); scrollTo(0, 0); }
+  else if ('demo' in b.dataset) { DEMO = true; D = exemplo(); mostra(); scrollTo(0, 0); }
+  else if ('voltar' in b.dataset) { DEMO = false; D = null; ABERTOS.clear(); SEP = 'hoje'; carrega(); }
+  else if ('tentar' in b.dataset) { b.disabled = true; carrega(); }
+  else if (b.id === 'sair') { await cofre('delete').catch(() => 0); try { localStorage.removeItem('relogio-cifrado'); } catch (x) { /* nada */ } ABERTOS.clear(); porta('frase'); }
+});
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.ab; if (k) ABERTOS[e.target.open ? 'add' : 'delete'](k); }, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !DEMO && D && Date.now() - LIDO > 3e5) carrega(); });
+setInterval(quando, 6e4);
+let LG = larg(); addEventListener('resize', () => { if (D && larg() !== LG) { LG = larg(); mostra(); } });
+$('#logo').innerHTML = ic('relogio'); $('#sair').innerHTML = ic('cadeado');
+$('#nav div').innerHTML = [['hoje', 'Hoje', 'hoje'], ['corridas', 'Corridas', 'corrida']].map(([k, n, i]) => `<button data-sep="${k}">${ic(i)}${n}</button>`).join('');
+carrega();
+</script>
+</body>
+</html>

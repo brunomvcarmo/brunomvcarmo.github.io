@@ -1,0 +1,16 @@
+{
+  "name": "Relógio",
+  "short_name": "Relógio",
+  "description": "Os dados do meu relógio, fáceis de ler",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1F4F9",
+  "theme_color": "#1D4FA8",
+  "icons": [
+    {"src": "icones/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

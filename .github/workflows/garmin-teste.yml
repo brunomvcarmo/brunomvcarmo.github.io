@@ -4,9 +4,6 @@ name: Garmin (teste da ligação)
 
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/admiring-ritchie-gnt1zy']
-    paths: ['scripts/garmin_teste.py', '.github/workflows/garmin-teste.yml']
 
 permissions:
   contents: read
