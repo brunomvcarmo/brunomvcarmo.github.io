@@ -435,6 +435,7 @@ def real(pagina, ficheiro):
     pg.close()
     pg, _ = pagina(390, estado=500, ctx=ctx)        # sem rede: a última cópia cifrada
     pg.locator('.resp').wait_for()
+    pg.click('#def')
     pg.click('#sair')
     pg.get_by_text('Abre com a tua frase-passe').wait_for()
     ok(pg.evaluate("cofre('get').then(k => k === undefined && !localStorage.getItem('relogio-cifrado'))"), 'bloquear não apagou')
@@ -457,6 +458,14 @@ def vivo_contas(pagina):
         if (D.hoje !== h || $('#sub').textContent !== curta(dia(d)) || document.querySelectorAll('#tira [aria-pressed=true]').length !== 1 || /Hoje|\\bhoje podes/.test($('#resp h2').textContent) || /NaN|undefined|null|Infinity/.test($('#v').innerHTML)) o.push(d); } DV = null; mostra(); return o; }""")
     ok(not m, f'dias anteriores: {m[:4]}')
     ok(pg.inner_text('#titulo') == 'Bom dia' and pg.locator('#tira button').count() == 92, 'topo de hoje')
+    a_vista = "(b => b.left >= 0 && b.right <= innerWidth)(document.querySelector('#tira [aria-pressed=true]').getBoundingClientRect())"
+    for dia in ('', '2027-05-01'):      # rodar o telemóvel não pode esconder o dia escolhido
+        pg.evaluate(f"DV = '{dia}' || null; mostra(); $('#tira').dataset.k = ''; mostra()")
+        for w in (844, 360):
+            pg.set_viewport_size({'width': w, 'height': 700})
+            pg.wait_for_function('LG === larg()')
+            ok(pg.evaluate(a_vista), f'dia escolhido fora da vista ao rodar: {dia or "hoje"} {w}')
+    pg.evaluate("DV = null; mostra()")
     pg.locator('#tira button').nth(88).click()
     ok('Estás a ver domingo, 6 jun' in pg.inner_text('main') and pg.inner_text('#titulo') == 'Domingo', 'dia anterior')
     largura(pg, 'dia anterior 360')
@@ -524,6 +533,46 @@ def vivo_contas(pagina):
     ok('1\u00a0h\u00a050' in pg.inner_text('#presp') and pg.locator('[data-ese]').is_hidden(), 'passar a ser o objetivo')
     ok(not pg.evaluate(ECRA_MAU), 'NaN no fim')
     ctx.close()
+
+
+def aspeto(pagina):
+    """Claro, escuro e automático: a escolha manda no aparelho, fica guardada e é igual ao tema do sistema."""
+    fundo = "[getComputedStyle(document.body).backgroundColor, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.documentElement).colorScheme]"
+    claro, escuro = ['rgb(241, 244, 249)', '#F7FAFE', 'light'], ['rgb(14, 18, 24)', '#121B2B', 'dark']
+    cores = {}
+    for sistema, escolha, espera in (('light', None, claro), ('dark', None, escuro), ('light', 'escuro', escuro), ('dark', 'claro', claro)):
+        pg, ctx = pagina(390, sistema, estado=404, hora='2026-12-26T12:30:00')
+        ok(pg.locator('#def').is_visible() and pg.locator('#ajustes').is_hidden(), 'botão das definições no ecrã de entrada')
+        if escolha:
+            pg.click('#def')
+            pg.click(f'[data-tema={escolha}]')
+            ok(pg.locator('#sair').is_hidden(), 'bloquear sem dados abertos')
+            pg.keyboard.press('Escape')
+            ok(pg.locator('#ajustes').is_hidden() and pg.evaluate("document.activeElement.id") == 'def', 'Escape fecha as definições')
+        ok(pg.evaluate(fundo) == espera, f'{sistema} {escolha}: {pg.evaluate(fundo)}')
+        pg, _ = pagina(390, ctx=ctx, estado=404, hora='2026-12-26T12:30:00')
+        ok(pg.evaluate(fundo) == espera, f'não ficou guardado: {sistema} {escolha}')
+        pg.click('[data-demo]')
+        pg.evaluate("document.activeElement.blur()")
+        cores[sistema, escolha] = pg.evaluate('''() => ORD.concat('hoje').map(s => { vai(s); return [...document.querySelectorAll('body, body *')].filter(e => !e.closest('#ajustes')).map(e => { const c = getComputedStyle(e);
+            return [e.tagName, c.color, c.backgroundColor, c.backgroundImage, c.fill, c.stroke, c.borderColor, c.boxShadow].join('|'); }); })''')
+        ceu = pg.evaluate("document.querySelector('meta[name=theme-color]').content")
+        ok(ceu == ('#17324F' if espera is escuro else '#9CC8F0'), f'cor do céu {sistema} {escolha} {ceu}')
+        if escolha == 'escuro':       # mudar com a app aberta: o céu e o separador seguem
+            pg.click('#def')
+            ok(pg.locator('[data-tema=escuro]').get_attribute('aria-pressed') == 'true', 'escolha marcada')
+            largura(pg, 'definições')
+            pg.screenshot(path=FOTOS / 'relogio-definicoes-escuro.png')
+            pg.click('[data-tema=auto]')
+            ok(pg.evaluate(fundo)[0] == claro[0] and pg.evaluate("document.querySelector('meta[name=theme-color]').content") == '#9CC8F0', 'voltar ao automático')
+            pg.emulate_media(color_scheme='dark')
+            pg.wait_for_function("document.documentElement.hasAttribute('data-escuro')")
+            pg.click('#titulo')
+            ok(pg.locator('#ajustes').is_hidden() and pg.evaluate("localStorage.getItem('relogio-tema')") is None, 'fechar ao tocar fora')
+        ctx.close()
+    ok(sum(map(len, cores['light', None])) > 2000 and cores['light', None] != cores['dark', None], 'a comparação das cores não está a ver nada')
+    ok(cores['light', None] == cores['dark', 'claro'], 'o claro escolhido não é igual ao claro do aparelho')
+    ok(cores['dark', None] == cores['light', 'escuro'], 'o escuro escolhido não é igual ao escuro do aparelho')
 
 
 def vivo_movimento(pagina):
@@ -601,7 +650,7 @@ def parte(f, *a):
 if __name__ == '__main__':
     FOTOS.mkdir(exist_ok=True)
     ficheiro = recolha()
-    P = [(vivo_movimento,), (vivo_contas,), (real, ficheiro)] + [(exemplo, larg, tema) for larg in (390, 1280) for tema in ('light', 'dark')]
+    P = [(vivo_movimento,), (vivo_contas,), (aspeto,), (real, ficheiro)] + [(exemplo, larg, tema) for larg in (390, 1280) for tema in ('light', 'dark')]
     with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as ex:
         list(ex.map(lambda x: parte(*x), P))
     print('ERRORS', len(ERR))

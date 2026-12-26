@@ -6,8 +6,18 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Relógio</title>
-<meta name="theme-color" content="#F7FAFE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121B2B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7FAFE">
+<script>
+/* Claro, escuro ou automático (segue o aparelho): antes de desenhar, para não piscar. */
+var TEMA = {
+  mq: matchMedia('(prefers-color-scheme:dark)'), v: 'auto',
+  ler: function () { try { var x = localStorage.getItem('relogio-tema'); this.v = x === 'claro' || x === 'escuro' ? x : 'auto'; } catch (e) { /* sem acesso */ } },
+  escuro: function () { return this.v === 'escuro' || (this.v === 'auto' && this.mq.matches); },
+  cor: function () { return this.escuro() ? '#121B2B' : '#F7FAFE'; },
+  aplica: function () { document.documentElement.toggleAttribute('data-escuro', this.escuro()); document.querySelector('meta[name=theme-color]').content = this.cor(); }
+};
+TEMA.ler(); TEMA.aplica();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
@@ -28,7 +38,7 @@
   --m-sono:#5B4BC4; --m-rep:#C2314F; --m-vfc:#0B7A8C; --m-bb:#3E7D2A; --m-stress:#B4560F; --m-passos:#1D4FA8; --mod:#855900; --amb:#E0A021; --correr:#C4502B; --serie:#1D4FA8;
   --z1:#86B0EC; --z2:#5F93E2; --z3:#3A75D0; --z4:#2057AE; --z5:#123A7D;
 }
-@media (prefers-color-scheme: dark){:root{
+:root:where([data-escuro]){
   color-scheme:dark;
   --bg:#0E1218; --card:#171D26; --ink:#E8EDF5; --muted:#A3AFC0; --line:#283140; --soft:#1F2733;
   --accent:#8DB4F5; --forte:#234F96; --accent-weak:#1C2C47; --on-accent:#0E1218;
@@ -38,7 +48,7 @@
   --pista:#A9441F; --pista-t:#F39A78; --risca:rgba(255,255,255,.4); --relva:#17553A; --relva2:#144C33; --parque:#1A2B22; --caixa:#0E1218;
   --m-sono:#A99DF5; --m-rep:#F58CA2; --m-vfc:#5CC6D8; --m-bb:#8CCB74; --m-stress:#F2A562; --m-passos:#8DB4F5; --mod:#E9BE6B; --amb:#D9A441; --correr:#E88560; --serie:#8DB4F5;
   --z1:#2F5CA8; --z2:#4678CB; --z3:#6796E6; --z4:#91B6F3; --z5:#C3D8FB;
-}}
+}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -194,9 +204,13 @@ nav button[aria-current]{background:var(--accent-weak);color:var(--accent)}
 .cab .est{white-space:nowrap;margin:0;font-size:13px}
 .gd{font-size:28px;font-weight:600;line-height:1.2;margin-top:8px}
 .gd small{font-size:14px;font-weight:400;color:var(--muted)}
+#ajustes{position:absolute;z-index:5;top:calc(100% + 4px);right:16px;width:min(330px,calc(100vw - 32px));padding:14px 16px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px rgba(10,20,40,.24);transform-origin:calc(100% - 22px) 0;animation:abre-aj .16s cubic-bezier(.2,.8,.2,1)}
+@keyframes abre-aj{from{opacity:0;transform:scale(.94)}}
+#ajustes h2{font-size:16px;margin-bottom:10px}#ajustes .nota{margin-top:10px}#ajustes .seletor button{padding:0 4px;font-size:14px}#ajustes .bt{margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}#ajustes .bt .ic{width:18px;height:18px}
 .seletor{display:flex;gap:4px;background:var(--mid-weak);border-radius:10px;padding:4px}
 .seletor button{flex:1;min-height:44px;border:0;background:none;border-radius:7px;font-weight:600;color:var(--muted);cursor:pointer}
 .seletor button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(10,20,40,.12)}
+[data-escuro] .seletor button[aria-pressed=true]{background:#435167}[data-escuro] #ajustes{border-color:#435167}
 .dois{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}
 .dois .mais{margin:0}.dois .mais[open]{flex-basis:100%}
 .dd{max-height:300px;overflow:auto}
@@ -290,7 +304,7 @@ nav div{position:relative}nav div::before{content:"";position:absolute;left:5px;
 .entra .risco{stroke-dasharray:1;animation:risca .9s .15s cubic-bezier(.4,0,.2,1) both}@keyframes risca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .entra .barra{transform-box:fill-box;transform-origin:bottom;animation:cresce .55s .12s cubic-bezier(.2,.8,.2,1) both}@keyframes cresce{from{transform:scaleY(0)}}
 .entra .seg,.entra .meta i{transform-origin:left;animation:abre .6s .12s cubic-bezier(.2,.8,.2,1) both}@keyframes abre{from{transform:scaleX(0)}}
-@media (prefers-color-scheme:dark){.ceu.dia{--c1:#17324F;--c2:#34607F;--s1:#25463F;--s2:#17553A;--ct:#F2F6FF}.ceu.nascer{--c1:#1D2F52;--c2:#8A5A52;--s1:#3B4650;--s2:#17553A;--ct:#F2F6FF}.ceu.por{--c1:#232A50;--c2:#8E5140;--s1:#463C4C;--s2:#1D4A38;--ct:#F2F6FF}.ceu.noite{--c1:#0A1020;--c2:#1C2A4C;--s1:#15213C;--s2:#0F1A30}.sol{background:#FFDFA0;box-shadow:0 0 30px 6px rgba(255,214,140,.3)}.ceu .lin .bt-ic{background:rgba(255,255,255,.14)}}
+:where([data-escuro]) .ceu.dia{--c1:#17324F;--c2:#34607F;--s1:#25463F;--s2:#17553A;--ct:#F2F6FF}:where([data-escuro]) .ceu.nascer{--c1:#1D2F52;--c2:#8A5A52;--s1:#3B4650;--s2:#17553A;--ct:#F2F6FF}:where([data-escuro]) .ceu.por{--c1:#232A50;--c2:#8E5140;--s1:#463C4C;--s2:#1D4A38;--ct:#F2F6FF}:where([data-escuro]) .ceu.noite{--c1:#0A1020;--c2:#1C2A4C;--s1:#15213C;--s2:#0F1A30}:where([data-escuro]) .sol{background:#FFDFA0;box-shadow:0 0 30px 6px rgba(255,214,140,.3)}:where([data-escuro]) .ceu .lin .bt-ic{background:rgba(255,255,255,.14)}
 .esq{height:120px;border-radius:14px;background:var(--mid-weak);animation:p 1.2s ease-in-out infinite alternate}
 @keyframes p{to{opacity:.5}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -302,7 +316,11 @@ nav div{position:relative}nav div::before{content:"";position:absolute;left:5px;
   <div id="ceu" aria-hidden="true"></div>
   <div class="lin wrap"><span class="logo" id="logo"></span>
     <div><h1 id="titulo">Relógio</h1><p class="sub" id="sub"></p><span id="quando" aria-live="polite"></span></div>
-    <button class="bt-ic" id="sair" hidden aria-label="Bloquear neste aparelho" title="Bloquear neste aparelho"></button></div>
+    <button class="bt-ic" id="def" aria-label="Definições" title="Definições" aria-expanded="false" aria-controls="ajustes"></button>
+    <section id="ajustes" aria-label="Definições" hidden><h2>Aspeto</h2>
+      <div class="seletor" role="group" aria-label="Aspeto"><button data-tema="auto">Automático</button><button data-tema="claro">Claro</button><button data-tema="escuro">Escuro</button></div>
+      <p class="nota">O automático segue o teu aparelho. À noite, o céu do separador Hoje é sempre escuro.</p>
+      <button class="bt" id="sair" hidden></button></section></div>
   <div class="wrap" id="tira" role="group" aria-label="Escolher o dia" hidden></div>
 </header>
 <main class="wrap" id="v"><div class="esq"></div><div class="esq"></div></main>
@@ -346,6 +364,7 @@ const ICS = {
   passos: '<path d="M3.500 17V8.500c1.500 1.200 3.500 1.200 4.500-1l4.500 4.500 5.500 1.700c1.700.5 2.500 1.600 2.500 3.300zM3.500 17h17M11.500 11l-1.500 1.500M14 12.500L12.800 14"/>',
   stress: '<path d="M13 3L5.500 13.500H11L10 21l8-11h-5.500z"/>',
   play: '<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>', pausa: '<path d="M8.500 6v12M15.500 6v12" stroke-width="3.500"/>', esq: '<path d="M14.500 6l-6 6 6 6"/>', dir: '<path d="M9.500 6l6 6-6 6"/>',
+  ajustes: '<path d="M4 8h8.500M18 8h2M4 16h2M11.500 16H20"/><circle cx="15.250" cy="8" r="2.750"/><circle cx="8.750" cy="16" r="2.750"/>',
   certo: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', cima: '<path d="M12 19V5M6 11l6-6 6 6"/>', baixo: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   seta: '<path d="M6 9.500l6 6 6-6"/>',
   cadeado: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
@@ -1029,23 +1048,31 @@ function sol(d) {
   return [m - h, m + h];
 }
 function fase(d) { const m = d.getHours() * 60 + d.getMinutes(), [a, b] = sol(d); return [m < a - 40 || m > b + 40 ? 'noite' : m < a + 60 ? 'nascer' : m > b - 60 ? 'por' : 'dia', Math.max(0, Math.min(1, (m - a) / (b - a)))]; }
-const TEMA = [...document.querySelectorAll('meta[name=theme-color]')].map(m => [m, m.content]);
 function ceu(sim) {
-  const h = $('header'), e = $('#ceu'), [f, k] = fase(agora());
-  if (h.dataset.f !== (sim ? f : '')) {
-    h.className = sim ? 'ceu ' + f : ''; h.dataset.f = sim ? f : '';
+  const h = $('header'), e = $('#ceu'), [f, k] = fase(agora()), q = (sim ? f : '') + (TEMA.escuro() ? '+' : '');
+  if (h.dataset.f !== q) {
+    h.className = sim ? 'ceu ' + f : ''; h.dataset.f = q;
     e.innerHTML = sim ? `${f === 'noite' ? '<i class="lua"></i>' : '<i class="sol"></i>'}<svg viewBox="0 0 400 60" preserveAspectRatio="none"><path class="s1" d="M0 26Q70 -4 160 18T300 14T400 8V60H0Z"/><path class="s2" d="M0 44Q110 20 230 38T400 32V60H0Z"/></svg>` : '';
-    TEMA.forEach(([m, c]) => { m.content = sim ? getComputedStyle(h).getPropertyValue('--c1').trim() || c : c; });
+    $('meta[name=theme-color]').content = sim && getComputedStyle(h).getPropertyValue('--c1').trim() || TEMA.cor();
   }
   if (sim && f !== 'noite') { const o = e.querySelector('.sol'); o.style.left = 50 + 40 * k + '%'; o.style.bottom = 22 + Math.sin(k * Math.PI) * 62 + 'px'; }
 }
+/** Mostra o tema escolhido (e guarda-o, se vier um novo). */
+function tema(v) {
+  if (v) { TEMA.v = v; try { if (v === 'auto') localStorage.removeItem('relogio-tema'); else localStorage.setItem('relogio-tema', v); } catch (e) { /* fica até fechar a app */ } }
+  TEMA.aplica(); document.querySelectorAll('[data-tema]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === TEMA.v)); ceu(SEP === 'hoje' && !!D);
+}
+function ajustes(abre) { $('#ajustes').hidden = !abre; $('#def').setAttribute('aria-expanded', abre); }
+TEMA.mq.addEventListener('change', () => tema());
+document.addEventListener('click', e => { if (!e.target.closest('#ajustes,#def')) ajustes(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#ajustes').hidden) { ajustes(false); $('#def').focus(); } });
 /** A tira de dias por baixo do céu: cada bola é a resposta desse dia. */
 function tira() {
-  const e = $('#tira'), sim = SEP === 'hoje' && !!D; e.hidden = !sim; if (!sim) return;
-  const x = e.scrollLeft, novo = e.dataset.k !== D.gerado + D.hoje + DEMO, tem = d => { const q = diaDe(d); return q && (q.sono || q.rep || q.passos || q.bb); }, pri = D.dias.map(q => q.d).filter(tem)[0] || D.hoje, n = Math.max(7, nd(D.hoje) - nd(pri) + 1);
+  const e = $('#tira'), sim = SEP === 'hoje' && !!D; e.hidden = !sim; if (!sim) { e.dataset.k = ''; return; }
+  const ch = D.gerado + D.hoje + DEMO + larg(), x = e.scrollLeft, novo = e.dataset.k !== ch, tem = d => { const q = diaDe(d); return q && (q.sono || q.rep || q.passos || q.bb); }, pri = D.dias.map(q => q.d).filter(tem)[0] || D.hoje, n = Math.max(7, nd(D.hoje) - nd(pri) + 1);
   e.innerHTML = Array.from({length: n}, (_, i) => { const d = iso(dn(nd(D.hoje) - n + 1 + i)), q = dia(d), ok = d === D.hoje || tem(d), r = ok && noDia(d, analise).r, on = d === (DV || D.hoje);
     return `<button data-dia="${d === D.hoje ? '' : d}" aria-pressed="${on}"${ok ? '' : ' disabled'} aria-label="${esc(`${SEM[q.getDay()]}, ${curta(q)}${r ? ': ' + (d === D.hoje ? r.t : r.tp || r.t) : ', sem dados'}`)}"><span>${SEM[q.getDay()].slice(0, 3)}</span><b>${q.getDate()}</b><i class="${!r || r.sem ? 'nada' : r.c || 'bom'}"></i></button>`; }).join('');
-  e.dataset.k = D.gerado + D.hoje + DEMO; e.scrollLeft = novo ? 1e5 : x;
+  e.dataset.k = ch; e.scrollLeft = !novo ? x : DV ? e.querySelector('[aria-pressed=true]').offsetLeft - e.clientWidth / 2 : 1e5;   // ao abrir ou ao rodar o telemóvel, o dia escolhido fica à vista
 }
 const SENTE = [['Cansado', -5], ['Normal', 0], ['Com força', 5]], leSinto = () => ler('relogio-sinto', 'sinto', {});
 const cara = b => `<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="17" r="14"/><path d="M12 13.500v1M22 13.500v1M11.500 ${21.5 - b * .4}Q17 ${21.5 + b} 22.500 ${21.5 - b * .4}"/></svg>`;
@@ -1309,7 +1336,9 @@ document.addEventListener('click', async e => {
   else if ('demo' in b.dataset) { DEMO = true; EDITA = false; DV = CM = CD = null; VOLTA = 0; D = exemplo(); mostra(); scrollTo(0, 0); entra(0); }
   else if ('voltar' in b.dataset) { DEMO = false; EDITA = false; D = DV = CM = CD = null; VOLTA = 0; ABERTOS.clear(); SEP = 'hoje'; carrega(); }
   else if ('tentar' in b.dataset) { b.disabled = true; carrega(); }
-  else if (b.id === 'sair') { await cofre('delete').catch(() => 0); try { localStorage.removeItem('relogio-cifrado'); } catch (x) { /* nada */ } ABERTOS.clear(); porta('frase'); }
+  else if (b.id === 'def') ajustes($('#ajustes').hidden);
+  else if (b.dataset.tema) tema(b.dataset.tema);
+  else if (b.id === 'sair') { ajustes(false); await cofre('delete').catch(() => 0); try { localStorage.removeItem('relogio-cifrado'); } catch (x) { /* nada */ } ABERTOS.clear(); porta('frase'); }
 });
 document.addEventListener('input', e => { if (e.target.closest('#fpl')) SUJO = true; if (e.target.id === 'ese') { SUJO = true; esePoe(); } });
 document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.rv-g'), k = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (!g || !k) return; e.preventDefault(); const v = g.closest('.rv'), r = D.corridas.find(x => String(x.id) === v.dataset.rv); rvPara(); rvPoe(v, (v.dataset.d === '' ? (k > 0 ? 0 : r.dist) : +v.dataset.d) + k * r.dist / 40); });
@@ -1317,7 +1346,7 @@ document.addEventListener('toggle', e => { const k = e.target.dataset && e.targe
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !DEMO && D && !EDITA && !SUJO && Date.now() - LIDO > 3e5) carrega(); });
 setInterval(() => { quando(); if (D) ceu(SEP === 'hoje'); }, 6e4);
 let LG = larg(); addEventListener('resize', () => { if (D && !EDITA && !SUJO && larg() !== LG) { LG = larg(); mostra(); } });
-$('#logo').innerHTML = ic('relogio'); $('#sair').innerHTML = ic('cadeado');
+$('#logo').innerHTML = ic('relogio'); $('#def').innerHTML = ic('ajustes'); $('#sair').innerHTML = ic('cadeado') + 'Bloquear neste aparelho'; tema();
 $('#nav div').innerHTML = [['hoje', 'Hoje', 'hoje'], ['corridas', 'Corridas', 'corrida'], ['forma', 'Forma', 'forma'], ['saude', 'Saúde', 'saude'], ['prova', 'Prova', 'prova']].map(([k, n, i]) => `<button data-sep="${k}">${ic(i)}${n}</button>`).join('');
 carrega();
 </script>
