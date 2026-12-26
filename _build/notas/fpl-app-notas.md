@@ -660,3 +660,8 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 - `_build/patches/research_j17b.py`: notícias, lesões, opiniões, leitura própria e frases. O Maresca quer poupar o Haaland («não sei quando»): leitura ×0.95 só na J17; continua capitão dos dois.
 - Corrigido (`patch97b.py`): a correção `a + b × previsto` dava ≈0.9 pts a quem tem 0 (lesionado, castigado, sem jogo), também nas contas das trocas. O `test_visual.py` passa a verificar.
 - **A rotina das 9h deixou de atualizar a partir de 22 dez**: o texto guardado nela é «o que configuraste, com a lista de domínios.» em vez de «Segue a secção Rotina diária do CLAUDE.md.». Só o dono a pode editar (claude.ai/code/routines).
+
+## V98 (26 dez 2026) — depois do deadline (1.ª atualização de meio da jornada com o plano da V93)
+- O plano fica escondido, mas o topo dos Chips dizia «Sem chip» ao Marco, que tinha ativado o Wildcard; o Contexto dizia «A app sugere: capitão Igor Thiago» (era o capitão real do Bruno); o aviso do deadline estava fechado num «?» (V97). Corrigido em `patch98.py`: `v98Done` (cartão «O que fizeste na J<n>» no topo das Transferências), `v98Net` (trocas em cadeia do Wildcard: só o resultado), tutorial sem os passos escondidos. `test_plano.py` → `DEPOIS`.
+- `check_jornada.py`: com jogos a decorrer a FPL pode devolver 0 a todos nos picks; compara-se então com o `event_total` da classificação, que chega uns minutos atrasado — se houver diferenças, correr outra vez no intervalo entre jogos.
+- A Action dos pontos ao vivo (de 15 em 15 min) não correu nenhuma vez entre as 02:25 e as 16:17 de um dia com jogos às 12:30 e 15:00: o GitHub salta as execuções agendadas. Forçado à mão com `FPL_FORCE=1`.

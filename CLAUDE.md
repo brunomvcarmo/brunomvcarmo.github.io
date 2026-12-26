@@ -202,6 +202,9 @@ Detalhe nas notas (secções V53 e J10). Correr a partir da raiz, por esta ordem
 - **Tabelas no telemóvel:** sem largura mínima; em tabelas novas ver a 390 px (o `test_visual.py` acusa «tabela cortada»). Comparação (`table.cmp`): valores dos dois lados, nome ao meio, a verde quem ganha.
 - Calendário › Equipas: grelha dos 20 clubes (`v97Cal`, do mais fácil para o mais difícil; MAIÚSCULAS = casa; a roxo os clubes com jogadores do gestor), o resto do separador fechado. Preços em «Podem descer / Podem subir / Estáveis». «O que a liga tem e tu não» é agora do gestor escolhido (`v97Gaps`; antes era sempre a do Bruno). O texto do Orçamento sai do plantel (`v97Budget`; antes era escrito à mão e estava parado). Nomes completos da FPL encurtados n'A minha época (`v97Names`).
 
+## Depois do deadline, com o plano (V98)
+- Com `v52After()` o plano fica escondido e a app mostra o que ficou no site: topo dos Chips com a chip real, `#v98-done` («O que fizeste na J<n>») no topo das Transferências, nada de «A app sugere». Textos novos ligados ao plano têm de ter a versão de depois do deadline (`test_plano.py` → `DEPOIS`). Código: `_build/patches/patch98.py`.
+
 ## Impeccable (ferramenta de design)
 - Instalado no projeto a pedido do Bruno: skill em `.claude/skills/impeccable/` (comando `/impeccable …`), agentes em `.claude/agents/impeccable-*`, verificações de design (hooks) em `.claude/settings.json` (depois de cada Edit/Write em ficheiros de interface e no fim de cada resposta; só avisam). Ficha do produto (as duas apps) em `PRODUCT.md`; configuração partilhada em `.impeccable/config.json` (o `config.local.json` fica fora do GitHub). O motor é descarregado das releases do GitHub na 1.ª utilização de cada sessão.
 - Na rotina diária, os avisos das verificações de design não são erros: não os corrigir nem atrasar a publicação por causa deles. Desligar: `npx impeccable hooks off`.

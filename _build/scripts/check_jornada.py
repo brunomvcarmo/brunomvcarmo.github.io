@@ -70,6 +70,11 @@ async def main():
         AVd = json.loads((R / 'aovivo.json').read_text(encoding='utf-8'))
         if AVd.get('event') == g and any(f.get('s') for f in AVd.get('fixtures', [])):
             av = await pg.evaluate("Object.keys(AV.d.entries).map(e=>{const t=avTeam(+e);return [AV.d.entries[e].player, t.gross, AV.d.entries[e].api]})")
+            # às vezes a FPL devolve 0 a todos nos picks com jogos a decorrer: compara-se com os pontos da jornada na classificação oficial
+            if av and all(not x[2] for x in av) and any(x[1] for x in av):
+                st = {x['player_name']: x['event_total'] for x in LV['standings']}
+                print('Aviso: a FPL ainda dá 0 a todos nos picks; comparo com a classificação oficial')
+                av = [[n, gr, st.get(n)] for n, gr, _ in av]
             for nm2, gross, api in av:
                 if api is None: continue
                 if abs(gross - api) >= 2: err.append(f'Ao vivo: {nm2} tem {gross} na app e {api} na FPL')
