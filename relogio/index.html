@@ -311,6 +311,26 @@ header::before{content:"";position:absolute;z-index:-1;top:0;bottom:-72px;left:c
 .fe-c{animation:meta 1s cubic-bezier(.3,.6,.4,1) both}@keyframes meta{from{transform:translateX(-270px)}}
 .conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.conf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;animation:cai 1.900s linear}
 @keyframes cai{0%{opacity:1;transform:rotate(var(--r))}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),420px) rotate(calc(var(--r) + 540deg))}}
+/* plano da semana, escolha do método e editor de um treino */
+.treinos .ed{display:grid;grid-template-columns:1fr 18px;gap:8px;align-items:center;min-height:48px;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}.treinos .ed .ic{width:18px;height:18px;color:var(--muted)}
+.treinos li.folga{min-height:52px;padding:2px 0}.treinos .folga .nt b{font-weight:400;color:var(--muted)}.treinos .folga .qd b{color:var(--ink)}
+.treinos .hj .qd b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:5px;border-radius:50%;background:currentColor;vertical-align:1px}
+.sm{margin-top:14px}.sm p{display:flex;justify-content:space-between;gap:12px;font-size:14px}.sm p b{font-weight:600}.sm u{display:flex;gap:3px;height:10px;margin:8px 0 6px;text-decoration:none}.sm u i{border-radius:5px;min-width:4px}.sm .nota{display:block}
+.op{display:grid;gap:10px}.op label{display:grid;grid-template-columns:24px 1fr;gap:4px 10px;padding:14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-weight:400}.op label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-weak)}
+.op b{font-weight:600;font-size:16px}.op .cab{gap:8px}.op small{grid-column:2;font-size:14px;line-height:1.45;color:var(--ink)}.op small+small{color:var(--muted)}
+.form .op input,.form .sd input{-webkit-appearance:none;appearance:none;width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--muted);background:none;margin:0}.form .op input:checked{border:7px solid var(--accent)}
+.sd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.sd label,.sd button{position:relative;display:grid;place-items:center;align-content:center;gap:4px;min-height:48px;padding:0;border:1px solid var(--line);border-radius:11px;background:var(--mid-weak);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.form .sd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.sd label:has(:checked),.sd button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.sd label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}.sd button:disabled{opacity:.4;cursor:default}
+.sd button i{width:6px;height:6px;border-radius:50%;background:transparent}.sd button i.on{background:currentColor}
+.exs{list-style:none;margin:8px 0 0;padding:0;font-size:14px}.exs li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:5px 0}.exs li b{font-weight:600}
+.cienc{display:grid;gap:12px;padding-left:20px}.cienc a{color:var(--accent);font-weight:600}
+#edt{width:min(100vw,520px);max-width:none;max-height:92dvh;margin:auto auto 0;border:0;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 -20px 60px rgba(5,12,28,.35)}#edt::backdrop{background:rgba(10,18,34,.55)}
+#edt .cab h2{font-size:20px}#edt h3{font:600 14px/1.4 Inter,sans-serif;margin:18px 0 8px}#edt .seletor button{font-size:14px;padding:0 6px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.chs button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--mid-weak);font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}.chs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pss{display:flex;align-items:center;gap:8px}.pss button{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--mid-weak);color:var(--ink);cursor:pointer}.pss button:disabled{opacity:.35;cursor:default}.pss output{min-width:104px;text-align:center;font:300 32px/1 Sora,Inter,sans-serif;letter-spacing:-.03em}.pss small{font:400 14px/1 Inter,sans-serif;letter-spacing:0;color:var(--muted)}
+.edf{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));margin:18px -16px calc(-18px - env(safe-area-inset-bottom));padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px}.edf .cheio{flex:1}.edf [role=status]{flex-basis:100%}.edf [role=status]:empty{display:none}.edf .aviso{margin:0}
+.pl7 td,.pl7 th{text-align:center;padding:0;vertical-align:middle}.pl7 td:first-child,.pl7 th:first-child{text-align:left}.pl7 th{font-size:12px}.pl7 td b{color:var(--serie);display:block;padding:12px 0}.pl7 .ok b{color:var(--good)}.pl7 td button{min-height:44px;min-width:36px;padding:0;border:0;background:none;color:var(--accent);font-weight:600;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:640px){#edt{margin:auto;border-radius:22px}}
 /* movimento */
 main{touch-action:pan-y pinch-zoom}
 button,summary{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s}button:active:not(:disabled){transform:scale(.96)}summary:active{transform:scale(.985)}
@@ -384,6 +404,8 @@ const ICS = {
   ajustes: '<path d="M4 8h8.500M18 8h2M4 16h2M11.500 16H20"/><circle cx="15.250" cy="8" r="2.750"/><circle cx="8.750" cy="16" r="2.750"/>',
   certo: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', cima: '<path d="M12 19V5M6 11l6-6 6 6"/>', baixo: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   seta: '<path d="M6 9.500l6 6 6-6"/>',
+  lapis: '<path d="M5 19l.8-3.800L15.500 5.500l3 3L8.800 18.200z"/>', soma: '<path d="M12 6v12M6 12h12"/>', menos: '<path d="M6 12h12"/>', x: '<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>',
+  forca: '<path d="M8 12h8M5.500 8v8M8 6.500v11M16 6.500v11M18.500 8v8M3.500 10.500v3M20.500 10.500v3"/>',
   cadeado: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
 };
 const COR = {sono: '--m-sono', bb: '--m-bb', rep: '--m-rep', vfc: '--m-vfc', stress: '--m-stress', passos: '--m-passos'}, ICM = {sono: 'sono', bb: 'bateria', rep: 'coracao', vfc: 'onda', stress: 'stress', passos: 'passos'};
@@ -1013,9 +1035,29 @@ function guardaProva() {
 const PLN = 'relogio-plano', PDIAS = [[1, 3, 6], [0, 2, 5], [1, 3, 5], [2, 4, 6], [0, 2, 6]];      // 0 = segunda; o último é o da corrida longa
 const FORTES = [[3, 5], [3, 8], [2, 12], [3, 10], [2, 15], [3, 12], [2, 20]];                       // vezes, minutos
 const BLOCOS = m => m <= 5000 ? [[3, 1], [2, 1], [2, .5]] : m <= 10000 ? [[4, 1], [3, 1], [2, .5]] : m < 42000 ? [[3, 2], [2, 2], [2, 1]] : [[3, 3], [2, 3], [2, 1]];   // vezes, km ao ritmo da prova: semana maior, a seguinte e a da prova
-const TPL = {leve: ['Leve', '--accent'], longa: ['Longa', '--m-vfc'], forte: ['Forte', '--duro'], prova: ['Ritmo da prova', '--mod'], teste: ['Teste', '--duro'], meta: ['Prova', '--duro']};
+const RAPIDOS = [[4, 3], [5, 3], [4, 4], [5, 4]];
+const TPL = {limiar: ['Controlado', '--mod'], rapido: ['Rápido', '--bad'], forca: ['Força', '--m-sono'], outro: ['Outro desporto', '--m-sono'], leve: ['Leve', '--accent'], longa: ['Longa', '--m-vfc'], forte: ['Forte', '--duro'], prova: ['Ritmo da prova', '--mod'], teste: ['Teste', '--duro'], meta: ['Prova', '--duro']};
 const DSEM = i => SEM[(i + 1) % 7], hojeN = () => Math.max(nd(D.hoje), nd(iso(agora()))), segN = n => nd(iso(segunda(dn(n))));
-let SUJO = false;
+let SUJO = false, SV = null;                                                                       // SV = a semana do plano que se está a ver (sem nada, a de hoje)
+/** Os métodos: nome, como é, para quem é bom, o que convém saber. As fontes estão em CIENCIA. */
+const MET = {
+  noruegues: ['Norueguês', 'Duas corridas controladas por semana (três, se correres 6 dias), em blocos com pouco descanso. Acabas sempre com a sensação de que fazias mais. O resto é mesmo devagar.', 'Bom para quem corre 4 dias ou mais e quer somar trabalho sem ficar de rastos. É a versão de um treino por dia: os profissionais fazem dois e medem o sangue.'],
+  misto: ['Piramidal', 'Quase tudo leve e uma corrida forte por semana, com blocos cada vez maiores. Perto do fim, blocos ao ritmo da prova.', 'Bom para quem corre 3 dias. É simples e dá tempo para descansar.'],
+  polar: ['80/20', 'Quase tudo leve e uma corrida muito rápida por semana, com blocos de 3 a 4 minutos (como o 4 × 4). Duas, se correres 5 dias ou mais.', 'Bom para quem gosta de velocidade. É o que mais custa e o que mais pede pernas sem dores.'],
+};
+const metAc = n => n >= 4 ? 'noruegues' : 'misto', nQ = (m, n) => m === 'noruegues' ? (n >= 6 ? 3 : 2) : m === 'polar' && n >= 5 ? 2 : 1;
+const RL = {3: 15000, 6: 21097.5, 10: 30000}, DUROS = ['limiar', 'forte', 'rapido', 'prova', 'teste'], corrido = s => s.k !== 'forca' && s.k !== 'outro';
+const recup = s => s.k === 'limiar' ? (s.b[1] >= 10 ? 90 : 60) : s.k === 'rapido' ? 180 : 120;
+const rBloco = (s, b) => s.k === 'limiar' ? tempoDe(b, RL[s.b[1]] || 21097.5) / ((RL[s.b[1]] || 21097.5) / 1000) : ritmoDe((s.k === 'rapido' ? .975 : .88) * b);
+/** Quilómetros de um treino de blocos, já com o aquecimento, os descansos a trote e o fim. */
+const kmBlocos = (s, b) => s.k === 'prova' ? Math.max(5, Math.floor(2 + s.b[0] * s.b[1] + .35 * (s.b[0] - 1))) : Math.round(2 + s.b[0] * s.b[1] * 60 / rBloco(s, b || 39) + recup(s) / 60 * .16 * (s.b[0] - 1));
+/** Que dias levam os treinos fortes: longe uns dos outros e nunca no dia a seguir à corrida longa. */
+function diasFortes(dias, nq) {
+  const L = dias[dias.length - 1], O = dias.slice(0, -1), dist = (a, b) => (b - a + 7) % 7; let m = null;
+  for (let c = 1; c < 1 << O.length; c++) { const Q = O.filter((_, i) => c >> i & 1); if (Q.length !== Math.min(nq, O.length)) continue;
+    let p = Q.reduce((a, q) => a + (dist(L, q) === 1 ? 6 : 0) + (dist(q, L) === 1 ? 3 : 0) + Q.filter(r => r !== q && dist(q, r) === 1).length * 10, 0); if (!m || p < m[0]) m = [p, Q]; }
+  return m ? m[1] : [];
+}
 function lePlano() { if (DEMO) return D.plano; try { return JSON.parse(localStorage.getItem(PLN)); } catch (e) { return null; } }
 function gravaPlano(x) { if (DEMO) D.plano = x; else try { localStorage.setItem(PLN, JSON.stringify(x)); } catch (e) { /* sem espaço ou bloqueado */ } return x; }
 /** O começo fica guardado, para o plano não mudar de dia para dia. Só recomeça com outra distância ou depois de a prova passar. */
@@ -1023,8 +1065,8 @@ function plano(P) {
   const v = lePlano(), h = hojeN();
   if (v && v.dist === P.dist && v.data === P.data) return v;
   if (v && v.dist === P.dist && nd(v.data) >= h && nd(v.ini) <= nd(P.data)) return gravaPlano({...v, data: P.data});
-  const dias = v ? v.dias : PDIAS[0], sg = segN(h), mx = Math.max(0, ...D.corridas.filter(x => nd(x.ini) > h - 35).map(x => x.dist || 0)) / 1000;
-  return gravaPlano({dist: P.dist, data: P.data, ini: iso(dn(Math.min(h - sg <= dias[0] ? sg : sg + 7, segN(nd(P.data))))), base: Math.max(6, Math.round(mx)), dias, certo: false, feitos: {}});
+  const dias = v && v.dias || PDIAS[0], sg = segN(h), mx = Math.max(0, ...D.corridas.filter(x => nd(x.ini) > h - 35).map(x => x.dist || 0)) / 1000;
+  return gravaPlano({dist: P.dist, data: P.data, ini: iso(dn(Math.min(h - sg <= Math.min(...dias) ? sg : sg + 7, segN(nd(P.data))))), base: Math.max(6, Math.round(mx)), dias, ...(v && v.met ? {met: v.met} : {}), certo: false, feitos: {}, ed: {}});
 }
 /** As semanas do plano, contadas para trás a partir da prova. */
 function semPlano(P, pl, N) {
@@ -1037,12 +1079,27 @@ function semPlano(P, pl, N) {
     return W;
   };
   let W = monta(n >= 7); if (W.some(x => x.t === 'teste' && x.antes < x.km - 2)) W = monta(false);
-  const blocos = (k, b) => ({k, b, km: k === 'forte' ? Math.round(2 + b[0] * b[1] * 60 / pf + .35 * (b[0] - 1)) : Math.max(5, Math.floor(2 + b[0] * b[1] + .35 * (b[0] - 1)))});
+  const met = pl.met || 'misto', nb = N && N.base, nd7 = pl.dias.length, nq = nQ(met, nd7), QD = diasFortes(pl.dias, nq), LG = pl.dias[nd7 - 1], EZ = pl.dias.filter(d => d !== LG && !QD.includes(d));
+  const blocos = (k, b) => k === 'forte' ? {k, b, km: Math.round(2 + b[0] * b[1] * 60 / pf + .35 * (b[0] - 1))} : {k, b, km: kmBlocos({k, b}, nb)};
+  // os blocos controlados: no máximo um quarto do tempo da semana, a crescer devagar
+  const contr = (x, i, ns, m) => {
+    const min = Math.min(((x.km || 0) + m * EZ.length + 6 * ns) * ritmoDe(.67 * (nb || 39)) / 60 * .25 / ns, 8 + 4 * (x.g == null ? 1 : x.g)); let f = [3, 6, 10][((x.g || 1) - 1 + i) % 3], v = Math.floor(min / f);
+    if (v < 2 || f === 3) { f = 3; v = Math.max(3, Math.floor(min / 3)); } return blocos('limiar', [Math.min(v, {3: 10, 6: 5, 10: 3}[f]), f]);
+  };
   W.forEach(x => {
-    const L = x.km || 0, m = x.t === 'prova' ? 3 : Math.max(2, Math.min(Math.round(3.9 + .19 * L), Math.ceil(L * .75), x.t === 'corte' ? 5 : 99)), pico = x.w === n - 2;
-    const q = x.t === 'prova' ? blocos('prova', B[2]) : x.t === 'corte' ? blocos('prova', B[1]) : x.t === 'sobe' && pico ? blocos('prova', B[L >= 10 || P.dist <= 10000 ? 0 : 1]) : x.t === 'sobe' && x.g >= 2 && L >= 6 ? blocos('forte', FORTES[Math.min(x.g - 2, FORTES.length - 1)]) : {k: 'leve', km: x.g === 1 ? Math.max(2, m - 1) : m};
-    x.ts = [{...q, n: x.seg + pl.dias[0]}, {k: 'leve', km: m, n: x.seg + pl.dias[1]}].concat(L ? [{k: x.t === 'teste' ? 'teste' : 'longa', km: L, tk, n: x.seg + pl.dias[2]}] : []).filter(s => rc - s.n >= 2);
+    const L = x.km || 0, m = x.t === 'prova' ? 3 : Math.max(2, Math.min(Math.round(3.9 + .19 * L), Math.ceil(L * .75), x.t === 'corte' ? 5 : 99)), pico = x.w === n - 2, Q = [];
+    if (x.t === 'prova') Q.push(blocos('prova', B[2])); else if (x.t === 'corte') Q.push(blocos('prova', B[1]));
+    else if (x.t === 'sobe' && pico) { Q.push(blocos('prova', B[L < 6 ? 2 : L >= 10 || P.dist <= 10000 ? 0 : 1])); if (met === 'noruegues' && L >= (P.dist > 30000 ? 20 : 10)) Q.push(blocos('limiar', [4, 3])); }
+    else if (met === 'noruegues') { const ns = x.t === 'sobe' && x.g >= 2 && L >= 6 ? nq : x.t === 'desc' || x.t === 'sobe' && x.g === 1 ? 1 : 0; for (let i = 0; i < ns; i++) Q.push(contr(x, i, ns, m)); }
+    else if (x.t === 'sobe' && x.g >= 2 && L >= 6) { if (met === 'polar') for (let i = 0; i < nq; i++) Q.push(blocos('rapido', RAPIDOS[Math.min(x.g - 2 + i, RAPIDOS.length - 1)])); else { let i = Math.min(x.g - 2, FORTES.length - 1); while (i && FORTES[i][0] * FORTES[i][1] > (L + m * EZ.length + 7) * ritmoDe(.67 * (nb || 39)) / 60 * .27) i--; Q.push(blocos('forte', FORTES[i])); } }
+    const menos = Math.max(2, m - 1), T = QD.map((d, i) => ({...(Q[i] || {k: 'leve', km: !i && x.g !== 1 ? m : menos}), n: x.seg + d})).concat(EZ.map((d, i) => ({k: 'leve', km: i ? menos : m, n: x.seg + d})));
+    if (L) T.push({k: x.t === 'teste' ? 'teste' : 'longa', km: L, tk, n: x.seg + LG});
+    x.ts = T.sort((a, b) => a.n - b.n).filter(s => rc - s.n >= 2); if (x.t === 'prova') x.ts = x.ts.slice(0, 3);
     x.ts.forEach(s => { if (s.k === 'longa' && rc - s.n < 6) { s.k = 'leve'; s.km = Math.min(5, s.km); } });
+    x.auto = x.ts.map(s => ({...s}));
+    // o que mudaste à mão ganha sempre ao que a app escolheu
+    for (let i = 0; i < 7; i++) { const q = x.seg + i, e = pl.ed && pl.ed[iso(dn(q))]; if (!e || q >= rc) continue; x.ts = x.ts.filter(s => s.n !== q); if (e.k !== 'folga') x.ts.push({...e, n: q, ed: !e.fx}); if (!e.fx) x.ed = true; }
+    x.ts.sort((a, b) => a.n - b.n);
     if (x.t === 'prova') x.ts.push({k: 'meta', km: P.dist / 1000, n: rc});
   });
   return W;
@@ -1051,23 +1108,27 @@ function semPlano(P, pl, N) {
 function cumpre(W, pl) {
   const T = {}; D.corridas.forEach(r => { if (r.dist) { const n = nd(r.ini), x = T[n] || (T[n] = {km: 0, s: 0}); x.km += r.dist / 1000; x.s += r.tempo || 0; } });
   W.forEach(w => {
-    const ts = w.ts.filter(s => s.k !== 'meta'), us = new Set(), da = (s, n) => { s.feito = T[n]; us.add(n); };
+    const ts = w.ts.filter(s => s.k !== 'meta' && corrido(s)), us = new Set(), da = (s, n) => { s.feito = T[n]; us.add(n); };
     ts.forEach(s => { if (T[s.n] && T[s.n].km >= s.km * .6) da(s, s.n); });
     ts.filter(s => !s.feito).sort((a, b) => b.km - a.km).forEach(s => {
       const c = Array.from({length: 7}, (_, i) => w.seg + i).filter(n => T[n] && !us.has(n) && T[n].km >= s.km * .7).sort((a, b) => Math.abs(a - s.n) - Math.abs(b - s.n))[0]; if (c != null) da(s, c); });
-    ts.forEach(s => { s.id = iso(dn(s.n)); s.mao = !s.feito && !!pl.feitos[s.id]; s.ok = !!s.feito || s.mao; });
+    w.ts.filter(s => s.k !== 'meta').forEach(s => { s.id = iso(dn(s.n)); s.mao = !s.feito && !!pl.feitos[s.id]; s.ok = !!s.feito || s.mao; });
   });
   return W;
 }
 function ritmos(P, N) {
   const rp = Math.floor(P.obj / (P.dist / 1000)); if (!N.base) return {rp, bl: rp};
-  const r = f => ritmoDe(f * N.base); return {rp, leve: [r(.72), r(.62)], forte: r(.88), bl: Math.max(rp, Math.round(tempoDe(N.base, P.dist) / (P.dist / 1000) * .94))};
+  const r = f => ritmoDe(f * N.base); return {rp, base: N.base, leve: [r(.72), r(.62)], forte: r(.88), rapido: r(.975), lim: Object.fromEntries(Object.keys(RL).map(k => [k, rBloco({k: 'limiar', b: [1, +k]}, N.base)])), bl: Math.max(rp, Math.round(tempoDe(N.base, P.dist) / (P.dist / 1000) * .94))};
 }
 const vz = b => `${b[0]} × ${String(b[1]).replace('.', ',')}`;
-const nomeT = s => s.k === 'leve' ? `${s.km} km leves` : s.k === 'longa' ? `${s.km} km, devagar` : s.k === 'teste' ? `${s.tk} km a fundo` : s.k === 'forte' ? `${s.km} km, com ${vz(s.b)} min fortes` : s.k === 'prova' ? `${s.km} km, com ${vz(s.b)} km ao ritmo da prova` : 'O dia da prova';
+const nomeT = s => s.k === 'forca' ? `Força, ${s.min} min` : s.k === 'outro' ? `Outro desporto, ${s.min} min` : s.k === 'limiar' ? `${s.km} km, com ${vz(s.b)} min controlados` : s.k === 'rapido' ? `${s.km} km, com ${vz(s.b)} min rápidos` : s.k === 'leve' ? `${s.km} km leves` : s.k === 'longa' ? `${s.km} km, devagar` : s.k === 'teste' ? `${s.tk} km a fundo` : s.k === 'forte' ? `${s.km} km, com ${vz(s.b)} min fortes` : s.k === 'prova' ? `${s.km} km, com ${vz(s.b)} km ao ritmo da prova` : 'O dia da prova';
 const rLeve = R => R.leve ? `${mmss(R.leve[0])} a ${mmss(R.leve[1])} por km` : 'a um ritmo em que consegues falar';
 function passosT(s, R) {
   if (s.k === 'leve' || s.k === 'longa') return [`${rLeve(R)[0].toUpperCase() + rLeve(R).slice(1)}. ${s.k === 'longa' ? 'Se te custar falar, abranda; nas subidas podes andar.' : 'Deves conseguir falar sem ficar sem ar.'}`];
+  if (s.k === 'forca') return ['Agachamentos, peso morto, gémeos e prancha: 3 séries de cada. Escolhe um peso que te custe, mas que consigas levantar sempre bem. Se és novo nisto, pede a alguém que te mostre.'];
+  if (s.k === 'outro') return ['Bicicleta, natação, futebol, o que quiseres. Marca tu quando estiver feito.'];
+  if (s.k === 'limiar' || s.k === 'rapido') { const rt = s.k === 'limiar' ? R.lim && R.lim[s.b[1]] : R.rapido, dc = {60: '1 minuto', 90: '1 minuto e meio', 180: '3 minutos'}[recup(s)];
+    return ['Começa com 1 a 2 km leves, para aquecer', `${s.b[0]} ${s.b[0] === 1 ? 'vez' : 'vezes'} ${s.b[1]} minutos${rt ? ` a ${mmss(rt)} por km` : ''}${s.b[0] > 1 ? `, com ${dc} a trote pelo meio` : ''}`, s.k === 'limiar' ? 'No fim de cada bloco tens de sentir que fazias mais dois. Se já não consegues dizer uma frase curta, abranda' : 'Todos ao mesmo ritmo: o último tem de sair igual ao primeiro', `Acaba leve, até chegares aos ${s.km} km`]; }
   if (s.k === 'teste') return ['1 km leve para aquecer', `${s.tk} km o mais depressa que aguentares, sempre ao mesmo ritmo`, '1 km leve para acabar'];
   const d = s.b[0] - 1;
   return ['Começa com 1 a 2 km leves, para aquecer', s.k === 'forte' ? `${s.b[0]} vezes ${s.b[1]} minutos ${R.forte ? 'a ' + mmss(R.forte) + ' por km' : 'a um ritmo em que só dizes frases curtas'}, com 2 minutos leves ${d > 1 ? 'entre eles' : 'no meio'}`
@@ -1078,16 +1139,41 @@ const lista = a => a.length > 1 ? `<ol class="passos">${a.map(x => `<li>${x}</li
 /** O treino de hoje, ou o próximo. Aparece na Prova e no Hoje. */
 function cartaoTreino(P, W, R, noHoje) {
   const h = hojeN(), T = W.flatMap(w => w.ts), hj = T.find(s => s.n === h), px = T.find(s => s.n > h && !s.ok), s = hj && !hj.ok ? hj : px; if (!s) return '';
-  const duro = s.n === h && ['forte', 'prova', 'teste', 'longa'].includes(s.k) && D.hoje === iso(agora()), sn = leSinto()[D.hoje], calma = duro && (sn === 0 || analise().r.c === 'calma');
+  const duro = s.n === h && [...DUROS, 'longa'].includes(s.k) && D.hoje === iso(agora()), sn = leSinto()[D.hoje], calma = duro && (sn === 0 || analise().r.c === 'calma');
   return `<section class="card" id="ptreinoh" style="--serie:var(${TPL[s.k][1]})"><div class="cab"><h2>${s === hj ? 'O treino de hoje' : hj ? 'O treino de hoje está feito' : 'O próximo treino'}</h2><span class="tipo">${TPL[s.k][0]}</span></div>
     ${s === hj ? '' : `<p class="nota">${hj ? 'O próximo é ' : ''}${s.n === h + 1 && !hj ? 'Amanhã' : quandoT(s.n, h)}</p>`}<p class="gt">${nomeT(s)}</p>${s.k === 'meta' ? '<p style="margin-top:6px">Começa mais devagar do que te apetece.</p>' : lista(passosT(s, R))}
-    ${calma ? `<p class="aviso">${sn === 0 ? 'Disseste que estás cansado.' : 'Hoje os teus números pedem calma.'} Troca este treino por uma corrida leve, ou passa-o para amanhã.</p>` : ''}${noHoje ? '<div class="botoes" style="margin-top:12px"><button class="bt" data-sep="prova">Ver o plano</button></div>' : ''}</section>`;
+    ${calma ? `<p class="aviso">${sn === 0 ? 'Disseste que estás cansado.' : 'Hoje os teus números pedem calma.'} Troca este treino por uma corrida leve, ou passa-o para outro dia.</p>` : ''}<div class="botoes" style="margin-top:12px">${calma ? '<button class="bt cheio" data-calmo>Fazer antes uma leve</button>' : ''}${s.k === 'meta' ? '' : `<button class="bt" data-ed="${iso(dn(s.n))}">Mudar este treino</button>`}${noHoje ? '<button class="bt" data-sep="prova">Ver o plano</button>' : ''}</div></section>`;
 }
 function linhaT(s, R, h) {
-  const d = dn(s.n), r = s.feito, mao = s.k !== 'meta' && !r && s.n <= h;
-  const v = r || s.mao ? `<i class="vt sim">${ic('certo')}</i>` : `<i class="vt"></i>`, rit = s.k === 'meta' ? `${mmss(R.rp)} por km` : s.k === 'leve' || s.k === 'longa' ? rLeve(R) : s.k === 'teste' ? 'com 1 km leve antes e outro depois' : s.k === 'forte' ? (R.forte ? `${mmss(R.forte)} por km nos blocos` : 'só frases curtas nos blocos') : `${mmss(R.bl)} por km nos blocos`;
-  return `<li style="--serie:var(${TPL[s.k][1]})"><span class="qd"><b>${SEM[d.getDay()].slice(0, 3)}</b>${curta(d)}</span><span class="nt"><b>${nomeT(s)}</b><small>${r ? `Feito: ${n1(r.km)} km${r.s ? ` a ${mmss(r.s / r.km)}` : ''}` : s.mao ? 'Marcado por ti como feito' : s.n < h && s.k !== 'meta' ? 'Ficou por fazer. Se o fizeste, marca-o' : rit[0].toUpperCase() + rit.slice(1)}</small></span>
+  const d = dn(s.n), dt = iso(d), r = s.feito, nm = DESC(SEM[d.getDay()]), qd = `<span class="qd"><b>${SEM[d.getDay()].slice(0, 3)}</b>${curta(d)}</span>`, cl = s.n === h ? ' hj' : '';
+  if (s.k === 'folga') return `<li class="folga${cl}">${qd}<button class="ed" data-ed="${dt}" aria-label="${esc(`${nm}, ${curta(d)}: descanso. Pôr um treino`)}"><span class="nt"><b>Descanso</b></span>${ic('soma')}</button><span></span></li>`;
+  const mao = s.k !== 'meta' && !r && s.n <= h, v = r || s.mao ? `<i class="vt sim">${ic('certo')}</i>` : `<i class="vt"></i>`;
+  const rit = s.k === 'meta' ? `${mmss(R.rp)} por km` : !corrido(s) ? 'Marca-o tu quando o fizeres' : s.k === 'leve' || s.k === 'longa' ? rLeve(R) : s.k === 'teste' ? 'com 1 km leve antes e outro depois' : s.k === 'prova' ? `${mmss(R.bl)} por km nos blocos` : R.base ? `${mmss(s.k === 'forte' ? R.forte : s.k === 'rapido' ? R.rapido : R.lim[s.b[1]])} por km nos blocos` : 'só frases curtas nos blocos';
+  const nt = `<span class="nt"><b>${nomeT(s)}</b><small>${r ? `Feito: ${n1(r.km)} km${r.s ? ` a ${mmss(r.s / r.km)}` : ''}` : s.mao ? 'Marcado por ti como feito' : s.n < h && s.k !== 'meta' ? 'Ficou por fazer. Se o fizeste, marca-o' : rit[0].toUpperCase() + rit.slice(1)}${s.ed ? '. Mudado por ti' : ''}</small></span>`;
+  return `<li class="${cl}" style="--serie:var(${TPL[s.k][1]})">${qd}${s.k === 'meta' ? nt : `<button class="ed" data-ed="${dt}">${nt}${ic('lapis')}<span class="so-leitor">Mudar</span></button>`}
     ${mao ? `<button class="vb" data-feito="${s.id}" aria-pressed="${s.mao}" aria-label="${esc(`Marcar como feito: ${nomeT(s)}, ${SEM[d.getDay()]}`)}">${v}</button>` : `<span class="vb">${v}${r ? '<span class="so-leitor">Feito</span>' : ''}</span>`}</li>`;
+}
+/** Quanto dura um treino, em segundos: [ao todo, nos blocos]. Conta desta app. */
+function duracao(s, R) {
+  if (!corrido(s) || s.k === 'meta') return [0, 0]; const lv = R.leve ? (R.leve[0] + R.leve[1]) / 2 : 390; if (!s.b && s.k !== 'teste') return [s.km * lv, 0];
+  if (s.k === 'teste') { const f = R.base ? tempoDe(R.base, s.tk * 1000) : s.tk * 300; return [f + Math.max(0, s.km - s.tk) * lv, f]; }
+  const rb = s.k === 'prova' ? R.bl : R.base ? rBloco(s, R.base) : 320, f = s.k === 'prova' ? s.b[0] * s.b[1] * rb : s.b[0] * s.b[1] * 60, ds = recup(s) * (s.b[0] - 1); return [f + ds + Math.max(0, s.km - f / rb - ds / 60 * .16) * lv, f];
+}
+function somaSem(ts, R) { return ts.reduce((a, s) => { const [x, f] = duracao(s, R); return s.k === 'meta' || !corrido(s) ? a : {km: a.km + s.km, t: a.t + x, f: a.f + f, n: a.n + 1}; }, {km: 0, t: 0, f: 0, n: 0}); }
+/** O que convém rever numa semana, sobretudo depois de a mudares. */
+function revSem(W, x, R) {
+  const T = W.flatMap(w => w.ts), d = n => T.find(s => s.n === n), o = [], S = somaSem(x.ts, R), dia1 = n => SEM[dn(n).getDay()], rc = T[T.length - 1].n;
+  x.ts.forEach(s => {
+    const a = d(s.n - 1), q = d(s.n + 1), du = DUROS.includes(s.k); if (s.k === 'meta') return;
+    if (du && a && DUROS.includes(a.k)) o.push(`${DESC(dia1(a.n))} e ${dia1(s.n)} são dois treinos fortes seguidos. Põe um dia leve ou de descanso pelo meio.`);
+    else if (du && a && a.k === 'longa') o.push(`${DESC(dia1(s.n))} é forte e vem logo a seguir à corrida longa. As pernas pedem um dia leve primeiro.`);
+    else if (du && s.k !== 'limiar' && q && q.k === 'longa') o.push(`${DESC(dia1(s.n))} é forte e no dia a seguir tens a longa. Afasta-os um dia, se conseguires.`);
+    if (s.ed && rc - s.n <= 2 && (du || s.k === 'longa')) o.push('Está a dois dias ou menos da prova. Só corridas curtas e leves.');
+    if (s.ed && s.k === 'longa') { const mx = Math.max(0, ...T.filter(y => y.n < s.n && y.n >= s.n - 30 && corrido(y)).map(y => y.feito ? y.feito.km : y.km), ...D.corridas.filter(r => nd(r.ini) < s.n && nd(r.ini) >= s.n - 30).map(r => (r.dist || 0) / 1000)), au = x.auto.find(y => y.k === 'longa'); if (mx && s.km > mx * 1.1 + .5 && (!au || s.km > au.km)) o.push(`${s.km} km é um salto grande: a mais longa dos 30 dias antes tem ${n1(mx)} km.`); }
+  });
+  if (S.f / (S.t || 1) > .3 && S.n > 1 && (x.ed || !['teste', 'prova'].includes(x.t))) o.push(`${Math.round(S.f / S.t * 100)}% do tempo é forte, e convém não passar de uns 25%. Junta corridas leves ou tira blocos.`);
+  if (S.n > 6) o.push('Não há nenhum dia sem correr. Deixa pelo menos um.');
+  return o;
 }
 /** Um só aviso de cada vez, o mais importante. */
 function avisoPlano(W, x, h) {
@@ -1099,30 +1185,124 @@ function avisoPlano(W, x, h) {
   return '';
 }
 function cartaoPlano(P, pl, W, R) {
-  const h = hojeN(), n = W.length, x = W.find(w => h < w.seg + 7) || W[n - 1], antes = h < W[0].seg, fz = x.ts.filter(s => s.ok).length, tt = x.ts.filter(s => s.k !== 'meta').length, tw = W.find(w => w.t === 'teste'), av = antes ? '' : avisoPlano(W, x, h);
+  const h = hojeN(), n = W.length, hj = W.find(w => h < w.seg + 7) || W[n - 1]; if (SV != null && (SV < 1 || SV > n)) SV = null; const x = SV ? W[SV - 1] : hj, antes = h < W[0].seg, C = x.ts.filter(s => s.k !== 'meta'), fz = C.filter(s => s.ok).length, tw = W.find(w => w.t === 'teste');
+  const rv = revSem(W, x, R), av = (x === hj && !antes ? avisoPlano(W, x, h) : '') || rv[0] || '', S = somaSem(x.ts, R), pf = Math.round(S.f / (S.t || 1) * 100);
   const nota = {sobe: x.g === 0 ? 'Para começar, só corridas leves.' : x.w === n - 2 ? 'É a semana maior. A seguir começas a poupar.' : '', desc: 'Semana mais leve, para o corpo se habituar ao que já fez.', teste: 'Semana do teste, para ver em que ponto estás.', corte: 'Metade dos quilómetros: já não se ganha forma, só cansaço.', prova: 'Corre pouco e devagar. Dorme bem.'}[x.t];
   let tx = '';
-  if (tw) { const k = tw.ts.find(s => s.k === 'teste'), a = o => Math.round(tempoDe(nivelDe(P.dist, o), k.tk * 1000) / 30) * 30, p2 = P.obj + (P.dist > 30000 ? 600 : P.dist > 10000 ? 300 : 60); tx = `No teste de ${k.tk} km (${curta(dn(k.n))}): até ${mmss(a(P.obj))}, o objetivo mantém-se. Até ${mmss(a(p2))}, aponta para ${tE(p2, P.dist)}. Mais lento, escolhe um objetivo mais calmo. Escreve esse tempo em «Mudar objetivo ou tempo».`; }
-  const cel = (s, w) => !s ? '<td>–</td>' : `<td${s.ok ? ' class="ok"' : ''}>${s.k === 'meta' ? '<b>Prova</b>' : `<b>${s.k === 'teste' ? s.tk : s.km}</b>${s.k === 'teste' ? '<small>a fundo</small>' : s.b ? `<small>${vz(s.b)} ${s.k === 'forte' ? 'min' : 'km'}</small>` : ''}`}${s.ok ? '<span class="so-leitor">, feito</span>' : ''}</td>`;
-  const col = (w, i) => i === 2 && w.t === 'prova' ? w.ts[w.ts.length - 1] : w.ts.find(s => s.k !== 'meta' && s.n === w.seg + pl.dias[i]);
-  return `<section class="card" id="pplano"><div class="cab"><h2>O plano</h2><span class="nota">${antes ? `${n} ${n === 1 ? 'semana' : 'semanas'}` : `Semana ${x.w} de ${n}`}</span></div>
-    <p class="nota">${antes ? `Começa na ${SEM[dn(x.seg).getDay()]}, ${curta(dn(x.seg))}. ` : tt && x.t !== 'prova' ? `Esta semana: ${fz} de ${tt} feitos. ` : ''}${nota}</p>${barraSemanas(W, antes ? 0 : x.w)}${av ? `<p class="aviso">${av}</p>` : ''}
-    <ul class="treinos">${x.ts.map(s => linhaT(s, R, h)).join('')}</ul><p class="nota">As corridas do relógio marcam-se sozinhas.</p>
-    ${pl.certo ? '' : `<p class="nota" style="margin-top:8px">Supus que corres à ${DSEM(pl.dias[0])}, ${DSEM(pl.dias[1])} e ${DSEM(pl.dias[2])}, e que a tua corrida mais longa do último mês teve ${pl.base} km. Se não for assim, muda em «Acertar os dias e o começo».</p>`}
-    ${x.t === 'teste' ? `<p style="margin-top:10px">${tx}</p>` : ''}
-    <div class="dois"><details class="mais" data-ab="q-plano"><summary>Ver as ${n} semanas</summary><table class="kms pln"><thead><tr><th>Semana</th>${pl.dias.map(d => `<th>${DSEM(d)[0].toUpperCase() + DSEM(d).slice(1)}</th>`).join('')}</tr></thead>
-      <tbody>${W.map(w => `<tr${w === x && !antes ? ' class="agora" aria-current="true"' : ''}><td>${w.w}<small>${curta(dn(w.seg))}</small></td>${[0, 1, 2].map(i => cel(col(w, i), w)).join('')}</tr>`).join('')}</tbody></table>
-      <p class="nota" style="margin-top:8px">Quilómetros de cada corrida. Por baixo, os blocos mais rápidos.</p>${tx && x.t !== 'teste' ? `<p class="nota" style="margin-top:8px">${tx}</p>` : ''}</details>
-    <details class="mais" data-ab="q-regras"><summary>Como seguir o plano</summary><ul><li>As corridas leves são mesmo devagar. É aí que se ganha resistência sem lesões.</li><li>Podes trocar os dias, desde que não faças a forte e a longa seguidas.</li><li>Se falhares um treino, segue em frente. Não juntes dois no mesmo dia.</li><li>Dor que te muda a forma de correr: para. Se não passar em poucos dias, fala com um médico ou fisioterapeuta.</li><li>É um plano geral, feito por contas desta app. Não substitui um treinador.</li></ul></details>
-    <details class="mais" data-ab="q-acerta"><summary>Acertar os dias e o começo</summary><form class="form" id="fpl" novalidate style="margin-top:6px"><div class="q"><label for="pl-dias">Dias em que corres</label><select id="pl-dias">${PDIAS.map((d, i) => `<option value="${i}"${String(d) === String(pl.dias) ? ' selected' : ''}>${DSEM(d[0])[0].toUpperCase() + DSEM(d[0]).slice(1)}, ${DSEM(d[1])} e ${DSEM(d[2])}</option>`).join('')}</select></div>
-      <div class="q"><label for="pl-base">A corrida mais longa do mês antes do plano, em km</label><input id="pl-base" type="number" inputmode="numeric" min="2" max="40" step="1" value="${pl.base}"></div><p class="erro" id="plerro" role="alert"></p><div class="botoes"><button class="bt cheio">Refazer o plano</button></div></form></details></div></section>`;
+  if (tw) { const k = tw.ts.find(s => s.k === 'teste'); if (k) { const a = o => Math.round(tempoDe(nivelDe(P.dist, o), k.tk * 1000) / 30) * 30, p2 = P.obj + (P.dist > 30000 ? 600 : P.dist > 10000 ? 300 : 60); tx = `No teste de ${k.tk} km (${curta(dn(k.n))}): até ${mmss(a(P.obj))}, o objetivo mantém-se. Até ${mmss(a(p2))}, aponta para ${tE(p2, P.dist)}. Mais lento, escolhe um objetivo mais calmo. Escreve esse tempo em «Mudar objetivo ou tempo».`; } }
+  const cel = s => !s ? '<td>–</td>' : `<td${s.ok ? ' class="ok"' : ''} style="--serie:var(${TPL[s.k][1]})"><b title="${esc(nomeT(s))}">${s.k === 'meta' ? ic('prova') : !corrido(s) ? ic(s.k === 'forca' ? 'forca' : 'stress') : s.km}<span class="so-leitor">${s.k === 'meta' ? 'Prova' : ' ' + TPL[s.k][0]}${s.ok ? ', feito' : ''}</span></b></td>`, nav = (d, tt, i) => `<button class="bt-ic" data-sv="${x.w + d}" aria-label="${tt}"${x.w + d < 1 || x.w + d > n ? ' disabled' : ''}>${ic(i)}</button>`;
+  return `<section class="card" id="pplano"><div class="cab"><h2>O plano</h2><span class="tipo" style="--serie:var(--accent)">${MET[pl.met || 'misto'][0]}</span></div>
+    <div class="cal-t"><h3>Semana ${x.w} de ${n}</h3><span class="nota">${x === hj ? antes ? 'a primeira' : 'esta' : curta(dn(x.seg))}</span>${nav(-1, 'Semana anterior', 'esq')}${nav(1, 'Semana seguinte', 'dir')}</div>
+    <p class="nota">${antes && x === hj ? `Começa na ${SEM[dn(x.seg).getDay()]}, ${curta(dn(x.seg))}. ` : C.length && x.seg <= h && x.t !== 'prova' ? `${fz} de ${C.length} feitos. ` : ''}${nota}</p>${barraSemanas(W, antes ? 0 : hj.w)}${av ? `<p class="aviso">${av}</p>` : ''}
+    <ul class="treinos">${Array.from({length: 7}, (_, i) => x.ts.find(s => s.n === x.seg + i) || {k: 'folga', n: x.seg + i}).filter(s => s.k !== 'folga' || s.n < nd(P.data)).map(s => linhaT(s, R, h)).join('')}</ul>
+    ${S.n ? `<div class="sm"><p><b>${n1(S.km, 0)} km</b><span>cerca de ${hm(Math.round(S.t / 300) * 300)}</span></p><u role="img" aria-label="${100 - pf}% leve, ${pf}% forte"><i style="flex:${100 - pf};background:var(--accent)"></i>${pf ? `<i style="flex:${pf};background:var(--duro)"></i>` : ''}</u><span class="nota">${pf ? `${100 - pf}% do tempo é leve e ${pf}% é forte. ${pf <= 25 ? 'Está equilibrado.' : ''}` : 'É tudo leve.'}</span></div>` : ''}
+    <p class="nota" style="margin-top:10px">Toca num dia para o mudares. As corridas do relógio marcam-se sozinhas.</p>
+    ${x.ed || SV ? `<div class="botoes" style="margin-top:12px">${SV ? '<button class="bt" data-sv="0">Voltar a esta semana</button>' : ''}${x.ed ? `<button class="bt" data-repor="${x.w}">Repor a semana da app</button>` : ''}</div>` : ''}
+    ${x.t === 'teste' && tx ? `<p style="margin-top:10px">${tx}</p>` : ''}
+    <div class="dois"><details class="mais" data-ab="q-plano"><summary>Ver as ${n} semanas</summary><table class="kms pln pl7"><thead><tr><th>Início</th>${[0, 1, 2, 3, 4, 5, 6].map(d => `<th>${DSEM(d).slice(0, 3)}</th>`).join('')}</tr></thead>
+      <tbody>${W.map(w => `<tr${w === hj && !antes ? ' class="agora" aria-current="true"' : ''}><td><button data-sv="${w.w}" aria-label="Ver a semana ${w.w}, ${curta(dn(w.seg))}">${curta(dn(w.seg))}</button></td>${[0, 1, 2, 3, 4, 5, 6].map(i => cel(w.ts.find(s => s.n === w.seg + i))).join('')}</tr>`).join('')}</tbody></table>
+      <p class="nota" style="margin-top:8px">Quilómetros de cada dia. A cor é o tipo de treino, a mesma da semana aqui em cima. Toca numa data para veres essa semana.</p>${tx && x.t !== 'teste' ? `<p class="nota" style="margin-top:8px">${tx}</p>` : ''}</details>
+    <details class="mais" data-ab="q-regras"><summary>Como seguir o plano</summary><ul><li>As corridas leves são mesmo devagar. É aí que se ganha resistência sem lesões.</li><li>Podes trocar os dias, desde que não faças dois treinos fortes seguidos.</li><li>Se falhares um treino, segue em frente. Não juntes dois no mesmo dia.</li><li>Dor que te muda a forma de correr: para. Se não passar em poucos dias, fala com um médico ou fisioterapeuta.</li><li>É um plano geral, feito por contas desta app. Não substitui um treinador.</li></ul></details></div></section>`;
 }
+
+// ---------- escolher o método e os dias
+/** O que a pesquisa encontrou, em palavras simples: [título, texto, nome da fonte, ligação]. */
+const CIENCIA = [
+  ['Nenhum método ganha a todos.', 'Uma análise que juntou 13 estudos não viu diferenças claras entre eles. Quem corre por gosto pareceu ganhar um pouco mais com o piramidal: muito leve, algum treino médio, pouco muito rápido. O norueguês tem essa mesma forma.', 'Rosenblat, 2025', 'https://pubmed.ncbi.nlm.nih.gov/39888556/'],
+  ['O norueguês ainda não foi testado assim.', 'Foi descrito a partir de atletas de elite, que correm 150 a 180 km por semana. A versão de um treino por dia é o que muitos amadores usam, mas não há nenhum estudo conhecido que a compare com outra.', 'Casado, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10000870/'],
+  ['Treino médio poupa tempo.', 'Em 38 corredores amadores, 8 semanas com mais treino a ritmo médio deram melhorias parecidas às do 80/20, com menos 17% de tempo.', 'Festa, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7739641/'],
+  ['O 80/20 também funciona.', 'Em 30 amadores, durante 10 semanas, melhorou os 10 km em 5%, contra 3,6% no treino médio. A diferença pode ter sido sorte.', 'Muñoz, 2014', 'https://pubmed.ncbi.nlm.nih.gov/23752040/'],
+  ['O 4 × 4 faz subir o VO2 máx.', 'Três vezes por semana, durante 8 semanas, subiu cerca de 7%. Aqui aparece menos vezes, porque também tens de correr longe.', 'Helgerud, 2007', 'https://pubmed.ncbi.nlm.nih.gov/17414804/'],
+  ['Para a meia, contam os quilómetros.', 'Quem corria mais de 32 km por semana, e pelo menos uma corrida com mais de 21 km, acabou mais depressa. Não prova que foi por isso.', 'Estudo com meias e maratonas, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7496388/'],
+  ['Cuidado com os saltos.', 'Em 5205 corredores, uma corrida 10 a 30% maior do que a mais longa dos 30 dias antes veio com 64% mais lesões. Em algumas semanas a longa deste plano sobe mais do que isso, porque há uma data marcada. Se alguma coisa te doer, encurta-a.', 'Frandsen, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110/'],
+  ['Força ajuda.', 'Treinar com pesos altos, ou com saltos, pode fazer gastar menos energia ao correr. Podes juntar dias de força ao plano.', 'Llanos-Lagos, 2024', 'https://link.springer.com/article/10.1007/s40279-023-01978-y'],
+];
+function cartaoMetodo(pl) {
+  const novo = !pl.met, m = pl.met || 'misto', c = (d, i) => `<label>${DSEM(i).slice(0, 3)}<input type="checkbox" name="dia" value="${i}"${pl.dias.includes(i) ? ' checked' : ''} aria-label="${DSEM(i)}"></label>`, mudadas = Object.keys(pl.ed || {}).filter(d => nd(d) >= hojeN() && !pl.ed[d].fx).length;
+  const form = `<form class="form" id="fpl" novalidate><fieldset><legend class="so-leitor">Método</legend><div class="op">${Object.entries(MET).map(([k, x]) => `<label><input type="radio" name="met" value="${k}"${(novo ? metAc(pl.dias.length) : m) === k ? ' checked' : ''}><span class="cab"><b>${x[0]}</b><span class="est bom" data-ac="${k}" hidden>Aconselhado</span></span><small>${x[1]}</small><small>${x[2]}</small></label>`).join('')}</div></fieldset>
+      <fieldset class="q"><legend style="margin-bottom:6px">Dias em que podes correr</legend><div class="sd">${[0, 1, 2, 3, 4, 5, 6].map(i => c(0, i)).join('')}</div><p class="nota" id="pl-nd" role="status"></p></fieldset>
+      <div class="q"><label for="pl-lg">Dia da corrida longa</label><select id="pl-lg">${[0, 1, 2, 3, 4, 5, 6].map(i => `<option value="${i}"${pl.dias[pl.dias.length - 1] === i ? ' selected' : ''}>${DESC(DSEM(i))}</option>`).join('')}</select></div>
+      <div class="q"><label for="pl-base">A corrida mais longa do mês antes do plano, em km</label><input id="pl-base" type="number" inputmode="numeric" min="2" max="40" step="1" value="${pl.base}"></div>
+      <div id="pl-ex"></div><p class="erro" id="plerro" role="alert"></p>${mudadas ? `<p class="nota">Refazer o plano apaga ${mudadas === 1 ? 'a mudança que fizeste' : `as ${mudadas} mudanças que fizeste`} daqui para a frente. O que já passou fica como está.</p>` : ''}<div class="botoes"><button class="bt cheio">${novo ? 'Usar este plano' : 'Refazer o plano'}</button></div></form>`;
+  return `<section class="card" id="pmetodo"><div class="cab"><h2>${novo ? 'Como queres treinar?' : 'O teu método'}</h2>${novo ? '' : `<span class="nota">${pl.dias.length} dias por semana</span>`}</div>
+    ${novo ? `<p class="nota" style="margin-bottom:12px">Enquanto não escolheres, o plano segue o piramidal${pl.certo ? '' : `, e supõe que corres à ${pl.dias.map(DSEM).join(', ').replace(/, ([^,]*)$/, ' e $1')}`}.</p>${form}` : `<p class="gt">${MET[m][0]}</p><p style="margin-top:6px">${MET[m][1]}</p>`}
+    <div class="dois">${novo ? '' : `<details class="mais" data-ab="q-acerta"><summary>Mudar o método ou os dias</summary>${form}</details>`}<details class="mais" data-ab="q-ciencia"><summary>O que diz a ciência</summary><ul class="cienc">${CIENCIA.map(x => `<li><b>${x[0]}</b> ${x[1]} <a href="${x[3]}" target="_blank" rel="noopener noreferrer">${x[2]}</a></li>`).join('')}</ul><p class="nota" style="margin-top:12px">O «Aconselhado» é uma escolha desta app, feita a partir disto e do número de dias em que corres.</p></details></div></section>`;
+}
+const lePlForm = () => { const f = $('#fpl'), lg = +$('#pl-lg').value, ds = [...f.querySelectorAll('[name=dia]:checked')].map(x => +x.value); return {met: f.querySelector('[name=met]:checked').value, dias: ds.includes(lg) ? ds.filter(d => d !== lg).concat(lg) : ds, lg: ds.includes(lg), base: Math.round(+$('#pl-base').value)}; };
+/** Enquanto se escolhe: o método aconselhado para esses dias e como ficava uma semana a meio do plano. */
+function metodoPoe() {
+  const f = $('#fpl'); if (!f) return; const v = lePlForm(), n = v.dias.length, P = prova(), N = nivel(P), ok = n >= 3 && n <= 6 && v.lg;
+  document.querySelectorAll('[data-ac]').forEach(e => { e.hidden = !(n >= 3) || e.dataset.ac !== metAc(n); });
+  $('#pl-nd').textContent = n < 3 ? 'Escolhe pelo menos 3 dias.' : n > 6 ? 'Deixa um dia sem correr.' : !v.lg ? 'O dia da corrida longa tem de ser um destes.' : n > plano(P).dias.length + 1 ? `${n} dias é um salto grande para quem corre ${plano(P).dias.length}. Sobe um dia de cada vez.` : `${n} dias por semana.`;
+  if (!ok) { $('#pl-ex').innerHTML = ''; return; }
+  const W = semPlano(P, {...plano(P), ...v, base: v.base >= 2 && v.base <= 40 ? v.base : plano(P).base, ed: {}}, N), h = hojeN(), q = W.filter(w => w.t === 'sobe' && w.g >= 3 && w.w < W.length - 2), x = q.find(w => w.seg > h) || q[0] || W.find(w => w.seg + 7 > h) || W[0], S = somaSem(x.ts, ritmos(P, N));
+  $('#pl-ex').innerHTML = `<h3>Como seria a semana ${x.w}</h3><ul class="exs">${x.ts.map(s => `<li style="--serie:var(${TPL[s.k][1]})"><span style="color:var(--serie)"><b>${SEM[dn(s.n).getDay()].slice(0, 3)}</b></span><span>${nomeT(s)}</span></li>`).join('')}</ul><p class="nota">${n1(S.km, 0)} km, cerca de ${hm(Math.round(S.t / 300) * 300)}. Todas as semanas mudam um pouco.</p>`;
+}
+const limpaT = s => { const o = {}; ['k', 'km', 'b', 'min', 'tk'].forEach(c => { if (s[c] != null) o[c] = s[c]; }); return o; }, oDia = (x, n) => { const s = x.ts.find(y => y.n === n && y.k !== 'meta'); return s ? limpaT(s) : {k: 'folga'}; }, igualT = (a, b) => JSON.stringify(limpaT(a)) === JSON.stringify(limpaT(b));
 function guardaPlano() {
-  const b = Math.round(+$('#pl-base').value); if (!(b >= 2 && b <= 40)) { $('#plerro').textContent = 'Escreve um número de 2 a 40.'; $('#pl-base').focus(); return; }
-  const P = prova(), v = plano(P), h = hojeN(), dias = PDIAS[+$('#pl-dias').value], sg = segN(h);
-  const ini = h < nd(v.ini) && h - sg <= dias[0] ? iso(dn(sg)) : v.ini;
-  gravaPlano({...v, base: b, dias, ini, certo: true}); ABERTOS.delete('q-acerta'); mostra(); $('#pplano').scrollIntoView({block: 'start'});
+  const f = lePlForm(), n = f.dias.length, er = (t, e) => { $('#plerro').textContent = t; e.focus(); };
+  if (n < 3 || n > 6) return er(n < 3 ? 'Escolhe pelo menos 3 dias.' : 'Deixa pelo menos um dia sem correr.', $('[name=dia]'));
+  if (!f.lg) return er('O dia da corrida longa tem de ser um dos dias em que corres.', $('#pl-lg'));
+  if (!(f.base >= 2 && f.base <= 40)) return er('Escreve um número de 2 a 40.', $('#pl-base'));
+  const P = prova(), v = plano(P), h = hojeN(), sg = segN(h), ed = {}, W = cumpre(semPlano(P, v, nivel(P)), v);
+  // o que já passou não muda: fica guardado tal como estava
+  W.forEach(w => { for (let i = 0; i < 7; i++) { const q = w.seg + i, s = w.ts.find(y => y.n === q), k = iso(dn(q)); if (q >= nd(P.data) || !(q < h || q === h && s && s.ok)) continue; ed[k] = v.ed && v.ed[k] || {...oDia(w, q), fx: 1}; } });
+  const ini = h < nd(v.ini) && h - sg <= Math.min(...f.dias) ? iso(dn(sg)) : v.ini;
+  gravaPlano({...v, met: f.met, base: f.base, dias: f.dias, ini, ed, certo: true}); ABERTOS.delete('q-acerta'); SV = null; mostra(); $('#pplano').scrollIntoView({block: 'start'});
 }
+
+// ---------- mudar um treino: o tipo, o tamanho, o dia, só desta vez ou daqui para a frente
+let ED = null;
+const EDT = {
+  folga: ['Descanso', 'Descansar também é treino: é quando o corpo fica mais forte.'], leve: ['Leve', 'Devagar, a conversar. É a base de tudo.'], longa: ['Longa', 'Devagar, mas mais tempo. É o treino mais importante para distâncias grandes.'],
+  limiar: ['Controlado', 'O treino do método norueguês: blocos a um ritmo firme, com pouco descanso, sem nunca ires ao limite.', [3, 6, 10], [5, 3], 2, 12], forte: ['Forte', 'Blocos compridos a um ritmo em que só dizes frases curtas.', [5, 8, 10, 12, 15, 20], [3, 8], 1, 5],
+  rapido: ['Rápido', 'Blocos curtos e muito rápidos, com descanso comprido. Como o 4 × 4.', [1, 2, 3, 4], [4, 3], 2, 10], prova: ['Ritmo da prova', 'Blocos ao ritmo que queres fazer no dia, para o corpo o conhecer.', [.5, 1, 2, 3], [3, 1], 1, 6],
+  forca: ['Força', 'Pesos ou exercícios em casa. Uma ou duas vezes por semana chega.'], outro: ['Outro desporto', 'Bicicleta, natação, futebol. Conta para o cansaço, não para os quilómetros.'], teste: ['Teste', 'Correr a fundo, para saberes o teu nível.'],
+};
+const edCtx = () => { const P = prova(), N = nivel(P), pl = plano(P), W = cumpre(semPlano(P, pl, N), pl), n = nd(ED.id); return {P, N, pl, W, R: ritmos(P, N), x: W.find(w => n >= w.seg && n < w.seg + 7)}; };
+function abreEd(id) {
+  ED = {id}; const c = edCtx(); if (!c.x || nd(id) >= nd(c.P.data)) { ED = null; return; }
+  ED = {id, s: oDia(c.x, nd(id)), para: nd(id) - c.x.seg, todas: false, mud: false, volta: SEP}; ED.era = ED.s;
+  const e = document.createElement('dialog'); e.id = 'edt'; e.setAttribute('aria-labelledby', 'ed-t'); document.body.append(e);
+  e.addEventListener('close', () => { const k = ED && ED.id; e.remove(); ED = null; if (SUJO === 'ed') SUJO = false; const b = k && $(`[data-ed="${k}"]`); if (b) b.focus({preventScroll: true}); });
+  e.addEventListener('click', x => { if (x.target === e) e.close(); }); if (!SUJO) SUJO = 'ed'; edPoe(); e.showModal(); e.scrollTop = 0;
+}
+/** As mudanças que o editor faria, por dia. O que ficar igual ao da app deixa de estar guardado. */
+function edNovo(c) {
+  const ed = {...(c.pl.ed || {})}, i = nd(ED.id) - c.x.seg, j = ED.para, rc = nd(c.P.data);
+  const poe = (w, d, v) => { const q = w.seg + d, k = iso(dn(q)); if (q >= rc) return; const a = w.auto.find(y => y.n === q) || {k: 'folga'}; if (igualT(a, v)) delete ed[k]; else ed[k] = limpaT(v); };
+  c.W.filter(w => w === c.x || ED.todas && w.w > c.x.w && w.t !== 'corte' && w.t !== 'prova').forEach(w => {
+    const a = oDia(w, w.seg + i), b = oDia(w, w.seg + j); if (w !== c.x && (a.k === 'teste' || b.k === 'teste')) return;
+    const v = w === c.x || ED.mud && ((!DUROS.includes(ED.s.k) && ED.s.k !== 'longa') || w.t === 'sobe' && a.k !== 'prova') ? ED.s : a; if (i !== j) { poe(w, j, v); poe(w, i, b); } else poe(w, i, v);
+  });
+  return ed;
+}
+const temFut = c => c.W.some(w => w.w > c.x.w && w.t !== 'corte' && w.t !== 'prova');
+function edPoe(foco) {
+  const e = $('#edt'), c = edCtx(), s = ED.s, T = EDT[s.k], n = nd(ED.id), d0 = n - c.x.seg, rc = nd(c.P.data), ig = igualT(s, ED.era) && ED.para === d0, pl2 = {...c.pl, ed: edNovo(c)}, W2 = cumpre(semPlano(c.P, pl2, c.N), pl2), av = ig ? [] : revSem(W2, W2[c.x.w - 1], c.R), pos = e.scrollTop, meu = c.pl.ed && c.pl.ed[ED.id] && !c.pl.ed[ED.id].fx;
+  const passo = (id, v, un, a, z, nm) => `<h3>${nm}</h3><div class="pss"><button data-edp="${id}-" aria-label="Menos"${v <= a ? ' disabled' : ''}>${ic('menos')}</button><output aria-live="polite">${v}${un ? ` <small>${un}</small>` : ''}</output><button data-edp="${id}+" aria-label="Mais"${v >= z ? ' disabled' : ''}>${ic('soma')}</button></div>`;
+  e.innerHTML = `<div class="cab"><h2 id="ed-t">${DESC(SEM[dn(n).getDay()])}, ${curta(dn(n))}</h2><button class="bt-ic" data-edx aria-label="Fechar sem guardar">${ic('x')}</button></div>
+    <h3 style="margin-top:8px">O que fazes</h3><div class="chs">${Object.keys(EDT).filter(k => k !== 'teste' || ED.era.k === 'teste').map(k => `<button data-edk="${k}" aria-pressed="${k === s.k}">${EDT[k][0]}</button>`).join('')}</div><p class="nota" style="margin-top:10px">${T[1]}</p>
+    ${s.k === 'leve' || s.k === 'longa' ? passo('km', s.km, 'km', 2, 40, 'Distância') : s.k === 'forca' || s.k === 'outro' ? passo('min', s.min, 'min', 10, 180, 'Tempo') : s.b ? `${passo('b', s.b[0], s.b[0] === 1 ? 'vez' : 'vezes', T[4], T[5], 'Quantos blocos')}<h3>${s.k === 'prova' ? 'Quilómetros' : 'Minutos'} de cada bloco</h3><div class="chs">${T[2].map(m => `<button data-edm="${m}" aria-pressed="${m === s.b[1]}">${String(m).replace('.', ',')}</button>`).join('')}</div>` : ''}
+    ${s.k === 'folga' ? '' : `<p class="gt" style="font-size:20px;margin-top:18px">${nomeT(s)}</p>${lista(passosT(s, c.R))}`}
+    <h3>Em que dia</h3><div class="sd">${[0, 1, 2, 3, 4, 5, 6].map(i => { const o = c.x.ts.find(y => y.n === c.x.seg + i); return `<button data-edd="${i}" aria-pressed="${i === ED.para}" aria-label="${DSEM(i)}${o && i !== d0 ? `, tem ${esc(nomeT(o))}` : ''}"${c.x.seg + i >= rc ? ' disabled' : ''}>${DSEM(i).slice(0, 3)}<i class="${o && i !== d0 ? 'on' : ''}"></i></button>`; }).join('')}</div>${ED.para === d0 ? '' : `<p class="nota" style="margin-top:8px">${(o => o.k === 'folga' ? `${DESC(DSEM(d0))} passa a descanso.` : `${DESC(DSEM(d0))} passa a ter: ${nomeT(o)}.`)(oDia(c.x, c.x.seg + ED.para))}</p>`}
+    ${temFut(c) && c.x.t !== 'corte' && c.x.t !== 'prova' ? `<h3>Onde muda</h3><div class="seletor"><button data-edt="0" aria-pressed="${!ED.todas}">Só nesta semana</button><button data-edt="1" aria-pressed="${ED.todas}">Também nas seguintes</button></div>${ED.todas ? '<p class="nota" style="margin-top:8px">As semanas de descanso e a do teste não ganham treinos mais duros. As duas últimas ficam como estão, para chegares fresco.</p>' : ''}` : ''}
+    <div class="edf"><div role="status">${av.length ? `<p class="aviso">${av[0]}</p>` : ''}</div><button class="bt cheio" data-edg>Guardar</button>${meu ? '<button class="bt" data-edr>Repor o da app</button>' : ''}</div>`;
+  e.scrollTop = pos; if (foco) { const b = e.querySelector(foco); if (b && !b.disabled) b.focus({preventScroll: true}); else if (b) b.parentNode.querySelector('button:not(:disabled)').focus({preventScroll: true}); }
+}
+function edMuda(k, v) {
+  const c = edCtx(), au = ED.s, m = c.x.ts.find(s => s.k === 'leve'), L = c.x.ts.find(s => s.k === 'longa'); ED.mud = true;
+  if (k === 'k') { if (v === au.k) return; ED.s = v === ED.era.k ? {...ED.era} : v === 'folga' ? {k: v} : v === 'leve' ? {k: v, km: m ? m.km : 5} : v === 'longa' ? {k: v, km: L ? L.km : Math.max(6, c.pl.base)} : v === 'forca' ? {k: v, min: 30} : v === 'outro' ? {k: v, min: 45} : {k: v, b: EDT[v][3].slice()}; }
+  else if (k === 'km') ED.s = {...au, km: Math.max(2, Math.min(40, au.km + v))}; else if (k === 'min') ED.s = {...au, min: Math.max(10, Math.min(180, au.min + v * 5))};
+  else { const T = EDT[au.k]; ED.s = {...au, b: k === 'b' ? [Math.max(T[4], Math.min(T[5], au.b[0] + v)), au.b[1]] : [au.b[0], v]}; }
+  if (ED.s.b && (k !== 'k' || !igualT(ED.s, ED.era))) ED.s.km = kmBlocos(ED.s, c.N.base);
+}
+function edGuarda() {
+  const c = edCtx(), i = ED.id, j = iso(dn(c.x.seg + ED.para)), f = {...c.pl.feitos}; if (i !== j) { const a = f[i], b = f[j]; f[j] = !!a; f[i] = !!b; } if (ED.s.k === 'folga') delete f[j];
+  gravaPlano({...c.pl, ed: edNovo(c), feitos: f}); ED.id = j; SUJO = false; mostra(); $('#edt').close();
+}
+/** Hoje pede calma: troca o treino de hoje por uma corrida leve e curta. */
+function hojeCalmo() { const P = prova(), pl = plano(P), k = iso(dn(hojeN())), s = treinosPlano().find(x => x.n === hojeN()); gravaPlano({...pl, ed: {...(pl.ed || {}), [k]: {k: 'leve', km: Math.max(2, Math.min(5, s && s.km || 5))}}}); mostra(); }
 
 function vProva() {
   const P = prova(), h = nd(D.hoje);
@@ -1134,14 +1314,14 @@ function vProva() {
   const pl0 = dias > 0 && plano(P), hj = N.base && tempoDe(N.base, P.dist), bar = v => `<u><i style="width:${(Math.min(P.obj, hj || P.obj) / v * 100).toFixed(1)}%"></i></u>`, cor = {'': 'bom', normal: 'normal', calma: 'fraco'}[k], rot = dias ? VDT[t] : 'Boa prova';
   o.push(`<section class="card resp ${k}" id="presp"><div class="cab"><h2>${dias ? 'Vais lá chegar?' : 'O dia da prova'}</h2>${rot ? pil(cor, rot) : ''}</div><p class="gt">${t}</p><p style="margin-top:6px">${p}</p>
     <div class="placar"><div><span>Objetivo, ${mmss(P.obj / km)} por km</span><b>${tE(P.obj, P.dist)}</b>${bar(P.obj)}</div>${hj ? `<div class="eu"><span>Hoje farias, ${mmss(hj / km)} por km</span><b>${tE(hj, P.dist)}</b>${bar(hj)}</div>` : ''}</div>${pl0 ? linhaTempo(semPlano(P, pl0, N), P) : ''}</section>`);
-  if (dias > 0) { const pl = plano(P), W = cumpre(semPlano(P, pl, N), pl), R = ritmos(P, N); o.push(cartaoTreino(P, W, R), cartaoPlano(P, pl, W, R), cartaoEse(P, N, dias)); }
+  if (dias > 0) { const pl = plano(P), W = cumpre(semPlano(P, pl, N), pl), R = ritmos(P, N); o.push(cartaoTreino(P, W, R), ...(pl.met ? [cartaoPlano(P, pl, W, R), cartaoMetodo(pl)] : [cartaoMetodo(pl), cartaoPlano(P, pl, W, R)]), cartaoEse(P, N, dias)); }
   // ritmo da prova
   const pas = []; for (let x = 5; x < km - .5; x += 5) pas.push([x + ' km', x]); pas.push(['Meta', km]);
   o.push(`<section class="card" id="pritmo"><h2>O ritmo da prova</h2><p class="gd">${mmss(rp)} <small>por km, no máximo</small></p><p class="nota">Aponta para uns ${mmss(rp - 3)} no relógio: o GPS costuma medir um pouco mais do que a distância oficial.</p>
     <table class="kms rit"><tbody>${pas.map(x => `<tr><td>${x[0]}</td><td>${mmss(Math.floor(P.obj * x[1] / km))}</td></tr>`).join('')}</tbody></table><p class="nota" style="margin-top:6px">Os tempos de passagem, sempre ao mesmo ritmo.</p></section>`);
   // o treino
   const R4 = D.corridas.filter(x => nd(x.ini) > h - 28), mx = Math.max(0, ...R4.map(x => x.dist || 0)) / 1000, sem = R4.reduce((a, x) => a + (x.dist || 0), 0) / 4000;
-  const rt = f => mmss(ritmoDe(f * N.base)), tb = N.base ? [['Leve', 'A maior parte dos quilómetros e a corrida longa', `${rt(.72)} a ${rt(.62)}`], ['Ritmo da prova', 'Blocos de 2 a 5 km, para o corpo o conhecer', mmss(rp)], ['Forte', '20 a 30 minutos no total, em blocos. Só dizes frases curtas', rt(.88)], ['Rápido', 'Repetições de 3 a 4 minutos, com descanso igual', rt(.975)]] : [['Leve', 'A maior parte dos quilómetros e a corrida longa', 'a conversar'], ['Ritmo da prova', 'Blocos curtos, para o corpo o conhecer', mmss(rp)]];
+  const rt = f => mmss(ritmoDe(f * N.base)), tb = N.base ? [['Leve', 'A maior parte dos quilómetros e a corrida longa', `${rt(.72)} a ${rt(.62)}`], ['Ritmo da prova', 'Blocos de 2 a 5 km, para o corpo o conhecer', mmss(rp)], ['Controlado', 'Blocos de 10, 6 e 3 minutos, do mais lento ao mais rápido', `${mmss(rBloco({k: 'limiar', b: [1, 10]}, N.base))} a ${mmss(rBloco({k: 'limiar', b: [1, 3]}, N.base))}`], ['Forte', '20 a 30 minutos no total, em blocos. Só dizes frases curtas', rt(.88)], ['Rápido', 'Repetições de 3 a 4 minutos, com descanso igual', rt(.975)]] : [['Leve', 'A maior parte dos quilómetros e a corrida longa', 'a conversar'], ['Ritmo da prova', 'Blocos curtos, para o corpo o conhecer', mmss(rp)]];
   if (dias > 0) o.push(`<section class="card" id="ptreino"><h2>A que ritmo correr</h2><p class="nota">Minutos por km, pelo teu nível de hoje.</p>
     <table class="kms rit"><tbody>${tb.map(x => `<tr><td>${x[0]}<small>${x[1]}</small></td><td>${x[2]}</td></tr>`).join('')}</tbody></table>
     ${R4.length ? `<dl class="par"><div><dt>Corrida mais longa</dt><dd>${n1(mx)} <small>km, em 4 semanas</small></dd></div><div><dt>Por semana</dt><dd>${n1(sem)} <small>km, em média</small></dd></div></dl>` : ''}</section>`);
@@ -1175,7 +1355,7 @@ function exemplo() {
     corridas.push({id: 'ex' + j, ini: iso(soma(h, -i)) + 'T18:3' + j % 10, dist, tempo: t, fc, fcmax: fc + 17, cad: v(166, 3), pot: v(270, 15), sobe: v(42, 25), kcal: Math.round(km * 68), ea: duro ? 3.8 : 2.7, ean: duro ? 1.9 : .3, carga: Math.round(km * (duro ? 26 : 15)), kms, serie, mapa,
       zonas: (duro ? [.06, .14, .34, .36, .1] : [.16, .6, .2, .04, 0]).map(x => Math.round(x * t))}); });
   const cg = corridas.map(r => [r.ini.slice(0, 10), r.carga, Math.round(r.tempo / 60)]).concat([4, 11, 18, 25, 32, 39].map(i => [iso(soma(h, -i)), 45, 50]));
-  return {comp: {s: 'h'}, zonas: {de: [100, 125, 150, 163, 178]}, sinto: Object.fromEntries([[1, 2], [2, 1], [3, 2], [4, 1], [6, 0], [7, 2], [8, 2]].map(([i, x]) => [iso(soma(h, -i)), x])), plano: {dist: 21097.5, data: iso(soma(h, 65)), ini: iso(soma(segunda(h), -14)), base: 8, dias: [1, 3, 6], certo: true, feitos: {}}, prova: {dist: 21097.5, data: iso(soma(h, 65)), obj: 6300, ref: {dist: 10000, tempo: 2925, data: iso(soma(h, -40))}}, vo2: [45, 37, 27, 16, 10, 6, 1].map((i, j) => [iso(soma(h, -i)), 44.2 + j * .45]), idade: {fisica: 31, real: 34, pode: 28, vig: 2, vigmeta: 3}, cargas: cg,
+  return {comp: {s: 'h'}, zonas: {de: [100, 125, 150, 163, 178]}, sinto: Object.fromEntries([[1, 2], [2, 1], [3, 2], [4, 1], [6, 0], [7, 2], [8, 2]].map(([i, x]) => [iso(soma(h, -i)), x])), plano: {dist: 21097.5, data: iso(soma(h, 65)), ini: iso(soma(segunda(h), -14)), base: 8, dias: [1, 3, 6], certo: true, met: 'misto', feitos: {}, ed: {}}, prova: {dist: 21097.5, data: iso(soma(h, 65)), obj: 6300, ref: {dist: 10000, tempo: 2925, data: iso(soma(h, -40))}}, vo2: [45, 37, 27, 16, 10, 6, 1].map((i, j) => [iso(soma(h, -i)), 44.2 + j * .45]), idade: {fisica: 31, real: 34, pode: 28, vig: 2, vigmeta: 3}, cargas: cg,
     v: 1, gerado: h.toISOString(), hoje: iso(h), dias, curva: {d: iso(h), bb}, corridas, outras: 0, falhas: []};
 }
 
@@ -1302,7 +1482,7 @@ function calendario() {
   for (let i = 0; i < dias; i++) {
     const d = soma(i0, i), s = iso(d), n = nd(s), rs = C.filter(r => r.ini.slice(0, 10) === s), x = T.find(y => y.n === n), fora = d.getMonth() !== p.getMonth(), nm = `${SEM[d.getDay()]}, ${curta(d)}`; let c = '', q = '';
     if (!fora && rs.length) { const k = rs.reduce((a, r) => a + (r.dist || 0), 0) / 1000, r = rs.reduce((a, b) => (b.dist || 0) > (a.dist || 0) ? b : a), tp = tipo(r); c = `<i style="--serie:var(${tp ? tp[1] : '--corrida'});--t:${bola(k)}px">${Math.round(k)}</i>`; q = `data-corrida="${esc(r.id)}" aria-label="${esc(`${nm}: ${n1(k)} km${tp ? ', ' + tp[0].toLowerCase() : ''}`)}"`; }
-    else if (!fora && x && (x.n >= h || x.mao)) { const f = x.mao ? ic('certo') : x.k === 'meta' ? ic('prova') : x.k === 'teste' ? x.tk : x.km; c = `<i class="${x.mao ? 'feito' : 'falta'}" style="--serie:var(${TPL[x.k][1]});--t:${bola(x.k === 'meta' ? 18 : x.km)}px">${f}</i>`; q = `data-cd="${s}" aria-pressed="${CD === s}" aria-label="${esc(`${nm}: ${nomeT(x)}`)}"`; }
+    else if (!fora && x && (x.n >= h || x.mao)) { const f = x.mao ? ic('certo') : x.k === 'meta' ? ic('prova') : x.k === 'teste' ? x.tk : !corrido(x) ? ic(x.k === 'forca' ? 'forca' : 'stress') : x.km; c = `<i class="${x.mao ? 'feito' : 'falta'}" style="--serie:var(${TPL[x.k][1]});--t:${bola(x.k === 'meta' ? 18 : x.km || 5)}px">${f}</i>`; q = `data-cd="${s}" aria-pressed="${CD === s}" aria-label="${esc(`${nm}: ${nomeT(x)}`)}"`; }
     g += `<${q ? `button ${q}` : 'div'} class="d${n === h ? ' hj' : ''}${fora ? ' fora' : ''}"><span>${d.getDate()}</span>${c}</${q ? 'button' : 'div'}>`;
   }
   const s = CD && CD.slice(0, 7) === m0 && T.find(y => iso(dn(y.n)) === CD);
@@ -1361,7 +1541,7 @@ function novidades() {
   if (P && nd(P.data) >= h) { const pl = plano(P), W = cumpre(semPlano(P, pl, nivel(P)), pl);
     const F = W.filter(w => { const T = w.ts.filter(s => s.k !== 'meta'); return T.length && T.every(s => s.ok) && w.seg + 14 > h && w.seg <= h; }).slice(-1);
     F.forEach(w => { const T = w.ts.filter(s => s.k !== 'meta'), f = W.length - w.w;
-      L.push({id: `s-${iso(dn(w.seg))}`, t: `Semana ${w.w} completa`, p: `${T.length === 1 ? 'Um treino' : `${T.length} treinos`} e ${n1(T.reduce((a, s) => a + (s.feito ? s.feito.km : s.km), 0))} km. ${f > 1 ? `Faltam ${f} semanas até à prova.` : f === 1 ? 'Falta a semana da prova.' : 'Agora é só a prova.'}`}); }); }
+      L.push({id: `s-${iso(dn(w.seg))}`, t: `Semana ${w.w} completa`, p: `${T.length === 1 ? 'Um treino' : `${T.length} treinos`} e ${n1(T.reduce((a, s) => a + (s.feito ? s.feito.km : s.km || 0), 0))} km. ${f > 1 ? `Faltam ${f} semanas até à prova.` : f === 1 ? 'Falta a semana da prova.' : 'Agora é só a prova.'}`}); }); }
   if (C.length > 3) recordes().forEach(([km, nm, b]) => { if (b.antes && nd(b.r.ini) > h - 7) L.push({id: `r-${km}-${b.r.id}`, t: `Recorde: ${nm}`, p: `${mmss(b.t)}. Tiraste ${b.antes - b.t < 60 ? `${Math.max(1, Math.round(b.antes - b.t))} s` : mmss(b.antes - b.t)} ao anterior.`}); });
   return L;
 }
@@ -1378,7 +1558,7 @@ function festa() {
 
 // ---------- movimento: entrada dos ecrãs, números que sobem e deslizar entre separadores
 const ORD = ['hoje', 'corridas', 'forma', 'saude', 'prova'];
-function vai(sep) { const a = ORD.indexOf(SEP), b = ORD.indexOf(sep); SEP = sep; EDITA = false; DV = null; mostra(); scrollTo(0, 0); entra(Math.sign(b - a)); }
+function vai(sep) { const a = ORD.indexOf(SEP), b = ORD.indexOf(sep); SEP = sep; EDITA = false; DV = SV = null; mostra(); scrollTo(0, 0); entra(Math.sign(b - a)); }
 let ENTRA = 0;
 function entra(lado) {
   if (parado()) return; const v = $('#v'); clearTimeout(ENTRA); v.classList.remove('entra'); void v.offsetWidth; v.style.setProperty('--dx', lado * 28 + 'px'); v.classList.add('entra'); ENTRA = setTimeout(() => v.classList.remove('entra'), 1300); conta();
@@ -1427,7 +1607,7 @@ function mostra() {
   $('#v').innerHTML = av.join('') + {hoje: vHoje, corridas: vCorridas, forma: vForma, saude: vSaude, prova: vProva}[SEP]();
   $('#v').querySelectorAll('details[data-ab]').forEach(d => { d.open = ABERTOS.has(d.dataset.ab); });
   document.querySelectorAll('#nav button').forEach(b => b.dataset.sep === SEP ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  ceu(); tira(); colunas2(); esePoe();
+  ceu(); tira(); colunas2(); esePoe(); metodoPoe();
   quando(); corre(); setTimeout(() => D && festa(), 350);
 }
 function quando() {
@@ -1483,6 +1663,18 @@ document.addEventListener('click', async e => {
   else if (b.dataset.comp) { gravar('relogio-comp', 'comp', {...ler('relogio-comp', 'comp', {}), s: b.dataset.comp}); mostra(); const x = $(`[data-comp="${b.dataset.comp}"]`); if (x) x.focus({preventScroll: true}); }
   else if (b.dataset.per) { PER = +b.dataset.per; mostra(); $(`[data-per="${PER}"]`).focus(); }
   else if ('pedita' in b.dataset || 'pcancela' in b.dataset) { EDITA = 'pedita' in b.dataset; mostra(); scrollTo(0, 0); }
+  else if (b.dataset.ed) abreEd(b.dataset.ed);
+  else if (b.dataset.edk) { edMuda('k', b.dataset.edk); edPoe(`[data-edk="${b.dataset.edk}"]`); }
+  else if (b.dataset.edp) { edMuda(b.dataset.edp.slice(0, -1), b.dataset.edp.slice(-1) === '+' ? 1 : -1); edPoe(`[data-edp="${b.dataset.edp}"]`); }
+  else if (b.dataset.edm) { edMuda('m', +b.dataset.edm); edPoe(`[data-edm="${b.dataset.edm}"]`); }
+  else if (b.dataset.edd) { ED.para = +b.dataset.edd; edPoe(`[data-edd="${ED.para}"]`); }
+  else if (b.dataset.edt) { ED.todas = b.dataset.edt === '1'; edPoe(`[data-edt="${b.dataset.edt}"]`); }
+  else if ('edx' in b.dataset) $('#edt').close();
+  else if ('edg' in b.dataset) edGuarda();
+  else if ('edr' in b.dataset) { const v = plano(prova()), ed = {...v.ed}; delete ed[ED.id]; gravaPlano({...v, ed}); SUJO = false; mostra(); $('#edt').close(); }
+  else if (b.dataset.sv) { SV = +b.dataset.sv || null; const tab = b.closest('table'), d = b.getAttribute('aria-label'); if (SV) { const P = prova(), W = semPlano(P, plano(P), nivel(P)), h = hojeN(), a = W.find(w => h < w.seg + 7) || W[W.length - 1]; if (a.w === SV) SV = null; } mostra(); if (tab || !d) $('#pplano').scrollIntoView({block: 'start'}); const x = $(`#pplano .cal-t [aria-label="${tab || !d ? 'Semana seguinte' : d}"]`); (x.disabled ? $('#pplano .cal-t button:not(:disabled)') : x).focus({preventScroll: true}); }
+  else if (b.dataset.repor) { const P = prova(), v = plano(P), w = semPlano(P, v, nivel(P))[b.dataset.repor - 1], ed = {...v.ed}; for (let i = 0; i < 7; i++) { const k = iso(dn(w.seg + i)); if (ed[k] && !ed[k].fx) delete ed[k]; } gravaPlano({...v, ed}); mostra(); $('#pplano .ed').focus({preventScroll: true}); }
+  else if ('calmo' in b.dataset) { hojeCalmo(); $('#ptreinoh button').focus({preventScroll: true}); }
   else if (b.dataset.feito) { const v = plano(prova()), k = b.dataset.feito; gravaPlano({...v, feitos: {...v.feitos, [k]: !v.feitos[k]}}); mostra(); $(`[data-feito="${k}"]`).focus({preventScroll: true}); }
   else if (b.dataset.ir) $('#' + b.dataset.ir).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   else if ('demo' in b.dataset) { DEMO = true; EDITA = false; DV = CM = CD = null; VOLTA = 0; D = exemplo(); mostra(); scrollTo(0, 0); entra(0); }
@@ -1492,7 +1684,7 @@ document.addEventListener('click', async e => {
   else if (b.dataset.tema) tema(b.dataset.tema);
   else if (b.id === 'sair') { ajustes(false); await cofre('delete').catch(() => 0); try { localStorage.removeItem('relogio-cifrado'); } catch (x) { /* nada */ } ABERTOS.clear(); porta('frase'); }
 });
-document.addEventListener('input', e => { if (e.target.closest('#fpl')) SUJO = true; if (e.target.id === 'ese') { SUJO = true; esePoe(); } });
+document.addEventListener('input', e => { if (e.target.closest('#fpl')) { SUJO = true; metodoPoe(); } if (e.target.id === 'ese') { SUJO = true; esePoe(); } });
 document.addEventListener('change', e => { if (e.target.id === 'cq-i') { gravar('relogio-comp', 'comp', {...ler('relogio-comp', 'comp', {}), i: e.target.value === '' ? null : +e.target.value}); mostra(); const x = $('#cq-i'); if (x) x.focus({preventScroll: true}); } });
 document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.rv-g'), k = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (!g || !k) return; e.preventDefault(); const v = g.closest('.rv'), r = D.corridas.find(x => String(x.id) === v.dataset.rv); rvPara(); rvPoe(v, (v.dataset.d === '' ? (k > 0 ? 0 : r.dist) : +v.dataset.d) + k * r.dist / 40); });
 document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.ab; if (k) ABERTOS[e.target.open ? 'add' : 'delete'](k); if (e.target.open) e.target.querySelectorAll('.rv').forEach(rvFaz); }, true);
