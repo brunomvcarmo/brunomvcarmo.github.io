@@ -541,8 +541,8 @@ function umDia(pas) {
   $('#titulo').textContent = pas ? DESC(SEM[dh.getDay()]) : hr >= 5 && hr < 12 ? 'Bom dia' : hr >= 12 && hr < 20 && fase(agora())[0] !== 'noite' ? 'Boa tarde' : 'Boa noite';
   $('#sub').textContent = pas ? curta(dh) : `${SEM[dh.getDay()]}, ${curta(dh)}`;
   if (pas) out.push(`<div class="faixa"><span>Estás a ver ${SEM[dh.getDay()]}, ${curta(dh)}.</span><button class="link" data-dia="">Voltar a hoje</button></div>`);
-  if (velho) out.push(`<div class="faixa alerta"><span>Estes dados são de ${SEM[dh.getDay()]}, ${curta(dh)}. Abre o Garmin Connect para o relógio sincronizar; aqui os dados chegam algumas vezes por dia.</span></div>`);
-  else if (!pas && !S && agora().getHours() >= 6) out.push('<div class="faixa"><span>A noite de hoje ainda não chegou. Abre o Garmin Connect para o relógio sincronizar.</span></div>');
+  if (velho) out.push(`<div class="faixa alerta"><span>Estes dados são de ${SEM[dh.getDay()]}, ${curta(dh)}. Abre o Garmin Connect para o relógio sincronizar; aqui aparecem sozinhos na recolha seguinte.</span></div>`);
+  else if (!pas && !S && agora().getHours() >= 6) out.push('<div class="faixa"><span>A noite de hoje ainda não chegou. Abre o Garmin Connect para o relógio sincronizar; aqui aparece sozinha na recolha seguinte.</span></div>');
   const ub = c.length ? c[c.length - 1][1] : null, ac = (I.find(i => i.k === 'bb') || {}).v, en = ub ?? ac;
   out.push(`<section class="resp ${r.c}" id="resp"><h2>${pas ? r.tp || r.t : r.t}</h2><p>${pas ? r.pp : r.p}</p>${en == null ? '' : volta(en, ub == null ? 'energia ao acordar' : velho ? 'última energia' : 'energia agora', ub != null && ac != null ? `Acordaste com ${ac}` : '') + '<p class="nota">A Body Battery: uma volta completa é a bateria cheia.</p>'}${I.length ? `<div class="ind">${I.map(i => `<details data-ab="i-${i.k}"><summary>${tl(i.k)}<span class="nm">${i.nm}<small>${i.sub}</small></span>
       <span class="val">${i.v}<small>${i.u}</small><br><span class="est ${i.e}">${CLS[i.e]}</span></span>${ic('seta', 'seta')}</summary>
@@ -1343,8 +1343,11 @@ document.addEventListener('click', async e => {
 document.addEventListener('input', e => { if (e.target.closest('#fpl')) SUJO = true; if (e.target.id === 'ese') { SUJO = true; esePoe(); } });
 document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.rv-g'), k = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (!g || !k) return; e.preventDefault(); const v = g.closest('.rv'), r = D.corridas.find(x => String(x.id) === v.dataset.rv); rvPara(); rvPoe(v, (v.dataset.d === '' ? (k > 0 ? 0 : r.dist) : +v.dataset.d) + k * r.dist / 40); });
 document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.ab; if (k) ABERTOS[e.target.open ? 'add' : 'delete'](k); if (e.target.open) e.target.querySelectorAll('.rv').forEach(rvFaz); }, true);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !DEMO && D && !EDITA && !SUJO && Date.now() - LIDO > 3e5) carrega(); });
-setInterval(() => { quando(); if (D) ceu(SEP === 'hoje'); }, 6e4);
+/** Volta a ler os dados, no máximo de 5 em 5 minutos: ao regressar à app e, com ela aberta no Hoje, enquanto a noite não chega. */
+const reLe = () => { if (!document.hidden && !DEMO && D && !EDITA && !SUJO && Date.now() - LIDO > 3e5) carrega(); };
+const faltaNoite = () => D && SEP === 'hoje' && !DV && !D.dias.some(d => d.d === iso(agora()) && d.sono);
+document.addEventListener('visibilitychange', reLe);
+setInterval(() => { quando(); if (D) ceu(SEP === 'hoje'); if (faltaNoite()) reLe(); }, 6e4);
 let LG = larg(); addEventListener('resize', () => { if (D && !EDITA && !SUJO && larg() !== LG) { LG = larg(); mostra(); } });
 $('#logo').innerHTML = ic('relogio'); $('#def').innerHTML = ic('ajustes'); $('#sair').innerHTML = ic('cadeado') + 'Bloquear neste aparelho'; tema();
 $('#nav div').innerHTML = [['hoje', 'Hoje', 'hoje'], ['corridas', 'Corridas', 'corrida'], ['forma', 'Forma', 'forma'], ['saude', 'Saúde', 'saude'], ['prova', 'Prova', 'prova']].map(([k, n, i]) => `<button data-sep="${k}">${ic(i)}${n}</button>`).join('');

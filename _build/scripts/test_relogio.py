@@ -131,6 +131,7 @@ def recolha():
         ok(R.principal(f, g) == 0, 'recolha')
     d, e1 = ler()
     ok(not any(x in f.read_text() for x in ('running', 'corridas', '7654')), 'ficheiro por cifrar')
+    ok('ficheiro' not in saida.getvalue().split('Ficheiro cifrado')[0] and '✓ atividades' in saida.getvalue(), 'o registo público diz que há corrida nova')
     ok(len(d['dias']) == 6 and d['dias'][-1]['passos'] == 7654 and d['dias'][-1]['meta'] == 8000, 'dias')
     ok(d['dias'][0].get('stress') is None and d['dias'][-1]['sono']['ini'] == '23:40', 'stress negativo / hora do sono')
     ok(len(d['corridas']) == 1 and d['outras'] == 1, 'só corridas')
@@ -357,6 +358,15 @@ def real(pagina, ficheiro):
     ok('das 23:40 às 07:25' in t and '7\u00a0654' in t, 'sono/passos')
     pg.wait_for_function("document.querySelector('#volta .n').textContent === '71' && document.querySelector('#volta .feito').getAttribute('stroke-dasharray') === '71 200'", timeout=4000)   # o corredor acaba no valor de agora
     pg.screenshot(path=FOTOS / 'relogio-real-390.png', full_page=True)
+    # a noite que ainda não chegou aparece sozinha, com a app aberta
+    ok(pg.evaluate('faltaNoite()') is False, 'faltaNoite com a noite já cá')
+    pg.evaluate("D.dias.forEach(d => { if (d.d === D.hoje) delete d.sono; }); mostra();")
+    ok('ainda não chegou' in pg.inner_text('main') and pg.evaluate('faltaNoite()'), 'aviso de que falta a noite')
+    pg.evaluate('reLe()')
+    ok(pg.evaluate('faltaNoite()'), 'voltou a ler antes dos 5 minutos')
+    pg.evaluate('LIDO = 0; reLe()')
+    pg.wait_for_function("!faltaNoite() && !document.querySelector('main').innerText.includes('ainda não chegou')")
+    ok('das 23:40 às 07:25' in pg.inner_text('main'), 'a noite não apareceu sozinha')
     pg.click('[data-sep=corridas]')
     pg.locator('.cor > summary').first.click()
     t = pg.inner_text('main')

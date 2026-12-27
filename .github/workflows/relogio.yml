@@ -1,61 +1,103 @@
 # App «Relógio» (pasta relogio/): vai buscar os dados do Garmin e guarda-os cifrados
 # no ramo relogio-dados, sempre com uma só versão (sem histórico).
+#
+# De 20 em 20 minutos: cada recolha marca a seguinte («elo»), que fica à espera no ambiente
+# «relogio» (Settings > Environments > relogio > Wait timer = 20). Essa espera é do GitHub e não
+# ocupa nenhuma máquina. Os outros arranques (horário, boleia, à mão) só recomeçam a corrente se ela
+# parar: o GitHub salta a maior parte dos horários, e de manhã passavam 4 horas sem nada.
+# O ritmo é sempre o mesmo, com ou sem dados novos, para não se perceber de fora quando chega o sono.
 name: Relógio (dados do Garmin)
 
 on:
   schedule:
-    - cron: '23 5-23 * * *'   # de hora a hora, das 5h às 23h UTC (o GitHub salta a maior parte)
-  workflow_run:               # por isso vai também à boleia das outras tarefas do repositório
+    - cron: '23 5-23 * * *'
+  workflow_run:
     workflows: ['Previsões de resultados', 'Atualizar dados FPL', 'Pontos ao vivo']
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      elo:
+        description: 'Deixar vazio (é preenchido pela recolha anterior)'
+        required: false
+        default: ''
   push:
     branches: [main]
     paths: ['scripts/relogio.py', '.github/workflows/relogio.yml']
 
 permissions:
   contents: write
+  actions: write     # para marcar a recolha seguinte
 
-concurrency:
-  group: relogio
+concurrency:         # uma só corrente; as outras corridas têm grupo próprio
+  group: ${{ inputs.elo && 'relogio-corrente' || format('relogio-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
+  espera:
+    if: inputs.elo && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: relogio
+      deployment: false
+    steps:
+      - run: echo "Hora da recolha."
+
   dados:
-    if: github.ref == 'refs/heads/main'
+    needs: espera
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.espera.result == 'success' || needs.espera.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: relogio-dados
+      cancel-in-progress: false
     steps:
+      - name: A espera está ligada?
+        id: espera
+        env:
+          ELO: ${{ inputs.elo }}
+        run: |
+          case "$ELO" in *[!0-9]*) echo "::error::Valor estranho."; exit 1;; esac
+          # sem o «Wait timer» a corrente não pode andar: seria uma recolha atrás da outra
+          if [ -n "$ELO" ] && [ $(( $(date +%s) - ELO )) -lt 600 ]; then
+            echo "::warning::Falta o Wait timer (20) em Settings > Environments > relogio. A corrente fica parada."
+            echo "parar=sim" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install --quiet garmin-connect-personal-api-python==1.1.0 garmin-fit-sdk==21.223.0 cryptography==51.0.1
+        if: steps.espera.outputs.parar != 'sim'
       - name: Ir buscar o ficheiro anterior
         id: antes
+        if: steps.espera.outputs.parar != 'sim'
         env:
-          BOLEIA: ${{ github.event_name == 'workflow_run' }}
+          BOLEIA: ${{ github.event_name == 'workflow_run' || github.event_name == 'schedule' }}
         run: |
           mkdir -p "$RUNNER_TEMP/rel"
           existe=0; git ls-remote --exit-code origin refs/heads/relogio-dados > /dev/null || existe=$?
           if [ "$existe" = 0 ]; then
             git fetch --quiet --depth 1 origin relogio-dados
             git show FETCH_HEAD:dados.json > "$RUNNER_TEMP/rel/dados.json"
-            # à boleia, não repetir se os dados têm menos de 40 minutos
+            # nos horários e à boleia, não repetir se os dados têm menos de 40 minutos
             idade=$(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) ))
             if [ "$BOLEIA" = true ] && [ "$idade" -lt 2400 ]; then echo "Ainda está fresco."; echo "saltar=sim" >> "$GITHUB_OUTPUT"; fi
           elif [ "$existe" != 2 ]; then
             exit 1   # falha de rede: não recomeçar do zero por engano
           fi
+          echo "pronto=sim" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.antes.outputs.pronto == 'sim' && steps.antes.outputs.saltar != 'sim'
+        with:
+          python-version: '3.12'
       - name: Dados do Garmin
-        if: steps.antes.outputs.saltar != 'sim'
+        if: steps.antes.outputs.pronto == 'sim' && steps.antes.outputs.saltar != 'sim'
         env:
           GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
           RELOGIO_FRASE: ${{ secrets.RELOGIO_FRASE }}
-        run: python scripts/relogio.py "$RUNNER_TEMP/rel/dados.json"
+        run: |
+          pip install --quiet garmin-connect-personal-api-python==1.1.0 garmin-fit-sdk==21.223.0 cryptography==51.0.1
+          python scripts/relogio.py "$RUNNER_TEMP/rel/dados.json"
       - name: Guardar cifrado
-        if: steps.antes.outputs.saltar != 'sim'
+        if: steps.antes.outputs.pronto == 'sim' && steps.antes.outputs.saltar != 'sim'
         run: |
           f="$RUNNER_TEMP/rel/dados.json"
           [ -f "$f" ] || { echo "Nada para guardar."; exit 0; }
@@ -65,3 +107,18 @@ jobs:
           tree=$(printf '100644 blob %s\tdados.json\n' "$blob" | git mktree)
           commit=$(git commit-tree "$tree" -m "Relógio (cifrado)")
           git push --quiet --force origin "$commit:refs/heads/relogio-dados"
+      - name: Marcar a próxima recolha
+        # mesmo que a Garmin tenha falhado desta vez
+        if: ${{ !cancelled() && steps.espera.outcome == 'success' && steps.espera.outputs.parar != 'sim' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="repos/$GITHUB_REPOSITORY/actions/workflows/relogio.yml"
+          for i in 1 2 3; do
+            if n=$(gh api "$api/runs?status=waiting&per_page=1" --jq .total_count); then
+              if [ "$n" != 0 ]; then echo "A próxima já está marcada."; exit 0; fi
+              if gh api -X POST "$api/dispatches" -f ref=main -f "inputs[elo]=$(date +%s)"; then echo "Próxima recolha marcada."; exit 0; fi
+            fi
+            sleep "${PAUSA:-15}"
+          done
+          echo "::warning::Não consegui marcar a próxima; recomeça no próximo horário."
