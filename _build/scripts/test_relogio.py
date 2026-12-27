@@ -1,6 +1,6 @@
 """Teste da app «Relógio»: a recolha (com um Garmin a fingir e uma corrida em FIT
 feita aqui), a cifra e a app (telemóvel 390 e computador 1280, claro e escuro).
-Precisa de: playwright, cryptography, garmin-fit-sdk.   No fim: ERRORS 0."""
+Precisa de: playwright, cryptography, garmin-fit-sdk, numpy, pillow.   No fim: ERRORS 0."""
 import contextlib
 import functools
 import http.server
@@ -9,6 +9,7 @@ import json
 import math
 import os
 import pathlib
+import re
 import sys
 import tempfile
 import threading
@@ -16,6 +17,9 @@ import traceback
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
+
+import numpy as np
+from PIL import Image
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / 'scripts'))
@@ -174,14 +178,15 @@ def contas(pg):
     t = pg.evaluate('''() => {
       const guarda = D, o = {}, h = nd('2026-12-25'), i = n => iso(dn(h - n));
       const base = x => ({hoje: '2026-12-25', dias: [], corridas: [], vo2: [], cargas: [], falhas: [], ...x});
-      const forma = c => { D = base({cargas: c}); const e = document.createElement('div'); e.innerHTML = vForma(); return e.querySelector('h2').textContent; };
+      const forma = c => { D = base({cargas: c}); const e = document.createElement('div'); e.innerHTML = vForma(); return tit(); };
+      const tit = () => $('#titulo').firstChild.data.trim().slice(0, -1);
       const sem = f => [0, 1, 2, 3].flatMap(w => [1, 3, 5].map(d => [i(w * 7 + d), f(w), 40]));
       o.ponto = forma(sem(() => 100)); o.demais = forma(sem(w => w ? 60 : 200)); o.leve = forma(sem(w => w ? 100 : 40)); o.nada = forma([]);
       o.minutos = (D = base({cargas: sem(() => null)}), cargas().ag);
-      const saude = f => { D = base({dias: Array.from({length: 35}, (_, n) => ({d: i(34 - n), ...f(34 - n)}))}); const e = document.createElement('div'); e.innerHTML = vSaude(); return e.querySelector('h2').textContent; };
+      const saude = f => { D = base({dias: Array.from({length: 35}, (_, n) => ({d: i(34 - n), ...f(34 - n)}))}); const e = document.createElement('div'); e.innerHTML = vSaude(); return tit(); };
       const s = (t, r) => ({sono: {total: t, ini: '23:30'}, rep: r, stress: 30});
       o.igual = saude(() => s(27000, 55)); o.pior = saude(n => n < 7 ? s(21000, 60) : s(27000, 55)); o.boa = saude(n => n < 7 ? s(29000, 51) : s(27000, 55));
-      o.umdia = (D = base({dias: [{d: '2026-12-25', ...s(27000, 55), passos: 900, meta: 8000}]}), vSaude());
+      o.umdia = (D = base({dias: [{d: '2026-12-25', ...s(27000, 55), passos: 900, meta: 8000}]}), vSaude() + $('header').textContent);
       D = guarda; return o; }''')
     u = t.pop('umdia')
     ok('Já tenho 1 dia ' in u and not any(x in u for x in ('NaN', 'undefined', 'null', 'Infinity')), 'Saúde com um só dia')
@@ -212,7 +217,7 @@ def contas_bom(pg):
     r = pg.evaluate("""() => { const h = diaDe(D.hoje), g = h.rep, o = [50, 57, 70].map(v => { h.rep = v; vai('hoje'); return document.querySelector('[data-ab=i-rep] .est').className + '|' + document.querySelector('[data-ab=i-rep] .est').textContent; }); h.rep = g; vai('hoje'); return o; }""")
     ok(r == ['est bom|Muito bom', 'est normal|Subiu', 'est fraco|Subiu'], f'coração em repouso no Hoje: {r}')
     # os primeiros dias: ainda sem o teu normal, mas já se diz se é bom
-    r = pg.evaluate("""() => { const g = D.dias; D.dias = g.slice(-2).map(d => ({...d, vfc: {noite: 60}})); vai('saude'); const t = $('main').innerText, e = $('#m-vfc .est').textContent, n = document.querySelectorAll('.regua').length; vai('hoje'); const p = document.querySelector('[data-ab=i-rep] .est').textContent; D.dias = g; vai('hoje'); return [t, e, n, p]; }""")
+    r = pg.evaluate("""() => { const g = D.dias; D.dias = g.slice(-2).map(d => ({...d, vfc: {noite: 60}})); vai('saude'); const t = $('header').innerText + $('main').innerText, e = $('#m-vfc .est').textContent, n = document.querySelectorAll('.regua').length; vai('hoje'); const p = document.querySelector('[data-ab=i-rep] .est').textContent; D.dias = g; vai('hoje'); return [t, e, n, p]; }""")
     ok('comparo-te com a maioria dos adultos. Está bom:' in r[0] and 'Não há um valor bom para toda a gente' in r[0] and r[1:] == ['A aprender', 5, 'Muito bom'], f'primeiros dias: {r[1:]}')
     # sono: até aos 17 anos são precisas 8 a 10 horas
     r = pg.evaluate("() => { const g = D.idade, o = [16, 18].map(a => { D.idade = {real: a}; return faixaDe(fxSono(), 7.5 * 3600)[2]; }); D.idade = g; return o; }")
@@ -336,7 +341,7 @@ def exemplo(pagina, larg, tema):
     pg.locator('.cor > summary').first.click()
     largura(pg, f'Corrida aberta {larg}')
     pg.screenshot(path=FOTOS / f'relogio-corridas-{larg}-{tema}.png', full_page=True)
-    for sep, cartoes in (('forma', 4), ('prova', 6), ('saude', 6)):
+    for sep, cartoes in (('forma', 5), ('prova', 7), ('saude', 7)):
         pg.click(f'[data-sep={sep}]')
         ok(pg.locator('main .card').count() == cartoes, f'{sep}: cartões')
         largura(pg, f'{sep} {larg}')
@@ -354,9 +359,9 @@ def exemplo(pagina, larg, tema):
     pg.click('[data-ir=m-stress]')
     pg.wait_for_timeout(700)
     ok(pg.evaluate("(b => b.top >= 0 && b.top < innerHeight)(document.querySelector('#m-stress').getBoundingClientRect())"), 'atalho para o Stress')
-    # o corredor está no sítio certo da reta: começa em 0, acaba antes da meta e anda sempre para a frente
-    q = pg.evaluate("[0, 50, 100].map(v => Math.round(naReta(326, v)))")
-    ok(q == [18, 157, 296], f'reta {q}')
+    # o corredor está no sítio certo do anel: começa em cima, a meio está em baixo e aos 100 fechou a volta
+    q = pg.evaluate("[0, 25, 50, 75, 100].map(v => noAnel(v).map(Math.round))")
+    ok(q == [[74, 12], [136, 74], [74, 136], [12, 74], [74, 12]], f'anel {q}')
     contas(pg)
     contas_bom(pg)
     contas_prova(pg)
@@ -385,9 +390,9 @@ def real(pagina, ficheiro):
     pg.click('[data-fecha]')
     pg.locator('.resp').wait_for()
     t = pg.inner_text('main')
-    ok('Hoje podes puxar' in t and '84' in t and 'Noite 6 de cerca de 21' in t, 'resposta com dados a sério')
+    ok('Hoje podes puxar' in pg.inner_text('#titulo') and 'está nos 71' in pg.inner_text('#titulo') and 'acordaste, 85' in t and '84' in pg.inner_text('.ind') and 'Noite 6 de cerca de 21' in t, 'resposta com dados a sério: ' + pg.inner_text('#titulo') + pg.inner_text('.anel'))
     ok('das 23:40 às 07:25' in t and '7\u00a0654' in t, 'sono/passos')
-    pg.wait_for_function("document.querySelector('#foco .n').textContent === '71' && document.querySelector('#volta .feito').getAttribute('stroke-dasharray') === '71 200'", timeout=4000)   # o corredor acaba no valor de agora
+    pg.wait_for_function("document.querySelector('#volta .nn').textContent === '71' && document.querySelector('#volta .feito').getAttribute('stroke-dasharray') === '71 200'", timeout=4000)   # o corredor acaba no valor de agora
     pg.screenshot(path=FOTOS / 'relogio-real-390.png', full_page=True)
     # a noite que ainda não chegou aparece sozinha, com a app aberta
     ok(pg.evaluate('faltaNoite()') is False, 'faltaNoite com a noite já cá')
@@ -405,7 +410,7 @@ def real(pagina, ficheiro):
     ok('1 atividade de outro desporto' in t, 'outras atividades')
     pg.screenshot(path=FOTOS / 'relogio-real-corrida-390.png', full_page=True)
     pg.click('[data-sep=forma]')
-    t = pg.inner_text('main')
+    t = pg.inner_text('header') + pg.inner_text('main')
     ok('Ainda estou a conhecer o teu treino' in t and '128 de carga' in t and '46,3' in t and '3 anos abaixo da tua idade, 34' in t, 'Forma com poucos dados')
     # se o VO2 máx. é bom: pergunta com quem comparar, e a escolha fica só neste aparelho
     ok('É bom ou não?' in t and pg.locator('#fvo2 .regua').count() == 0, 'perguntar com quem comparar')
@@ -415,7 +420,7 @@ def real(pagina, ficheiro):
     largura(pg, 'Forma com o VO2 máx. comparado')
     pg.locator('#fvo2').screenshot(path=FOTOS / 'relogio-vo2-390.png')
     pg.click('[data-sep=saude]')
-    t = pg.inner_text('main')
+    t = pg.inner_text('header') + pg.inner_text('main')
     ok('aprender o teu normal' in t and 'Já tenho 6 dias' in t and 'média de 6 dias' in t, 'Saúde com poucos dados')
     pg.screenshot(path=FOTOS / 'relogio-real-saude-390.png', full_page=True)
     # prova: escrever o objetivo, com erros pelo meio
@@ -434,7 +439,7 @@ def real(pagina, ficheiro):
     pg.click('#fpr .cheio')
     t = pg.inner_text('main')
     ok('4:15' in t and '1:30:00' in t and '21:19' in t, 'ritmo da prova')
-    ok('faltam 9 semanas e 3 dias' in pg.inner_text('#sub'), 'contagem: ' + pg.inner_text('#sub'))
+    ok('Faltam 9 semanas e 3 dias' in pg.inner_text('#titulo'), 'contagem: ' + pg.inner_text('#titulo'))
     ok('46,3' in t and 'O teu melhor treino' in t, 'de onde vem')
     largura(pg, 'prova real')
     pg.screenshot(path=FOTOS / 'relogio-prova-real-390.png', full_page=True)
@@ -503,9 +508,9 @@ def vivo_contas(pagina):
     ok(pg.evaluate("['03:00', '07:50', '12:00', '17:10', '21:00'].map(h => fase(new Date('2026-12-25T' + h))[0])") == ['noite', 'nascer', 'dia', 'por', 'noite'], 'fases do dia')
     # os 92 dias, um a um
     m = pg.evaluate("""() => { const h = D.hoje, o = []; for (const d of D.dias.map(x => x.d).slice(0, -1)) { DV = d; mostra();
-        if (D.hoje !== h || $('#sub').textContent !== curta(dia(d)) || document.querySelectorAll('#tira [aria-pressed=true]').length !== 1 || /Hoje|\\bhoje podes/.test($('#resp h2').textContent) || /NaN|undefined|null|Infinity/.test($('#v').innerHTML)) o.push(d); } DV = null; mostra(); return o; }""")
+        if (D.hoje !== h || !$('#sub').textContent.startsWith(SEM[dia(d).getDay()] + ', ' + curta(dia(d))) || document.querySelectorAll('#tira [aria-pressed=true]').length !== 1 || /Hoje|\\bhoje podes/.test($('#titulo').textContent + $('#txt').textContent) || /NaN|undefined|null|Infinity/.test($('#v').innerHTML)) o.push(d); } DV = null; mostra(); return o; }""")
     ok(not m, f'dias anteriores: {m[:4]}')
-    ok(pg.inner_text('#titulo') == 'Bom dia' and pg.locator('#tira button').count() == 92, 'topo de hoje')
+    ok(pg.inner_text('#onde') == 'Bom dia' and pg.locator('#tira button').count() == 92, 'topo de hoje')
     a_vista = "(b => b.left >= 0 && b.right <= innerWidth)(document.querySelector('#tira [aria-pressed=true]').getBoundingClientRect())"
     for dia in ('', '2027-05-01'):      # rodar o telemóvel não pode esconder o dia escolhido
         pg.evaluate(f"DV = '{dia}' || null; mostra(); $('#tira').dataset.k = ''; mostra()")
@@ -515,10 +520,28 @@ def vivo_contas(pagina):
             ok(pg.evaluate(a_vista), f'dia escolhido fora da vista ao rodar: {dia or "hoje"} {w}')
     pg.evaluate("DV = null; mostra()")
     pg.locator('#tira button').nth(88).click()
-    ok('Estás a ver domingo, 6 jun' in pg.inner_text('main') and pg.inner_text('#titulo') == 'Domingo', 'dia anterior')
+    ok('Estás a ver domingo, 6 jun' in pg.inner_text('main') and pg.inner_text('#onde') == 'Domingo', 'dia anterior')
     largura(pg, 'dia anterior 360')
     pg.get_by_text('Voltar a hoje').click()
-    ok(pg.inner_text('#titulo') == 'Bom dia', 'voltar a hoje')
+    ok(pg.inner_text('#onde') == 'Bom dia', 'voltar a hoje')
+    # a lista do dia: o relógio marca o que vê, o resto marca-se à mão e fica
+    ok(pg.locator('#lista li').count() == 4 + pg.evaluate('+treinosPlano().some(x => x.n === hojeN())') and '8\u00a0500 passos' in pg.inner_text('#lista li > div'), 'lista do dia')
+    antes = pg.inner_text('#lista .est')
+    pg.click('[data-lista=agua]')
+    ok(pg.get_attribute('[data-lista=agua]', 'aria-pressed') == 'true' and int(pg.inner_text('#lista .est')[0]) == int(antes[0]) + 1 and pg.evaluate("document.activeElement.dataset.lista") == 'agua', 'marcar na lista')
+    pg.click('[data-lista=agua]')
+    ok(pg.inner_text('#lista .est') == antes, 'desmarcar na lista')
+    t = pg.evaluate("(() => { const g = D; D = {dias: ['07:00', '07:10', '06:50'].map(fim => ({sono: {fim}}))}; const o = [horaDeitar({precisa: 480}), horaDeitar({precisa: 400}), horaDeitar({}), horaDeitar(null)]; D = g; return o; })()")
+    ok(t == ['22:45', '00:05', None, None], f'hora de deitar {t}')
+    t = pg.evaluate("[...document.querySelectorAll('#hsem .mini i')].map(i => i.style.height)")
+    ok(len(t) == 8 and '100%' in t and pg.inner_text('#hprova .gd').startswith(str(pg.evaluate("nd(prova().data) - hojeN()"))), f'esta semana e até à prova {t}')
+    pg.locator('.ult .cobre').click()
+    ok(pg.evaluate('SEP') == 'corridas' and pg.locator('.cor[open]').count() == 1, 'abrir a última corrida')
+    pg.evaluate("ABERTOS.clear(); vai('hoje')")
+    # as fases até à prova: somam as semanas do plano e o «hoje» está na fase certa
+    t = pg.evaluate('''() => { const P = prova(), W = semPlano(P, plano(P), nivel(P)), e = document.createElement('div'); e.innerHTML = linhaTempo(W, P); const b = [...e.querySelectorAll('.lt i')];
+      return [b.reduce((a, i) => a + +i.style.flexGrow, 0) === W.length, b.filter(i => i.className === 'agora').length, b[b.length - 1].className, parseFloat(e.querySelector('em').style.left) < 100]; }''')
+    ok(t == [True, 1, 'meta-p', True], f'fases {t}')
     # como te sentes
     pg.click('[data-sinto="0"]')
     ok(pg.locator('[data-sinto="0"]').get_attribute('aria-pressed') == 'true' and 'vale mais o que sentes' in pg.inner_text('#sinto') and 'das últimas 8 respostas' in pg.inner_text('#sinto'), 'como te sentes')
@@ -552,6 +575,9 @@ def vivo_contas(pagina):
     pg.locator('.cal [data-corrida]').last.click()
     ok(pg.locator('.cor[open]').count() == 1 and pg.locator('.cor[open] .rv-g').count() == 1, 'abrir a corrida pelo calendário')
     largura(pg, 'rever 360')
+    pg.evaluate("ABERTOS.clear(); abreCorrida('ex2')")      # mais de uma hora: os quatro números têm de caber
+    pg.locator('.cor[open] .rv-g').wait_for()
+    largura(pg, 'rever uma corrida longa 360')
     pg.click('[data-vc=sem]')
     ok(pg.locator('#cresumo .barra').count() == 8, 'por semana')
     # sem corridas, só com o plano: o calendário começa na semana de hoje
@@ -585,8 +611,8 @@ def vivo_contas(pagina):
 
 def aspeto(pagina):
     """Claro, escuro e automático: a escolha manda no aparelho, fica guardada e é igual ao tema do sistema."""
-    fundo = "[getComputedStyle(document.body).backgroundColor, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.documentElement).colorScheme]"
-    claro, escuro = ['rgb(241, 244, 249)', '#F7FAFE', 'light'], ['rgb(14, 18, 24)', '#121B2B', 'dark']
+    fundo = "[document.documentElement.dataset.cena, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.documentElement).colorScheme]"
+    claro, escuro = ['dia', '#235CA9', 'light'], ['por', '#1B2546', 'dark']
     cores = {}
     for sistema, escolha, espera in (('light', None, claro), ('dark', None, escuro), ('light', 'escuro', escuro), ('dark', 'claro', claro)):
         pg, ctx = pagina(390, sistema, estado=404, hora='2026-12-26T12:30:00')
@@ -605,7 +631,11 @@ def aspeto(pagina):
         cores[sistema, escolha] = pg.evaluate('''() => ORD.concat('hoje').map(s => { vai(s); return [...document.querySelectorAll('body, body *')].filter(e => !e.closest('#ajustes')).map(e => { const c = getComputedStyle(e);
             return [e.tagName, c.color, c.backgroundColor, c.backgroundImage, c.fill, c.stroke, c.borderColor, c.boxShadow].join('|'); }); })''')
         ceu = pg.evaluate("document.querySelector('meta[name=theme-color]').content")
-        ok(ceu == '#5492E2', f'cor do céu {sistema} {escolha} {ceu}')       # a cena é a mesma no claro e no escuro
+        ok(ceu == espera[1], f'cor do céu {sistema} {escolha} {ceu}')
+        # a paisagem de cada hora: no claro é sempre de dia, no escuro nunca
+        m = pg.evaluate("(() => { const a = window.__REL_AGORA, o = ['03:00', '07:50', '12:00', '17:10'].map(h => { window.__REL_AGORA = '2026-12-26T' + h; ceu(); return document.documentElement.dataset.cena; }); window.__REL_AGORA = a; ceu(); return o; })()")
+        ok(m == (['dia', 'nascer', 'dia', 'por'] if espera is claro else ['noite', 'nascer', 'por', 'por']), f'paisagens {sistema} {escolha} {m}')
+        ok(pg.evaluate("fetch(document.querySelector('#ceu b:last-child').style.getPropertyValue('--fx').slice(4, -1)).then(r => r.ok)"), 'a imagem da paisagem não existe')
         if escolha == 'escuro':       # mudar com a app aberta: o céu e o separador seguem
             pg.click('#def')
             ok(pg.locator('[data-tema=escuro]').get_attribute('aria-pressed') == 'true', 'escolha marcada')
@@ -619,15 +649,40 @@ def aspeto(pagina):
             pg.evaluate("vai('hoje')")
             pg.evaluate("ajustes(true)")
             pg.click('[data-tema=auto]')
-            ok(pg.evaluate(fundo)[0] == claro[0] and pg.evaluate("document.querySelector('meta[name=theme-color]').content") == '#5492E2', 'voltar ao automático')
+            ok(pg.evaluate(fundo)[0] == claro[0] and pg.evaluate("document.querySelector('meta[name=theme-color]').content") == '#235CA9', 'voltar ao automático')
             pg.emulate_media(color_scheme='dark')
             pg.wait_for_function("document.documentElement.hasAttribute('data-escuro')")
-            pg.click('#titulo')
+            pg.click('#onde')
             ok(pg.locator('#ajustes').is_hidden() and pg.evaluate("localStorage.getItem('relogio-tema')") is None, 'fechar ao tocar fora')
         ctx.close()
     ok(sum(map(len, cores['light', None])) > 2000 and cores['light', None] != cores['dark', None], 'a comparação das cores não está a ver nada')
     ok(cores['light', None] == cores['dark', 'claro'], 'o claro escolhido não é igual ao claro do aparelho')
     ok(cores['dark', None] == cores['light', 'escuro'], 'o escuro escolhido não é igual ao escuro do aparelho')
+
+
+def leitura(pagina, tema, hora):
+    """Lê-se tudo sobre o vidro: contraste de cada letra contra o que está mesmo por trás (fotografia sem as letras)."""
+    pg, ctx = pagina(390, tema, estado=404, hora=f'2026-12-26T{hora}:00')
+    pg.click('[data-demo]')
+    lum = lambda a: (lambda c: np.where(c <= .03928, c / 12.92, ((c + .055) / 1.055) ** 2.4))(np.asarray(a, float) / 255) @ [.2126, .7152, .0722]
+    n, mau = 0, {}
+    for sep in ('hoje', 'corridas', 'forma', 'saude', 'prova'):
+        pg.evaluate(f"vai('{sep}')")
+        for y in range(0, min(pg.evaluate('document.documentElement.scrollHeight'), 3700), 610):
+            pg.evaluate(f'scrollTo(0, {y})')
+            ts = pg.evaluate("""() => { const o = [], w = document.createTreeWalker(document.body, 4), f = document.querySelector('#nav').getBoundingClientRect().top; let t; while (t = w.nextNode()) { const e = t.parentElement; if (!t.data.trim() || e.closest('#nav,script,.so-leitor,[disabled],#ajustes,.fora') || !e.checkVisibility()) continue;
+              const r = document.createRange(), g = getComputedStyle(e); r.selectNodeContents(t); if (e.closest('#sub i,.fx i')) continue; for (const b of r.getClientRects()) if (b.width > 3 && b.top > 2 && b.bottom < f - 4 && b.left >= 0 && b.right <= innerWidth) o.push([b.left, b.top, b.width, b.height, e.closest('svg') ? g.fill : g.color, parseFloat(g.fontSize), +g.fontWeight, t.data.trim().slice(0, 28)]); } return o; }""")
+            pg.evaluate("document.head.insertAdjacentHTML('beforeend', '<style id=sl>*{color:transparent!important;text-shadow:none!important}text{fill:transparent!important}</style>')")
+            im = np.asarray(Image.open(io.BytesIO(pg.screenshot())).convert('RGB'))
+            pg.evaluate("document.querySelector('#sl').remove()")
+            for x, yy, w, h, cor, fs, fw, tx in ts:
+                c, f = lum([float(v) for v in re.findall(r'[\d.]+', cor)[:3]]), np.percentile(lum(im[int(yy):int(yy + h) + 1, int(x):int(x + w) + 1].reshape(-1, 3)), [8, 92])
+                r, n = min((max(c, v) + .05) / (min(c, v) + .05) for v in f), n + 1
+                if r < (3 if fs >= 24 or fs >= 18.6 and fw >= 600 else 4.5):
+                    mau[sep, tx] = round(float(r), 2)
+    ok(n > 600, f'leitura: só {n} textos')
+    ok(not mau, f'difícil de ler ({tema}, {hora}): {list(mau.items())[:4]}')
+    ctx.close()
 
 
 def vivo_movimento(pagina):
@@ -636,7 +691,7 @@ def vivo_movimento(pagina):
     pg.click('[data-demo]')
     ok(pg.evaluate("document.querySelector('#v').classList.contains('entra')"), 'sem entrada')
     pg.wait_for_function("!document.querySelector('#v').classList.contains('entra')")
-    ok(pg.text_content('#foco .n') == str(pg.evaluate("$('#volta').dataset.v")) and pg.inner_text('.ind .val').startswith(str(pg.evaluate('diaDe(D.hoje).sono.nota'))), 'os números não chegaram ao fim')
+    ok(pg.text_content('#volta .nn') == str(pg.evaluate("$('#volta').dataset.v")) and pg.inner_text('.ind .val').startswith(str(pg.evaluate('diaDe(D.hoje).sono.nota'))), 'os números não chegaram ao fim')
     toque = ctx.new_cdp_session(pg)
 
     def desliza(x0, y0, x1, y1, passos=6):
@@ -705,7 +760,7 @@ def parte(f, *a):
 if __name__ == '__main__':
     FOTOS.mkdir(exist_ok=True)
     ficheiro = recolha()
-    P = [(vivo_movimento,), (vivo_contas,), (aspeto,), (real, ficheiro)] + [(exemplo, larg, tema) for larg in (390, 1280) for tema in ('light', 'dark')]
+    P = [(vivo_movimento,), (vivo_contas,), (aspeto,), (leitura, 'light', '12:00'), (leitura, 'light', '07:50'), (leitura, 'light', '17:10'), (leitura, 'dark', '12:00'), (leitura, 'dark', '22:00'), (real, ficheiro)] + [(exemplo, larg, tema) for larg in (390, 1280) for tema in ('light', 'dark')]
     with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as ex:
         list(ex.map(lambda x: parte(*x), P))
     print('ERRORS', len(ERR))
