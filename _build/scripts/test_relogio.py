@@ -189,6 +189,36 @@ def contas(pg):
              'igual': 'Está tudo no teu normal', 'pior': 'Uma semana mais pesada', 'boa': 'Uma boa semana'}, f'contas: {t}')
 
 
+def contas_bom(pg):
+    """Se é bom ou não: cada valor cai na faixa certa e a régua, a etiqueta e a frase dizem todas o mesmo."""
+    # VO2 máx.: a tabela da Garmin (Instituto Cooper), limites incluídos
+    r = pg.evaluate("""() => { const g = [D.idade, D.comp], o = {}, j = (v, s, a) => { D.idade = a ? {fisica: 30, real: a} : null; D.comp = {s}; return juizoVo2(v)[1]; };
+      o.h = [41.6, 41.7, 45.4, 51.1, 55.4].map(v => j(v, 'h', 25)); o.m = [25.8, 25.9, 28.1, 30.9, 36.7].map(v => j(v, 'm', 75)); o.idades = [17, 20, 29, 30, 69, 70, 95].map(a => { j(40, 'h', a); return comQuem().nome; });
+      o.crescente = ['h', 'm'].every(s => VO2T[s].length === 6 && VO2T[s].every((l, i) => l.every((x, k) => (!k || x > l[k - 1]) && (!i || x < VO2T[s][i - 1][k]))) && VO2T.h.every((l, i) => l.every((x, k) => x > VO2T.m[i][k])));
+      o.falta = (j(44, 'h', 35), juizoVo2(44)[2].includes('Faltam 4,3 para «Excelente»')); o.um = (j(47.3, 'h', 35), juizoVo2(47.3)[2].includes('Falta 1,0 para')); o.fim = (j(60, 'h', 35), juizoVo2(60)[2].includes('para «'));
+      o.sem = [j(45, null, 34), juizoVo2(45)[2].includes('data-comp'), juizoVo2(45)[2].includes('cq-i')]; o.nada = (j(45, 'h', null), juizoVo2(45)[2].includes('cq-i')); D.comp = {s: 'm', i: 2}; o.idade = comQuem().nome; [D.idade, D.comp] = g; return o; }""")
+    nomes = ['Fraco', 'Razoável', 'Bom', 'Excelente', 'Superior']
+    ok(r['h'] == nomes and r['m'] == nomes and r['crescente'], f"VO2 máx.: {r['h']} {r['m']}")
+    ok(r['idades'] == [f'homens dos {a} aos {a + 9} anos' for a in (20, 20, 20, 30, 60, 70, 70)], f"idades {r['idades']}")
+    ok(r['falta'] and r['um'] and not r['fim'] and r['sem'] == ['', True, False] and r['nada'] and r['idade'] == 'mulheres dos 40 aos 49 anos', f'VO2 máx., com quem comparar: {r}')
+    # as faixas não têm buracos; a etiqueta, a régua e a frase vêm da mesma faixa, para qualquer valor
+    r = pg.evaluate("""() => { const o = [], F = {...FX, sono: fxSono(), vfc: fxVfc()};
+      for (const k in F) { F[k].forEach((f, i) => { if (i && f[0] !== F[k][i - 1][1]) o.push('buraco ' + k); if (!['bom', 'normal', 'fraco'].includes(f[4]) || !f[5]) o.push('faixa ' + k); });
+        const a = F[k][0][0], b = F[k][F[k].length - 1][1]; let u = -1; for (let v = a - (b - a) / 3; v < b * 1.3; v += (b - a) / 50) { const x = document.createElement('div'); x.innerHTML = regua(F[k], v, y => y, k); const p = parseFloat(x.querySelector('.p svg').style.left), z = [...x.querySelectorAll('i')].findIndex(i => i.classList.contains('on')), n = F[k].length;
+          if (z !== F[k].indexOf(faixaDe(F[k], v)) || Math.floor(p / 100 * n) !== z || p < u - .1 || x.querySelector('.r b').textContent !== F[k][z][2]) o.push(k + ' ' + v); u = p; } }
+      return o; }""")
+    ok(not r, f'réguas: {r[:5]}')
+    # Hoje: o coração que subiu nunca aparece como bom, e o juízo não muda a resposta do dia
+    r = pg.evaluate("""() => { const h = diaDe(D.hoje), g = h.rep, o = [50, 57, 70].map(v => { h.rep = v; vai('hoje'); return document.querySelector('[data-ab=i-rep] .est').className + '|' + document.querySelector('[data-ab=i-rep] .est').textContent; }); h.rep = g; vai('hoje'); return o; }""")
+    ok(r == ['est bom|Muito bom', 'est normal|Subiu', 'est fraco|Subiu'], f'coração em repouso no Hoje: {r}')
+    # os primeiros dias: ainda sem o teu normal, mas já se diz se é bom
+    r = pg.evaluate("""() => { const g = D.dias; D.dias = g.slice(-2).map(d => ({...d, vfc: {noite: 60}})); vai('saude'); const t = $('main').innerText, e = $('#m-vfc .est').textContent, n = document.querySelectorAll('.regua').length; vai('hoje'); const p = document.querySelector('[data-ab=i-rep] .est').textContent; D.dias = g; vai('hoje'); return [t, e, n, p]; }""")
+    ok('comparo-te com a maioria dos adultos. Está bom:' in r[0] and 'Não há um valor bom para toda a gente' in r[0] and r[1:] == ['A aprender', 5, 'Muito bom'], f'primeiros dias: {r[1:]}')
+    # sono: até aos 17 anos são precisas 8 a 10 horas
+    r = pg.evaluate("() => { const g = D.idade, o = [16, 18].map(a => { D.idade = {real: a}; return faixaDe(fxSono(), 7.5 * 3600)[2]; }); D.idade = g; return o; }")
+    ok(r == ['Quase', 'Bom'], f'sono por idade: {r}')
+
+
 def contas_prova(pg):
     """Contas da Prova contra a tabela publicada de Daniels (nível 50) e os veredictos."""
     t = pg.evaluate('''() => {
@@ -328,6 +358,7 @@ def exemplo(pagina, larg, tema):
     q = pg.evaluate("[0, 50, 100].map(v => Math.round(naReta(326, v)))")
     ok(q == [18, 157, 296], f'reta {q}')
     contas(pg)
+    contas_bom(pg)
     contas_prova(pg)
     contas_plano(pg)
     pg.click('[data-sep=corridas]')
@@ -376,6 +407,13 @@ def real(pagina, ficheiro):
     pg.click('[data-sep=forma]')
     t = pg.inner_text('main')
     ok('Ainda estou a conhecer o teu treino' in t and '128 de carga' in t and '46,3' in t and '3 anos abaixo da tua idade, 34' in t, 'Forma com poucos dados')
+    # se o VO2 máx. é bom: pergunta com quem comparar, e a escolha fica só neste aparelho
+    ok('É bom ou não?' in t and pg.locator('#fvo2 .regua').count() == 0, 'perguntar com quem comparar')
+    pg.locator('#fvo2').screenshot(path=FOTOS / 'relogio-vo2-pergunta.png')
+    pg.click('[data-comp=h]')
+    ok(pg.inner_text('#fvo2 .est') == 'Bom' and 'Faltam 2,0 para «Excelente»' in pg.inner_text('#fvo2') and pg.evaluate("localStorage.getItem('relogio-comp')") == '{"s":"h"}', 'VO2 máx. comparado: ' + pg.inner_text('#fvo2'))
+    largura(pg, 'Forma com o VO2 máx. comparado')
+    pg.locator('#fvo2').screenshot(path=FOTOS / 'relogio-vo2-390.png')
     pg.click('[data-sep=saude]')
     t = pg.inner_text('main')
     ok('aprender o teu normal' in t and 'Já tenho 6 dias' in t and 'média de 6 dias' in t, 'Saúde com poucos dados')
