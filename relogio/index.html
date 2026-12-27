@@ -76,6 +76,7 @@ h1{font-size:22px;line-height:1.2;letter-spacing:-.02em}
 .sub{color:var(--muted);font-size:13px;line-height:1.4}
 main{display:grid;gap:16px;padding-top:20px!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.card{scroll-margin-top:12px}
 .card h2{font-size:18px;line-height:1.3}
 .card h3{font-size:15px;line-height:1.35;margin:24px 0 8px}
 .nota{color:var(--muted);font-size:13px}
@@ -121,10 +122,19 @@ main{display:grid;gap:16px;padding-top:20px!important}
 .meds em{position:absolute;top:0;left:calc(50% + 10px);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--muted);box-shadow:0 1px 3px rgba(10,20,40,.25)}
 .meds em svg{width:12px;height:12px;stroke-width:3}.meds .melhor{color:var(--good)}.meds .pior{color:var(--bad)}
 .dose{margin-top:18px}
-.dose div{display:grid;grid-template-columns:2fr 3fr 1.7fr 1.7fr;gap:3px}
+.dose div{display:grid;grid-template-columns:var(--cols,2fr 3fr 1.7fr 1.7fr);gap:3px}
 .dose i{height:16px;border-radius:4px;background:var(--c);opacity:.38}.dose i.on{opacity:1}
 .dose .r{margin-top:6px;font-size:12px;color:var(--muted);text-align:center}.dose .r b{color:var(--ink);font-weight:600}
 .dose .p{display:block;position:relative;height:18px}.dose .p svg{position:absolute;bottom:0;width:18px;height:18px;transform:translateX(-50%);fill:var(--ink)}
+.regua{margin-top:10px;font-variant-numeric:tabular-nums}.regua .lm{display:block;position:relative;height:18px;margin-top:3px;font-size:12px;line-height:18px;color:var(--muted)}.regua .lm span{position:absolute;transform:translateX(-50%);white-space:nowrap}.regua .r{margin-top:0;white-space:nowrap}
+.regua .r>*{display:grid;justify-content:center}
+.card .fr{margin-top:10px;max-width:58ch}.exp .regua{margin:0 0 4px -50px}.cq-m{margin-top:10px}
+.expl{display:grid;gap:8px;font-size:14px;max-width:62ch;padding-bottom:4px}.expl b{font-weight:600}
+.nums{margin-top:10px}.nums>details{border-top:1px solid var(--line)}.nums>details:first-child{border-top:0}
+.nums summary{display:grid;grid-template-columns:1fr auto auto 18px;gap:10px;align-items:center;min-height:48px;padding:6px 0;cursor:pointer;list-style:none}
+.nums .nm{font-size:14px;line-height:1.3}.nums .vl{text-align:right;font-size:14px}.nums .vl b{font-size:16px;font-weight:600}.nums .vl small{font-size:13px;color:var(--muted)}.nums .est{margin:0;white-space:nowrap}.nums .expl{padding-bottom:14px}
+.cq-cx{display:grid;gap:10px;margin-top:14px;padding:14px;border-radius:12px;background:var(--accent-weak)}.cq-cx b{font-weight:600}.cq-cx{margin-bottom:12px}.cq-cx .seletor{background:none;padding:0;gap:10px}.cq-cx .seletor button{background:var(--card);border:1px solid var(--muted);border-radius:10px;color:var(--ink)}
+.cq{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}.cq select{min-height:44px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--muted);border-radius:10px;padding:0 10px}
 .placar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:18px}
 .placar div:last-child{text-align:right}.placar span{display:block;font-size:13px;color:var(--muted)}
 .placar b{font:600 30px/1.15 Sora,Inter,sans-serif;letter-spacing:-.02em}
@@ -403,11 +413,11 @@ function analise() {
   const h = diaDe(D.hoje) || {}, ant = D.dias.filter(x => x.d < D.hoje), I = [];
   if (h.sono) {
     const s = h.sono, e = s.nota == null ? '' : s.nota >= 80 ? 'bom' : s.nota >= 60 ? 'normal' : 'fraco';
-    I.push({k: 'sono', ic: 'sono', nm: 'Sono', sub: `${hm(s.total)}${s.ini ? `, das ${s.ini} às ${s.fim}` : ''}`, v: s.nota ?? '–', u: '/100', e,
+    I.push({k: 'sono', ic: 'sono', nm: 'Sono', sub: `${hm(s.total)}${s.ini ? `, das ${s.ini} às ${s.fim}` : ''}`, v: s.nota ?? '–', u: '/100', e, F: s.nota == null ? null : FX.nota, n: s.nota == null ? '' : faixaDe(FX.nota, s.nota)[2],
       bom: 'dormiste bem', mau: 'dormiste mal',
-      oque: 'A nota que o relógio dá à tua noite: quanto dormiste, quanto foi sono profundo e REM, e se foi agitada.',
-      teu: s.nota == null ? 'Esta noite não teve nota.' : s.nota >= 80 ? `${s.nota} é uma boa noite. A partir de 80 está bem.` : s.nota >= 60 ? `${s.nota} é uma noite razoável. A partir de 80 seria boa.` : `${s.nota} é uma noite fraca. Abaixo de 60 o corpo recupera pouco.`,
-      faz: s.precisa ? `O relógio diz que na próxima noite precisas de ${hm(s.precisa * 60)}.` : 'Tenta deitar-te sempre à mesma hora: é o que mais ajuda.'});
+      oque: 'A nota que o relógio dá à tua noite, de 0 a 100. Junta quanto dormiste, quanto foi sono profundo e REM, e se foi agitada.', pq: 'É a dormir que o corpo se repara e que o treino se transforma em forma.',
+      teu: s.nota == null ? 'Esta noite não teve nota.' : faixaDe(FX.nota, s.nota)[5],
+      faz: s.precisa ? `O relógio diz que na próxima noite precisas de ${hm(s.precisa * 60)}.` : 'Tenta deitar-te sempre à mesma hora: é o que mais ajuda. Pouco álcool e pouco ecrã antes de dormir também contam.'});
   }
   const c = D.curva && D.curva.d === D.hoje ? D.curva.bb : [];
   let bb = h.bb && h.bb.max;
@@ -415,26 +425,26 @@ function analise() {
     const m = h.sono.fim.split(':').reduce((a, x) => a * 60 + +x, 0), p = c.reduce((a, x) => Math.abs(x[0] - m) < Math.abs(a[0] - m) ? x : a);
     if (Math.abs(p[0] - m) <= 30) bb = p[1];
   }
-  if (bb != null) I.push({k: 'bb', ic: 'bateria', nm: 'Body Battery', sub: 'Energia ao acordar', v: bb, u: '/100', e: bb >= 75 ? 'bom' : bb >= 50 ? 'normal' : 'fraco',
+  if (bb != null) I.push({k: 'bb', ic: 'bateria', nm: 'Body Battery', sub: 'Energia ao acordar', v: bb, u: '/100', e: bb >= 75 ? 'bom' : bb >= 50 ? 'normal' : 'fraco', F: FX.bb, n: faixaDe(FX.bb, bb)[2],
     bom: 'acordaste com energia', mau: 'acordaste com pouca energia',
-    oque: 'A bateria do teu corpo. Enche a dormir e a descansar; gasta-se com o esforço e o stress.',
-    teu: bb >= 75 ? `Acordaste com ${bb}: bateria cheia.` : bb >= 50 ? `Acordaste com ${bb}: dá para um dia normal.` : `Acordaste com ${bb}: a noite não chegou para recarregar.`,
+    oque: 'A bateria do teu corpo, de 0 a 100. Enche a dormir e a descansar; gasta-se com o esforço e o stress.', pq: 'Diz-te se tens reservas para um treino duro ou se é melhor guardá-lo.',
+    teu: `Acordaste com ${bb}. ${faixaDe(FX.bb, bb)[5]}`,
     faz: bb >= 75 ? 'É um bom dia para o treino mais difícil da semana.' : bb >= 50 ? 'Treina se quiseres, sem ires ao limite.' : 'Troca o treino duro por uma corrida leve ou por descanso.'});
   if (h.rep) {
     const v = ant.map(x => x.rep).filter(Boolean).slice(-14), b = v.length >= 5 ? Math.round(med(v)) : null, dif = b == null ? 0 : h.rep - b;
-    I.push({k: 'rep', ic: 'coracao', nm: 'Coração em repouso', sub: b == null ? 'Ainda a aprender o teu normal' : `O teu normal é ${b}`, v: h.rep, u: ' bat./min', e: b == null ? '' : dif <= 2 ? 'bom' : dif <= 5 ? 'normal' : 'fraco',
+    I.push({k: 'rep', ic: 'coracao', nm: 'Coração em repouso', sub: b == null ? 'Ainda a aprender o teu normal' : `O teu normal é ${b}`, v: h.rep, u: ' bat./min', e: b == null ? '' : dif <= 2 ? 'bom' : dif <= 5 ? 'normal' : 'fraco', F: FX.rep, n: dif > 2 ? 'Subiu' : faixaDe(FX.rep, h.rep)[2], en: dif > 2 ? '' : faixaDe(FX.rep, h.rep)[4],
       bom: 'o coração está calmo', mau: 'o coração está mais acelerado do que é normal em ti',
-      oque: 'Quantas vezes o coração bate por minuto quando estás parado. Com o treino costuma descer ao longo dos meses.',
-      teu: b == null ? `Preciso de 5 dias para saber o teu normal. Já tenho ${v.length}.` : dif > 5 ? `Está ${dif} acima do teu normal.` : dif > 2 ? `Está ${dif} acima do teu normal, uma diferença pequena.` : 'Está no teu normal ou abaixo.',
-      faz: dif > 5 ? 'Costuma ser cansaço, álcool, calor ou uma doença a chegar. Descansa e vê amanhã.' : 'Não precisas de fazer nada. O que interessa é compará-lo contigo, não com outras pessoas.'});
+      oque: 'Quantas vezes o coração bate por minuto quando estás parado. O relógio mede-o no momento mais calmo do dia, por isso costuma dar menos do que no médico.', pq: 'Um coração treinado empurra mais sangue de cada vez, por isso precisa de bater menos. E quando sobe de repente, é dos primeiros sinais de cansaço ou doença.',
+      teu: `${faixaDe(FX.rep, h.rep)[5]}${h.rep < 40 ? ' Se tiveres tonturas ou desmaios, fala com um médico.' : ''} ${b == null ? `Para o comparar contigo, preciso de 5 dias. Já tenho ${v.length}.` : dif > 5 ? `Mas hoje está ${dif} acima do teu normal.` : dif > 2 ? `Hoje está ${dif} acima do teu normal, uma diferença pequena.` : 'Hoje está no teu normal ou abaixo.'}`,
+      faz: dif > 5 ? 'Costuma ser cansaço, álcool, calor ou uma doença a chegar. Descansa e vê amanhã.' : 'Hoje, nada. Ao longo dos meses, desce com corridas leves e regulares, sono e pouco álcool.'});
   }
   const x = h.vfc;
   if (x && x.noite) {
     const est = {BALANCED: 'bom', UNBALANCED: x.semana && x.semana < x.de ? 'fraco' : 'normal', LOW: 'fraco', POOR: 'fraco'}[x.estado] || '', nts = D.dias.filter(d => d.vfc && d.vfc.noite).length;
-    I.push({k: 'vfc', ic: 'onda', nm: 'Variação do coração', sub: est && x.de ? `O teu normal é ${x.de} a ${x.ate}` : `Noite ${Math.min(nts, 21)} de cerca de 21 para aprender`, v: est && x.semana ? x.semana : x.noite, u: ' ms', e: est,
+    I.push({k: 'vfc', ic: 'onda', nm: 'Variação do coração', sub: est && x.de ? `O teu normal é ${x.de} a ${x.ate}` : `Noite ${Math.min(nts, 21)} de cerca de 21 para aprender`, v: est && x.semana ? x.semana : x.noite, u: ' ms', e: est, F: est && x.de ? fxVfc() : null,
       bom: 'recuperaste bem dos últimos dias', mau: 'o corpo ainda não recuperou dos últimos dias',
-      oque: 'No Garmin chama-se VFC ou HRV. O tempo entre dois batimentos nunca é igual, e quando estás recuperado varia mais. O relógio mede-o enquanto dormes.',
-      teu: !est ? `Esta noite foi ${x.noite}. Sozinho, este número diz pouco: o relógio precisa de cerca de 3 semanas para saber o teu normal.` : est === 'bom' ? 'A média dos últimos 7 dias está dentro do teu normal.' : est === 'normal' ? 'A média dos últimos 7 dias está um pouco fora do teu normal.' : 'A média dos últimos 7 dias está abaixo do teu normal.',
+      oque: 'No Garmin chama-se VFC ou HRV. O tempo entre dois batimentos nunca é igual, e quando estás recuperado varia mais. O relógio mede-o enquanto dormes.', pq: 'É a melhor pista de como o corpo está a aguentar o treino, o stress e as noites.',
+      teu: !est ? `Esta noite foi ${x.noite}. Não há um valor bom para toda a gente: há pessoas em ótima forma com 30 e outras com 100. Só conta comparado contigo, e o relógio precisa de cerca de 3 semanas para saber o teu normal.` : est === 'bom' ? 'É bom: a média dos últimos 7 dias está dentro do teu normal.' : est === 'normal' ? 'A média dos últimos 7 dias está um pouco fora do teu normal.' : 'A média dos últimos 7 dias está abaixo do teu normal.',
       faz: !est ? 'Dorme com o relógio todas as noites.' : est === 'bom' ? 'Continua assim.' : est === 'normal' ? 'Não é preocupante. Vê como evolui nos próximos dias.' : 'Um ou dois dias mais leves costumam chegar para voltar ao sítio.'});
   }
   const com = I.filter(i => i.e), fr = com.filter(i => i.e === 'fraco'), bo = com.filter(i => i.e === 'bom'), ontem = iso(soma(dia(D.hoje), -1));
@@ -530,6 +540,79 @@ function partes(ps, rot) {
     <ul class="leg">${ps.map(p => `<li><i style="background:var(${p.c})"></i>${p.n}<b>${hm(p.v)}</b></li>`).join('')}</ul>`;
 }
 
+// ======================= É bom ou não: em que faixa cai cada número
+/** Cada faixa: [de, até, nome, cor, estado, frase]. São referências gerais para adultos, não um diagnóstico. */
+const FX = {
+  nota: [[0, 60, 'Fraco', '--bad', 'fraco', 'Foi uma noite fraca. Abaixo de 60, o corpo recupera pouco.'], [60, 80, 'Razoável', '--amb', 'normal', 'Foi uma noite razoável. A partir de 80 já é boa.'], [80, 90, 'Bom', '--good', 'bom', 'Foi uma noite boa. A partir de 90 é excelente.'], [90, 100, 'Excelente', '--good', 'bom', 'Foi uma noite excelente. Poucas pessoas chegam aos 90.']],
+  bb: [[0, 25, 'Muito baixa', '--bad', 'fraco', 'É muito baixa. O corpo está sem reservas: hoje o melhor treino é descansar.'], [25, 50, 'Baixa', '--amb', 'fraco', 'É baixa. A noite não chegou para recarregar.'], [50, 75, 'Média', '--accent', 'normal', 'É média. Dá para um dia normal.'], [75, 100, 'Alta', '--good', 'bom', 'É boa. A bateria está quase cheia ou cheia.']],
+  rep: [[40, 60, 'Muito bom', '--good', 'bom', 'É muito bom. A maioria dos adultos tem entre 60 e 100, e quem treina costuma ter menos de 60.'], [60, 80, 'Normal', '--accent', 'normal', 'É normal. A maioria dos adultos tem entre 60 e 100, e estás na metade boa. Com o treino costuma descer.'], [80, 100, 'Alto', '--amb', 'normal', 'Ainda é normal (entre 60 e 100), mas está na parte de cima. Costuma descer com treino leve, sono e descanso.'], [100, 120, 'Muito alto', '--bad', 'fraco', 'É alto para quem está parado. Se for assim vários dias, fala com um médico.']],
+  stress: [[0, 25.5, 'Muito baixo', '--good', 'bom', 'É muito bom. O corpo passa a maior parte do dia em descanso.'], [25.5, 50.5, 'Baixo', '--good', 'bom', 'É bom. Para a Garmin, de 26 a 50 é stress baixo, e é onde a maioria dos dias deve ficar.'], [50.5, 75.5, 'Médio', '--amb', 'normal', 'Podia ser melhor. O corpo está a trabalhar mais do que a descansar.'], [75.5, 100, 'Alto', '--bad', 'fraco', 'É alto. O corpo quase não descansou: dá-lhe dias leves e noites mais compridas.']],
+  passos: [[0, 5000, 'Poucos', '--bad', 'fraco', 'É pouco. Qualquer caminhada a mais já faz diferença.'], [5000, 7000, 'Quase', '--amb', 'normal', 'Está quase. A partir de 7000 por dia já se ganha a maior parte dos benefícios para a saúde.'], [7000, 10000, 'Bom', '--good', 'bom', 'É bom. A partir de 7000 por dia já se ganha a maior parte dos benefícios para a saúde.'], [10000, 15000, 'Muito bom', '--good', 'bom', 'É muito bom. Mexes-te bem mais do que o necessário para teres saúde.']],
+};
+/** As horas de sono: até aos 17 anos são precisas mais. */
+function fxSono() {
+  const jovem = D.idade && D.idade.real && D.idade.real < 18, [a, b] = jovem ? [8, 10] : [7, 9], q = jovem ? 'Na tua idade são precisas' : 'A maioria dos adultos precisa de';
+  return [[a - 3, a - 1, 'Pouco', '--bad', 'fraco', `É pouco. ${q} ${a} a ${b} horas, e com tão pouco o corpo recupera mal.`], [a - 1, a, 'Quase', '--amb', 'normal', `Falta um pouco. ${q} ${a} a ${b} horas.`], [a, b, 'Bom', '--good', 'bom', `É bom. ${q} ${a} a ${b} horas.`], [b, b + 2, 'Muito', '--accent', 'normal', 'É mais do que o costume nas outras pessoas. Depois de treinares muito, é normal. Se dormes sempre assim e continuas sem energia, fala com um médico.']].map(f => [f[0] * 3600, f[1] * 3600, ...f.slice(2)]);
+}
+/** A variação do coração só se compara contigo: a zona é a que o relógio aprendeu. */
+function fxVfc() {
+  const x = D.dias.map(d => d.vfc).filter(x => x && x.de && x.ate).pop(); if (!x) return null;
+  const n = Math.max(8, x.ate - x.de);
+  return [[x.de - n, x.de, 'Abaixo', '--amb', 'fraco', `Está abaixo do teu normal (${x.de} a ${x.ate}). O corpo está a pedir uns dias mais leves.`], [x.de, x.ate + .5, 'No teu normal', '--good', 'bom', `É bom: está dentro do teu normal (${x.de} a ${x.ate}).`], [x.ate + .5, x.ate + n, 'Acima', '--accent', 'normal', `Está acima do teu normal (${x.de} a ${x.ate}). Um pouco acima costuma ser bom sinal; muito acima, de repente, pode ser cansaço.`]];
+}
+const FXC = {sono: fxSono, vfc: fxVfc}, fxDe = k => FXC[k] ? FXC[k]() : FX[k], faixaDe = (F, v) => F.find(f => v < f[1]) || F[F.length - 1];
+const pil = (e, n) => `<span class="est ${e}">${n}</span>`;
+/** A régua: faixas do mesmo tamanho, os limites por baixo e uma seta no sítio do valor. */
+function regua(F, v, t, rot) {
+  const f = faixaDe(F, v), z = F.indexOf(f), n = F.length, x = (z + Math.max(.06, Math.min(.94, (v - f[0]) / (f[1] - f[0])))) / n * 100;
+  return `<div class="dose regua" style="--cols:repeat(${n},1fr)" role="img" aria-label="${esc(`${rot}: ${f[2]}. ${F.slice(1).map((q, i) => `${F[i][2]} até ${t(Math.floor(q[0] * 10 + .001) / 10)}`).join(', ')}, acima ${F[n - 1][2]}`)}"><span class="p"><svg viewBox="0 0 18 18" style="left:${x.toFixed(1)}%"><path d="M3 5h12L9 15z" stroke="var(--ink)" stroke-width="2.500" stroke-linejoin="round"/></svg></span>
+    <div>${F.map((q, i) => `<i style="--c:var(${q[3]})"${i === z ? ' class="on"' : ''}></i>`).join('')}</div><span class="lm">${F.slice(1).map((q, i) => `<span style="left:${((i + 1) / n * 100).toFixed(2)}%">${t(q[0])}</span>`).join('')}</span><div class="r">${F.map((q, i) => i === z ? `<b>${q[2]}</b>` : `<span>${q[2]}</span>`).join('')}</div></div>`;
+}
+/** Uma explicação por partes: [[título, texto], …]. */
+const porPartes = L => L.filter(x => x[1]).map(x => `<p><b>${x[0]}.</b> ${DESC(x[1])}</p>`).join('');
+const explica = (ab, L, tit = 'O que é e como melhorar') => `<details class="mais" data-ab="${ab}"><summary>${tit}</summary><div class="expl">${porPartes(L)}</div></details>`;
+/** Linhas com nome, valor e se é bom, que abrem com a explicação: [chave, nome, valor, unidade, estado, etiqueta, partes]. */
+const numeros = L => `<div class="nums">${L.map(x => `<details data-ab="${esc(x[0])}"><summary><span class="nm">${x[1]}</span><span class="vl"><b>${x[2]}</b>${x[3] ? ` <small>${x[3]}</small>` : ''}</span>${x[5] ? pil(x[4], x[5]) : '<span></span>'}${ic('seta', 'seta')}</summary><div class="expl">${porPartes(x[6])}</div></details>`).join('')}</div>`;
+
+/** VO2 máx. por idade (20-29 … 70-79) e sexo: a tabela que a Garmin usa, do Instituto Cooper. Mínimos de Razoável, Bom, Excelente e Superior. */
+const VO2T = {h: [[41.7, 45.4, 51.1, 55.4], [40.5, 44, 48.3, 54], [38.5, 42.4, 46.4, 52.5], [35.6, 39.2, 43.4, 48.9], [32.3, 35.5, 39.5, 45.7], [29.4, 32.3, 36.7, 42.1]],
+  m: [[36.1, 39.5, 43.9, 49.6], [34.4, 37.8, 42.4, 47.4], [33, 36.3, 39.7, 45.3], [30.1, 33, 36.7, 41.1], [27.5, 30, 33, 37.8], [25.9, 28.1, 30.9, 36.7]]};
+/** Com quem comparar: a idade vem do relógio (se faltar, escolhe-se), o sexo não. Fica só neste aparelho. */
+function comQuem() {
+  const c = ler('relogio-comp', 'comp', null) || {}, real = D.idade && D.idade.real, i = real ? Math.max(0, Math.min(5, Math.floor(real / 10) - 2)) : c.i ?? null;
+  return {s: VO2T[c.s] ? c.s : null, i, real, nome: i == null || !VO2T[c.s] ? '' : `${c.s === 'h' ? 'homens' : 'mulheres'} dos ${20 + i * 10} aos ${29 + i * 10} anos`};
+}
+function fxVo2(q) {
+  const [a, b, c, d] = VO2T[q.s][q.i], g = q.nome, de = q.s === 'h' ? 'dos' : 'das';
+  return [[a - 8, a, 'Fraco', '--bad', 'fraco', `Ainda é baixo: a maioria ${de} ${g} tem mais. A boa notícia é que quem começa mais abaixo costuma subir mais depressa.`],
+    [a, b, 'Razoável', '--amb', 'normal', `É normal. Estás a meio da tabela: cerca de metade ${de} ${g} tem mais e a outra metade tem menos.`],
+    [b, c, 'Bom', '--good', 'bom', `É bom. Está acima da média: pelo menos 60 em cada 100 ${g} têm menos.`],
+    [c, d, 'Excelente', '--good', 'bom', `É muito bom. Pelo menos 80 em cada 100 ${g} têm menos.`],
+    [d, d + 8, 'Superior', '--m-vfc', 'bom', `É do melhor que há. Só cerca de 5 em cada 100 ${g} têm um valor destes.`]];
+}
+function escolheQuem(q) {
+  const b = (s, n) => `<button data-comp="${s}" aria-pressed="${q.s === s}">${n}</button>`;
+  return `${q.real ? '' : `<label class="cq">A tua idade <select id="cq-i"><option value="">Escolhe</option>${[0, 1, 2, 3, 4, 5].map(i => `<option value="${i}"${q.i === i ? ' selected' : ''}>${20 + i * 10} a ${29 + i * 10} anos</option>`).join('')}</select></label>`}
+    <div class="seletor" role="group" aria-label="Comparar com">${b('h', 'Homens')}${b('m', 'Mulheres')}</div>`;
+}
+/** Se o VO2 máx. é bom: [estado, nome, HTML]. */
+function juizoVo2(v) {
+  const q = comQuem();
+  if (!q.s || q.i == null) return ['', '', `<div class="cq-cx"><p><b>É bom ou não?</b> Depende da idade e de seres homem ou mulher, e o Garmin não me diz ${q.real ? 'essa última parte' : 'nenhuma das duas'}. Com quem te comparo?</p>${escolheQuem(q)}<p class="nota">Fica só neste aparelho.</p></div>`];
+  const F = fxVo2(q), x = Math.round(v * 10) / 10, f = faixaDe(F, x), s = F[F.indexOf(f) + 1];
+  return [f[4], f[2], `${regua(F, x, y => n1(y, y % 1 ? 1 : 0), 'VO2 máx.')}<p class="fr">${f[5]}${s ? ` ${n1(s[0] - x) === '1,0' ? 'Falta' : 'Faltam'} ${n1(s[0] - x)} para «${s[2]}».` : ''}</p>`];
+}
+
+/** Se as fases da noite estão no que é normal num adulto: percentagens do tempo a dormir. */
+function fases(S) {
+  if (!S.total || S.prof == null || S.rem == null) return '';
+  const pc = x => Math.round(x / S.total * 100), p = pc(S.prof), r = pc(S.rem), a = Math.round((S.acord || 0) / (S.total + (S.acord || 0)) * 100);
+  return numeros([
+    ['fs-p', 'Sono profundo', p + '%', '', p < 10 ? 'normal' : 'bom', p < 10 ? 'Pouco' : p <= 20 ? 'Bom' : 'Muito bom', [['O teu', p < 10 ? 'É pouco: o normal é 10 a 20% da noite. Uma noite assim não faz mal; se for sempre, vale a pena mudar os hábitos.' : p <= 20 ? 'É bom: o normal é 10 a 20% da noite.' : 'É muito bom: o normal é 10 a 20% da noite. Depois de treinar é comum ter mais.'], ['O que é', 'A parte em que o corpo recupera e repara os músculos. Vem quase toda na primeira metade da noite.'], ['Como melhorar', 'Deitar cedo e sempre à mesma hora, com o quarto fresco e escuro, e sem álcool.']]],
+    ['fs-r', 'Sono REM', r + '%', '', r < 15 ? 'normal' : 'bom', r < 15 ? 'Pouco' : 'Bom', [['O teu', r < 15 ? 'É pouco: o normal anda pelos 20 a 25% da noite.' : r < 20 ? 'É bom, um pouco abaixo dos 20 a 25% que são mais comuns.' : 'É bom: o normal anda pelos 20 a 25% da noite.'], ['O que é', 'É quando sonhas. Ajuda a memória, o humor e a aprender movimentos.'], ['Como melhorar', 'Dormir até ao fim: o REM vem quase todo de manhã, e é o primeiro a perder-se quando te levantas cedo demais.']]],
+    ['fs-a', 'Acordado', a + '%', '', a <= 15 ? 'bom' : 'normal', a <= 15 ? 'Normal' : 'Muito', [['O teu', a <= 15 ? 'É normal. Toda a gente acorda várias vezes por noite e quase nunca se lembra.' : 'É mais do que o normal: até 15% da noite não é problema.'], ['Como melhorar', 'Café só até ao começo da tarde, jantar leve e pouco líquido antes de deitar.']]],
+  ]) + '<p class="nota">O resto é sono leve, que costuma ser cerca de metade da noite. O relógio adivinha as fases pelo coração e pelos movimentos: serve para veres a tendência, não a noite ao minuto.</p>';
+}
 // ======================= Hoje
 function vHoje() {
   if (DV && (DV >= D.hoje || !diaDe(DV))) DV = null;
@@ -547,8 +630,8 @@ function umDia(pas) {
   // o número em grande, na cena: a energia; sem ela, a nota do sono
   FOCO = en != null ? [en, ub == null ? 'energia ao acordar' : velho ? 'última energia' : 'energia agora', ub != null && ac != null ? `acordaste com ${ac}` : ''] : S && S.nota != null ? [S.nota, 'nota do sono', 'em 100'] : null;
   out.push(`<section class="resp ${r.c}" id="resp"><h2>${pas ? r.tp || r.t : r.t}</h2><p>${pas ? r.pp : r.p}</p>${en == null ? '' : energia(en, ub != null ? ac : null) + `<p class="nota">A tua Body Battery: na meta, a bateria está cheia.${ub != null && ac != null ? ' O tracejado é o nível a que acordaste.' : ''}</p>`}${I.length ? `<div class="ind">${I.map(i => `<details data-ab="i-${i.k}"><summary>${tl(i.k)}<span class="nm">${i.nm}<small>${i.sub}</small></span>
-      <span class="val">${i.v}<small>${i.u}</small><br><span class="est ${i.e}">${CLS[i.e]}</span></span>${ic('seta', 'seta')}</summary>
-      <div class="exp"><p><b>O que é.</b> ${i.oque}</p><p><b>O teu.</b> ${i.teu}</p>${pas ? '' : `<p><b>O que fazer.</b> ${i.faz}</p>`}</div></details>`).join('')}</div>` : ''}</section>`);
+      <span class="val">${i.v}<small>${i.u}</small><br>${pil(i.en || i.e, i.n || CLS[i.e])}</span>${ic('seta', 'seta')}</summary>
+      <div class="exp">${i.F ? regua(i.F, i.v, y => Math.floor(y), i.nm) : ''}${porPartes([['O teu', i.teu], ['O que é', i.oque], ['Porque interessa', i.pq], ['O que fazer', pas ? '' : i.faz]])}</div></details>`).join('')}</div>` : ''}</section>`);
   out.push(cartaoSinto(r, pas));
   const cs = D.corridas.filter(x => x.ini.slice(0, 10) === D.hoje);
   if (cs.length) out.push(`<section class="card dcor">${cs.map(x => { const tp = tipo(x); return `<button data-corrida="${esc(x.id)}"${tp ? ` style="--serie:var(${tp[1]})"` : ''}><span class="perc" aria-hidden="true">${perc(x)}</span><span><b>Correste ${n1((x.dist || 0) / 1000)} km</b><small>${x.dist ? `${mmss(ritmo(x))} por km` : hm(x.tempo || 0)}${tp ? `, ${tp[0].toLowerCase()}` : ''}</small></span>${ic('dir', 'seta')}</button>`; }).join('')}</section>`);
@@ -563,7 +646,7 @@ function umDia(pas) {
     const falta = S.precisava ? S.precisava * 60 - S.total : 0;
     out.push(`<section class="card"><h2>A tua noite</h2><p class="nota">Dormiste ${hm(S.total)}${S.precisava ? (falta > 900 ? `. Precisavas de ${hm(S.precisava * 60)}: faltaram ${hm(falta)}` : `, o que precisavas`) : ''}.</p>
       ${partes([{n: 'Profundo', v: S.prof, c: '--s-prof'}, {n: 'Leve', v: S.leve, c: '--s-leve'}, {n: 'REM', v: S.rem, c: '--s-rem'}, {n: 'Acordado', v: S.acord, c: '--s-acord'}], 'Fases do sono')}
-      <details class="mais" data-ab="fases"><summary>O que são estas fases</summary><ul><li>Profundo: o corpo recupera e repara os músculos.</li><li>REM: é quando sonhas; ajuda a memória e o humor.</li><li>Leve: é normal que seja mais ou menos metade da noite.</li></ul></details>
+      ${fases(S)}
       ${S.precisa && !pas ? `<p style="margin-top:10px">Na próxima noite, o relógio aconselha <b>${hm(S.precisa * 60)}</b> de sono.</p>` : ''}</section>`);
   }
   const seg = iso(segunda(dia(D.hoje))), im = D.dias.filter(x => x.d >= seg && x.d <= D.hoje && x.int).reduce((a, x) => a + x.int.mod + 2 * x.int.vig, 0), mi = h.int && h.int.meta;
@@ -573,7 +656,7 @@ function umDia(pas) {
   if (h.stress != null) p.push(`<div><dt>Stress médio</dt><dd>${h.stress} <small>${h.stress <= 25 ? 'em descanso' : h.stress <= 50 ? 'baixo' : h.stress <= 75 ? 'médio' : 'alto'}</small></dd></div>`);
   if (h.sesta) p.push(`<div><dt>Sesta</dt><dd>${hm(h.sesta)}</dd></div>`);
   if (p.length) out.push(`<section class="card"><h2>${pas ? 'O resto do dia' : 'O teu dia até agora'}</h2><dl class="par">${p.join('')}</dl>
-    <details class="mais" data-ab="dia"><summary>O que quer dizer</summary><ul><li>Minutos a mexer: esforço que faz o coração acelerar. Os minutos intensos contam a dobrar.</li><li>Stress: vai de 0 a 100. É o stress do corpo e mede-se pelo coração, por isso o cansaço, o café ou uma refeição grande também contam.</li></ul></details></section>`);
+    <details class="mais" data-ab="dia"><summary>O que quer dizer</summary><ul><li>Passos: 7000 por dia já é bom. A meta é a que o relógio escolheu para ti.</li><li>Minutos a mexer: esforço que faz o coração acelerar. Os minutos intensos contam a dobrar. 150 por semana é o mínimo aconselhado a um adulto; 300 é ainda melhor.</li><li>Stress: vai de 0 a 100, e até 50 é bom. É o stress do corpo e mede-se pelo coração, por isso o cansaço, o café ou uma refeição grande também contam.</li></ul></details></section>`);
   if (!pas) out.push(`<details class="mais" data-ab="conta"><summary>Como é feita a resposta do dia</summary><ul><li>É uma conta desta app, não da Garmin. A «Prontidão para treinar» do relógio pode dizer outra coisa.</li><li>Dois números fracos: calma. Um fraco, ou uma corrida muito dura ontem: sem exageros. A maioria bons e nenhum fraco: podes puxar.</li><li>Na fila dos dias, a bola verde é um dia para puxar, a azul é um dia normal e a laranja é um dia para ir com calma.</li><li>Se te sentes doente ou com dores, isso conta mais do que qualquer número.</li></ul></details>`);
   return out.join('');
 }
@@ -618,21 +701,30 @@ function kmsTab(r) {
     return `<tr><td>${k[0] < 995 ? n1(k[0] / 1000, 2) : i + 1}</td><td>${rtxt(k[1])}</td><td class="dv"><span title="${d < 0 ? '−' : '+'}${Math.round(Math.abs(d))} s do que a média"><i class="${d < 0 ? 'r' : 'l'}" style="width:${w.toFixed(1)}%"></i></span></td><td>${k[2] ?? '–'}</td></tr>`; }).join('')}</tbody></table>
     <p class="nota" style="margin-top:6px">As barras comparam cada quilómetro com a tua média desta corrida (${rtxt(m)}).</p>`;
 }
-const EF = v => v < 1 ? 'quase nenhum' : v < 2 ? 'pequeno' : v < 3 ? 'mantém a forma' : v < 4 ? 'melhora a forma' : v < 5 ? 'melhora muito' : 'demasiado';
+/** Os números de uma corrida: o que é bom ou não, e os que só servem para comparar contigo. */
+function numsCorrida(r) {
+  const L = [], id = 'n-' + r.id + '-', de = D.zonas && D.zonas.de, km = (r.dist || 0) / 1000;
+  if (r.fc) { const z = zonaEm(r.fc), n = z == null ? '' : ['Muito leve', 'Leve', 'Moderado', 'Duro', 'Máximo'][z];
+    L.push([id + 'fc', 'Coração, média', r.fc, 'bat./min', '', n, [['O teu', `${n ? `Em média foi um esforço ${n.toLowerCase()} para ti. ` : ''}Não há bom nem mau: depende do que querias.${de && de[2] ? ` Para uma corrida leve, tenta ficar abaixo de ${de[2]}.` : ''}${r.fcmax ? ` O máximo desta corrida foi ${r.fcmax}.` : ''}`], ['O que é', 'Quantas vezes o coração bateu por minuto enquanto corrias. Sobe com o ritmo, as subidas, o calor e o cansaço.'], ['O bom sinal', 'Ver este número descer ao mesmo ritmo, de mês para mês: é o coração a ficar mais forte.']]]); }
+  if (r.ea != null) { const e = r.ea, q = e < 1 ? ['', 'Quase nenhum'] : e < 2 ? ['', 'Pequeno'] : e < 3 ? ['bom', 'Mantém'] : e < 4 ? ['bom', 'Melhora'] : e < 5 ? ['bom', 'Melhora muito'] : ['fraco', 'Demasiado'];
+    L.push([id + 'ea', 'Efeito na resistência', n1(e), 'de 5', ...q, [['O teu', e < 2 ? 'Foi leve demais para mudar a forma, mas serve bem para recuperar.' : e < 3 ? 'É bom: mantém a forma que já tens. A maior parte das corridas leves deve ficar aqui.' : e < 4 ? 'É bom: com treinos destes, repetidos, a resistência melhora.' : e < 5 ? 'É muito, e é bom uma ou duas vezes por semana, com dias leves a seguir.' : 'Foi além do que o corpo aguenta bem. Descansa uns dias antes de voltares a puxar.'], ['O que é', 'Quanto este treino mexeu com a tua resistência, de 0 a 5. Mais alto não é sempre melhor: o corpo precisa de treinos leves para aproveitar os duros.']]]); }
+  if (r.carga) { const o = D.corridas.filter(x => x.ini < r.ini && x.carga).slice(0, 10).map(x => x.carga), q = o.length >= 3 ? r.carga / med(o) : null, n = q == null ? '' : q < .7 ? 'Leve' : q <= 1.4 ? 'Do costume' : 'Pesada';
+    L.push([id + 'cg', 'Carga do treino', Math.round(r.carga), '', '', n, [['O teu', q == null ? 'Ainda não tens corridas que cheguem para comparar. Ao fim de três digo-te se foi leve ou pesada para ti.' : q > 1.4 ? `Foi mais do que as tuas últimas corridas, que andam pelos ${Math.round(med(o))}. Dá um dia leve ao corpo a seguir.` : `As tuas últimas corridas andam pelos ${Math.round(med(o))}.`], ['O que é', 'Quanto o treino pesou no corpo: junta o tempo e a dureza. Uma corrida curta e puxada pode pesar tanto como uma longa e calma.'], ['Para que serve', 'Sozinho não é bom nem mau. O que conta é a soma da semana, que está em Forma.']]]); }
+  if (r.cad) { const q = r.cad < 150 ? ['normal', 'Baixas'] : r.cad < 165 ? ['', 'Normais'] : ['bom', 'Boas'];
+    L.push([id + 'cd', 'Passadas', r.cad, 'por minuto', ...q, [['O teu', r.cad < 150 ? 'São poucas. Se corrias devagar ou andaste pelo meio, é normal. Se é sempre assim, tenta passos mais curtos.' : r.cad < 165 ? 'É normal: a maioria das pessoas anda entre 150 e 180, conforme o ritmo e a altura.' : 'É bom: passos curtos e rápidos costumam poupar os joelhos.'], ['O que é', 'Quantas vezes os pés tocam no chão por minuto. Quem é alto ou corre devagar dá menos passadas.'], ['Como melhorar', 'Passos um pouco mais curtos, sem acelerar. Sobe no máximo 5% de cada vez; os 180 de que se fala não são uma regra.']]]); }
+  if (r.sobe != null) { const q = km ? r.sobe / km : 0;
+    L.push([id + 'sb', 'Subida', r.sobe, 'm', '', q < 8 ? 'Plano' : q < 20 ? 'Ondulado' : 'Muita subida', [['O que é', 'Todos os metros que subiste, somados.'], ['Para que serve', 'Explica ritmos mais lentos: com subidas, o mesmo esforço dá um ritmo pior, e isso não quer dizer menos forma.']]]); }
+  if (r.pot) L.push([id + 'pt', 'Potência', r.pot, 'W', '', '', [['O que é', 'A força que fazes a correr, em watts. Ao contrário do ritmo, não engana nas subidas nem com o vento.'], ['É bom?', 'Não dá para dizer, porque depende do teu peso. Serve para manter o esforço igual do princípio ao fim da corrida.']]]);
+  if (r.kcal) L.push([id + 'kc', 'Calorias', mil(r.kcal), 'kcal', '', '', [['O que é', 'A energia que o relógio calcula que gastaste. É uma estimativa pelo coração e pelo peso, e pode falhar bastante.'], ['Para que serve', 'Dá uma ideia de quanto precisas de repor. Em corridas de mais de uma hora, come bem antes e depois.']]]);
+  return L;
+}
 function dentro(r) {
-  const o = [], c = comparar(r), dd = [];
-  const pd = (t, v, s = '') => dd.push(`<div><dt>${t}</dt><dd>${v}${s ? ` <small>${s}</small>` : ''}</dd></div>`);
-  if (r.fc) pd('Coração, média', r.fc, r.fcmax ? `bat./min, máximo ${r.fcmax}` : 'bat./min');
-  if (r.ea != null) pd('Efeito na resistência', n1(r.ea), `de 5, ${EF(r.ea)}`);
-  if (r.carga) pd('Carga do treino', r.carga);
-  if (r.cad) pd('Passadas', r.cad, 'por minuto');
-  if (r.sobe != null) pd('Subida', r.sobe, 'm');
-  if (r.pot) pd('Potência', r.pot, 'W');
-  if (r.kcal) pd('Calorias', mil(r.kcal));
-  o.push(`<dl class="par">${dd.join('')}</dl>`);
+  const o = [], c = comparar(r);
+  o.push(numeros(numsCorrida(r)));
   if (c) o.push(`<p style="margin-top:14px">Comparada com ${c.n === 1 ? 'a última corrida parecida' : `as últimas ${c.n} corridas parecidas`}: ${Math.abs(Math.round(c.dr))} s por km ${c.dr <= 0 ? 'mais rápido' : 'mais lento'}${c.df == null ? '' : ` e ${Math.abs(Math.round(c.df))} batimentos ${c.df <= 0 ? 'abaixo' : 'acima'}`}.</p>`);
   if (r.zonas) o.push(`<h3>Quanto esforço fizeste</h3>${partes(['Muito leve', 'Leve', 'Moderado', 'Duro', 'Máximo'].map((n, i) => ({n, v: r.zonas[i], c: '--z' + (i + 1)})), 'Tempo em cada zona')}
-    <p class="nota" style="margin-top:8px">São as 5 zonas do coração. Para ganhar resistência, a maior parte do tempo deve ser leve: consegues falar enquanto corres.</p>`);
+    <p class="nota" style="margin-top:8px">São as 5 zonas do coração. Para ganhar resistência, a maior parte do tempo deve ser leve: consegues falar enquanto corres.</p>
+    ${explica('zn-' + esc(r.id), [['Muito leve', 'andar depressa ou aquecer.'], ['Leve', 'corres e falas com frases inteiras. É aqui que se ganha resistência.'], ['Moderado', 'já só dizes frases curtas. Cansa mais do que parece, por isso não vivas aqui.'], ['Duro', 'só dizes palavras soltas. Uma vez por semana chega.'], ['Máximo', 'a fundo, só se aguentam poucos minutos.']], 'O que é cada zona')}`);
   if (r.kms && r.kms.length > 1) o.push(kmsTab(r));
   if (r.dist && ((r.serie || []).some(p => p[1]) || r.mapa)) o.unshift(`<div class="rv" data-rv="${esc(r.id)}"></div>`);
   return o.join('');
@@ -667,17 +759,29 @@ const DIA = 864e5, nd = s => Math.round(Date.UTC(...s.slice(0, 10).split('-').ma
 const DESC = x => x ? x[0].toUpperCase() + x.slice(1) : x;
 const METR = [
   {k: 'sono', nm: 'Sono', v: d => d.sono && d.sono.total, lim: 1200, sinal: 1, t: v => hm(v), cur: v => hm(v), un: 'por noite', tipo: 'col', mais: 'dormiste mais', menos: 'dormiste menos',
-    oque: 'Quantas horas dormiste, sem contar o tempo acordado. A maioria dos adultos precisa de 7 a 9 horas.'},
+    oque: 'Quantas horas dormiste, sem contar o tempo acordado.',
+    pq: 'É a dormir que o corpo se repara. Dormir pouco tira-te energia, tira-te ritmo e aumenta o risco de lesão.',
+    como: 'Deita-te sempre à mesma hora, mesmo ao fim de semana. Mais 20 ou 30 minutos por noite já se notam ao fim de uma semana.'},
   {k: 'rep', nm: 'Coração em repouso', v: d => d.rep, lim: 2, sinal: -1, t: v => n1(v, 0), un: 'bat./min', mais: 'o coração bateu mais depressa em repouso', menos: 'o coração esteve mais calmo em repouso',
-    oque: 'Quanto mais baixo, para ti, melhor. Desce devagar com o treino e sobe com cansaço, álcool, calor ou doença.'},
+    oque: 'Quantas vezes o coração bate por minuto quando estás parado. O relógio mede-o no momento mais calmo do dia, por isso costuma dar menos do que no médico.',
+    pq: 'Um coração treinado empurra mais sangue de cada vez e precisa de bater menos. Quando sobe uns dias seguidos, costuma ser cansaço, álcool, calor ou uma doença a chegar.',
+    como: 'Corridas leves e regulares, sono e pouco álcool. Desce devagar: uns batimentos em alguns meses.'},
   {k: 'vfc', nm: 'Variação do coração', v: d => d.vfc && d.vfc.noite, lim: 5, sinal: 1, t: v => n1(v, 0), un: 'ms', mais: 'o corpo recuperou melhor', menos: 'o corpo recuperou pior',
-    oque: 'A VFC (HRV) medida enquanto dormes. A zona verde é o teu normal, que o relógio aprende em cerca de 3 semanas. Uma noite fora não quer dizer nada; vários dias abaixo pedem descanso.'},
+    oque: 'No Garmin chama-se VFC ou HRV. O tempo entre dois batimentos nunca é igual, e quando estás recuperado varia mais. O relógio mede-o enquanto dormes e demora cerca de 3 semanas a aprender o teu normal.',
+    pq: 'É a melhor pista de como o corpo está a aguentar o treino, o stress e as noites. Uma noite fora não quer dizer nada; vários dias abaixo pedem descanso.',
+    como: 'Não tentes subi-lo à força. Dormir bem, treinar com dias leves pelo meio e beber pouco álcool são o que mais ajuda.'},
   {k: 'bb', nm: 'Energia máxima do dia', v: d => d.bb && d.bb.max, lim: 6, sinal: 1, t: v => n1(v, 0), un: 'de 100', mais: 'tiveste mais energia', menos: 'tiveste menos energia',
-    oque: 'O ponto mais alto da Body Battery em cada dia, quase sempre ao acordar. Se anda sempre baixo, falta sono ou descanso.'},
+    oque: 'O ponto mais alto da Body Battery em cada dia, de 0 a 100, quase sempre ao acordar. A bateria enche a dormir e gasta-se com o esforço e o stress.',
+    pq: 'Diz-te se as noites chegam para o que gastas. Se o máximo anda sempre baixo, estás a gastar mais do que recuperas.',
+    como: 'Mais sono, e um dia leve a seguir a cada treino duro. O álcool à noite é o que mais a impede de encher.'},
   {k: 'stress', nm: 'Stress', v: d => d.stress, lim: 4, sinal: -1, t: v => n1(v, 0), un: 'de 100', mais: 'tiveste mais stress', menos: 'tiveste menos stress',
-    oque: 'A média do dia. Até 25 é descanso, 26 a 50 é baixo, 51 a 75 é médio e acima disso é alto. Mede o corpo, não o humor.'},
+    oque: 'A média do dia, de 0 a 100. Até 25 é descanso, 26 a 50 é baixo, 51 a 75 é médio e acima disso é alto. Mede o corpo, não o humor: o cansaço, o café e uma refeição grande também contam.',
+    pq: 'Um corpo sempre em esforço recupera pior, mesmo sem treinar.',
+    como: 'Pausas curtas sem ecrã, respirar devagar uns minutos e andar um pouco a pé costumam baixá-lo.'},
   {k: 'passos', nm: 'Passos', v: d => d.passos, lim: 1000, sinal: 1, t: v => mil(v), un: 'por dia', tipo: 'col', semHoje: 1, mais: 'andaste mais', menos: 'andaste menos',
-    oque: 'A linha a tracejado é a tua meta, que o relógio vai ajustando ao que costumas andar. O dia de hoje não entra na média, porque ainda não acabou.'},
+    oque: 'Os passos de cada dia, a andar e a correr. A linha a tracejado é a tua meta, que o relógio vai ajustando ao que costumas andar. O dia de hoje não entra na média, porque ainda não acabou.',
+    pq: 'Quem anda cerca de 7000 passos por dia tem bem menos problemas de saúde do que quem anda 2000. Acima disso ainda se ganha, mas menos.',
+    como: 'Mais 1000 passos são uns 10 minutos a pé. Junta-os a coisas que já fazes, como as deslocações ou os telefonemas.'},
 ];
 function medir(m) {
   const h = nd(D.hoje), p = D.dias.map(d => [nd(d.d), m.v(d), d]).filter(x => x[1]), pm = m.semHoje ? p.filter(x => x[0] < h) : p;
@@ -687,6 +791,7 @@ function medir(m) {
 }
 const passo = (a, b) => { const x = (b - a) || 1; return x <= 12 ? 5 : x <= 30 ? 10 : x <= 80 ? 20 : 50; };
 function eixoX(x0, x1) { const m = Math.round((x0 + x1) / 2); return x1 - x0 < 10 ? [[x0, curta(dn(x0)), 'start'], [x1, 'hoje', 'end']] : [[x0, curta(dn(x0)), 'start'], [m, curta(dn(m))], [x1, 'hoje', 'end']]; }
+const arred = (m, v) => m.k === 'sono' ? Math.round(v / 60) * 60 : Math.round(v);   // o juízo é sobre o número que se vê
 function cartao(m) {
   const r = medir(m), x1 = nd(D.hoje); if (!r.p.length) return '';
   const x0 = Math.max(x1 - PER + 1, Math.min(r.p[0][0], x1 - 6)), p = r.p.filter(x => x[0] >= x0);   // nos primeiros dias o gráfico começa no primeiro dia
@@ -706,25 +811,28 @@ function cartao(m) {
       if (bd && bd.length > 1) ex = 'A zona verde é o teu normal.';
     }
   }
-  const comp = r.dif == null ? '' : r.e === 'igual' ? `No teu normal, que é ${m.t(r.no)}.` : `O teu normal é ${m.t(r.no)}.`;
+  const comp = r.dif == null ? '' : r.e === 'igual' ? `Igual ao costume: o teu normal é ${m.t(r.no)}.` : `${m.t(Math.abs(r.dif))} ${r.dif > 0 ? 'acima' : 'abaixo'} do costume (o teu normal é ${m.t(r.no)}): ${r.e === 'melhor' ? 'melhor do que é habitual em ti' : 'pior do que é habitual em ti'}.`;
+  const F = r.ag == null ? null : fxDe(m.k), va = F && arred(m, r.ag), nf = F && faixaDe(F, va);
   let reg = '';
   if (m.k === 'sono') {
     const h = r.p.slice(-14).map(x => x[2].sono.ini).filter(Boolean).map(t => { const q = t.split(':'); return ((+q[0] + 12) % 24) * 60 + +q[1]; });
     if (h.length >= 5) { const c = med(h), dv = Math.round(med(h.map(x => Math.abs(x - c)))), hr = Math.round(c) + 720;
       reg = `<p style="margin-top:10px">Adormeces por volta das ${String(Math.floor(hr / 60) % 24).padStart(2, '0')}:${String(hr % 60).padStart(2, '0')}. ${dv <= 30 ? 'A hora é regular, e isso ajuda a dormir melhor.' : `A hora varia cerca de ${hm(dv * 60)} de noite para noite: torná-la mais certa costuma ajudar.`}</p>`; }
   }
-  return `<section class="card" id="m-${m.k}" style="--serie:var(${COR[m.k]})"><div class="cab">${tl(m.k)}<h2>${m.nm}</h2><span class="est ${r.e}">${r.e === 'melhor' || r.e === 'pior' ? `<span class="so-leitor">${CLS[r.e]}: </span>${r.dif > 0 ? '+' : '−'}${m.t(Math.abs(r.dif))}` : CLS[r.e]}</span></div>
-    <p class="gd">${r.ag == null ? '–' : m.t(r.ag)} <small>${m.un}${r.na > 1 ? `, média de ${r.na} dias` : ''}</small></p>${comp ? `<p class="nota">${comp}</p>` : ''}${g}${ex ? `<p class="nota" style="margin-top:6px">${ex}</p>` : ''}${reg}
-    <div class="dois"><details class="mais" data-ab="q-${m.k}"><summary>O que é</summary><p class="nota">${m.oque}</p></details>
+  return `<section class="card" id="m-${m.k}" style="--serie:var(${COR[m.k]})"><div class="cab">${tl(m.k)}<h2>${m.nm}</h2>${nf ? pil(nf[4], nf[2]) : m.k === 'vfc' ? pil('', CLS['']) : ''}</div>
+    <p class="gd">${r.ag == null ? '–' : m.t(r.ag)} <small>${m.un}${r.na > 1 ? `, média de ${r.na} dias` : ''}</small></p>${comp ? `<p class="nota">${comp}</p>` : ''}${F ? regua(F, va, y => m.k === 'sono' ? `${n1(y / 3600, 0)} h` : m.k === 'passos' ? mil(y) : Math.floor(y), m.nm) + `<p class="fr">${nf[5]}${m.k === 'rep' && va < 40 ? ' Se tiveres tonturas ou desmaios, fala com um médico.' : ''}</p>` : m.k === 'vfc' ? '<p class="fr">Não há um valor bom para toda a gente: há pessoas em ótima forma com 30 e outras com 100. Só conta comparado contigo, e o relógio ainda está a aprender o teu normal.</p>' : ''}${g}${ex ? `<p class="nota" style="margin-top:6px">${ex}</p>` : ''}${reg}
+    <div class="dois">${explica('q-' + m.k, [['O que é', m.oque], ['Porque interessa', m.pq], ['Como melhorar', m.como]])}
     <details class="mais" data-ab="t-${m.k}"><summary>Dia a dia</summary><div class="dd" tabindex="0"><table class="kms dias"><tbody>${p.slice().reverse().map(x => `<tr><td>${DESC(SEM[dn(x[0]).getDay()])}, ${curta(dn(x[0]))}</td><td>${m.t(x[1])}</td></tr>`).join('')}</tbody></table></div></details></div></section>`;
 }
 const junta = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
 function vSaude() {
-  $('#titulo').textContent = 'Saúde'; $('#sub').textContent = 'Últimos 7 dias, contra o teu normal';
+  $('#titulo').textContent = 'Saúde'; $('#sub').textContent = 'Últimos 7 dias: se é bom, e se mudou';
   const R = METR.map(m => ({m, ...medir(m)})), com = R.filter(r => r.e), pi = R.filter(r => r.e === 'pior'), me = R.filter(r => r.e === 'melhor'), fr = r => r.dif > 0 ? r.m.mais : r.m.menos;
   let t, p, c = 'normal';
   if (!R.some(r => r.n)) return '<section class="card"><h2>Ainda não há dados de saúde</h2><p style="margin-top:8px">Usa o relógio de dia e de noite. Os números começam a aparecer aqui no dia seguinte.</p></section>';
-  if (com.length < 2) { t = 'Ainda estou a aprender o teu normal'; const n = Math.max(...R.map(r => r.n)); p = `Já tenho ${n} ${n === 1 ? 'dia' : 'dias'} e preciso de cerca de 14, com o relógio de dia e de noite. Até lá vês os teus números, mas sem comparação.`; }
+  if (com.length < 2) { t = 'Ainda estou a aprender o teu normal'; const n = Math.max(...R.map(r => r.n)); p = `Já tenho ${n} ${n === 1 ? 'dia' : 'dias'} e preciso de cerca de 14, com o relógio de dia e de noite. `;
+    const J = R.filter(r => r.ag != null && r.m.k !== 'vfc').map(r => [r.m.nm.toLowerCase(), faixaDe(fxDe(r.m.k), arred(r.m, r.ag))[4]]), bo = J.filter(x => x[1] === 'bom').map(x => x[0]), fr = J.filter(x => x[1] === 'fraco').map(x => x[0]);
+    p += `Para já, comparo-te com a maioria dos adultos.${bo.length ? ` Está bom: ${junta(bo)}.` : ''}${fr.length ? ` A melhorar: ${junta(fr)}.` : ''}`; }
   else if (pi.length >= 2 && pi.length > me.length) { t = 'Uma semana mais pesada'; c = 'calma'; p = `Em relação ao teu normal, ${junta(pi.map(fr))}. Descansar mais nos próximos dias ajuda.`; }
   else if (me.length >= 2 && me.length > pi.length) { t = 'Uma boa semana'; c = ''; p = `Em relação ao teu normal, ${junta(me.map(fr))}${pi.length ? `. Só há uma coisa a vigiar: ${fr(pi[0])}` : ''}.`; }
   else if (pi.length || me.length) { t = 'Semana quase igual ao costume'; p = `Em relação ao teu normal, ${junta(pi.concat(me).map(fr))}. O resto está igual.`; }
@@ -769,13 +877,14 @@ function vForma() {
     o.push(`<section class="card" id="fcarga" style="--serie:var(--correr)"><h2>Quanto tens treinado</h2><p class="gd">${mil(c.ag)} <small>${un}, últimos 7 dias</small></p><p class="nota">${c.no ? `O teu normal é ${mil(c.no)} por semana. A zona boa está entre ${mil(c.no * .8)} e ${mil(c.no * 1.3)}.` : 'O teu normal aparece ao fim de 3 semanas.'}</p>
       ${L.length > 1 ? linha('carga', L, {h: 160, x0: L[0][0], x1: L[L.length - 1][0], y0: 0, y1, ys, xs: eixoX(L[0][0], L[L.length - 1][0]), banda: bd.length > 1 ? bd : null, fim: 1, dica: x => `${curta(dn(x[0]))} · ${mil(x[1])}`, alt: `Treino dos últimos 7 dias, agora em ${mil(c.ag)}`}) : ''}
       ${bd.length > 1 ? '<p class="nota" style="margin-top:6px">A zona verde é a dose a que o teu corpo está habituado.</p>' : ''}
-      <details class="mais" data-ab="q-carga"><summary>O que é</summary><p class="nota">${c.com ? 'A carga junta a duração e a dureza de cada treino, de todos os desportos.' : 'A Garmin não enviou a carga, por isso contam os minutos de treino, de todos os desportos.'} A comparação é uma conta desta app, não da Garmin: os últimos 7 dias contra a média das últimas 4 semanas. É uma orientação, não uma regra exata.</p></details></section>`);
+      <details class="mais" data-ab="q-carga"><summary>O que é e como usar</summary><p class="nota">${c.com ? 'A carga junta a duração e a dureza de cada treino, de todos os desportos.' : 'A Garmin não enviou a carga, por isso contam os minutos de treino, de todos os desportos.'} A comparação é uma conta desta app, não da Garmin: os últimos 7 dias contra a média das últimas 4 semanas. É uma orientação, não uma regra exata.</p><p class="nota" style="margin-top:8px">Mais carga não é melhor. O bom é subir devagar, semana a semana, com uma semana mais leve de vez em quando.</p></details></section>`);
   }
   if (V.length) {
     const u = V[V.length - 1], an = V.filter(x => x[0] <= u[0] - 28).pop() || (V.length > 1 ? V[0] : null), df = an ? u[1] - an[1] : 0, vs = V.map(x => x[1]), a = Math.floor(Math.min(...vs)) - 1, b = Math.ceil(Math.max(...vs)) + 1, st = b - a > 6 ? 2 : 1, ys = []; for (let i = a; i <= b; i += st) ys.push(i);
-    o.push(`<section class="card" id="fvo2"><h2>VO2 máx.</h2><p class="gd">${n1(u[1])}</p><p class="nota">${!an ? 'É o teu primeiro valor. Daqui para a frente vês se sobe.' : Math.abs(df) < .5 ? `Igual a ${curta(dn(an[0]))}.` : df > 0 ? `Subiu ${n1(df)} desde ${curta(dn(an[0]))}: estás em melhor forma.` : `Desceu ${n1(-df)} desde ${curta(dn(an[0]))}. Uma descida pequena é normal com calor, cansaço ou menos treino.`}</p>
+    const [je, jn, jh] = juizoVo2(u[1]), cq = comQuem();
+    o.push(`<section class="card" id="fvo2"><div class="cab"><h2>VO2 máx.</h2>${jn ? pil(je, jn) : ''}</div><p class="gd">${n1(u[1])}</p>${jh}<p class="nota">${!an ? 'É o teu primeiro valor, e os primeiros costumam falhar um pouco: o relógio acerta melhor ao fim de umas semanas a correr.' : Math.abs(df) < .5 ? `Igual a ${curta(dn(an[0]))}.` : df > 0 ? `Subiu ${n1(df)} desde ${curta(dn(an[0]))}: estás em melhor forma.` : `Desceu ${n1(-df)} desde ${curta(dn(an[0]))}. Uma descida pequena é normal com calor, cansaço ou menos treino.`}</p>
       ${V.length > 1 ? linha('vo2', V, {h: 150, x0: V[0][0], x1: nd(D.hoje), y0: a, y1: b, ys, xs: eixoX(V[0][0], nd(D.hoje)), banda: [], fim: 1, dica: x => `${curta(dn(x[0]))} · ${n1(x[1])}`, alt: `VO2 máx. de ${n1(V[0][1])} a ${n1(u[1])}`}) : ''}
-      <details class="mais" data-ab="q-vo2"><summary>O que é</summary><p class="nota">O tamanho do motor: quanto oxigénio o corpo consegue usar no esforço máximo. O relógio calcula-o pelo ritmo e pelo coração nas corridas na rua. Muda devagar, por isso olha para os meses e não para os dias.</p></details></section>`);
+      ${explica('q-vo2', [['O que é', 'O tamanho do teu motor: quanto oxigénio o corpo consegue usar no esforço máximo, por minuto e por quilo de peso. O relógio não o mede, calcula-o pelo ritmo e pelo coração nas corridas na rua.'], ['Porque interessa', 'Quanto maior, mais depressa corres com o mesmo esforço. É também dos números mais ligados a uma vida longa e com saúde.'], ['Como melhorar', 'Corre com regularidade, quase sempre devagar, e uma vez por semana faz 4 a 6 repetições de 3 minutos rápidas, com descanso igual. Costuma subir uns pontos em alguns meses, mais no começo.'], ['Cuidado', 'Muda devagar, por isso olha para os meses e não para os dias. Calor, subidas e cansaço fazem-no descer sem teres perdido forma.'], ['Com quem te comparo', cq.nome ? `Com ${cq.nome}${cq.real && cq.real < 20 ? ' (a tabela começa aos 20)' : ''}. É a tabela que a Garmin usa, do Instituto Cooper, nos Estados Unidos.` : '']])}${cq.nome ? `<div class="cq-m">${escolheQuem(cq)}</div>` : ''}</section>`);
   } else o.push('<section class="card"><h2>VO2 máx.</h2><p class="nota" style="margin-top:4px">O tamanho do teu motor. O relógio precisa de algumas corridas na rua, com GPS e pelo menos 10 minutos seguidos, para o calcular.</p></section>');
   const lim = iso(soma(dia(D.hoje), -27)), Z = D.corridas.filter(r => r.zonas && r.ini >= lim), z = [0, 1, 2, 3, 4].map(i => Z.reduce((s, r) => s + r.zonas[i], 0)), tz = z.reduce((a, b) => a + b, 0);
   if (tz && Z.length >= 2) {
@@ -787,9 +896,9 @@ function vForma() {
   const I = D.idade;
   if (I && I.fisica && I.real) {
     const d = I.real - I.fisica, an = n => `${n} ${n === 1 ? 'ano' : 'anos'}`;
-    o.push(`<section class="card" id="fidade"><h2>Idade física</h2><p class="gd">${I.fisica} <small>anos</small></p><p class="nota">${d > 0 ? `${an(d)} abaixo da tua idade, ${I.real}.` : d < 0 ? `${an(-d)} acima da tua idade, ${I.real}.` : 'Igual à tua idade.'}${I.pode && I.pode < I.fisica ? ` O relógio acha que podes chegar aos ${I.pode}.` : ''}</p>
+    o.push(`<section class="card" id="fidade"><div class="cab"><h2>Idade física</h2>${d > 0 ? pil('bom', 'Boa') : d < 0 ? pil('fraco', 'A melhorar') : pil('normal', 'Normal')}</div><p class="gd">${I.fisica} <small>anos</small></p><p class="fr">${d > 0 ? `É bom: ${an(d)} abaixo da tua idade, ${I.real}. Estás em melhor forma do que é normal na tua idade.` : d < 0 ? `Podia ser melhor: ${an(-d)} acima da tua idade, ${I.real}. Costuma descer com treino regular.` : 'É normal: igual à tua idade.'}${I.pode && I.pode < I.fisica ? ` O relógio acha que podes chegar aos ${I.pode}.` : ''}</p>
       ${I.vigmeta && I.vig != null && I.vig < I.vigmeta ? `<p style="margin-top:10px">O que mais ajuda: esforço intenso em ${n1(I.vigmeta, I.vigmeta % 1 ? 1 : 0)} dias por semana. Agora vais em ${n1(I.vig, I.vig % 1 ? 1 : 0)}.</p>` : ''}
-      <details class="mais" data-ab="q-idade"><summary>O que é</summary><p class="nota">Uma estimativa da Garmin que junta o coração em repouso, o peso e quantos dias por semana fazes esforço intenso. Vale mais ver se desce do que o número em si.</p></details></section>`);
+      ${explica('q-idade', [['O que é', 'Uma estimativa da Garmin da idade do teu corpo. Junta o coração em repouso, o peso e quantos dias por semana fazes esforço intenso.'], ['Porque interessa', 'É um resumo fácil da tua forma. Vale mais ver se desce ao longo dos meses do que o número em si.'], ['Como melhorar', 'Alguns minutos de esforço intenso em 3 dias por semana é o que mais a faz descer, seguido de baixar o coração em repouso.']])}</section>`);
   }
   return o.join('');
 }
@@ -1032,7 +1141,7 @@ function exemplo() {
     corridas.push({id: 'ex' + j, ini: iso(soma(h, -i)) + 'T18:3' + j % 10, dist, tempo: t, fc, fcmax: fc + 17, cad: v(166, 3), pot: v(270, 15), sobe: v(42, 25), kcal: Math.round(km * 68), ea: duro ? 3.8 : 2.7, ean: duro ? 1.9 : .3, carga: Math.round(km * (duro ? 26 : 15)), kms, serie, mapa,
       zonas: (duro ? [.06, .14, .34, .36, .1] : [.16, .6, .2, .04, 0]).map(x => Math.round(x * t))}); });
   const cg = corridas.map(r => [r.ini.slice(0, 10), r.carga, Math.round(r.tempo / 60)]).concat([4, 11, 18, 25, 32, 39].map(i => [iso(soma(h, -i)), 45, 50]));
-  return {zonas: {de: [100, 125, 150, 163, 178]}, sinto: Object.fromEntries([[1, 2], [2, 1], [3, 2], [4, 1], [6, 0], [7, 2], [8, 2]].map(([i, x]) => [iso(soma(h, -i)), x])), plano: {dist: 21097.5, data: iso(soma(h, 65)), ini: iso(soma(segunda(h), -14)), base: 8, dias: [1, 3, 6], certo: true, feitos: {}}, prova: {dist: 21097.5, data: iso(soma(h, 65)), obj: 6300, ref: {dist: 10000, tempo: 2925, data: iso(soma(h, -40))}}, vo2: [45, 37, 27, 16, 10, 6, 1].map((i, j) => [iso(soma(h, -i)), 44.2 + j * .45]), idade: {fisica: 31, real: 34, pode: 28, vig: 2, vigmeta: 3}, cargas: cg,
+  return {comp: {s: 'h'}, zonas: {de: [100, 125, 150, 163, 178]}, sinto: Object.fromEntries([[1, 2], [2, 1], [3, 2], [4, 1], [6, 0], [7, 2], [8, 2]].map(([i, x]) => [iso(soma(h, -i)), x])), plano: {dist: 21097.5, data: iso(soma(h, 65)), ini: iso(soma(segunda(h), -14)), base: 8, dias: [1, 3, 6], certo: true, feitos: {}}, prova: {dist: 21097.5, data: iso(soma(h, 65)), obj: 6300, ref: {dist: 10000, tempo: 2925, data: iso(soma(h, -40))}}, vo2: [45, 37, 27, 16, 10, 6, 1].map((i, j) => [iso(soma(h, -i)), 44.2 + j * .45]), idade: {fisica: 31, real: 34, pode: 28, vig: 2, vigmeta: 3}, cargas: cg,
     v: 1, gerado: h.toISOString(), hoje: iso(h), dias, curva: {d: iso(h), bb}, corridas, outras: 0, falhas: []};
 }
 
@@ -1332,10 +1441,11 @@ document.addEventListener('click', async e => {
   else if (b.classList.contains('rv-p')) rvToca(b.closest('.rv'));
   else if ('ese' in b.dataset) { const P = {...prova(), obj: +$('#ese').value}; gravar(PV, 'prova', P); mostra(); $('#presp').scrollIntoView({block: 'center', behavior: parado() ? 'auto' : 'smooth'}); }
   else if ('fecha' in b.dataset) $('#festa').close();
+  else if (b.dataset.comp) { gravar('relogio-comp', 'comp', {...ler('relogio-comp', 'comp', {}), s: b.dataset.comp}); mostra(); const x = $(`[data-comp="${b.dataset.comp}"]`); if (x) x.focus({preventScroll: true}); }
   else if (b.dataset.per) { PER = +b.dataset.per; mostra(); $(`[data-per="${PER}"]`).focus(); }
   else if ('pedita' in b.dataset || 'pcancela' in b.dataset) { EDITA = 'pedita' in b.dataset; mostra(); scrollTo(0, 0); }
   else if (b.dataset.feito) { const v = plano(prova()), k = b.dataset.feito; gravaPlano({...v, feitos: {...v.feitos, [k]: !v.feitos[k]}}); mostra(); $(`[data-feito="${k}"]`).focus({preventScroll: true}); }
-  else if (b.dataset.ir) $('#' + b.dataset.ir).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+  else if (b.dataset.ir) $('#' + b.dataset.ir).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   else if ('demo' in b.dataset) { DEMO = true; EDITA = false; DV = CM = CD = null; VOLTA = 0; D = exemplo(); mostra(); scrollTo(0, 0); entra(0); }
   else if ('voltar' in b.dataset) { DEMO = false; EDITA = false; D = DV = CM = CD = null; VOLTA = 0; ABERTOS.clear(); SEP = 'hoje'; carrega(); }
   else if ('tentar' in b.dataset) { b.disabled = true; carrega(); }
@@ -1344,6 +1454,7 @@ document.addEventListener('click', async e => {
   else if (b.id === 'sair') { ajustes(false); await cofre('delete').catch(() => 0); try { localStorage.removeItem('relogio-cifrado'); } catch (x) { /* nada */ } ABERTOS.clear(); porta('frase'); }
 });
 document.addEventListener('input', e => { if (e.target.closest('#fpl')) SUJO = true; if (e.target.id === 'ese') { SUJO = true; esePoe(); } });
+document.addEventListener('change', e => { if (e.target.id === 'cq-i') { gravar('relogio-comp', 'comp', {...ler('relogio-comp', 'comp', {}), i: e.target.value === '' ? null : +e.target.value}); mostra(); const x = $('#cq-i'); if (x) x.focus({preventScroll: true}); } });
 document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.rv-g'), k = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (!g || !k) return; e.preventDefault(); const v = g.closest('.rv'), r = D.corridas.find(x => String(x.id) === v.dataset.rv); rvPara(); rvPoe(v, (v.dataset.d === '' ? (k > 0 ? 0 : r.dist) : +v.dataset.d) + k * r.dist / 40); });
 document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.ab; if (k) ABERTOS[e.target.open ? 'add' : 'delete'](k); if (e.target.open) e.target.querySelectorAll('.rv').forEach(rvFaz); }, true);
 /** Volta a ler os dados, no máximo de 5 em 5 minutos: ao regressar à app e, com ela aberta no Hoje, enquanto a noite não chega. */
