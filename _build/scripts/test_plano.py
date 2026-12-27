@@ -46,6 +46,17 @@ IGUAL = """m => { const bad = [], P = pl93Plan(m), g = GW_META.next, M = SUGGEST
   ['#pl93', `#${m}-todo-list`, `#${m}-todo-note`, '#v89-chipv', '#transfer-advice', '#gw2-suggestion', '#marco-subs-note', '#sug-hero'].forEach(s => { if (/undefined|NaN|null|\\[object|\\$\\{/.test(T(s))) bad.push(s + ' com texto partido'); });
   return bad; }"""
 
+# 2b. depois do deadline: nada do plano antigo à vista como sugestão; chip, trocas e capitão reais; as contas novas continuam a funcionar
+DEPOIS = """async m => { const bad = [], g = GW_META.next, S = LEAGUE_SQUADS[CMP_ENTRY[m]], T = s => (document.querySelector(s) || {textContent: ''}).textContent.replace(/\\s+/g, ' '), nm = id => shortName(FULL_POOL_BY_ID[id].name);
+  if (!document.getElementById('pl93').hidden) bad.push('o plano antigo continua à vista'); const c = S['chip' + g];
+  if (!T('#v89-chipv .v89-cv-v').includes(c ? CHIP_PT[c] : 'Sem chip')) bad.push('Chips: topo «' + T('#v89-chipv .v89-cv-v') + '» e a chip real é ' + c);
+  const d = T('#v98-done'); if (!d.includes('O que fizeste na J' + g) || !d.includes('Capitão: ' + S.c.split(' ').pop()) && !d.includes('Capitão: ' + shortName(S.c))) bad.push('Transferências sem o que fizeste: ' + d.slice(0, 80));
+  if (/A app sugere:/.test(T('#gw2-suggestion') + T('#marco-subs-note'))) bad.push('«A app sugere» depois do deadline');
+  const st = new Set(SQUAD_STATE[m].players.map(x => x.id)), C = ftCompare(m), A = autoPlanRule(m, 'pontos'); if (!C || !isFinite(C.rec.tot) || !isFinite(A.gain)) bad.push('contas com o plantel novo');
+  if (A.moves[0] && !st.has(A.moves[0].out)) bad.push('plano automático vende quem já não está');
+  ['#v89-chipv', '#v98-done', '#gw2-suggestion', '#marco-subs-note', '#sug-hero'].forEach(s => { if (/undefined|NaN|null|\\[object|\\$\\{/.test(T(s))) bad.push(s + ' com texto partido'); });
+  return bad; }"""
+
 # 3. Laboratório: chips do conselho (Wildcard fica, Free Hit só uma jornada, Bench Boost soma o banco, Triple Captain triplica)
 LAB = """() => { const bad = [], st = SQUAD_STATE.bruno, X = pickXi(st.players.map(x => FULL_POOL_BY_ID[x.id]), 0), xi = X.xi.map(p => p.id), bench = [...X.benchGk, ...X.benchOut].map(p => p.id);
   const H = {final: true, get: id => [id % 7, 90]}, T0 = () => ({ids: [...xi, ...bench], xi: xi.slice(), bench: bench.slice(), cap: X.cap.id, vice: X.vice.id}), n = labScore(T0(), H).total, b = bench.reduce((s, id) => s + id % 7, 0);
@@ -63,7 +74,8 @@ async def um(b, m, w):
     pg.on('pageerror', lambda e: out.append('JS: ' + str(e)[:160])); pg.on('console', lambda c: out.append('consola: ' + c.text[:160]) if c.type == 'error' and 'ERR_' not in c.text and 'Failed to load' not in c.text else None)
     await pg.add_init_script("try{localStorage.setItem('fpl-tour-done','\"off\"');localStorage.setItem('fpl-mgr','%s')}catch(e){}" % m)
     await pg.goto(URL); await pg.wait_for_timeout(2000)
-    out += await pg.evaluate(REGRAS, m) + await pg.evaluate(IGUAL, m)
+    # depois do deadline o plano (feito com o plantel de antes) já não se aplica: a app esconde-o e mostra o que o gestor fez mesmo (DEPOIS)
+    out += await pg.evaluate(DEPOIS, m) if await pg.evaluate('v52After()') else await pg.evaluate(REGRAS, m) + await pg.evaluate(IGUAL, m)
     if w > 1000: out += await pg.evaluate(LAB)
     after = await pg.evaluate('v52After()')
     if not after:
