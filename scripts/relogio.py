@@ -26,6 +26,7 @@ ITER = 600_000
 AAD = b'relogio-v1'
 CORTE_M = 300        # metros escondidos no início e no fim de cada percurso
 MAX_CORRIDAS = 400
+FICHEIRO = 'ficheiro da corrida'
 
 
 # ---------- cifra (AES-256-GCM, chave tirada da frase-passe com PBKDF2)
@@ -331,11 +332,12 @@ def recolher(c, hoje, antes):
     def pede(nome, f):
         try:
             r = f()
-            print('✓', nome)
+            if nome != FICHEIRO:      # o registo é público: não dizer que há uma corrida nova
+                print('✓', nome)
             return r
         except Exception as e:  # noqa: BLE001 - o texto do erro pode trazer dados: só o tipo e o código
             cod = getattr(e, 'status_code', None)
-            print('✗', nome, type(e).__name__, cod or '')
+            print('✗', 'atividades' if nome == FICHEIRO else nome, type(e).__name__, cod or '')
             falhas.append(nome)
             return None
 
@@ -404,7 +406,7 @@ def recolher(c, hoje, antes):
         outras, cargas = antes.get('outras', 0), antes.get('cargas', [])
     ordem = sorted(corridas.values(), key=lambda r: r['ini'], reverse=True)[:MAX_CORRIDAS]
     for r in [r for r in ordem if 'kms' not in r][:40]:
-        d = pede('ficheiro da corrida', lambda r=r: detalhe(ler_fit(c.download_activity(int(r['id']))), zonas))
+        d = pede(FICHEIRO, lambda r=r: detalhe(ler_fit(c.download_activity(int(r['id']))), zonas))
         if d is not None:
             r.update(d or {'kms': []})
 
