@@ -1,0 +1,21 @@
+/* ===== V99: a cena no topo do Resumo (telemóvel) — estádio a toda a largura com a luz da hora, um número em grande e o cartão da jornada em vidro.
+   Letras 72 / 28 / 16 / 14; espaços em múltiplos de 8. */
+.v99-cena { display: none; }
+@media (max-width: 960px) {
+  .view:has(#v99-cena.on) { position: relative; isolation: isolate; }
+  #v99-cena.on { display: block; margin: 0; padding: 0 0 208px; color: #fff; position: relative; }
+  #v99-cena.on::before { content: ''; position: absolute; z-index: -1; left: -16px; right: -16px; top: -76px; aspect-ratio: 1080 / 1330; background: linear-gradient(rgba(24, 20, 78, .56), rgba(24, 20, 78, .26) 40%, transparent 56%), url(icons/cenas/dia.webp) center top / cover; -webkit-mask-image: linear-gradient(#000 93%, transparent); mask-image: linear-gradient(#000 93%, transparent); }
+  #v99-cena[data-luz="tarde"]::before { background: linear-gradient(rgba(24, 20, 78, .3), transparent 50%), url(icons/cenas/tarde.webp) center top / cover; }
+  #v99-cena[data-luz="noite"]::before { background: url(icons/cenas/noite.webp) center top / cover; }
+  .v99-k { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .v99-n { margin: 8px 0; font: 600 72px/72px Sora, Inter, sans-serif; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .v99-n small { font-size: 28px; line-height: 1; font-weight: 500; letter-spacing: 0; margin: 0 12px 0 4px; opacity: .8; }
+  .v99-s { margin: 0; font-size: 16px; line-height: 24px; opacity: .92; }
+  .subview:has(#v99-cena.on) #sug-hero#sug-hero { border: 1px solid rgba(255, 255, 255, .6); border-radius: 28px; padding: 24px; background: rgba(250, 247, 255, .8); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); box-shadow: 0 16px 32px -20px rgba(20, 8, 44, .6); }
+  :root[data-theme="dark"] .subview:has(#v99-cena.on) #sug-hero#sug-hero { border-color: rgba(255, 255, 255, .16); background: rgba(22, 14, 40, .66); }
+  .subview:has(#v99-cena.on) #sug-hero :is(.v94-eye, .v74-live), .subview:has(#v99-cena.on) #sug-hero:not(.v94) > .sh-eye { display: none; }
+  .subview:has(#v99-cena.on) #sug-hero h2 { font-size: 20px; line-height: 28px; }
+}
+@media (max-width: 960px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .subview:has(#v99-cena.on) #sug-hero#sug-hero { border-color: rgba(255, 255, 255, .16); background: rgba(22, 14, 40, .66); }
+}

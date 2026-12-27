@@ -323,9 +323,9 @@ def exemplo(pagina, larg, tema):
     pg.click('[data-ir=m-stress]')
     pg.wait_for_timeout(700)
     ok(pg.evaluate("(b => b.top >= 0 && b.top < innerHeight)(document.querySelector('#m-stress').getBoundingClientRect())"), 'atalho para o Stress')
-    # o corredor está no sítio certo da pista: a meta em 0 e 100, o lado de lá a meio da reta em 50
-    q = pg.evaluate("[0, .25, .5, .75, 1].map(t => naPista(326, 212, t).map(Math.round))")
-    ok(q[0] == q[4] and q[0][1] == 182 and q[2][1] == 30 and q[1][0] > 163 > q[3][0], f'pista {q}')
+    # o corredor está no sítio certo da reta: começa em 0, acaba antes da meta e anda sempre para a frente
+    q = pg.evaluate("[0, 50, 100].map(v => Math.round(naReta(326, v)))")
+    ok(q == [18, 157, 296], f'reta {q}')
     contas(pg)
     contas_prova(pg)
     contas_plano(pg)
@@ -355,7 +355,7 @@ def real(pagina, ficheiro):
     t = pg.inner_text('main')
     ok('Hoje podes puxar' in t and '84' in t and 'Noite 6 de cerca de 21' in t, 'resposta com dados a sério')
     ok('das 23:40 às 07:25' in t and '7\u00a0654' in t, 'sono/passos')
-    pg.wait_for_function("document.querySelector('#volta .n').textContent === '71' && document.querySelector('#volta .feito').getAttribute('stroke-dasharray') === '71 200'", timeout=4000)   # o corredor acaba no valor de agora
+    pg.wait_for_function("document.querySelector('#foco .n').textContent === '71' && document.querySelector('#volta .feito').getAttribute('stroke-dasharray') === '71 200'", timeout=4000)   # o corredor acaba no valor de agora
     pg.screenshot(path=FOTOS / 'relogio-real-390.png', full_page=True)
     pg.click('[data-sep=corridas]')
     pg.locator('.cor > summary').first.click()
@@ -532,7 +532,7 @@ def vivo_movimento(pagina):
     pg.click('[data-demo]')
     ok(pg.evaluate("document.querySelector('#v').classList.contains('entra')"), 'sem entrada')
     pg.wait_for_function("!document.querySelector('#v').classList.contains('entra')")
-    ok(pg.text_content('#volta .n') == str(pg.evaluate("$('#volta').dataset.v")) and pg.inner_text('.ind .val').startswith(str(pg.evaluate('diaDe(D.hoje).sono.nota'))), 'os números não chegaram ao fim')
+    ok(pg.text_content('#foco .n') == str(pg.evaluate("$('#volta').dataset.v")) and pg.inner_text('.ind .val').startswith(str(pg.evaluate('diaDe(D.hoje).sono.nota'))), 'os números não chegaram ao fim')
     toque = ctx.new_cdp_session(pg)
 
     def desliza(x0, y0, x1, y1, passos=6):
@@ -545,7 +545,7 @@ def vivo_movimento(pagina):
     ok(desliza(100, 400, 320, 400) == 'hoje', 'deslizou para fora')
     ok(desliza(300, 400, 280, 150) == 'hoje', 'subir a página mudou de separador')
     pg.evaluate('scrollTo(0, 0)')
-    ok(desliza(320, 400, 120, 410) == 'corridas', 'deslizar para a esquerda')
+    ok(desliza(320, 440, 120, 450) == 'corridas', 'deslizar para a esquerda')
     ok(desliza(100, 300, 320, 300) == 'hoje', 'deslizar para a direita')
     pg.evaluate("document.querySelector('.graf').scrollIntoView({block: 'center', behavior: 'instant'})")
     y = pg.evaluate("(b => b.top + b.height / 2)(document.querySelector('.graf').getBoundingClientRect())")

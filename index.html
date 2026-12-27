@@ -2903,6 +2903,27 @@ h2:has(+ .card-sub.v97-f) { display: inline; } h2 + .card-sub.v97-f { margin: -1
 }
 .budget-bar .seg { padding: 0; min-width: 48px; font-size: 11px; }
 #liga-budgets .bud-c { display: none; } @media (max-width: 600px) { #liga-budgets .bud-c { display: block; font-size: 12px; color: var(--muted); } }
+/* ===== V99: a cena no topo do Resumo (telemóvel) — estádio a toda a largura com a luz da hora, um número em grande e o cartão da jornada em vidro.
+   Letras 72 / 28 / 16 / 14; espaços em múltiplos de 8. */
+.v99-cena { display: none; }
+@media (max-width: 960px) {
+  .view:has(#v99-cena.on) { position: relative; isolation: isolate; }
+  #v99-cena.on { display: block; margin: 0; padding: 0 0 208px; color: #fff; position: relative; }
+  #v99-cena.on::before { content: ''; position: absolute; z-index: -1; left: -16px; right: -16px; top: -76px; aspect-ratio: 1080 / 1330; background: linear-gradient(rgba(24, 20, 78, .56), rgba(24, 20, 78, .26) 40%, transparent 56%), url(icons/cenas/dia.webp) center top / cover; -webkit-mask-image: linear-gradient(#000 93%, transparent); mask-image: linear-gradient(#000 93%, transparent); }
+  #v99-cena[data-luz="tarde"]::before { background: linear-gradient(rgba(24, 20, 78, .3), transparent 50%), url(icons/cenas/tarde.webp) center top / cover; }
+  #v99-cena[data-luz="noite"]::before { background: url(icons/cenas/noite.webp) center top / cover; }
+  .v99-k { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .v99-n { margin: 8px 0; font: 600 72px/72px Sora, Inter, sans-serif; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .v99-n small { font-size: 28px; line-height: 1; font-weight: 500; letter-spacing: 0; margin: 0 12px 0 4px; opacity: .8; }
+  .v99-s { margin: 0; font-size: 16px; line-height: 24px; opacity: .92; }
+  .subview:has(#v99-cena.on) #sug-hero#sug-hero { border: 1px solid rgba(255, 255, 255, .6); border-radius: 28px; padding: 24px; background: rgba(250, 247, 255, .8); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); box-shadow: 0 16px 32px -20px rgba(20, 8, 44, .6); }
+  :root[data-theme="dark"] .subview:has(#v99-cena.on) #sug-hero#sug-hero { border-color: rgba(255, 255, 255, .16); background: rgba(22, 14, 40, .66); }
+  .subview:has(#v99-cena.on) #sug-hero :is(.v94-eye, .v74-live), .subview:has(#v99-cena.on) #sug-hero:not(.v94) > .sh-eye { display: none; }
+  .subview:has(#v99-cena.on) #sug-hero h2 { font-size: 20px; line-height: 28px; }
+}
+@media (max-width: 960px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .subview:has(#v99-cena.on) #sug-hero#sug-hero { border-color: rgba(255, 255, 255, .16); background: rgba(22, 14, 40, .66); }
+}
 </style>
 </head>
 <body>
@@ -2980,6 +3001,7 @@ h2:has(+ .card-sub.v97-f) { display: inline; } h2 + .card-sub.v97-f { margin: -1
         <button class="subtab" type="button" data-sub="chips">Chips</button>
       </div>
       <div class="subview" data-sub="resumo">
+<div class="v99-cena" id="v99-cena"></div>
 <section class="card sug-hero" id="sug-hero" aria-label="A sugestão da app para esta jornada" hidden></section>
 <button type="button" class="card v94-h2h" id="v94-h2h" data-v74go="competicao/h2h" hidden></button>
 <nav class="ask-row" id="ask-row" aria-label="Perguntas rápidas"><button type="button" class="ask" data-goto="semana" data-goto-sub="onze">Quem ponho a jogar?</button><button type="button" class="ask" data-goto="mercado" data-goto-sub="pesquisa">Quem compro?</button><button type="button" class="ask" data-goto="competicao" data-goto-sub="classificacao">Como vou na liga?</button><button type="button" class="ask" data-goto="competicao" data-goto-sub="duelo">Bruno vs Marco</button></nav>
@@ -17888,6 +17910,36 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sáb 26 Dez, 12:30", "h": 2, "a": 13, "h
     try { v94Hero(); } catch (e) { console.error(e); }
     try { v94H2h(); } catch (e) { console.error(e); }
   };
+
+  // ---------- V99: a cena do Resumo ----------
+  function v99Luz(d) {   // luz pela altura do sol em Lisboa
+    d = d || new Date(); const R = Math.PI / 180, n = (d - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5, dec = -23.44 * Math.cos(2 * Math.PI / 365 * (n + 10)) * R, la = 38.72 * R;
+    const ha = ((d.getUTCHours() + d.getUTCMinutes() / 60) * 15 - 9.14 - 180) * R, al = Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha);
+    return al > .14 ? 'dia' : al > -.12 ? 'tarde' : 'noite';
+  }
+  function v99Falta(ms) {
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), mi = Math.floor(ms % 36e5 / 6e4);
+    return d ? `${d}<small>${d === 1 ? 'dia' : 'dias'}</small>${h}<small>h</small>` : h ? `${h}<small>h</small>${mi}<small>min</small>` : `${mi}<small>min</small>`;
+  }
+  function v99Cena() {
+    const el = document.getElementById('v99-cena'), hero = document.getElementById('sug-hero'); if (!el || !hero) return;
+    const m = curMgr(), g = GW_META.next, now = Date.now(); let k = '', n = '', s = '';
+    if (!v74Passed()) { k = `J${g} · fecha em`; n = v99Falta(Date.parse(GW_META.deadline) - now); s = v94Fecha(); }
+    else {
+      let t = null; if (AV.d && +AV.d.event === g) { try { t = avTeam(CMP_ENTRY[m]); } catch (e) { t = null; } }
+      const ko = (FIX_AHEAD[g] || []).map(x => Date.parse(x.k)).filter(x => x > now).sort((a, b) => a - b)[0], all = (FIX_AHEAD[g] || []).every(x => Date.parse(x.k) > now);
+      if (t) { k = `J${g} · ${AV.d.finished ? 'acabou' : avIsLive() ? 'a decorrer' : 'em curso'}`; n = `${t.net}<small>pts</small>`; s = t.cost ? `já com −${t.cost} de trocas a mais` : t.toPlay ? `${t.toPlay} por jogar` : 'já jogaram todos'; }
+      else if (ko && all) { k = `J${g} · começa em`; n = v99Falta(ko - now); s = 'o deadline já passou'; }
+    }
+    el.classList.toggle('on', !!n && !hero.hidden); if (!n) return;
+    el.dataset.luz = v99Luz();
+    const h = `<p class="v99-k">${k}</p><p class="v99-n">${n}</p><p class="v99-s">${s}</p>`; if (el.v99 !== h) { el.v99 = h; el.innerHTML = h; }
+  }
+  var v99Hero = v74Hero;
+  v74Hero = function () { v99Hero.apply(this, arguments); try { v99Cena(); } catch (e) { console.error(e); } };
+  var v99RSH = renderSugHero;
+  renderSugHero = function () { v99RSH.apply(this, arguments); try { v99Cena(); } catch (e) { console.error(e); } };
+  setInterval(() => { if (document.visibilityState === 'visible') try { v99Cena(); } catch (e) { console.error(e); } }, 30000);
 
   // ---------- Jogos da jornada: por dia e hora ----------
   var V94_DIF = ['', 'muito fácil', 'fácil', 'médio', 'difícil', 'muito difícil'];

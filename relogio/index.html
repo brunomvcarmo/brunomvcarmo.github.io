@@ -225,24 +225,29 @@ nav button[aria-current]{background:var(--accent-weak);color:var(--accent)}
 .pln td{vertical-align:top;padding:8px 0}.pln b{font-weight:600}.pln small{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
 .pln .agora td{background:var(--accent-weak)}.pln .agora td:first-child{border-radius:8px 0 0 8px;padding-left:8px}.pln .agora td:last-child{border-radius:0 8px 8px 0;padding-right:8px}.pln .ok b{color:var(--good)}
 
-/* céu e dias */
+/* a cena do Hoje: a pista a toda a largura (cenas/*.webp), com a luz da hora em Portugal; por cima, a energia em grande, os dias e a resposta em vidro.
+   Letras 72 / 28 / 16 / 14; espaços em múltiplos de 8. */
 html{overflow-x:clip}
-header{position:relative;z-index:1}.lin{position:relative}
-.ceu{display:flow-root;background:linear-gradient(var(--c1),var(--c2) 78%);border:0;padding-bottom:0;margin-bottom:36px;color:var(--ct)}
-.ceu.dia{--c1:#9CC8F0;--c2:#E4F1FB;--s1:#8DB79C;--s2:#3F8F60;--ct:#121A26}
-.ceu.nascer{--c1:#9BC0EC;--c2:#FAD3AF;--s1:#8FAE98;--s2:#3A8459;--ct:#121A26}
-.ceu.por{--c1:#B4BFEA;--c2:#F7B48C;--s1:#A08C8E;--s2:#4B7559;--ct:#121A26}
-.ceu.noite{--c1:#101B3A;--c2:#34487E;--s1:#22345C;--s2:#17294A;--ct:#F2F6FF}
-.ceu .logo{display:none}.ceu h1{font-size:28px}.ceu .sub,.ceu #quando{color:inherit}.ceu .sub{font-size:14px}.ceu .lin .bt-ic{background:rgba(255,255,255,.3);color:inherit}
-#ceu{position:absolute;inset:0;overflow:hidden}#ceu svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:58px}.s1{fill:var(--s1)}.s2{fill:var(--s2)}
-.sol,.lua{position:absolute;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#FFF1C9;box-shadow:0 0 34px 10px rgba(255,236,180,.55);animation:nasce 1s cubic-bezier(.2,.8,.2,1) both}
-.nascer .sol,.por .sol{background:#FFE3B0}.lua{left:80%;bottom:58px;width:34px;height:34px;background:none;box-shadow:inset -10px -4px 0 0 #F4EFD9}
-.noite #ceu::before{content:"";position:absolute;inset:0 0 40px 46%;background:radial-gradient(circle,#fff 1px,transparent 1.600px) 12px 18px/118px 74px,radial-gradient(circle,rgba(255,255,255,.7) .8px,transparent 1.400px) 64px 40px/92px 58px}
-@keyframes nasce{from{transform:translateY(46px);opacity:0}}
-#tira{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:26px;margin-bottom:-36px;padding-top:4px;padding-bottom:4px;touch-action:pan-x;scroll-snap-type:x proximity;scroll-padding:16px}
+header{position:relative;z-index:1}.lin{position:relative}main{position:relative;z-index:2}
+.ceu{background:none;border:0;padding:calc(16px + env(safe-area-inset-top)) 0 0;color:#FFFFFF}
+.ceu.dia{--c1:#5492E2;--v:linear-gradient(rgba(12,44,104,.5),rgba(12,44,104,.2) 40%,transparent 52%)}.ceu.nascer{--c1:#879BD6;--v:linear-gradient(rgba(30,34,92,.5),rgba(30,34,92,.2) 40%,transparent 52%)}.ceu.por{--c1:#52518F;--v:linear-gradient(rgba(24,20,70,.34),transparent 48%)}.ceu.noite{--c1:#0F152D;--v:linear-gradient(transparent,transparent)}
+.ceu .logo{display:none}.ceu h1{font-size:28px;line-height:32px}.ceu .sub,.ceu #quando{color:inherit;font-size:14px;line-height:20px}.ceu .lin{align-items:flex-start}.ceu .lin .bt-ic{background:rgba(255,255,255,.18);color:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#ceu{position:absolute;inset:0;overflow:hidden}.ceu #ceu{bottom:-152px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+#ceu b{position:absolute;inset:0;background:var(--v),var(--f) center calc(50% + 32px)/cover no-repeat var(--c1)}.dia #ceu{--f:url(cenas/dia.webp)}.nascer #ceu{--f:url(cenas/nascer.webp)}.por #ceu{--f:url(cenas/por.webp)}.noite #ceu{--f:url(cenas/noite.webp)}
+.sol,.lua{position:absolute;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#FFF6DC;box-shadow:0 0 40px 14px rgba(255,240,196,.6);animation:nasce 1s cubic-bezier(.2,.8,.2,1) both}
+.nascer .sol,.por .sol{background:#FFE9C2;box-shadow:0 0 44px 16px rgba(255,206,140,.6)}.lua{left:80%;top:12%;width:32px;height:32px;background:none;box-shadow:inset -10px -4px 0 0 #F4EFD9}
+#foco{position:relative;margin-top:16px;margin-bottom:96px}#foco small{display:block;font-size:14px;line-height:20px;opacity:.92}#foco b{display:block;font:600 72px/72px Sora,Inter,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}#foco span{display:block;font-size:16px;line-height:24px;font-weight:600;margin-top:4px}
+.ceu:has(#foco[hidden]) #tira{margin-top:152px}
+main:has(#resp) .faixa,#resp{-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+main:has(#resp) .faixa{background:color-mix(in srgb,var(--card) 82%,transparent);border-color:color-mix(in srgb,var(--card) 50%,transparent)}
+#resp{--tom:var(--good);border-radius:28px;padding:24px 16px 16px;border-color:color-mix(in srgb,var(--card) 60%,transparent);background:linear-gradient(color-mix(in srgb,var(--tom) 8%,color-mix(in srgb,var(--card) 80%,transparent)),var(--card) 220px);box-shadow:0 16px 32px -20px rgba(10,20,40,.5)}
+#resp.normal{--tom:var(--accent)}#resp.calma{--tom:var(--correr)}#resp h2{font-size:28px;line-height:32px}#resp>p:not(.nota){font-size:16px;line-height:24px}#resp .nota{font-size:14px;line-height:20px}
+#resp .ind .nm{font-size:16px}#resp .ind small,#resp .est{font-size:14px}
+@keyframes nasce{from{transform:translateY(32px);opacity:0}}
+#tira{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:0;padding-top:4px;padding-bottom:4px;touch-action:pan-x;scroll-snap-type:x proximity;scroll-padding:16px}
 #tira::-webkit-scrollbar{display:none}
-#tira button{flex:0 0 calc((100% - 36px)/7);scroll-snap-align:end;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;padding:7px 0 8px;font-size:12px;line-height:1.35;cursor:pointer;display:grid;justify-items:center}
-#tira b{font:600 17px/1.25 Sora,Inter,sans-serif;color:var(--ink)}#tira i{width:9px;height:9px;border-radius:50%;margin-top:4px;background:var(--good)}
+#tira button{flex:0 0 calc((100% - 36px)/7);scroll-snap-align:end;border:1px solid color-mix(in srgb,var(--card) 60%,transparent);background:color-mix(in srgb,var(--card) 76%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);color:color-mix(in srgb,var(--ink) 84%,var(--muted));border-radius:16px;padding:8px 0;font-size:14px;line-height:1.35;cursor:pointer;display:grid;justify-items:center}
+#tira b{font:600 16px/1.25 Sora,Inter,sans-serif;color:var(--ink)}#tira i{width:9px;height:9px;border-radius:50%;margin-top:4px;background:var(--good)}
 #tira .normal{background:var(--accent)}#tira .calma{background:var(--correr)}#tira .nada{background:none;border:1.500px solid var(--muted)}
 #tira button:disabled{cursor:default}#tira button:disabled b{color:var(--muted);font-weight:400}#tira button:disabled i{visibility:hidden}
 #tira [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}#tira [aria-pressed=true] b{color:inherit}#tira [aria-pressed=true] i{background:var(--on-accent);border-color:var(--on-accent)}#tira [aria-pressed=true] .nada{background:none}
@@ -290,11 +295,10 @@ nav div{position:relative}nav div::before{content:"";position:absolute;left:5px;
 .entra .risco{stroke-dasharray:1;animation:risca .9s .15s cubic-bezier(.4,0,.2,1) both}@keyframes risca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .entra .barra{transform-box:fill-box;transform-origin:bottom;animation:cresce .55s .12s cubic-bezier(.2,.8,.2,1) both}@keyframes cresce{from{transform:scaleY(0)}}
 .entra .seg,.entra .meta i{transform-origin:left;animation:abre .6s .12s cubic-bezier(.2,.8,.2,1) both}@keyframes abre{from{transform:scaleX(0)}}
-@media (prefers-color-scheme:dark){.ceu.dia{--c1:#17324F;--c2:#34607F;--s1:#25463F;--s2:#17553A;--ct:#F2F6FF}.ceu.nascer{--c1:#1D2F52;--c2:#8A5A52;--s1:#3B4650;--s2:#17553A;--ct:#F2F6FF}.ceu.por{--c1:#232A50;--c2:#8E5140;--s1:#463C4C;--s2:#1D4A38;--ct:#F2F6FF}.ceu.noite{--c1:#0A1020;--c2:#1C2A4C;--s1:#15213C;--s2:#0F1A30}.sol{background:#FFDFA0;box-shadow:0 0 30px 6px rgba(255,214,140,.3)}.ceu .lin .bt-ic{background:rgba(255,255,255,.14)}}
 .esq{height:120px;border-radius:14px;background:var(--mid-weak);animation:p 1.2s ease-in-out infinite alternate}
 @keyframes p{to{opacity:.5}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (min-width:720px){h1{font-size:28px}.sub{font-size:14px}header{padding:18px 0}.card{padding:22px 22px}.lista{padding:6px 22px}.resp{padding:26px 22px 20px}.par{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:720px){.ceu{padding-top:24px!important}h1{font-size:28px}.sub{font-size:14px}header{padding:18px 0}.card{padding:22px 22px}.lista{padding:6px 22px}.resp{padding:26px 22px 20px}.par{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -303,6 +307,7 @@ nav div{position:relative}nav div::before{content:"";position:absolute;left:5px;
   <div class="lin wrap"><span class="logo" id="logo"></span>
     <div><h1 id="titulo">Relógio</h1><p class="sub" id="sub"></p><span id="quando" aria-live="polite"></span></div>
     <button class="bt-ic" id="sair" hidden aria-label="Bloquear neste aparelho" title="Bloquear neste aparelho"></button></div>
+  <div class="wrap" id="foco" hidden></div>
   <div class="wrap" id="tira" role="group" aria-label="Escolher o dia" hidden></div>
 </header>
 <main class="wrap" id="v"><div class="esq"></div><div class="esq"></div></main>
@@ -468,32 +473,26 @@ function colunas(id, vals, o) {
     ${o.ref ? `<line x1="${L}" x2="${W - R}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--muted)" stroke-width="1.500" stroke-dasharray="6 4"/>` : ''}
     <circle class="pt" r="0" visibility="hidden"/></svg><span class="dica" hidden></span></div>`;
 }
-/** Volta à pista: v de 0 a 100, a correr ao contrário dos ponteiros a partir da meta (como numa pista a sério). */
-let VOLTA = 0;
-function naPista(W, H, t) {
-  const m = 30, R = H / 2 - m, L = W - 2 * m - 2 * R, C = Math.PI * R, P = 2 * L + 2 * C, xd = m + R + L, xe = m + R; let d = t * P;
-  if (d <= C) { const a = d / R; return [xd + R * Math.sin(a), H / 2 + R * Math.cos(a)]; } d -= C;
-  if (d <= L) return [xd - d, m]; d -= L;
-  if (d <= C) { const a = d / R; return [xe - R * Math.sin(a), H / 2 - R * Math.cos(a)]; } d -= C;
-  return [xe + d, H - m];
-}
+let VOLTA = 0, FOCO = null;
 const relva = (W, H) => Array.from({length: 8}, (_, i) => `<rect x="${i * W / 8}" width="${W / 8 + 1}" height="${H}" fill="var(--relva${i % 2 ? 2 : ''})"/>`).join('');
 const boneco = '<circle r="15" fill="#FFFFFF"/><g class="quem" transform="translate(-10 -10) scale(.83)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICS.corrida + '</g>';
-function volta(v, t1, t2) {
-  const W = larg(), H = W > 500 ? 240 : 212, m = 30, R = H / 2 - m, xe = m + R, xd = W - m - R, est = k => `M${xd} ${H - m + k}A${R + k} ${R + k} 0 0 0 ${xd} ${m - k}H${xe}A${R + k} ${R + k} 0 0 0 ${xe} ${H - m + k}Z`, q = naPista(W, H, v / 100);
-  return `<div class="pista" id="volta" data-v="${v}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${v} de 100, ${t1}. ${t2}`)}">${relva(W, H)}
-    <path d="${est(0)}" fill="none" stroke="var(--pista)" stroke-width="42"/>${[-21, -10.5, 0, 10.5, 21].map(k => `<path d="${est(k)}" fill="none" stroke="var(--risca)" stroke-width="1.200"/>`).join('')}
-    <path d="M${xd} ${H - m - 21}V${H - m + 21}" stroke="#FFFFFF" stroke-width="4"/>
-    <path class="feito" d="${est(0)}" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="${v} 200"/>
-    <g class="corre" transform="translate(${q[0]} ${q[1]})">${boneco}</g>
-    <text class="n" x="${W / 2}" y="${H / 2 + 6}">${v}</text><text class="l" x="${W / 2}" y="${H / 2 + 27}">${t1}</text>${t2 ? `<text class="m" x="${W / 2}" y="${H / 2 + 45}">${t2}</text>` : ''}</svg></div>`;
+/** A Body Battery numa reta: v de 0 a 100, com uma marca no nível a que se acordou. */
+const naReta = (W, v) => 18 + (W - 48) * v / 100;
+function energia(v, ac) {
+  const W = larg(), H = 56, X = x => naReta(W, x);
+  return `<div class="pista" id="volta" data-v="${v}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Body Battery: ${v} de 100${ac == null ? '' : `; ao acordar, ${ac}`}`)}"><rect width="${W}" height="${H}" fill="var(--pista)"/>
+    ${[4, 20, 36, 52].map(y => `<path d="M0 ${y}H${W}" stroke="var(--risca)" stroke-width="1.200"/>`).join('')}
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => [0, 1].map(j => `<rect x="${W - 12 + j * 6}" y="${i * 8}" width="6" height="8" fill="${(i + j) % 2 ? '#121A26' : '#FFFFFF'}"/>`).join('')).join('')}
+    ${ac == null ? '' : `<path d="M${X(ac)} 12V44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>`}
+    <path class="feito" d="M${X(0)} 28H${X(100)}" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="${v} 200"/>
+    <g class="corre" transform="translate(${X(v)} 28)">${boneco}</g></svg></div>`;
 }
-/** Na primeira vez que se abre, o corredor vai da meta até ao sítio dele. */
+/** Na primeira vez que se abre, o corredor vai do começo até ao sítio dele e o número da cena sobe com ele. */
 function corre() {
-  const e = $('#volta'); if (!e) return; const v = +e.dataset.v, de = VOLTA; VOLTA = v; if (de === v || parado()) return;
-  const vb = e.querySelector('svg').viewBox.baseVal, f = e.querySelector('.feito'), g = e.querySelector('.corre'), n = e.querySelector('.n'), t0 = performance.now(), T = de ? 700 : 1100;
-  (function passo(t) { const k = Math.min(1, Math.max(0, (t - t0) / T)), x = de + (v - de) * (1 - (1 - k) ** 4), q = naPista(vb.width, vb.height, x / 100);
-    f.setAttribute('stroke-dasharray', `${x} 200`); g.setAttribute('transform', `translate(${q[0]} ${q[1]})`); n.textContent = Math.round(x); if (k < 1 && e.isConnected) requestAnimationFrame(passo); })(t0);
+  const e = $('#volta'), n = $('#foco .n'); if (!e) return; const v = +e.dataset.v, de = VOLTA; VOLTA = v; if (de === v || parado()) return;
+  const W = e.querySelector('svg').viewBox.baseVal.width, f = e.querySelector('.feito'), g = e.querySelector('.corre'), t0 = performance.now(), T = de ? 700 : 1100;
+  (function passo(t) { const k = Math.min(1, Math.max(0, (t - t0) / T)), x = de + (v - de) * (1 - (1 - k) ** 4);
+    f.setAttribute('stroke-dasharray', `${x} 200`); g.setAttribute('transform', `translate(${naReta(W, x)} 28)`); if (n) n.textContent = Math.round(x); if (k < 1 && e.isConnected) requestAnimationFrame(passo); })(t0);
 }
 /** A reta até à prova: as últimas 12 semanas, um traço por semana. */
 function reta(dias) {
@@ -525,7 +524,9 @@ function umDia(pas) {
   if (velho) out.push(`<div class="faixa alerta"><span>Estes dados são de ${SEM[dh.getDay()]}, ${curta(dh)}. Abre o Garmin Connect para o relógio sincronizar; aqui os dados chegam algumas vezes por dia.</span></div>`);
   else if (!pas && !S && agora().getHours() >= 6) out.push('<div class="faixa"><span>A noite de hoje ainda não chegou. Abre o Garmin Connect para o relógio sincronizar.</span></div>');
   const ub = c.length ? c[c.length - 1][1] : null, ac = (I.find(i => i.k === 'bb') || {}).v, en = ub ?? ac;
-  out.push(`<section class="resp ${r.c}" id="resp"><h2>${pas ? r.tp || r.t : r.t}</h2><p>${pas ? r.pp : r.p}</p>${en == null ? '' : volta(en, ub == null ? 'energia ao acordar' : velho ? 'última energia' : 'energia agora', ub != null && ac != null ? `Acordaste com ${ac}` : '') + '<p class="nota">A Body Battery: uma volta completa é a bateria cheia.</p>'}${I.length ? `<div class="ind">${I.map(i => `<details data-ab="i-${i.k}"><summary>${tl(i.k)}<span class="nm">${i.nm}<small>${i.sub}</small></span>
+  // o número em grande, na cena: a energia; sem ela, a nota do sono
+  FOCO = en != null ? [en, ub == null ? 'energia ao acordar' : velho ? 'última energia' : 'energia agora', ub != null && ac != null ? `acordaste com ${ac}` : ''] : S && S.nota != null ? [S.nota, 'nota do sono', 'em 100'] : null;
+  out.push(`<section class="resp ${r.c}" id="resp"><h2>${pas ? r.tp || r.t : r.t}</h2><p>${pas ? r.pp : r.p}</p>${en == null ? '' : energia(en, ub != null ? ac : null) + `<p class="nota">A tua Body Battery: na meta, a bateria está cheia.${ub != null && ac != null ? ' O tracejado é o nível a que acordaste.' : ''}</p>`}${I.length ? `<div class="ind">${I.map(i => `<details data-ab="i-${i.k}"><summary>${tl(i.k)}<span class="nm">${i.nm}<small>${i.sub}</small></span>
       <span class="val">${i.v}<small>${i.u}</small><br><span class="est ${i.e}">${CLS[i.e]}</span></span>${ic('seta', 'seta')}</summary>
       <div class="exp"><p><b>O que é.</b> ${i.oque}</p><p><b>O teu.</b> ${i.teu}</p>${pas ? '' : `<p><b>O que fazer.</b> ${i.faz}</p>`}</div></details>`).join('')}</div>` : ''}</section>`);
   out.push(cartaoSinto(r, pas));
@@ -1034,10 +1035,11 @@ function ceu(sim) {
   const h = $('header'), e = $('#ceu'), [f, k] = fase(agora());
   if (h.dataset.f !== (sim ? f : '')) {
     h.className = sim ? 'ceu ' + f : ''; h.dataset.f = sim ? f : '';
-    e.innerHTML = sim ? `${f === 'noite' ? '<i class="lua"></i>' : '<i class="sol"></i>'}<svg viewBox="0 0 400 60" preserveAspectRatio="none"><path class="s1" d="M0 26Q70 -4 160 18T300 14T400 8V60H0Z"/><path class="s2" d="M0 44Q110 20 230 38T400 32V60H0Z"/></svg>` : '';
+    e.innerHTML = sim ? `<b></b>${f === 'noite' ? '<i class="lua"></i>' : '<i class="sol"></i>'}` : '';
     TEMA.forEach(([m, c]) => { m.content = sim ? getComputedStyle(h).getPropertyValue('--c1').trim() || c : c; });
   }
-  if (sim && f !== 'noite') { const o = e.querySelector('.sol'); o.style.left = 50 + 40 * k + '%'; o.style.bottom = 22 + Math.sin(k * Math.PI) * 62 + 'px'; }
+  if (sim && f !== 'noite') { const o = e.querySelector('.sol'); o.style.left = 50 + 40 * k + '%'; o.style.top = 34 - Math.sin(k * Math.PI) * 25 + '%'; }
+  const c = $('#foco'); c.hidden = !sim || !FOCO; if (!c.hidden) { const x = `<b class="n">${FOCO[0]}</b><span>${FOCO[1]}</span>${FOCO[2] ? `<small>${FOCO[2]}</small>` : ''}`; if (c.dataset.x !== x) { c.dataset.x = x; c.innerHTML = x; } }
 }
 /** A tira de dias por baixo do céu: cada bola é a resposta desse dia. */
 function tira() {
