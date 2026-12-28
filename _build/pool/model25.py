@@ -141,12 +141,13 @@ def external(pid, g, X):
 # J17 (22 dez 2026; deadline sáb 26 dez 11:00): fontes = API oficial (estado, minutos J14-J16), RotoWire (onzes prováveis,
 # 22 dez; Mateta, 20 dez), FF Scout (onze do Arsenal, 20 dez). Os outros estados de lesão ficam com a FPL.
 READING = {
-    'Erling Haaland': (0.95, 'o Maresca disse que o vai poupar num dos jogos das festas, «não sei quando»; os onzes prováveis (24 dez) têm-no a titular em Newcastle.'),
-    'Alysson Edward Franco da Rocha dos Santos': (0.9, '45, 15 e 72 minutos nas J14-J16 (API oficial), mas 2 golos ao Chelsea e já no onze provável do RotoWire (24 dez).'),
-    'Riccardo Calafiori': (0.65, '60, 70 e 0 minutos nas J14-J16 (API oficial): ficou no banco contra o United e o onze provável (24 dez) continua a trazer o Hincapié.'),
-    'Martin Dubravka': (0.05, '2.º guarda-redes: só joga se o titular falhar.'),
+    'Erling Haaland': (0.87, 'o Maresca voltou a falar em poupá-lo e não apareceu nas imagens do treino de domingo; os onzes prováveis (28 dez) ainda o têm a titular em casa do Everton.'),
+    'Joao Pedro': (0.8, 'saiu aos 65 minutos em Coventry com uma queixa no joelho, à espera de notícias; o onze provável não o tem.'),
+    'Alysson Edward Franco da Rocha dos Santos': (0.6, 'falhou a J17 por um assunto pessoal e não está no onze provável para o Liverpool.'),
+    'Dango Ouattara': (0.88, 'saiu aos 58 minutos em Ipswich e os onzes prováveis dividem-se entre ele e o Schade.'),
+    'Florian Wirtz': (0.95, 'só fez 19 minutos em Hull por estar doente; espera-se que volte ao onze contra o Villa.'),
 }
-READ_KIND = {'Martin Dubravka': 'role', 'Alysson Edward Franco da Rocha dos Santos': 'role', 'Riccardo Calafiori': 'role'}
+READ_KIND = {}
 # ---- V27 (15 out): descanso depois de jogos a meio da semana (Europa e Taça da Liga), para todas as jornadas ----
 # Substitui o antigo EURO_THU (só Palace/Sunderland/Bournemouth na J7). Fator por jogo da PL, conforme as horas
 # desde o jogo a meio da semana anterior da equipa: Europa <72 h ×0.95, 72-96 h ×0.98; Taça da Liga metade do

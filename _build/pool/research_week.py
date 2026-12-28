@@ -56,7 +56,7 @@ print(f'J{NEXT}: {len(fx)} jogos')
 # ---------- projeções ----------
 P = {}
 s = get('https://www.fplform.com/fpl-predicted-points')
-for pid, row in re.findall(r"<tr class='(\d+) [^']*'>(.*?)</tr>", s, re.S):
+for pid, row in re.findall(r"<tr (?:data-pid='\d+' )?class='(\d+) [^']*'[^>]*>(.*?)</tr>", s, re.S):
     pp = {int(k): float(v) for k, v in re.findall(r"class='pp pp(\d) [^']*'[^>]*>([\d.]+)<", row)}
     pr = re.search(r"class='prob[^']*'[^>]*>([\d.]+)<", row)
     P.setdefault(pid, {})['fplform'] = {str(NEXT - 1 + k): v for k, v in pp.items() if k <= 5}

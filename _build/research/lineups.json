@@ -1,51 +1,8 @@
 [
  {
-  "when": "Sáb 26 Dez, 12:30",
-  "h": 2,
-  "a": 13,
-  "home": {
-   "formation": "4-2-3-1",
-   "xi": [
-    "GK — Zion Suzuki — titular provável",
-    "DEF — Ian Maatsen — titular provável",
-    "DEF — Pau Torres — titular provável",
-    "DEF — Taylor Harwood-Bellis — titular provável",
-    "DEF — Matty Cash — titular provável",
-    "MID — Ross Barkley — titular provável",
-    "MID — Boubacar Kamara — titular provável",
-    "MID — Johan Manzambi — titular provável",
-    "MID — John McGinn — titular provável",
-    "MID — Alysson Edward Franco da Rocha dos Santos — titular provável",
-    "FWD — Nicolas Jackson — titular provável"
-   ],
-   "bench": "Lesões e dúvidas: Joao Gomes (castigado); Leon Goretzka (fora); Victor Lindelöf (fora); Amadou Onana (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
-   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
-  },
-  "away": {
-   "formation": "3-4-2-1",
-   "xi": [
-    "GK — James Trafford — titular provável",
-    "DEF — James Justin — titular provável",
-    "DEF — Nico Elvedi — titular provável",
-    "DEF — Tarik Muharemović — titular provável",
-    "MID — Melvin Bard — titular provável",
-    "MID — Ilia Gruev — titular provável",
-    "MID — Tanaka Ao — titular provável",
-    "MID — Jayden Bogle — titular provável",
-    "MID — Sean Longstaff — titular provável",
-    "MID — Harry Wilson — titular provável",
-    "FWD — Dominic Calvert-Lewin — titular provável"
-   ],
-   "bench": "Lesões e dúvidas: Jean-Mattéo Bahoya (dúvida); Gabriel Gudmundsson (dúvida); Noah Okafor (dúvida); Anton Stach (dúvida); Ethan Ampadu (castigado); Brenden Aaronson (fora); Mateo Joseph Fernández-Regatillo (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
-   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
-  }
- },
- {
-  "when": "Sáb 26 Dez, 15:00",
+  "when": "Ter 29 Dez, 19:30",
   "h": 19,
-  "a": 3,
+  "a": 5,
   "home": {
    "formation": "4-2-3-1",
    "xi": [
@@ -57,98 +14,12 @@
     "MID — Sandro Tonali — titular provável",
     "MID — Mateus Fernandes — titular provável",
     "MID — Mathys Tel — titular provável",
-    "MID — James Maddison — titular provável",
+    "MID — Lucas Bergvall — titular provável",
     "MID — Mohammed Kudus — titular provável",
     "FWD — Dominic Solanke-Mitchell — titular provável"
    ],
-   "bench": "Lesões e dúvidas: Tosin Adarabioyo (fora); Sávio Moreira de Oliveira (fora); Mykhailo Mudryk (fora); Wilson Odobert (fora); Xavi Simons (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
-   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
-  },
-  "away": {
-   "formation": "4-2-3-1",
-   "xi": [
-    "GK — Đorđe Petrović — titular provável",
-    "DEF — Adrien Truffert — titular provável",
-    "DEF — António João Pereira de Albuquerque Tavares da Silva — titular provável",
-    "DEF — James Hill — titular provável",
-    "DEF — Adam Smith — titular provável",
-    "MID — Tyler Adams — titular provável",
-    "MID — Alex Scott — titular provável",
-    "MID — Marcus Tavernier — titular provável",
-    "MID — Junior Kroupi — titular provável",
-    "MID — Rayan Vitor Simplício Rocha — titular provável",
-    "FWD — Francisco Evanilson de Lima Barbosa — titular provável"
-   ],
-   "bench": "Lesões e dúvidas: Juanlu Sánchez (fora); Alex Tóth (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
-   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
-  }
- },
- {
-  "when": "Sáb 26 Dez, 15:00",
-  "h": 12,
-  "a": 4,
-  "home": {
-   "formation": "3-4-2-1",
-   "xi": [
-    "GK — Christian Walton — titular provável",
-    "DEF — Dara O'Shea — titular provável",
-    "DEF — Issa Diop — titular provável",
-    "DEF — Jacob Greaves — titular provável",
-    "MID — Leif Davis — DÚVIDA: o RotoWire marca-o como dúvida",
-    "MID — Florentino Ibrain Morris Luís — titular provável",
-    "MID — Saša Lukić — titular provável",
-    "MID — Abdoul Ouattara — titular provável",
-    "MID — Julio Enciso — titular provável",
-    "MID — Abdul Fatawu — titular provável",
-    "FWD — Zian Flemming — titular provável"
-   ],
-   "bench": "Lesões e dúvidas: Leif Davis (dúvida); Darnell Furlong (dúvida); Exequiel Palacios (dúvida); Jaden Philogene (dúvida)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
-   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
-  },
-  "away": {
-   "formation": "4-2-3-1",
-   "xi": [
-    "GK — Hákon Rafn Valdimarsson — titular provável",
-    "DEF — Keane Lewis-Potter — titular provável",
-    "DEF — Kristoffer Ajer — titular provável",
-    "DEF — Sepp van den Berg — titular provável",
-    "DEF — Michael Kayode — titular provável",
-    "MID — Mamadou Sangare — titular provável",
-    "MID — Vitaly Janelt — titular provável",
-    "MID — Jaidon Anthony — titular provável",
-    "MID — Mikkel Damsgaard — titular provável",
-    "MID — Dango Ouattara — titular provável",
-    "FWD — Igor Thiago Nascimento Rodrigues — titular provável"
-   ],
-   "bench": "Lesões e dúvidas: Caoimhín Kelleher (castigado); Nathan Collins (fora); Kaye Furo (fora); Rico Henry (fora); Aaron Hickey (fora); Jannik Schuster (fora); Callum Wilson (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
-   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
-  }
- },
- {
-  "when": "Sáb 26 Dez, 15:00",
-  "h": 10,
-  "a": 5,
-  "home": {
-   "formation": "3-4-2-1",
-   "xi": [
-    "GK — Bernd Leno — titular provável",
-    "DEF — David Affengruber — titular provável",
-    "DEF — Joachim Andersen — titular provável",
-    "DEF — Calvin Bassey — titular provável",
-    "MID — Timothy Castagne — titular provável",
-    "MID — Sander Berge — titular provável",
-    "MID — Manuel Ángel Morán Ibáñez — titular provável",
-    "MID — Kenny Tete — titular provável",
-    "MID — Alex Iwobi — titular provável",
-    "MID — Gonzalo García — titular provável",
-    "FWD — Rodrigo Muniz Carvalho — titular provável"
-   ],
-   "bench": "Lesões e dúvidas: Hugo Larsson (dúvida); Emile Smith Rowe (dúvida); Shea Charles (castigado); Antonee Robinson (castigado); Oscar Bobb (fora); Josh King (fora); Benjamin Lecomte (fora); Ryan Sessegnon (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "bench": "Lesões e dúvidas: Tosin Adarabioyo (fora); Martin Dubravka (fora); Sávio Moreira de Oliveira (fora); Mykhailo Mudryk (fora); Wilson Odobert (fora); Xavi Simons (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
    "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
   },
   "away": {
@@ -156,171 +27,343 @@
    "xi": [
     "GK — Bart Verbruggen — titular provável",
     "DEF — Olivier Boscagli — titular provável",
-    "DEF — Luka Vušković — titular provável",
     "DEF — Pascal Struijk — titular provável",
+    "DEF — Luka Vušković — titular provável",
     "DEF — Ferdi Kadıoğlu — titular provável",
-    "MID — José María Andrés Baixauli — titular provável",
     "MID — Pascal Groß — titular provável",
+    "MID — José María Andrés Baixauli — titular provável",
     "MID — Maxim De Cuyper — titular provável",
     "MID — Jack Hinshelwood — titular provável",
     "MID — Diego Gómez Amarilla — titular provável",
     "FWD — Charalampos Kostoulas — titular provável"
    ],
    "bench": "Lesões e dúvidas: Lewis Dunk (fora); Evan Ferguson (fora); Mitoma Kaoru (fora); Stefanos Tzimas (fora); Malick Yalcouyé (fora); Zadok Yohanna (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
    "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
   }
  },
  {
-  "when": "Sáb 26 Dez, 15:00",
-  "h": 9,
-  "a": 20,
+  "when": "Ter 29 Dez, 19:30",
+  "h": 11,
+  "a": 13,
   "home": {
-   "formation": "4-2-3-1",
+   "formation": "4-3-3",
    "xi": [
-    "GK — Jordan Pickford — titular provável",
-    "DEF — Vitalii Mykolenko — titular provável",
-    "DEF — Jarrad Branthwaite — titular provável",
-    "DEF — James Tarkowski — titular provável",
-    "DEF — Merlin Röhl — titular provável",
-    "MID — Harrison Armstrong — titular provável",
-    "MID — Hayden Hackney — titular provável",
-    "MID — Jack Grealish — titular provável",
-    "MID — Kiernan Dewsbury-Hall — titular provável",
-    "MID — Tyler Dibling — titular provável",
-    "FWD — Thierno Barry — titular provável"
+    "GK — Konstantinos Tzolakis — titular provável",
+    "DEF — Lucas Herrington — titular provável",
+    "DEF — John Egan — titular provável",
+    "DEF — Semi Ajayi — titular provável",
+    "DEF — Paddy McNair — titular provável",
+    "MID — Regan Slater — titular provável",
+    "MID — Matt Crooks — titular provável",
+    "MID — Jens Hjertø-Dahl — titular provável",
+    "FWD — Sorba Thomas — titular provável",
+    "FWD — Mohamed Belloumi — titular provável",
+    "FWD — Ilyas Ansah — titular provável"
    ],
-   "bench": "Lesões e dúvidas: James Garner (castigado); Christian Nørgaard (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "bench": "Lesões e dúvidas: Lewie Coyle (dúvida); Ryan Giles (dúvida); Nobel Mendy (dúvida); Lucas Gourna-Douath (castigado); Brooke Norton-Cuffy (castigado); Tim Iroegbunam (fora); Eliot Matazo (fora); Oli McBurnie (fora); Hidemasa Morita (fora); Elliot Stroud (fora); Matt Targett (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
    "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
   },
   "away": {
    "formation": "3-4-2-1",
    "xi": [
-    "GK — Robin Roefs — titular provável",
-    "DEF — Luke O'Nien — titular provável",
-    "DEF — Nordi Mukiele — titular provável",
-    "DEF — Kevin Danso — titular provável",
-    "MID — Reinildo Mandava — titular provável",
-    "MID — Jules Ahoka — titular provável",
-    "MID — Noah Sadiki — titular provável",
-    "MID — Thomas Meunier — titular provável",
-    "MID — Nilson Angulo — titular provável",
-    "MID — Trai Hume — titular provável",
-    "FWD — Tymur Tutierov — titular provável"
+    "GK — James Trafford — titular provável",
+    "DEF — James Justin — titular provável",
+    "DEF — Nico Elvedi — titular provável",
+    "DEF — Tarik Muharemović — titular provável",
+    "MID — Melvin Bard — titular provável",
+    "MID — Ethan Ampadu — titular provável",
+    "MID — Tanaka Ao — titular provável",
+    "MID — Jayden Bogle — titular provável",
+    "MID — Sean Longstaff — titular provável",
+    "MID — Harry Wilson — titular provável",
+    "FWD — Dominic Calvert-Lewin — titular provável"
    ],
-   "bench": "Lesões e dúvidas: Wilson Isidor (dúvida); Chris Rigg (dúvida); O. Alderete Fernandez (fora); Daniel Ballard (fora); Brian Brobbey (fora); Alan Browne (fora); Enzo Le Fée (fora); Romaine Mundle (fora); Chemsdine Talbi (fora); Granit Xhaka (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "bench": "Lesões e dúvidas: Gabriel Gudmundsson (dúvida); Anton Stach (dúvida); Brenden Aaronson (fora); Mateo Joseph Fernández-Regatillo (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
    "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
   }
  },
  {
-  "when": "Sáb 26 Dez, 17:30",
-  "h": 11,
-  "a": 14,
-  "home": {
-   "formation": "5-3-2",
-   "xi": [
-    "GK — Konstantinos Tzolakis — titular provável",
-    "DEF — Ryan Giles — DÚVIDA: dúvida 50% na FPL: Calf injury - 50% chance of playing",
-    "DEF — Semi Ajayi — titular provável",
-    "DEF — John Egan — titular provável",
-    "DEF — Nobel Mendy — titular provável",
-    "DEF — Brooke Norton-Cuffy — titular provável",
-    "MID — Lucas Gourna-Douath — titular provável",
-    "MID — Regan Slater — titular provável",
-    "MID — Matt Crooks — titular provável",
-    "FWD — Mohamed Belloumi — titular provável",
-    "FWD — Ilyas Ansah — titular provável"
-   ],
-   "bench": "Lesões e dúvidas: Ryan Giles (dúvida); Lewie Coyle (fora); Tim Iroegbunam (fora); Eliot Matazo (fora); Oli McBurnie (fora); Hidemasa Morita (fora); Elliot Stroud (fora); Matt Targett (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
-   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
-  },
-  "away": {
-   "formation": "4-2-3-1",
-   "xi": [
-    "GK — Alisson Becker — titular provável",
-    "DEF — Milos Kerkez — titular provável",
-    "DEF — Virgil van Dijk — DÚVIDA: dúvida 25% na FPL: Knee injury - 25% chance of playing",
-    "DEF — Jeremy Jacquet — titular provável",
-    "DEF — Joe Gomez — titular provável",
-    "MID — Alexis Mac Allister — titular provável",
-    "MID — Dominik Szoboszlai — titular provável",
-    "MID — Cody Gakpo — titular provável",
-    "MID — Florian Wirtz — titular provável",
-    "MID — Bradley Barcola — titular provável",
-    "FWD — Alexander Isak — titular provável"
-   ],
-   "bench": "Lesões e dúvidas: Ryan Gravenberch (dúvida); Giovanni Leoni (dúvida); Virgil van Dijk (dúvida); Ronald Araujo (castigado); Conor Bradley (fora); Hugo Ekitiké (fora); Endo Wataru (fora); Amara Nallo (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
-   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
-  }
- },
- {
-  "when": "Sáb 26 Dez, 20:00",
-  "h": 17,
+  "when": "Ter 29 Dez, 20:15",
+  "h": 9,
   "a": 15,
   "home": {
    "formation": "4-2-3-1",
    "xi": [
-    "GK — Lukás Hornícek — titular provável",
-    "DEF — Lewis Hall — titular provável",
-    "DEF — Malick Thiaw — titular provável",
-    "DEF — Dan Burn — DÚVIDA: dúvida 50% na FPL: Ankle injury - 50% chance of playing",
-    "DEF — Lewis Miley — titular provável",
-    "MID — Nico González Iglesias — titular provável",
-    "MID — Jacob Ramsey — titular provável",
-    "MID — Harvey Barnes — titular provável",
-    "MID — Joelinton Cássio Apolinário de Lira — titular provável",
-    "MID — Jacob Murphy — titular provável",
-    "FWD — Matias Fernandez-Pardo — titular provável"
+    "GK — Jordan Pickford — titular provável",
+    "DEF — Vitalii Mykolenko — titular provável",
+    "DEF — James Tarkowski — titular provável",
+    "DEF — Jarrad Branthwaite — titular provável",
+    "DEF — Jake O'Brien — titular provável",
+    "MID — Hayden Hackney — titular provável",
+    "MID — James Garner — titular provável",
+    "MID — Tyrique George — titular provável",
+    "MID — Kiernan Dewsbury-Hall — titular provável",
+    "MID — Merlin Röhl — titular provável",
+    "FWD — Thierno Barry — titular provável"
    ],
-   "bench": "Lesões e dúvidas: Sven Botman (dúvida); Dan Burn (dúvida); Amar Dedic (dúvida); Yoane Wissa (castigado); Ewen Jaouen (fora); Tino Livramento (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "bench": "Lesões e dúvidas: Jack Grealish (fora); Christian Nørgaard (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
    "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
   },
   "away": {
    "formation": "4-2-3-1",
    "xi": [
     "GK — Gianluigi Donnarumma — titular provável",
-    "DEF — Joško Gvardiol — titular provável",
-    "DEF — Marc Guéhi — titular provável",
+    "DEF — Nico O'Reilly — titular provável",
     "DEF — Abdukodir Khusanov — titular provável",
+    "DEF — Marc Guéhi — titular provável",
     "DEF — Matheus Nunes — titular provável",
-    "MID — Elliot Anderson — titular provável",
-    "MID — Ayyoub Bouaddi — titular provável",
-    "MID — Jérémy Doku — titular provável",
     "MID — Enzo Fernández — titular provável",
-    "MID — Antoine Semenyo — titular provável",
+    "MID — Elliot Anderson — titular provável",
+    "MID — Jérémy Doku — titular provável",
+    "MID — Rayan Cherki — titular provável",
+    "MID — Iliman Ndiaye — titular provável",
     "FWD — Erling Haaland — titular provável"
    ],
    "bench": "Lesões e dúvidas: Mateo Kovačić (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
    "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
   }
  },
  {
-  "when": "Dom 27 Dez, 14:00",
+  "when": "Qua 30 Dez, 19:30",
+  "h": 17,
+  "a": 18,
+  "home": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "GK — Lukás Hornícek — titular provável",
+    "DEF — Lewis Hall — titular provável",
+    "DEF — Malick Thiaw — DÚVIDA: dúvida 75% na FPL: Head injury - 75% chance of playing",
+    "DEF — Dan Burn — titular provável",
+    "DEF — Lewis Miley — titular provável",
+    "MID — Jacob Ramsey — titular provável",
+    "MID — Nico González Iglesias — titular provável",
+    "MID — Harvey Barnes — titular provável",
+    "MID — Joe Willock — titular provável",
+    "MID — Jacob Murphy — titular provável",
+    "FWD — Matias Fernandez-Pardo — titular provável"
+   ],
+   "bench": "Lesões e dúvidas: Joelinton Cássio Apolinário de Lira (dúvida); Ewen Jaouen (dúvida); Malick Thiaw (dúvida); Tino Livramento (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
+  },
+  "away": {
+   "formation": "3-4-2-1",
+   "xi": [
+    "GK — Matz Sels — titular provável",
+    "DEF — Nikola Milenković — titular provável",
+    "DEF — Murillo Costa dos Santos — titular provável",
+    "DEF — Ousmane Diomande — titular provável",
+    "MID — Luca Netz — titular provável",
+    "MID — Xaver Schlager — DÚVIDA: dúvida 75% na FPL: Knee injury - 75% chance of playing",
+    "MID — James McAtee — titular provável",
+    "MID — Neco Williams — titular provável",
+    "MID — Igor Jesus — titular provável",
+    "MID — Morgan Gibbs-White — titular provável",
+    "FWD — Liam Delap — titular provável"
+   ],
+   "bench": "Lesões e dúvidas: Jair Paula da Cunha Filho (dúvida); Nicolás Domínguez (dúvida); Daniel Muñoz Mejía (dúvida); Xaver Schlager (dúvida); Nicolò Savona (fora); Chris Wood (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
+  }
+ },
+ {
+  "when": "Qua 30 Dez, 19:30",
+  "h": 16,
+  "a": 20,
+  "home": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "GK — Senne Lammens — titular provável",
+    "DEF — Patrick Dorgu — DÚVIDA: dúvida 75% na FPL: Knock - 75% chance of playing",
+    "DEF — Luke Shaw — titular provável",
+    "DEF — Harry Maguire — titular provável",
+    "DEF — Noussair Mazraoui — titular provável",
+    "MID — Kobbie Mainoo — titular provável",
+    "MID — Youri Tielemans — titular provável",
+    "MID — Mason Mount — titular provável",
+    "MID — Bruno Fernandes — titular provável",
+    "MID — Bryan Mbeumo — titular provável",
+    "FWD — Marcus Rashford — titular provável"
+   ],
+   "bench": "Lesões e dúvidas: Matthijs de Ligt (dúvida); Patrick Dorgu (dúvida); Lisandro Martínez (dúvida); Matheus Santos Carneiro da Cunha (dúvida); Leny Yoro (dúvida); Carlos Baleba (fora); Benjamin Sesko (fora); Manuel Ugarte Ribeiro (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
+  },
+  "away": {
+   "formation": "5-3-2",
+   "xi": [
+    "GK — Robin Roefs — titular provável",
+    "DEF — Reinildo Mandava — titular provável",
+    "DEF — Luke O'Nien — titular provável",
+    "DEF — Nordi Mukiele — titular provável",
+    "DEF — Kevin Danso — titular provável",
+    "DEF — Trai Hume — titular provável",
+    "MID — Jules Ahoka — titular provável",
+    "MID — Noah Sadiki — titular provável",
+    "MID — Habib Diarra — titular provável",
+    "FWD — Wilson Isidor — titular provável",
+    "FWD — Malick Fofana — titular provável"
+   ],
+   "bench": "Lesões e dúvidas: O. Alderete Fernandez (dúvida); Enzo Le Fée (dúvida); Romaine Mundle (dúvida); Chris Rigg (dúvida); N. Angulo Ramirez (castigado); Brian Brobbey (fora); Alan Browne (fora); Thomas Meunier (fora); Chemsdine Talbi (fora); Granit Xhaka (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
+  }
+ },
+ {
+  "when": "Qua 30 Dez, 19:30",
+  "h": 10,
+  "a": 1,
+  "home": {
+   "formation": "3-4-2-1",
+   "xi": [
+    "GK — Bernd Leno — titular provável",
+    "DEF — Kenny Tete — titular provável",
+    "DEF — Calvin Bassey — titular provável",
+    "DEF — David Affengruber — titular provável",
+    "MID — Antonee Robinson — titular provável",
+    "MID — Sander Berge — titular provável",
+    "MID — Shea Charles — titular provável",
+    "MID — Timothy Castagne — titular provável",
+    "MID — Alex Iwobi — titular provável",
+    "MID — Gonzalo García — titular provável",
+    "FWD — Rodrigo Muniz Carvalho — titular provável"
+   ],
+   "bench": "Lesões e dúvidas: Oscar Bobb (fora); Josh King (fora); Benjamin Lecomte (fora); Ryan Sessegnon (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
+  },
+  "away": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "GK — David Raya — titular provável",
+    "DEF — Piero Hincapié — titular provável",
+    "DEF — Ezri Konsa Ngoyo — titular provável",
+    "DEF — Gabriel dos Santos Magalhães — titular provável",
+    "DEF — Jurriën Timber — DÚVIDA: o RotoWire marca-o como dúvida",
+    "MID — Declan Rice — titular provável",
+    "MID — Bruno Guimarães Rodriguez Moura — titular provável",
+    "MID — Eberechi Eze — titular provável",
+    "MID — Martin Ødegaard — titular provável",
+    "MID — Noni Madueke — titular provável",
+    "FWD — Viktor Gyökeres — titular provável"
+   ],
+   "bench": "Lesões e dúvidas: Kepa Arrizabalaga Revuelta (dúvida); Bukayo Saka (dúvida); Jurriën Timber (dúvida)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
+  }
+ },
+ {
+  "when": "Qua 30 Dez, 19:30",
+  "h": 8,
+  "a": 3,
+  "home": {
+   "formation": "3-4-2-1",
+   "xi": [
+    "GK — Dean Henderson — titular provável",
+    "DEF — Axel Disasi — titular provável",
+    "DEF — Chris Richards — titular provável",
+    "DEF — Jaydee Canvot — titular provável",
+    "MID — Tyrick Mitchell — titular provável",
+    "MID — Adam Wharton — titular provável",
+    "MID — Daichi Kamada — titular provável",
+    "MID — Oscar Mingueza — titular provável",
+    "MID — Yéremy Pino Santos — titular provável",
+    "MID — Darío Osorio — titular provável",
+    "FWD — Jørgen Strand Larsen — titular provável"
+   ],
+   "bench": "Lesões e dúvidas: Ben Chilwell (dúvida); Ismaïla Sarr (dúvida); Honest Ahanor (fora); Cheick Doucouré (fora); Jean-Philippe Mateta (fora); Chadi Riad Dnanou (fora); Quinten Timber (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
+  },
+  "away": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "GK — Đorđe Petrović — titular provável",
+    "DEF — Julio Soler Barreto — titular provável",
+    "DEF — António João Pereira de Albuquerque Tavares da Silva — titular provável",
+    "DEF — James Hill — titular provável",
+    "DEF — Adam Smith — titular provável",
+    "MID — Tyler Adams — titular provável",
+    "MID — Alex Scott — titular provável",
+    "MID — Amine Adli — titular provável",
+    "MID — Marcus Tavernier — titular provável",
+    "MID — Rayan Vitor Simplício Rocha — titular provável",
+    "FWD — Francisco Evanilson de Lima Barbosa — titular provável"
+   ],
+   "bench": "Lesões e dúvidas: Adrien Truffert (castigado); Juanlu Sánchez (fora); Alex Tóth (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
+  }
+ },
+ {
+  "when": "Qua 30 Dez, 19:30",
   "h": 7,
-  "a": 6,
+  "a": 4,
   "home": {
    "formation": "3-4-2-1",
    "xi": [
     "GK — Carl Rushworth — titular provável",
-    "DEF — Aurèle Amenda — titular provável",
     "DEF — Ethan Pinnock — titular provável",
     "DEF — Bobby Thomas — titular provável",
+    "DEF — Aurèle Amenda — titular provável",
     "MID — Stephen Mfuni — titular provável",
     "MID — Victor Torp — titular provável",
     "MID — Gustavo Hamer — titular provável",
     "MID — Milan van Ewijk — titular provável",
-    "MID — Jack Rudoni — DÚVIDA: dúvida 75% na FPL: Shoulder injury - 75% chance of playing",
     "MID — Tatsuhiro Sakamoto — titular provável",
+    "MID — Jack Rudoni — DÚVIDA: o RotoWire marca-o como dúvida",
     "FWD — Brandon Thomas-Asante — titular provável"
    ],
-   "bench": "Lesões e dúvidas: Jack Rudoni (dúvida); Taiwo Awoniyi (fora); Josh Eccles (fora); Haji Wright (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "bench": "Lesões e dúvidas: Josh Eccles (dúvida); Jack Rudoni (dúvida); Haji Wright (dúvida); Caleb Yirenkyi (castigado); Taiwo Awoniyi (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
+  },
+  "away": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "GK — Caoimhín Kelleher — titular provável",
+    "DEF — Keane Lewis-Potter — titular provável",
+    "DEF — Kristoffer Ajer — titular provável",
+    "DEF — Sepp van den Berg — titular provável",
+    "DEF — Michael Kayode — titular provável",
+    "MID — Mamadou Sangare — titular provável",
+    "MID — Vitaly Janelt — titular provável",
+    "MID — Kevin Schade — titular provável",
+    "MID — Mikkel Damsgaard — titular provável",
+    "MID — Jaidon Anthony — titular provável",
+    "FWD — Igor Thiago Nascimento Rodrigues — titular provável"
+   ],
+   "bench": "Lesões e dúvidas: Nathan Collins (dúvida); Kaye Furo (dúvida); Rico Henry (dúvida); Aaron Hickey (dúvida); Callum Wilson (dúvida); Jannik Schuster (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
+  }
+ },
+ {
+  "when": "Qua 30 Dez, 20:15",
+  "h": 12,
+  "a": 6,
+  "home": {
+   "formation": "4-2-3-1",
+   "xi": [
+    "GK — Christian Walton — titular provável",
+    "DEF — Leif Davis — titular provável",
+    "DEF — Dara O'Shea — titular provável",
+    "DEF — Issa Diop — titular provável",
+    "DEF — Abdoul Ouattara — titular provável",
+    "MID — Azor Matusiwa — titular provável",
+    "MID — Saša Lukić — titular provável",
+    "MID — Jack Clarke — titular provável",
+    "MID — Florentino Ibrain Morris Luís — titular provável",
+    "MID — Abdul Fatawu — titular provável",
+    "FWD — Zian Flemming — titular provável"
+   ],
+   "bench": "Lesões e dúvidas: Emersonn Correia da Silva (dúvida); Darnell Furlong (dúvida); Exequiel Palacios (dúvida)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
    "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
   },
   "away": {
@@ -329,103 +372,60 @@
     "GK — Emiliano Martínez Romero — titular provável",
     "DEF — Pep Chavarría — titular provável",
     "DEF — Josh Acheampong — titular provável",
-    "DEF — Maxence Lacroix — titular provável",
-    "DEF — Marco Palestra — titular provável",
+    "DEF — Levi Samuels Colwill — titular provável",
+    "DEF — Malo Gusto — titular provável",
     "MID — Moisés Caicedo Corozo — titular provável",
     "MID — Roméo Lavia — titular provável",
     "MID — Pedro Lomba Neto — titular provável",
     "MID — Morgan Rogers — titular provável",
     "MID — Cole Palmer — titular provável",
-    "FWD — Joao Pedro — titular provável"
+    "FWD — Danny Welbeck — titular provável"
    ],
-   "bench": "Lesões e dúvidas: Jamie Bynoe-Gittens (dúvida); Levi Samuels Colwill (castigado); Aaron Anselmino (fora); Emmanuel Emegha (fora); Jorrel Hato (fora); Reece James (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "bench": "Lesões e dúvidas: Reece James (dúvida); Joao Pedro (dúvida); Aaron Anselmino (fora); Emmanuel Emegha (fora); Jorrel Hato (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
    "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
   }
  },
  {
-  "when": "Dom 27 Dez, 16:30",
-  "h": 16,
-  "a": 18,
+  "when": "Qua 30 Dez, 20:15",
+  "h": 2,
+  "a": 14,
   "home": {
    "formation": "4-2-3-1",
    "xi": [
-    "GK — Senne Lammens — titular provável",
-    "DEF — Diogo Dalot Teixeira — titular provável",
-    "DEF — Luke Shaw — titular provável",
-    "DEF — Harry Maguire — titular provável",
-    "DEF — Noussair Mazraoui — titular provável",
-    "MID — Kobbie Mainoo — titular provável",
-    "MID — Youri Tielemans — titular provável",
-    "MID — Marcus Rashford — titular provável",
-    "MID — Bruno Fernandes — titular provável",
-    "MID — Bryan Mbeumo — titular provável",
-    "FWD — Matheus Santos Carneiro da Cunha — titular provável"
+    "GK — Zion Suzuki — titular provável",
+    "DEF — Ian Maatsen — titular provável",
+    "DEF — Taylor Harwood-Bellis — titular provável",
+    "DEF — Pau Torres — titular provável",
+    "DEF — Matty Cash — titular provável",
+    "MID — Ross Barkley — titular provável",
+    "MID — Boubacar Kamara — titular provável",
+    "MID — Johan Manzambi — titular provável",
+    "MID — Emiliano Buendía Stati — titular provável",
+    "MID — John McGinn — titular provável",
+    "FWD — Nicolas Jackson — titular provável"
    ],
-   "bench": "Lesões e dúvidas: Matthijs de Ligt (dúvida); Lisandro Martínez (dúvida); Carlos Baleba (fora); Benjamin Sesko (fora); Manuel Ugarte Ribeiro (fora); Leny Yoro (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
-   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
-  },
-  "away": {
-   "formation": "3-4-2-1",
-   "xi": [
-    "GK — Matz Sels — titular provável",
-    "DEF — Jair Paula da Cunha Filho — titular provável",
-    "DEF — Murillo Costa dos Santos — titular provável",
-    "DEF — Nikola Milenković — titular provável",
-    "MID — Luca Netz — titular provável",
-    "MID — Xaver Schlager — titular provável",
-    "MID — Ibrahim Sangaré — titular provável",
-    "MID — Daniel Muñoz Mejía — titular provável",
-    "MID — Dan Ndoye — titular provável",
-    "MID — Morgan Gibbs-White — titular provável",
-    "FWD — Liam Delap — titular provável"
-   ],
-   "bench": "Lesões e dúvidas: Nicolás Domínguez (dúvida); James McAtee (dúvida); Nicolò Savona (fora); Chris Wood (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
-   "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
-  }
- },
- {
-  "when": "Dom 27 Dez, 19:00",
-  "h": 8,
-  "a": 1,
-  "home": {
-   "formation": "3-4-2-1",
-   "xi": [
-    "GK — Dean Henderson — titular provável",
-    "DEF — Axel Disasi — titular provável",
-    "DEF — Chris Richards — titular provável",
-    "DEF — Jaydee Canvot — titular provável",
-    "MID — Oscar Mingueza — titular provável",
-    "MID — Adam Wharton — titular provável",
-    "MID — Daichi Kamada — titular provável",
-    "MID — Anan Khalaili — titular provável",
-    "MID — Yéremy Pino Santos — titular provável",
-    "MID — Darío Osorio — titular provável",
-    "FWD — Eddie Nketiah — titular provável"
-   ],
-   "bench": "Lesões e dúvidas: Tyrick Mitchell (dúvida); Honest Ahanor (fora); Ben Chilwell (fora); Cheick Doucouré (fora); Jean-Philippe Mateta (fora); Chadi Riad Dnanou (fora); Ismaïla Sarr (fora); Jørgen Strand Larsen (fora); Quinten Timber (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "bench": "Lesões e dúvidas: Alysson Edward Franco da Rocha dos Santos (dúvida); Victor Lindelöf (dúvida); Joao Gomes (castigado); Leon Goretzka (fora); Amadou Onana (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
    "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
   },
   "away": {
    "formation": "4-2-3-1",
    "xi": [
-    "GK — David Raya — titular provável",
-    "DEF — Piero Hincapié — titular provável",
-    "DEF — Gabriel dos Santos Magalhães — titular provável",
-    "DEF — William Saliba — titular provável",
-    "DEF — Benjamin White — titular provável",
-    "MID — Declan Rice — titular provável",
-    "MID — Bruno Guimarães Rodriguez Moura — titular provável",
-    "MID — Christos Tzolis — titular provável",
-    "MID — Martin Ødegaard — titular provável",
-    "MID — Noni Madueke — titular provável",
-    "FWD — Kai Havertz — titular provável"
+    "GK — Alisson Becker — titular provável",
+    "DEF — Kostas Tsimikas — titular provável",
+    "DEF — Jeremy Jacquet — titular provável",
+    "DEF — Joe Gomez — titular provável",
+    "DEF — Dominik Szoboszlai — titular provável",
+    "MID — Alexis Mac Allister — titular provável",
+    "MID — Trey Nyoni — titular provável",
+    "MID — Bradley Barcola — DÚVIDA: dúvida 75% na FPL: Unspecified injury - 75% chance of playing",
+    "MID — Florian Wirtz — titular provável",
+    "MID — Victor Munoz — titular provável",
+    "FWD — Alexander Isak — titular provável"
    ],
-   "bench": "Lesões e dúvidas: Bukayo Saka (fora)",
-   "confidence": "Previsão do RotoWire lida a 24/12 15:30, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
+   "bench": "Lesões e dúvidas: Bradley Barcola (dúvida); Cody Gakpo (dúvida); Ryan Gravenberch (dúvida); Virgil van Dijk (dúvida); Milos Kerkez (castigado); Conor Bradley (fora); Hugo Ekitiké (fora); Endo Wataru (fora); Amara Nallo (fora)",
+   "confidence": "Previsão do RotoWire lida a 28/12 16:40, cruzada com o estado oficial da FPL. Uma só fonte de onzes: confirmar antes do deadline.",
    "sources": "RotoWire (rotowire.com/soccer/lineups.php); estado e notícias oficiais da API da FPL"
   }
  }

@@ -120,6 +120,8 @@ async def main():
                 extra.append(await act("showView('competicao','vigiar')", '#riv-root [data-act="rcmp"]', 'Comparar'))
                 extra.append(await act("showView('competicao','vigiar')", '#riv-root [data-act="rwin"]', 'Equipa para ganhar'))
                 al = await pg.evaluate("(() => { showView('semana','resumo'); return [...document.querySelectorAll('#alerts [data-act]')].map(b => b.dataset.act); })()")
+                if 'subs' in al and not await pg.is_visible('#alerts [data-act="subs"]'):   # só os 3 primeiros avisos estão à vista: abre o resto
+                    await pg.click('#alerts .v72-more'); await pg.wait_for_timeout(200)
                 if 'subs' in al: extra.append(await act("showView('semana','resumo')", '#alerts [data-act="subs"]', 'Pesquisa'))
                 if await pg.is_visible('#todo [data-act="chips"]'): extra.append(await act("showView('semana','resumo')", '#todo [data-act="chips"]', 'Chips'))
                 # Definições: mudar para o modo simples e voltar

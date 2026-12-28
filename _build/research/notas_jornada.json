@@ -1,31 +1,30 @@
 {
- "gw": 17,
+ "gw": 18,
  "risco": [
   {
-   "name": "Erling Haaland",
-   "profile": "Escolha segura",
-   "note": "vai a Newcastle (sábado, 20:00) e marcou nos últimos cinco jogos. O Maresca quer poupá-lo nas festas, mas não disse em que jogo; os onzes prováveis têm-no a titular. ≈6.2 no FPL Copilot."
-  },
-  {
    "name": "Bruno Fernandes",
-   "profile": "Diferencial",
-   "note": "recebe o Forest no domingo; 15 pts na J16 no campo do Arsenal. O FPL Copilot (≈6.4) e o Beat FPL põem-no à frente do Haaland. Nenhum dos dois o tem."
+   "profile": "Escolha segura",
+   "note": "recebe o Sunderland na quarta e joga sempre. Fez 3 golos e 3 assistências nos últimos quatro jogos; ≈7.1 pts esperados no FPL Copilot."
   },
   {
-   "name": "Florian Wirtz",
+   "name": "Erling Haaland",
    "profile": "Meio-termo",
-   "note": "vai a Hull (sábado, 17:30); 3.º no FPL Copilot (≈5.7). Está nos dois plantéis."
+   "note": "vai ao Everton (terça, 20:15). Marcou em Newcastle, mas o Maresca volta a falar em poupá-lo e o onze só sai depois do deadline. ≈7.2 no FPL Copilot."
+  },
+  {
+   "name": "Igor Thiago",
+   "profile": "Diferencial",
+   "note": "vai a Coventry na quarta. Só fez 2 pts em Ipswich, mas continua a ser o avançado diferencial preferido do RotoWire."
   }
  ],
  "bruno": {
-  "troca": "O Calafiori não saiu do banco na J16: é o primeiro a vender quando gastares uma.",
-  "capitao": "O Maresca quer poupar o Haaland num dos jogos das festas, mas não disse qual; os onzes prováveis têm-no a titular em Newcastle. Vê as notícias antes do deadline.",
-  "onze": "O Alysson fez 15 pts no teu banco na J16 e já aparece no onze provável do Villa; o Calafiori continua fora do do Arsenal.",
-  "passado": "O De Cuyper fez 14. O van Hecke entrou pelo Calafiori, que não jogou, e o Alysson fez 15 no banco."
+  "capitao": "O Haaland pode ser poupado e o onze do City só se sabe depois do deadline; o Bruno Fernandes joga sempre e recebe o Sunderland.",
+  "onze": "O Kinský e o van Hecke fizeram 19 pts no teu banco na J17. O Alysson falhou o último jogo por um assunto pessoal.",
+  "passado": "O Igor Thiago, teu capitão, só fez 2 pts; o Haaland fez 12."
  },
  "marco": {
-  "capitao": "O Maresca quer poupar o Haaland num dos jogos das festas, mas não disse qual; os onzes prováveis têm-no a titular em Newcastle.",
-  "passado": "O Wildcard ficou por usar e o Barnes, que saiu, fez 18 pts.",
-  "vigiar": "o <b>Mateta</b> (lesionado na coxa: fora «algumas semanas») e o <b>Haaland</b> (o treinador quer poupá-lo num dos jogos das festas, sem dizer qual)."
+  "capitao": "O Haaland pode ser poupado e o onze do City só se sabe depois do deadline; o Bruno Fernandes joga sempre e recebe o Sunderland.",
+  "passado": "O João Pedro, que entrou com o Wildcard, fez três golos (17 pts).",
+  "vigiar": "o <b>João Pedro</b> (joelho, 75% na FPL) e o <b>Haaland</b> (o treinador fala em poupá-lo)."
  }
 }
