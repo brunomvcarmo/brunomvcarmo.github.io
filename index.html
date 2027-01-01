@@ -9123,7 +9123,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sex 1 Jan, 20:00", "h": 13, "a": 9, "hom
     side.innerHTML = `
       <h2>Onze e capitão</h2>
       <div class="card-sub">${mgr === 'marco' ? 'Xarola Team' : 'Brunorussia FC'} · ${mode === 'sug' && mv.transfers.length ? 'com a troca sugerida' : 'plantel atual'}${((window.__STORE && window.__STORE.log[mgr]) || []).some(t => t.applied) ? ' (com as trocas registadas)' : ''}</div>
-      <div class="side-total"><span class="big">${f1(r.total)}</span><span class="note">pts esperados na J${gw}: onze ${f1(r.base)} + capitão a dobrar ${f1(epAt(r.cap, gi))}</span></div>
+      <div class="side-total"><span class="big">${f1(r.total)}</span><span class="note">pts esperados na J${gw}: onze ${f1(r.base)} + capitão a dobrar ${f1(epAt(r.cap, gi))}${(t => t && t.chip === 'bboost' ? `. Com o banco (Bench Boost): ≈${f1(t.ep)}` : '')(v88T(CMP_ENTRY[mgr]))}</span></div>
       ${moveBox}
       <dl class="kv">
         <dt>Formação</dt><dd>${r.form.join('-')}</dd>
@@ -9883,7 +9883,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sex 1 Jan, 20:00", "h": 13, "a": 9, "hom
     const myXi = v8 ? v8.X.xi : pickXi(mySq, 0).xi;
     const usePred = typeof RIVF !== 'undefined' && RIVF && RIVF.predH2H;
     const oppSq = usePred ? rivfSquad(oe) : [...O.s, ...O.b].map(id => FULL_POOL_BY_ID[id]).filter(Boolean);
-    const oppXi = pickXi(oppSq, 0).xi;
+    const o8 = usePred ? null : v88T(oe), oppXi = o8 && o8.v88 ? o8.X.xi : pickXi(oppSq, 0).xi;
     const byEp = xi => xi.slice().sort((a, b) => epAt(b, 0) - epAt(a, 0));
     const myCaps = byEp(myXi).slice(0, 4);
     if (v8 && myXi.includes(v8.cap) && !myCaps.includes(v8.cap)) myCaps[3] = v8.cap;
@@ -9898,7 +9898,8 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sex 1 Jan, 20:00", "h": 13, "a": 9, "hom
     if (v52After()) { const real = oppXi.find(p => p.name === O.c); if (real) oppCaps = [{p: real, w: 1, why: `capitão dele na J${HZ[0]} (real)`}]; }
     const wsum = oppCaps.reduce((s, c) => s + c.w, 0); oppCaps.forEach(c => { c.w /= wsum; });
     // simulação com números aleatórios comuns
-    const ids = [...new Set([...myXi, ...oppXi].map(p => p.id))];
+    const myAll = v8 && v8.chip === 'bboost' ? v8.xi : myXi, opAll = o8 && o8.chip === 'bboost' ? o8.xi : oppXi, myS = new Set(myAll.map(p => p.id)), opS = new Set(opAll.map(p => p.id));
+    const ids = [...new Set([...myAll, ...opAll].map(p => p.id))];
     const rnd = mulberry(7 * 1000003 + oe);
     const gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
     const s2 = CAP.sigma, mu0 = -s2 * s2 / 2;
@@ -9909,7 +9910,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sex 1 Jan, 20:00", "h": 13, "a": 9, "hom
     const v = {};
     for (let s = 0; s < CAP.n; s++) {
       let my = 0, op = 0;
-      ids.forEach(id => { const p = FULL_POOL_BY_ID[id]; const x = rnd() < pPlay(p) ? ppCond(p, 0) * empDraw(p.cls, rnd()) : 0; v[id] = x; if (myIds.has(id)) my += x; if (opIds.has(id)) op += x; });
+      ids.forEach(id => { const p = FULL_POOL_BY_ID[id]; const x = rnd() < pPlay(p) ? ppCond(p, 0) * empDraw(p.cls, rnd()) : 0; v[id] = x; if (myS.has(id)) my += x; if (opS.has(id)) op += x; });
       mySumAcc += my; opSumAcc += op;
       myCaps.forEach((mc, i) => oppCaps.forEach((oc, j) => {
         const m = (my + v[mc.id]) - (op + v[oc.p.id]); const r = res[i][j];
@@ -17131,6 +17132,9 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sex 1 Jan, 20:00", "h": 13, "a": 9, "hom
       let L = null; try { L = v88Line(m); } catch (e) { console.error(e); } if (!L) return;
       const X = Object.assign({}, L.X, {cap: L.cap, vice: L.vice, base: L.base, total: L.total});
       Object.assign(t, {X, xi: L.xi, bench: L.bench, cap: L.cap, vice: L.vice, chip: null, hit: L.hits, ep: L.total, v88: m});
+      let c = null; try { c = (pl93Plan(m) || {o: {}}).o[GW_META.next]; } catch (e) {}   // 1 jan 2027: a chip do plano também conta (patch99b.py)
+      if (c === 'bb') Object.assign(t, {chip: 'bboost', xi: [...L.xi, ...L.bench], bench: [], ep: L.total + L.bench.reduce((a, p) => a + epAt(p, 0), 0)});
+      else if (c === 'tc') Object.assign(t, {chip: '3xc', ep: L.total + epAt(L.cap, 0)});
     });
     return T;
   };
@@ -18013,7 +18017,7 @@ const PROBABLE_LINEUPS_GW2 = [{"when": "Sex 1 Jan, 20:00", "h": 13, "a": 9, "hom
     el.innerHTML = `<div class="sh-eye v94-eye"><span>J${g} · fecha ${v94Fecha()}</span>${v94Dl()}</div>
       <h2>${t1}<br>${t2}</h2>
       <div class="v94-2"><div class="v94-pit">${v85Side({xi: L.xi, bench: big || chip === 'bb' ? L.bench : [], cap: L.cap, vice: L.vice, val: p => f1(epAt(p, 0) * (p.id === L.cap.id ? mul : 1)), mark: p => !mine.has(p.id)})}
-      ${isNew || gain != null ? `<p class="v94-n">${isNew ? 'Contorno amarelo = quem entra. ' : ''}${gain != null ? `≈${f1(L.total)} pts esperados na J${g}, ≈${sgn(gain)} face a não mexer.` : ''}</p>` : ''}</div>
+      ${isNew || gain != null ? `<p class="v94-n">${isNew ? 'Contorno amarelo = quem entra. ' : ''}${gain != null ? `≈${f1(L.total)} pts esperados na J${g}, ≈${sgn(gain)} face a não mexer.${chip === 'bb' ? ` Com o banco (Bench Boost): ≈${f1(L.total + L.bench.reduce((a, p) => a + epAt(p, 0), 0))}.` : ''}` : ''}</p>` : ''}</div>
       <div class="v94-do"><ul class="v94-l">${LI.join('')}</ul>
       <div class="v94-f"><button type="button" class="btn" data-goto="semana" data-goto-sub="transferencias">Porquê</button><button type="button" class="btn" data-goto="semana" data-goto-sub="onze">Mudar o onze</button></div></div></div>`;
     const f = el.querySelector('.v94-f'); if (price) f.before(price); if (wc) f.before(wc);

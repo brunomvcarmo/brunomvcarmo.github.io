@@ -40,6 +40,7 @@ IGUAL = """m => { const bad = [], P = pl93Plan(m), g = GW_META.next, M = SUGGEST
   if (!v52After()) { const hero = T('#sug-hero'); if (P.o[g] && !hero.includes(CHIP_NAMES[P.o[g]])) bad.push('cartão da jornada sem a chip'); if (!big) P.ft[P.rec].first.forEach(t => { if (!hero.includes(nm(t.in))) bad.push('cartão da jornada sem ' + nm(t.in)); });
     const L = v88Line(m); if (Math.abs(L.total - (P.by[0])) > 0.06 && !L.custom && P.o[g] !== 'bb' && P.o[g] !== 'tc') bad.push(`cartão ≈${L.total.toFixed(1)} e plano ≈${P.by[0]}`);
     if (P.cap !== L.cap.id && !L.custom) bad.push('capitão do plano ≠ cartão');
+    const t8 = v88T(CMP_ENTRY[m]); if (!L.custom && Math.abs(t8.ep - P.by[0]) > 0.06) bad.push(`H2H/Duelo ≈${t8.ep.toFixed(1)} e plano ≈${P.by[0]}`); const D8 = capH2HData(), q8 = v88Vs(CMP_ENTRY[m], h2hOppEntry(m)); if (D8 && Math.abs(D8.res[D8.best][D8.likely].pw - q8.pw) > 0.08) bad.push(`tabela dos capitães ${D8.res[D8.best][D8.likely].pw.toFixed(2)} e placar ${q8.pw.toFixed(2)}`);
     const li = document.querySelectorAll('#pl93 .pl93-l li'); if (li.length !== HZ.length) bad.push('cartão do plano sem as 5 jornadas'); if (!T('#pl93 .pl93-tot').includes(pl93N(P.gain))) bad.push('total do plano');
     if (document.querySelectorAll('#pl93 .pl93-a li.on').length !== (P.alts.length > 1 ? 1 : 0)) bad.push('a ordem escolhida não está marcada');
     const todo = T(`#${m}-todo-list`); if (!todo.includes(big ? CHIP_NAMES[P.o[g]] : P.ft[P.rec].n ? nm(P.ft[P.rec].first[0].in) : 'guarda')) bad.push('texto «Antes do deadline» ≠ plano'); }

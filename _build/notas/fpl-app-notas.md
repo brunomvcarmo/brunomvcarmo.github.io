@@ -673,3 +673,5 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 ## J19 (1 jan 2027)
 - `_build/patches/research_j19.py`. A rotina das 9h voltou a correr (`completa`), mas sem pesquisa na web: **ficou a leitura própria da J18** (Haaland ×0.87, Wirtz ×0.95…), que o `gerar` aplica à jornada seguinte. **Lição:** quando a rotina incorpora uma jornada nova sem pesquisa, tem de esvaziar o `READING` do `model25.py` (é só para uma jornada).
 - Guarda-redes num Free Hit: confirmar que é titular (o plano escolhia o Rulli, em dúvida com o Donnarumma).
+- `patch99b.py`: com Bench Boost (ou Triple Captain) no plano, o H2H, o Duelo e a Jornada esperada de antes do deadline não contavam com a chip (Bruno-Marco da J19: 53% em vez de 23%). `test_plano.py` compara agora estes números com o plano.
+- **Por fazer:** no Free Hit/Wildcard o motor paga o preço de hoje pelos jogadores que já são do plantel (na FPL não se voltam a comprar): sobra dinheiro (£1.3M na J19 do Bruno; valia só +0.1 pts).
