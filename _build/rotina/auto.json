@@ -1,6 +1,14 @@
 {
- "date": "2026-12-19T09:19:19Z",
- "tipo": "ultima_hora",
- "gw": 16,
- "changes": {}
+ "date": "2027-01-01T09:26:41Z",
+ "tipo": "completa",
+ "gw": 19,
+ "changes": {
+  "bruno": [
+   "chip: Free Hit (era nenhuma)."
+  ],
+  "marco": [
+   "troca sugerida: Dango Ouattara → Dominik Szoboszlai (era nenhuma troca) — dados novos (lesões, onzes prováveis, odds).",
+   "chip: Bench Boost (era nenhuma)."
+  ]
+ }
 }

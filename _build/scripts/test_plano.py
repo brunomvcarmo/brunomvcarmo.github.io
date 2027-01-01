@@ -15,7 +15,7 @@ REGRAS = """m => { const bad = [], P = pl93Plan(m), st = SQUAD_STATE[m], pr = id
   const legal = (ids, w) => { const c = {gk: 0, def: 0, mid: 0, fwd: 0}, cl = {}; ids.forEach(id => { const p = FULL_POOL_BY_ID[id]; c[p.cls]++; cl[p.team] = (cl[p.team] || 0) + 1; });
     if (new Set(ids).size !== 15 || c.gk !== 2 || c.def !== 5 || c.mid !== 5 || c.fwd !== 3) bad.push(w + ': não é 2-5-5-3'); if (Math.max(...Object.values(cl)) > 3) bad.push(w + ': mais de 3 por clube'); };
   let ids = st.players.map(x => x.id), sell = Object.fromEntries(st.players.map(x => [x.id, x.sell])), bank = st.bank, ft = st.ft, sum = 0, hits = 0;
-  const chips = Object.values(P.o); if (new Set(chips).size !== chips.length) bad.push('chip repetida'); if (chips.length !== P.chips.length) bad.push('ficou uma chip por usar');
+  const chips = Object.values(P.o); if (new Set(chips).size !== chips.length) bad.push('chip repetida'); if (chips.length !== Math.min(P.chips.length, P.end - P.gw + 1)) bad.push('ficou uma chip por usar');
   Object.keys(P.o).forEach(g => { if (+g > P.end || +g < GW_META.next) bad.push('chip fora do prazo: J' + g); });
   HZ.forEach((g, k) => { const c = P.o[g], mv = P.moves.filter(x => x.gw === g); let team = ids;
     if (c === 'wc' || c === 'fh') { if (mv.length) bad.push('J' + g + ': trocas com ' + c); const T = P.teams[g], w = bank + ids.reduce((a, id) => a + sell[id], 0), v = T.reduce((a, id) => a + pr(id), 0);

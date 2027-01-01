@@ -1,6 +1,6 @@
 {
- "last": 17,
- "next": 18,
+ "last": 18,
+ "next": 19,
  "lastFinal": true,
  "table": [
   {
@@ -9,20 +9,20 @@
    "team": "Bruno + 10",
    "w": 13,
    "d": 0,
-   "l": 4,
+   "l": 5,
    "pts": 39,
-   "pf": 1096,
+   "pf": 1164,
    "rank": 1
   },
   {
    "entry": 2152388,
    "name": "Nelson Rodrigues",
    "team": "Rodri Team",
-   "w": 12,
+   "w": 13,
    "d": 0,
    "l": 5,
-   "pts": 36,
-   "pf": 1025,
+   "pts": 39,
+   "pf": 1086,
    "rank": 2
   },
   {
@@ -31,20 +31,20 @@
    "team": "Lups FC",
    "w": 11,
    "d": 1,
-   "l": 5,
+   "l": 6,
    "pts": 34,
-   "pf": 1083,
+   "pf": 1155,
    "rank": 3
   },
   {
-   "entry": 1885251,
-   "name": "Dan Robinson",
-   "team": "CHEIRAMUCU",
-   "w": 10,
-   "d": 3,
-   "l": 4,
+   "entry": 630696,
+   "name": "Filipe Borges",
+   "team": "SLB77",
+   "w": 11,
+   "d": 0,
+   "l": 7,
    "pts": 33,
-   "pf": 1086,
+   "pf": 1142,
    "rank": 4
   },
   {
@@ -53,10 +53,21 @@
    "team": "Guerreiro F C",
    "w": 11,
    "d": 0,
-   "l": 6,
+   "l": 7,
    "pts": 33,
-   "pf": 1074,
+   "pf": 1138,
    "rank": 5
+  },
+  {
+   "entry": 1885251,
+   "name": "Dan Robinson",
+   "team": "CHEIRAMUCU",
+   "w": 10,
+   "d": 3,
+   "l": 5,
+   "pts": 33,
+   "pf": 1135,
+   "rank": 6
   },
   {
    "entry": 2400508,
@@ -64,65 +75,76 @@
    "team": "marco's Team",
    "w": 11,
    "d": 0,
-   "l": 6,
-   "pts": 33,
-   "pf": 1020,
-   "rank": 6
-  },
-  {
-   "entry": 630696,
-   "name": "Filipe Borges",
-   "team": "SLB77",
-   "w": 10,
-   "d": 0,
    "l": 7,
-   "pts": 30,
-   "pf": 1074,
+   "pts": 33,
+   "pf": 1068,
    "rank": 7
   },
   {
    "entry": 5799879,
    "name": "Nuno Rodrigues",
    "team": "olimpikos",
-   "w": 9,
+   "w": 10,
    "d": 2,
    "l": 6,
-   "pts": 29,
-   "pf": 949,
+   "pts": 32,
+   "pf": 1000,
    "rank": 8
   },
   {
    "entry": 5191766,
    "name": "Bruno Carmo",
    "team": "Brunorussia FC",
-   "w": 8,
+   "w": 9,
    "d": 0,
    "l": 9,
-   "pts": 24,
-   "pf": 989,
+   "pts": 27,
+   "pf": 1072,
    "rank": 9
   },
   {
    "entry": 5406100,
    "name": "Frederico Borges",
    "team": "SL Guinness",
-   "w": 7,
+   "w": 8,
    "d": 1,
    "l": 9,
-   "pts": 22,
-   "pf": 1033,
+   "pts": 25,
+   "pf": 1111,
    "rank": 10
   },
   {
    "entry": 7188462,
    "name": "Paulo Couceiro",
    "team": "MitraMaxi97",
-   "w": 7,
+   "w": 8,
    "d": 1,
    "l": 9,
-   "pts": 22,
-   "pf": 992,
+   "pts": 25,
+   "pf": 1079,
    "rank": 11
+  },
+  {
+   "entry": 1969702,
+   "name": "Sergio Casinha",
+   "team": "Estrelas D Bensafrim",
+   "w": 8,
+   "d": 0,
+   "l": 10,
+   "pts": 24,
+   "pf": 1032,
+   "rank": 12
+  },
+  {
+   "entry": 3973926,
+   "name": "Pedro Bengalinha",
+   "team": "BengalinhaFC",
+   "w": 8,
+   "d": 0,
+   "l": 10,
+   "pts": 24,
+   "pf": 959,
+   "rank": 13
   },
   {
    "entry": 4159737,
@@ -130,10 +152,10 @@
    "team": "Pico FC",
    "w": 7,
    "d": 1,
-   "l": 9,
+   "l": 10,
    "pts": 22,
-   "pf": 934,
-   "rank": 12
+   "pf": 964,
+   "rank": 14
   },
   {
    "entry": 2345657,
@@ -141,21 +163,10 @@
    "team": "BADATEAM",
    "w": 7,
    "d": 1,
-   "l": 9,
-   "pts": 22,
-   "pf": 911,
-   "rank": 13
-  },
-  {
-   "entry": 1969702,
-   "name": "Sergio Casinha",
-   "team": "Estrelas D Bensafrim",
-   "w": 7,
-   "d": 0,
    "l": 10,
-   "pts": 21,
-   "pf": 958,
-   "rank": 14
+   "pts": 22,
+   "pf": 951,
+   "rank": 15
   },
   {
    "entry": 3397966,
@@ -163,20 +174,9 @@
    "team": "Pinela FC",
    "w": 7,
    "d": 0,
-   "l": 10,
+   "l": 11,
    "pts": 21,
-   "pf": 913,
-   "rank": 15
-  },
-  {
-   "entry": 3973926,
-   "name": "Pedro Bengalinha",
-   "team": "BengalinhaFC",
-   "w": 7,
-   "d": 0,
-   "l": 10,
-   "pts": 21,
-   "pf": 908,
+   "pf": 944,
    "rank": 16
   },
   {
@@ -185,10 +185,21 @@
    "team": "Xarola Team",
    "w": 6,
    "d": 0,
-   "l": 11,
+   "l": 12,
    "pts": 18,
-   "pf": 1026,
+   "pf": 1074,
    "rank": 17
+  },
+  {
+   "entry": 2342874,
+   "name": "Miguel Bengalinha",
+   "team": "SLBengalinha",
+   "w": 6,
+   "d": 0,
+   "l": 12,
+   "pts": 18,
+   "pf": 976,
+   "rank": 18
   },
   {
    "entry": 2347397,
@@ -196,40 +207,29 @@
    "team": "Já fui",
    "w": 6,
    "d": 0,
-   "l": 11,
-   "pts": 18,
-   "pf": 868,
-   "rank": 18
-  },
-  {
-   "entry": 2342874,
-   "name": "Miguel Bengalinha",
-   "team": "SLBengalinha",
-   "w": 5,
-   "d": 0,
    "l": 12,
-   "pts": 15,
-   "pf": 930,
+   "pts": 18,
+   "pf": 900,
    "rank": 19
   },
   {
    "entry": 8030866,
    "name": "Henrique Rodrigues",
    "team": "Henriquejunior",
-   "w": 4,
+   "w": 5,
    "d": 0,
    "l": 13,
-   "pts": 12,
-   "pf": 710,
+   "pts": 15,
+   "pf": 765,
    "rank": 20
   }
  ],
  "managers": {
   "bruno": {
    "pos": 9,
-   "next": "Pedro Guerreiro",
-   "nextEntry": 2330867,
-   "nextTeam": "Guerreiro F C",
+   "next": "Marco Carmo",
+   "nextEntry": 1973102,
+   "nextTeam": "Xarola Team",
    "results": [
     {
      "gw": 1,
@@ -349,21 +349,28 @@
      "team": "BADATEAM",
      "mine": 48,
      "theirs": 64
+    },
+    {
+     "gw": 18,
+     "opp": "Pedro Guerreiro",
+     "team": "Guerreiro F C",
+     "mine": 83,
+     "theirs": 64
     }
    ],
    "schedule": [
     {
-     "gw": 18,
-     "opp": "Pedro Guerreiro",
-     "team": "Guerreiro F C"
+     "gw": 19,
+     "opp": "Marco Carmo",
+     "team": "Xarola Team"
     }
    ]
   },
   "marco": {
    "pos": 17,
-   "next": "Nuno Rodrigues",
-   "nextEntry": 5799879,
-   "nextTeam": "olimpikos",
+   "next": "Bruno Carmo",
+   "nextEntry": 5191766,
+   "nextTeam": "Brunorussia FC",
    "results": [
     {
      "gw": 1,
@@ -483,13 +490,20 @@
      "team": "BengalinhaFC",
      "mine": 83,
      "theirs": 48
+    },
+    {
+     "gw": 18,
+     "opp": "Nuno Rodrigues",
+     "team": "olimpikos",
+     "mine": 48,
+     "theirs": 51
     }
    ],
    "schedule": [
     {
-     "gw": 18,
-     "opp": "Nuno Rodrigues",
-     "team": "olimpikos"
+     "gw": 19,
+     "opp": "Bruno Carmo",
+     "team": "Brunorussia FC"
     }
    ]
   }
@@ -2234,20 +2248,112 @@
     "a": 2400508,
     "an": "marco milhano",
     "at": "marco's Team",
-    "ap": 0,
+    "ap": 48,
     "b": 8030866,
     "bn": "Henrique Rodrigues",
     "bt": "Henriquejunior",
-    "bp": 0
+    "bp": 55
    },
    {
     "a": 2152388,
     "an": "Nelson Rodrigues",
     "at": "Rodri Team",
-    "ap": 0,
+    "ap": 61,
     "b": 1885251,
     "bn": "Dan Robinson",
     "bt": "CHEIRAMUCU",
+    "bp": 49
+   },
+   {
+    "a": 5799879,
+    "an": "Nuno Rodrigues",
+    "at": "olimpikos",
+    "ap": 51,
+    "b": 1973102,
+    "bn": "Marco Carmo",
+    "bt": "Xarola Team",
+    "bp": 48
+   },
+   {
+    "a": 3973926,
+    "an": "Pedro Bengalinha",
+    "at": "BengalinhaFC",
+    "ap": 51,
+    "b": 2345657,
+    "bn": "rui moreira",
+    "bt": "BADATEAM",
+    "bp": 40
+   },
+   {
+    "a": 5191766,
+    "an": "Bruno Carmo",
+    "at": "Brunorussia FC",
+    "ap": 83,
+    "b": 2330867,
+    "bn": "Pedro Guerreiro",
+    "bt": "Guerreiro F C",
+    "bp": 64
+   },
+   {
+    "a": 2347397,
+    "an": "Andre Filipe da Luz Gonçalves",
+    "at": "Já fui",
+    "ap": 32,
+    "b": 630696,
+    "bn": "Filipe Borges",
+    "bt": "SLB77",
+    "bp": 68
+   },
+   {
+    "a": 5406100,
+    "an": "Frederico Borges",
+    "at": "SL Guinness",
+    "ap": 78,
+    "b": 4159737,
+    "bn": "Luis Pico",
+    "bt": "Pico FC",
+    "bp": 30
+   },
+   {
+    "a": 3397966,
+    "an": "Renato Pinela",
+    "at": "Pinela FC",
+    "ap": 31,
+    "b": 2342874,
+    "bn": "Miguel Bengalinha",
+    "bt": "SLBengalinha",
+    "bp": 46
+   },
+   {
+    "a": 7188462,
+    "an": "Paulo Couceiro",
+    "at": "MitraMaxi97",
+    "ap": 87,
+    "b": 2713965,
+    "bn": "Tomás Corregedor",
+    "bt": "Bruno + 10",
+    "bp": 68
+   },
+   {
+    "a": 1969702,
+    "an": "Sergio Casinha",
+    "at": "Estrelas D Bensafrim",
+    "ap": 74,
+    "b": 4243640,
+    "bn": "Tiago Guerreiro",
+    "bt": "Lups FC",
+    "bp": 72
+   }
+  ],
+  "19": [
+   {
+    "a": 2152388,
+    "an": "Nelson Rodrigues",
+    "at": "Rodri Team",
+    "ap": 0,
+    "b": 2400508,
+    "bn": "marco milhano",
+    "bt": "marco's Team",
     "bp": 0
    },
    {
@@ -2255,9 +2361,9 @@
     "an": "Nuno Rodrigues",
     "at": "olimpikos",
     "ap": 0,
-    "b": 1973102,
-    "bn": "Marco Carmo",
-    "bt": "Xarola Team",
+    "b": 8030866,
+    "bn": "Henrique Rodrigues",
+    "bt": "Henriquejunior",
     "bp": 0
    },
    {
@@ -2265,9 +2371,9 @@
     "an": "Pedro Bengalinha",
     "at": "BengalinhaFC",
     "ap": 0,
-    "b": 2345657,
-    "bn": "rui moreira",
-    "bt": "BADATEAM",
+    "b": 1885251,
+    "bn": "Dan Robinson",
+    "bt": "CHEIRAMUCU",
     "bp": 0
    },
    {
@@ -2275,9 +2381,9 @@
     "an": "Bruno Carmo",
     "at": "Brunorussia FC",
     "ap": 0,
-    "b": 2330867,
-    "bn": "Pedro Guerreiro",
-    "bt": "Guerreiro F C",
+    "b": 1973102,
+    "bn": "Marco Carmo",
+    "bt": "Xarola Team",
     "bp": 0
    },
    {
@@ -2285,9 +2391,9 @@
     "an": "Andre Filipe da Luz Gonçalves",
     "at": "Já fui",
     "ap": 0,
-    "b": 630696,
-    "bn": "Filipe Borges",
-    "bt": "SLB77",
+    "b": 2345657,
+    "bn": "rui moreira",
+    "bt": "BADATEAM",
     "bp": 0
    },
    {
@@ -2295,9 +2401,9 @@
     "an": "Frederico Borges",
     "at": "SL Guinness",
     "ap": 0,
-    "b": 4159737,
-    "bn": "Luis Pico",
-    "bt": "Pico FC",
+    "b": 2330867,
+    "bn": "Pedro Guerreiro",
+    "bt": "Guerreiro F C",
     "bp": 0
    },
    {
@@ -2305,9 +2411,9 @@
     "an": "Renato Pinela",
     "at": "Pinela FC",
     "ap": 0,
-    "b": 2342874,
-    "bn": "Miguel Bengalinha",
-    "bt": "SLBengalinha",
+    "b": 630696,
+    "bn": "Filipe Borges",
+    "bt": "SLB77",
     "bp": 0
    },
    {
@@ -2315,9 +2421,9 @@
     "an": "Paulo Couceiro",
     "at": "MitraMaxi97",
     "ap": 0,
-    "b": 2713965,
-    "bn": "Tomás Corregedor",
-    "bt": "Bruno + 10",
+    "b": 4159737,
+    "bn": "Luis Pico",
+    "bt": "Pico FC",
     "bp": 0
    },
    {
@@ -2325,9 +2431,19 @@
     "an": "Sergio Casinha",
     "at": "Estrelas D Bensafrim",
     "ap": 0,
-    "b": 4243640,
-    "bn": "Tiago Guerreiro",
-    "bt": "Lups FC",
+    "b": 2342874,
+    "bn": "Miguel Bengalinha",
+    "bt": "SLBengalinha",
+    "bp": 0
+   },
+   {
+    "a": 4243640,
+    "an": "Tiago Guerreiro",
+    "at": "Lups FC",
+    "ap": 0,
+    "b": 2713965,
+    "bn": "Tomás Corregedor",
+    "bt": "Bruno + 10",
     "bp": 0
    }
   ]
