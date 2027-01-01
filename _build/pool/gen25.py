@@ -332,6 +332,7 @@ SRC_LABEL = {'ffhub_guide': 'Fantasy Football Hub', 'rotowire_rankings': 'RotoWi
 SRC_LABEL.update({'copilot_captain16': 'FPL Copilot', 'onefpl_gw16': 'OneFPL', 'fpldave_gw16': 'FPL Dave', 'ffs_bks16': 'Fantasy Football Scout', 'rotowire_gw16': 'RotoWire', 'fplinfive_gw16': 'FPL in Five', 'ffs_planning': 'Fantasy Football Scout'})
 SRC_LABEL.update({'copilot_captain17': 'FPL Copilot', 'copilot_transfers17': 'FPL Copilot', 'fpldave_gw17': 'FPL Dave', 'beatfpl_gw17': 'Beat FPL', 'statz_gw17': 'Statz', 'allaboutfpl_gw17': 'AllAboutFPL', 'hub_gw17': 'Fantasy Football Hub'})
 SRC_LABEL.update({'copilot_captain18': 'FPL Copilot', 'fplwire_captain18': 'FPL Wire', 'onside_gw18': 'Onside', 'fplpals_gw18': 'FPL Pals', 'fplconsensus_fh18': 'FPL Consensus', 'rotowire_gw18': 'RotoWire', 'allaboutfpl_gw18': 'AllAboutFPL'})
+SRC_LABEL.update({'copilot_captain19': 'FPL Copilot', 'beatfpl_gw19': 'Beat FPL', 'fplify_fh19': 'FPLify', 'fpldave_gw19': 'FPL Dave', 'hub_gw19': 'Fantasy Football Hub', 'statz_gw19': 'Statz', 'myfplcoach_fh19': 'My FPL Coach'})
 EXPERT = dict(players={str(k): v for k, v in agg.items()},
               captains=EX['captain_rankings'],
               sources=[dict(key=s['key'], label=SRC_LABEL.get(s['key'], s['key']), url=s['url'], date=s.get('page_date')) for s in EX['sources']],

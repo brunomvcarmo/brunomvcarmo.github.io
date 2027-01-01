@@ -1,30 +1,30 @@
 {
- "gw": 18,
+ "gw": 19,
  "risco": [
   {
-   "name": "Bruno Fernandes",
-   "profile": "Escolha segura",
-   "note": "recebe o Sunderland na quarta e joga sempre. Fez 3 golos e 3 assistências nos últimos quatro jogos; ≈7.1 pts esperados no FPL Copilot."
-  },
-  {
    "name": "Erling Haaland",
-   "profile": "Meio-termo",
-   "note": "vai ao Everton (terça, 20:15). Marcou em Newcastle, mas o Maresca volta a falar em poupá-lo e o onze só sai depois do deadline. ≈7.2 no FPL Copilot."
+   "profile": "Escolha segura",
+   "note": "recebe o Tottenham no domingo (16:30). Ficou em branco com o Everton, mas foi titular nos dois jogos das festas. ≈6.7 pts esperados no FPL Copilot, o 1.º da jornada."
   },
   {
-   "name": "Igor Thiago",
+   "name": "Florian Wirtz",
+   "profile": "Meio-termo",
+   "note": "recebe o Coventry no sábado, depois de fazer 16 pts no campo do Villa. É a alternativa preferida do Fantasy Football Hub."
+  },
+  {
+   "name": "Alexander Isak",
    "profile": "Diferencial",
-   "note": "vai a Coventry na quarta. Só fez 2 pts em Ipswich, mas continua a ser o avançado diferencial preferido do RotoWire."
+   "note": "recebe o Coventry no sábado. Está há oito jogos sem marcar, mas o Statz e o My FPL Coach escolhem-no para capitão."
   }
  ],
  "bruno": {
-  "capitao": "O Haaland pode ser poupado e o onze do City só se sabe depois do deadline; o Bruno Fernandes joga sempre e recebe o Sunderland.",
-  "onze": "O Kinský e o van Hecke fizeram 19 pts no teu banco na J17. O Alysson falhou o último jogo por um assunto pessoal.",
-  "passado": "O Igor Thiago, teu capitão, só fez 2 pts; o Haaland fez 12."
+  "capitao": "O Haaland recebe o Tottenham e é o mais escolhido dos sites, apesar do 0-0 com o Everton.",
+  "onze": "A equipa do Free Hit joga toda em casa nesta jornada.",
+  "passado": "O Wirtz e o Rogers fizeram 16 cada um, o Igor Thiago 15 e o Elvedi 14."
  },
  "marco": {
-  "capitao": "O Haaland pode ser poupado e o onze do City só se sabe depois do deadline; o Bruno Fernandes joga sempre e recebe o Sunderland.",
-  "passado": "O João Pedro, que entrou com o Wildcard, fez três golos (17 pts).",
-  "vigiar": "o <b>João Pedro</b> (joelho, 75% na FPL) e o <b>Haaland</b> (o treinador fala em poupá-lo)."
+  "capitao": "O Haaland recebe o Tottenham e é o mais escolhido dos sites, apesar do 0-0 com o Everton.",
+  "passado": "O Elvedi fez 14 pts no banco e o Wirtz 16 no onze.",
+  "vigiar": "o <b>Haaland</b> (o treinador insiste que tem de poupar jogadores) e o <b>Ouattara</b> (poucos minutos nos últimos jogos)."
  }
 }

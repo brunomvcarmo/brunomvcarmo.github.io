@@ -1,180 +1,169 @@
 {
  "sources": [
   {
-   "key": "copilot_captain18",
-   "url": "https://fplcopilot.com/blog/fpl-tips",
-   "page_date": "2026-12-28"
+   "key": "copilot_captain19",
+   "url": "https://fplcopilot.com/blog/fpl-captain-gw19",
+   "page_date": "2027-01-01"
   },
   {
-   "key": "fplwire_captain18",
-   "url": "https://www.fplwire.com/fpl-captain-picks/",
-   "page_date": "2026-12-28"
+   "key": "beatfpl_gw19",
+   "url": "https://www.beatfpl.com/guides/fpl-gw19-guide-26-27",
+   "page_date": "2027-01-01"
   },
   {
-   "key": "onside_gw18",
-   "url": "https://onsidearena.com/gw",
-   "page_date": "2026-12-28"
+   "key": "fplify_fh19",
+   "url": "https://fplify.com/gw/19/free-hit",
+   "page_date": "2027-01-01"
   },
   {
-   "key": "fplpals_gw18",
-   "url": "https://fplpals.com/gameweek/18",
-   "page_date": "2026-12-28"
+   "key": "fpldave_gw19",
+   "url": "https://www.fpldave.com/tips/captain-picks",
+   "page_date": "2027-01-01"
   },
   {
-   "key": "fplconsensus_fh18",
-   "url": "https://fplconsensus.com/free-hit",
-   "page_date": "2026-12-28"
+   "key": "hub_gw19",
+   "url": "https://www.fantasyfootballhub.co.uk/articles/fantasy-premier-league-ultimate-guide-fpl-tips",
+   "page_date": "2027-01-01"
   },
   {
-   "key": "rotowire_gw18",
-   "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-18-rankings-best-players-captain-picks-gw18-154269",
-   "page_date": "2026-12-28"
+   "key": "statz_gw19",
+   "url": "https://statz.ai/fpl/gameweek/19",
+   "page_date": "2027-01-01"
   },
   {
-   "key": "allaboutfpl_gw18",
-   "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/",
-   "page_date": "2026-12-28"
+   "key": "myfplcoach_fh19",
+   "url": "https://myfplcoach.com/blog/best-free-hit-team-gameweek-18-19",
+   "page_date": "2027-01-01"
   }
  ],
  "captain_rankings": [
   {
-   "source": "copilot_captain18",
+   "source": "copilot_captain19",
    "order": [
     "Erling Haaland",
-    "Bruno Borges Fernandes"
+    "Dominik Szoboszlai"
    ]
   },
   {
-   "source": "fplwire_captain18",
+   "source": "beatfpl_gw19",
    "order": [
-    "Erling Haaland",
-    "Bruno Borges Fernandes",
-    "Morgan Rogers"
-   ]
-  },
-  {
-   "source": "onside_gw18",
-   "order": [
-    "Erling Haaland",
-    "Bruno Borges Fernandes"
-   ]
-  },
-  {
-   "source": "fplpals_gw18",
-   "order": [
-    "Bruno Borges Fernandes",
     "Erling Haaland"
    ]
   },
   {
-   "source": "fplconsensus_fh18",
+   "source": "fplify_fh19",
    "order": [
-    "Bruno Borges Fernandes"
+    "Erling Haaland"
    ]
   },
   {
-   "source": "rotowire_gw18",
+   "source": "fpldave_gw19",
    "order": [
-    "Erling Haaland",
-    "Bruno Borges Fernandes",
-    "Igor Thiago Nascimento Rodrigues"
+    "Kai Havertz",
+    "Erling Haaland"
+   ]
+  },
+  {
+   "source": "hub_gw19",
+   "order": [
+    "Florian Wirtz",
+    "Alexander Isak"
+   ]
+  },
+  {
+   "source": "statz_gw19",
+   "order": [
+    "Alexander Isak",
+    "Erling Haaland"
+   ]
+  },
+  {
+   "source": "myfplcoach_fh19",
+   "order": [
+    "Alexander Isak"
    ]
   }
  ],
  "mentions": [
   {
-   "source": "copilot_captain18",
+   "source": "copilot_captain19",
    "id": 411,
    "name": "Erling Haaland",
    "stance": "captain",
-   "note": "Top captain for GW18: 7.2 xPts at Everton"
+   "note": "Top captain: 6.7 xPts at home to Spurs"
   },
   {
-   "source": "fplwire_captain18",
+   "source": "beatfpl_gw19",
    "id": 411,
    "name": "Erling Haaland",
    "stance": "captain",
-   "note": "First: 6.8 expected points"
+   "note": "Top pick for captain"
   },
   {
-   "source": "onside_gw18",
+   "source": "fplify_fh19",
    "id": 411,
    "name": "Erling Haaland",
    "stance": "captain",
-   "note": "Captain, 6.1 projected"
+   "note": "Captain of the Free Hit team"
   },
   {
-   "source": "copilot_captain18",
-   "id": 426,
-   "name": "Bruno Borges Fernandes",
-   "stance": "captain",
-   "note": "7.1 xPts, top midfielder"
-  },
-  {
-   "source": "fplpals_gw18",
-   "id": 426,
-   "name": "Bruno Borges Fernandes",
-   "stance": "captain",
-   "note": "Top captain: 6.5"
-  },
-  {
-   "source": "fplconsensus_fh18",
-   "id": 426,
-   "name": "Bruno Borges Fernandes",
-   "stance": "captain",
-   "note": "Captain of the Free Hit team, 6.8"
-  },
-  {
-   "source": "rotowire_gw18",
-   "id": 426,
-   "name": "Bruno Borges Fernandes",
-   "stance": "captain",
-   "note": "Better fixture and a quarter of Haaland ownership"
-  },
-  {
-   "source": "rotowire_gw18",
-   "id": 106,
-   "name": "Igor Thiago Nascimento Rodrigues",
+   "source": "fpldave_gw19",
+   "id": 411,
+   "name": "Erling Haaland",
    "stance": "start",
-   "note": "Preferred forward differential"
+   "note": "Second, 5.4 projected"
   },
   {
-   "source": "allaboutfpl_gw18",
-   "id": 106,
-   "name": "Igor Thiago Nascimento Rodrigues",
-   "stance": "buy",
-   "note": "Buy: Coventry defence"
-  },
-  {
-   "source": "allaboutfpl_gw18",
-   "id": 453,
-   "name": "Harvey Barnes",
+   "source": "hub_gw19",
+   "id": 411,
+   "name": "Erling Haaland",
    "stance": "avoid",
-   "note": "Avoid after the big haul"
+   "note": "One goal in four league home games v Spurs"
   },
   {
-   "source": "onside_gw18",
-   "id": 453,
-   "name": "Harvey Barnes",
-   "stance": "buy",
-   "note": "Buy"
+   "source": "copilot_captain19",
+   "id": 368,
+   "name": "Dominik Szoboszlai",
+   "stance": "captain",
+   "note": "Vice-captain, 6.6 xPts"
   },
   {
-   "source": "fplconsensus_fh18",
-   "id": 40,
-   "name": "Morgan Rogers",
+   "source": "hub_gw19",
+   "id": 366,
+   "name": "Florian Wirtz",
+   "stance": "captain",
+   "note": "Preferred alternative for chance creation"
+  },
+  {
+   "source": "statz_gw19",
+   "id": 379,
+   "name": "Alexander Isak",
+   "stance": "captain",
+   "note": "Captain of the Free Hit team"
+  },
+  {
+   "source": "myfplcoach_fh19",
+   "id": 379,
+   "name": "Alexander Isak",
+   "stance": "captain",
+   "note": "Captain of the Free Hit team"
+  },
+  {
+   "source": "fpldave_gw19",
+   "id": 26,
+   "name": "Kai Havertz",
+   "stance": "captain",
+   "note": "5.8 projected v Ipswich, 9.3% owned"
+  },
+  {
+   "source": "statz_gw19",
+   "id": 368,
+   "name": "Dominik Szoboszlai",
    "stance": "start",
    "note": "In the Free Hit XI"
   },
   {
-   "source": "fplconsensus_fh18",
-   "id": 346,
-   "name": "Dominic Calvert-Lewin",
-   "stance": "start",
-   "note": "In the Free Hit XI"
-  },
-  {
-   "source": "fplconsensus_fh18",
+   "source": "fpldave_gw19",
    "id": 4,
    "name": "Gabriel dos Santos Magalhães",
    "stance": "start",
@@ -182,5 +171,5 @@
   }
  ],
  "team_notes": [],
- "notes": "J18 (28 dez 2026): lidos pelos resumos da pesquisa (os sites recusam leitura direta daqui)."
+ "notes": "J19 (1 jan 2027): lidos pelos resumos da pesquisa (os sites recusam leitura direta daqui)."
 }

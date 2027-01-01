@@ -12,14 +12,14 @@
    "home": "Leeds",
    "away": "Everton",
    "odds": {
-    "home": 1.83,
+    "home": 1.85,
     "draw": 3.5,
     "away": 4.5
    },
    "over25": 2.2,
    "under25": 1.67,
-   "btts_yes": 2.0,
-   "btts_no": 1.75,
+   "btts_yes": 1.95,
+   "btts_no": 1.8,
    "cs_home": null,
    "cs_away": null,
    "win_to_nil_home": 2.75,
@@ -32,9 +32,9 @@
    "home": "Brighton",
    "away": "Man Utd",
    "odds": {
-    "home": 1.85,
-    "draw": 3.9,
-    "away": 3.9
+    "home": 1.83,
+    "draw": 4.0,
+    "away": 4.0
    },
    "over25": 1.57,
    "under25": 2.38,
@@ -92,8 +92,8 @@
    "home": "Liverpool",
    "away": "Coventry City",
    "odds": {
-    "home": 1.25,
-    "draw": 6.5,
+    "home": 1.22,
+    "draw": 7.0,
     "away": 11.0
    },
    "over25": 1.36,

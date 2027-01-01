@@ -669,3 +669,7 @@ Ponto de regresso: tag `antes-arrumacao` (commit 7a05f48).
 ## J18 (28 dez 2026)
 - `_build/patches/research_j18.py`. O FPL Form mudou outra vez a tabela (`<tr data-pid=… class=…>`): regex do `research_week.py` corrigido; a verificação parou a tempo (não escreveu nada).
 - **Correção por posição desligada até 300 casos** (`patch98b.py`): com a J17 os avançados chegaram a 60 e a correção ligou-se por posição; cortava os médios (×0.4, no limite) e punha o Haaland em 8.4 na J19. Intervalo do declive dos médios com 100 casos: −1.0 a 0.6; em validação cruzada não ganha nada. Mudava a ordem das chips e o capitão. **Lição:** quando um número salta entre duas atualizações, ver primeiro `CALIB.fit`.
+
+## J19 (1 jan 2027)
+- `_build/patches/research_j19.py`. A rotina das 9h voltou a correr (`completa`), mas sem pesquisa na web: **ficou a leitura própria da J18** (Haaland ×0.87, Wirtz ×0.95…), que o `gerar` aplica à jornada seguinte. **Lição:** quando a rotina incorpora uma jornada nova sem pesquisa, tem de esvaziar o `READING` do `model25.py` (é só para uma jornada).
+- Guarda-redes num Free Hit: confirmar que é titular (o plano escolhia o Rulli, em dúvida com o Donnarumma).

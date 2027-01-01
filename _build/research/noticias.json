@@ -1,137 +1,140 @@
 {
  "_como": "Notícias da semana para Esta semana › Notícias (V61). Escritas à mão com pesquisa na web: o que os treinadores disseram, lesões, seleções, castigos, calendário. Só notícias; pontos e estados oficiais vêm da API da FPL. Campos: d (data da notícia, AAAA-MM-DD), tag (selecoes | lesao | treinador | castigo | calendario | mercado), imp (3 = pode mudar uma decisão desta jornada, 2 = importante, 1 = para saber), t (título), x (texto, simples), ids (ids da FPL dos jogadores), src (nome da fonte), url. Depois de mudar: py -X utf8 _build/pool/noticias.py (escreve a const NEWS no index.html; o gen25.py também a escreve).",
- "updated": "2026-12-28",
- "gw": 18,
+ "updated": "2027-01-01",
+ "gw": 19,
  "items": [
   {
-   "d": "2026-12-28",
+   "d": "2027-01-01",
    "tag": "calendario",
    "imp": 3,
-   "t": "Deadline da J18: terça 29 dez às 18:00",
-   "x": "Na terça jogam Hull-Leeds e Tottenham-Brighton (19:30) e Everton-Man City (20:15). Os outros sete jogos são na quarta, 30 dez.",
+   "t": "Deadline da J19: hoje, sexta 1 jan, às 18:30",
+   "x": "O Leeds-Everton é hoje às 20:00. No sábado começa-se às 12:30 com o Brighton-Man Utd e no domingo jogam Chelsea-Newcastle (14:00) e Man City-Tottenham (16:30).",
    "ids": [],
    "src": "FPL (calendário oficial)",
    "url": "https://fantasy.premierleague.com/fixtures"
   },
   {
-   "d": "2026-12-28",
+   "d": "2027-01-01",
    "tag": "calendario",
    "imp": 3,
-   "t": "As chips da 1.ª metade acabam na J19",
-   "x": "A J19 fecha na sexta, 1 de janeiro, às 18:30. Só se usa uma chip por jornada: quem ainda tem duas da 1.ª metade tem de usar uma já nesta.",
+   "t": "Último dia para as chips da 1.ª metade",
+   "x": "As chips da 1.ª metade que não forem usadas até às 18:30 perdem-se. As da 2.ª metade ficam disponíveis a partir da J20, que fecha já na terça, 5 de janeiro.",
    "ids": [],
    "src": "FPL",
    "url": "https://fantasy.premierleague.com/"
   },
   {
-   "d": "2026-12-28",
+   "d": "2027-01-01",
+   "tag": "mercado",
+   "imp": 3,
+   "t": "Capitão: Haaland, mas sem consenso",
+   "x": "O Haaland ficou em branco no 0-0 com o Everton, mas continua a ser o mais escolhido: recebe o Tottenham no domingo e o FPL Copilot dá-lhe ≈6.7. O Statz prefere o Isak, o FPL Dave o Havertz e o Fantasy Football Hub o Wirtz.",
+   "ids": [
+    411,
+    379,
+    26,
+    366
+   ],
+   "src": "FPL Copilot",
+   "url": "https://fplcopilot.com/blog/fpl-captain-gw19"
+  },
+  {
+   "d": "2026-12-31",
    "tag": "treinador",
    "imp": 3,
-   "t": "Haaland pode ser poupado já contra o Everton",
-   "x": "O Maresca voltou a falar em dar-lhe descanso: «não é normal um ser humano jogar de três em três dias». O Haaland também não apareceu nas imagens do treino de domingo, que era de recuperação. Mesmo assim, os onzes prováveis põem-no a titular. O jogo começa duas horas depois do deadline, por isso o onze não se sabe a tempo.",
+   "t": "Rulli ou Donnarumma na baliza do City?",
+   "x": "O Maresca tirou o Donnarumma no jogo com o Everton e o Rulli não sofreu golos. Para o Tottenham, o Sports Mole aposta no Rulli e outros sites no Donnarumma: nenhum dos dois é seguro.",
+   "ids": [
+    587,
+    384
+   ],
+   "src": "Sports Mole",
+   "url": "https://www.sportsmole.co.uk/football/man-city/predicted-lineups/rulli-or-donnarumma-man-city-predicted-xi-vs-spurs_612286.html"
+  },
+  {
+   "d": "2026-12-31",
+   "tag": "treinador",
+   "imp": 2,
+   "t": "Haaland: o descanso ainda não chegou",
+   "x": "Foi titular nos dois jogos das festas. O Maresca insiste que tem de poupar jogadores, mas o onze provável para domingo tem-no de início.",
    "ids": [
     411
    ],
-   "src": "Brit Brief",
-   "url": "https://britbrief.co.uk/sports/football/haaland-could-be-rested-for-man-citys-everton-clash.html"
+   "src": "Sports Mole",
+   "url": "https://www.sportsmole.co.uk/football/man-city/title-race/news/marescas-hints-at-gamble-before-january-storm_611987.html"
   },
   {
-   "d": "2026-12-28",
-   "tag": "mercado",
-   "imp": 3,
-   "t": "Capitão: Haaland ou Bruno Fernandes",
-   "x": "Estão quase iguais: o FPL Copilot dá ≈7.2 ao Haaland e ≈7.1 ao Bruno Fernandes, que recebe o Sunderland. O FPL Pals e o FPL Consensus preferem o Bruno Fernandes; o FPL Wire e o Onside, o Haaland.",
-   "ids": [
-    411,
-    426
-   ],
-   "src": "FPL Copilot",
-   "url": "https://fplcopilot.com/blog/fpl-tips"
-  },
-  {
-   "d": "2026-12-27",
-   "tag": "lesao",
-   "imp": 3,
-   "t": "João Pedro saiu com uma queixa no joelho",
-   "x": "Fez três golos em Coventry e saiu aos 65 minutos. O Alonso: «sentiu alguma coisa no joelho, temos de esperar». O Chelsea vai a Ipswich na quarta. A FPL dá-lhe 75%. Está no plantel do Marco.",
-   "ids": [
-    165
-   ],
-   "src": "Flashscore",
-   "url": "https://www.flashscore.com/news/chelsea-boss-alonso-confirms-hat-trick-hero-joao-pedro-went-off-with-knee-issue/QgOox4N8/"
-  },
-  {
-   "d": "2026-12-26",
-   "tag": "lesao",
-   "imp": 2,
-   "t": "Wirtz foi suplente em Hull por doença",
-   "x": "Entrou só no fim do 1-1. Não é lesão e espera-se que volte ao onze contra o Villa, na quarta. O Gakpo também falhou por doença e está a 75% na FPL.",
-   "ids": [
-    366,
-    367
-   ],
-   "src": "RotoWire",
-   "url": "https://www.rotowire.com/soccer/headlines/florian-wirtz-news-on-bench-after-illness-this-week-555268"
-  },
-  {
-   "d": "2026-12-26",
+   "d": "2027-01-01",
    "tag": "treinador",
    "imp": 2,
-   "t": "Alysson falhou o Leeds por um assunto pessoal",
-   "x": "O Emery explicou que não era uma lesão. A FPL dá-lhe 75% para o jogo com o Liverpool, mas o onze provável não o tem. Está no plantel do Bruno.",
+   "t": "Liverpool: Szoboszlai pode ficar a lateral",
+   "x": "Recebe o Coventry no sábado. O Sports Mole conta com o Isak na frente e com o Szoboszlai a lateral-direito, o que lhe pode tirar golos. O Kerkez volta de castigo; o Barcola e o Van Dijk estão em dúvida.",
    "ids": [
-    52
-   ],
-   "src": "ESPN",
-   "url": "https://www.espn.com/soccer/story/_/id/50883936/alysson-aston-villa-vs-leeds-absence-premier-league"
-  },
-  {
-   "d": "2026-12-28",
-   "tag": "treinador",
-   "imp": 2,
-   "t": "Ouattara em dúvida no onze do Brentford",
-   "x": "O onze do Brentford para Coventry divide os sites: o Sports Mole põe o Ouattara a titular e o RotoWire prefere o Schade. Saiu aos 58 minutos em Ipswich. Está nos dois plantéis.",
-   "ids": [
-    95
+    368,
+    379,
+    356,
+    627
    ],
    "src": "Sports Mole",
-   "url": "https://www.sportsmole.co.uk/football/coventry-city/relegation-battle/preview/coventry-vs-brentford-prediction-team-news-lineups_611967.html"
+   "url": "https://sportsmole.co.uk/football/liverpool/preview/change-for-reds-as-suspended-defender-returns-liverpool-predicted-xi-vs-coventry_612261.html"
   },
   {
-   "d": "2026-12-28",
+   "d": "2027-01-01",
+   "tag": "treinador",
+   "imp": 2,
+   "t": "Arsenal: Ødegaard e Havertz no onze provável",
+   "x": "Em casa com o Ipswich, os sites põem os dois a titular. O Rice pode descansar e o Saka continua em dúvida.",
+   "ids": [
+    15,
+    26,
+    12
+   ],
+   "src": "Sports Mole",
+   "url": "https://www.sportsmole.co.uk/football/arsenal/predicted-lineups/declan-dropped-dowman-starts-predicted-arsenal-xi-vs-ipswich_612164.html"
+  },
+  {
+   "d": "2026-12-31",
+   "tag": "lesao",
+   "imp": 2,
+   "t": "Leeds sem novidades para hoje",
+   "x": "O Farke não recupera ninguém: o Aaronson e o Mateo Joseph continuam fora. O Leeds ganhou 5-0 em Hull e recebe um Everton que não ganha desde novembro.",
+   "ids": [
+    598,
+    346
+   ],
+   "src": "Last Word on Sports",
+   "url": "https://lastwordonsports.com/football/2026/12/31/leeds-united-vs-everton/"
+  },
+  {
+   "d": "2027-01-01",
    "tag": "castigo",
    "imp": 2,
-   "t": "Sete castigados para a J18",
-   "x": "Falham a jornada: Kerkez (Liverpool), Truffert (Bournemouth), Yirenkyi e Norton-Cuffy (Coventry), Angulo e Gourna-Douath (Sunderland) e João Gomes (Villa). No Everton, o Garner volta de castigo e o Grealish não pode jogar contra o City.",
-   "ids": [],
+   "t": "Seis castigados para a J19",
+   "x": "Falham a jornada: Mings (Villa), Christie (Bournemouth), Onyeka (Coventry), Kamada (Palace), Andrey Santos (Man Utd) e Burn (Newcastle). O Mings e o Burn também falham a J20.",
+   "ids": [
+    33,
+    75,
+    104,
+    214,
+    162,
+    448
+   ],
    "src": "Fantasy Football Scout",
-   "url": "https://www.fantasyfootballscout.co.uk/2026/12/28/fpl-gameweek-18-team-news-mondays-live-injury-updates"
+   "url": "https://www.fantasyfootballscout.co.uk/2027/01/01/who-is-close-to-a-ban-or-suspended-in-fpl-gameweek-19-2"
   },
   {
-   "d": "2026-12-28",
-   "tag": "mercado",
+   "d": "2027-01-01",
+   "tag": "castigo",
    "imp": 2,
-   "t": "As compras da semana",
-   "x": "O AllAboutFPL manda comprar o Igor Thiago, que vai a Coventry, e avisa para não correr atrás do Barnes; o Onside discorda e compra o Barnes. O Bruno Fernandes fez 3 golos e 3 assistências nos últimos quatro jogos.",
+   "t": "Depois da J19 os amarelos aliviam",
+   "x": "Quem chegar ao 19.º jogo da equipa com menos de 5 amarelos já não é castigado por isso; o limite seguinte é 10. O De Cuyper, o Alysson e o Igor Thiago entraram nas festas com 4.",
    "ids": [
-    106,
-    453,
-    426
+    115,
+    52,
+    106
    ],
-   "src": "AllAboutFPL",
-   "url": "https://allaboutfpl.com/2026/12/fpl-gameweek-18-transfer-tips-players-to-buy-avoid-sell-hold/"
-  },
-  {
-   "d": "2026-12-23",
-   "tag": "lesao",
-   "imp": 1,
-   "t": "Mateta continua fora",
-   "x": "Lesão na coxa, sem data de regresso.",
-   "ids": [
-    223
-   ],
-   "src": "ESPN",
-   "url": "https://www.espn.co.uk/football/story/_/id/50871890/crystal-palace-jean-philippe-mateta-thomas-frank"
+   "src": "Fantasy Football Scout",
+   "url": "https://www.fantasyfootballscout.co.uk/2027/01/01/who-is-close-to-a-ban-or-suspended-in-fpl-gameweek-19-2"
   }
  ]
 }

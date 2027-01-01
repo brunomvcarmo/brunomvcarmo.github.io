@@ -3,7 +3,7 @@
 {
 "key": "xgstat",
 "url": "https://www.xgstat.com/competitions/premier-league/fixtures/fixture-difficulty",
-"date": "2026-12-05 (página: 'Ratings updated 5 Dec 2026') (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada)"
+"date": "2026-12-05 (página: 'Ratings updated 5 Dec 2026') (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada) (grelha guardada)"
 },
 {
 "key": "oddalerts",
@@ -69,8 +69,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.0,
-"oddalerts_xgf": 1.53,
-"oddalerts_xga": 0.89
+"oddalerts_xgf": 1.55,
+"oddalerts_xga": 0.9
 }
 },
 {
@@ -80,8 +80,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 3.9,
-"oddalerts_xgf": 0.89,
-"oddalerts_xga": 1.53
+"oddalerts_xgf": 0.9,
+"oddalerts_xga": 1.55
 }
 },
 {
@@ -91,8 +91,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 2.7,
-"oddalerts_xgf": 1.97,
-"oddalerts_xga": 1.29
+"oddalerts_xgf": 1.96,
+"oddalerts_xga": 1.3
 }
 },
 {
@@ -102,8 +102,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 3.4,
-"oddalerts_xgf": 1.29,
-"oddalerts_xga": 1.97
+"oddalerts_xgf": 1.3,
+"oddalerts_xga": 1.96
 }
 },
 {
@@ -135,7 +135,7 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 1.8,
-"oddalerts_xgf": 2.06,
+"oddalerts_xgf": 2.07,
 "oddalerts_xga": 1.07
 }
 },
@@ -147,7 +147,7 @@
 "ratings": {
 "xgstat": 4.2,
 "oddalerts_xgf": 1.07,
-"oddalerts_xga": 2.06
+"oddalerts_xga": 2.07
 }
 },
 {
@@ -157,8 +157,8 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 1.3,
-"oddalerts_xgf": 2.89,
-"oddalerts_xga": 0.86
+"oddalerts_xgf": 2.88,
+"oddalerts_xga": 0.87
 }
 },
 {
@@ -168,8 +168,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.7,
-"oddalerts_xgf": 0.86,
-"oddalerts_xga": 2.89
+"oddalerts_xgf": 0.87,
+"oddalerts_xga": 2.88
 }
 },
 {
@@ -179,7 +179,7 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 2.4,
-"oddalerts_xgf": 1.59,
+"oddalerts_xgf": 1.6,
 "oddalerts_xga": 0.99
 }
 },
@@ -191,7 +191,7 @@
 "ratings": {
 "xgstat": 3.5,
 "oddalerts_xgf": 0.99,
-"oddalerts_xga": 1.59
+"oddalerts_xga": 1.6
 }
 },
 {
@@ -201,7 +201,7 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.7,
-"oddalerts_xgf": 1.41,
+"oddalerts_xgf": 1.4,
 "oddalerts_xga": 0.94
 }
 },
@@ -213,7 +213,7 @@
 "ratings": {
 "xgstat": 3.2,
 "oddalerts_xgf": 0.94,
-"oddalerts_xga": 1.41
+"oddalerts_xga": 1.4
 }
 },
 {
@@ -224,7 +224,7 @@
 "ratings": {
 "xgstat": 2.0,
 "oddalerts_xgf": 1.67,
-"oddalerts_xga": 1.47
+"oddalerts_xga": 1.48
 }
 },
 {
@@ -234,7 +234,7 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 4.0,
-"oddalerts_xgf": 1.47,
+"oddalerts_xgf": 1.48,
 "oddalerts_xga": 1.67
 }
 },
@@ -245,8 +245,8 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 1.8,
-"oddalerts_xgf": 1.95,
-"oddalerts_xga": 1.22
+"oddalerts_xgf": 1.94,
+"oddalerts_xga": 1.23
 }
 },
 {
@@ -256,8 +256,8 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 4.3,
-"oddalerts_xgf": 1.22,
-"oddalerts_xga": 1.95
+"oddalerts_xgf": 1.23,
+"oddalerts_xga": 1.94
 }
 },
 {
@@ -380,7 +380,7 @@
 "ratings": {
 "xgstat": 3.1,
 "oddalerts_xgf": 1.0,
-"oddalerts_xga": 1.92
+"oddalerts_xga": 1.93
 }
 },
 {
@@ -390,7 +390,7 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 2.8,
-"oddalerts_xgf": 1.92,
+"oddalerts_xgf": 1.93,
 "oddalerts_xga": 1.0
 }
 },
@@ -467,7 +467,7 @@
 "fpl_fdr": 4,
 "ratings": {
 "xgstat": 3.2,
-"oddalerts_xgf": 1.2,
+"oddalerts_xgf": 1.21,
 "oddalerts_xga": 1.66
 }
 },
@@ -479,7 +479,7 @@
 "ratings": {
 "xgstat": 2.9,
 "oddalerts_xgf": 1.66,
-"oddalerts_xga": 1.2
+"oddalerts_xga": 1.21
 }
 },
 {
@@ -490,7 +490,7 @@
 "ratings": {
 "xgstat": 1.4,
 "oddalerts_xgf": 1.81,
-"oddalerts_xga": 1.43
+"oddalerts_xga": 1.42
 }
 },
 {
@@ -500,7 +500,7 @@
 "fpl_fdr": 3,
 "ratings": {
 "xgstat": 4.7,
-"oddalerts_xgf": 1.43,
+"oddalerts_xgf": 1.42,
 "oddalerts_xga": 1.81
 }
 }
@@ -736,7 +736,7 @@
 "ratings": {
 "xgstat": 2.5,
 "oddalerts_xgf": 1.56,
-"oddalerts_xga": 1.7
+"oddalerts_xga": 1.71
 }
 },
 {
@@ -746,7 +746,7 @@
 "fpl_fdr": 2,
 "ratings": {
 "xgstat": 3.5,
-"oddalerts_xgf": 1.7,
+"oddalerts_xgf": 1.71,
 "oddalerts_xga": 1.56
 }
 },
